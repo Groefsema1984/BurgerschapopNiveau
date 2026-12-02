@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'c3f7b08dc3';
+const BOUW = 'a4e74749ac';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap loopt door van groep 5 tot en met de bovenbouw (maatschappijleer):
 // de kerndoelen burgerschap gelden voor het po en de onderbouw vo, maatschappijleer bouwt daarop voort (vmbo klas 3-4, havo/vwo klas 4).
@@ -839,7 +839,7 @@ function themaLeerdoelen(t){
     const kies=l=>{ const a=l.filter(x=>x.niv<=n); return a.concat(a.filter(x=>x.niv===n)) };
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
-      uitleg:t.kern.slice(0,3).join(' '),
+      uitleg:t.kern.join(' '),
       maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg};
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
@@ -851,7 +851,7 @@ function themaLeerdoelen(t){
       ti.length?{tik:v=>({vraag:v.ti.vraag,woorden:v.ti.woorden,goed:v.ti.goed})}:{},
       sa.length?{sab:v=>v.sa}:{}));
     const bg=t.begrippen.filter(b=>b[2]<=n);
-    if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+t.naam.charAt(0).toLowerCase()+t.naam.slice(1),flits:true,
+    if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       uitleg:'Begrippen bij dit thema: '+bg.map(b=>b[0]).join(', ')+'.',
       maak:r=>{ const b=r.pick(bg), ander=bg.filter(x=>x!==b);
         return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${b[1]}.`}
@@ -859,7 +859,7 @@ function themaLeerdoelen(t){
       koppel:(v,r)=>{ const ks=r.shuffle(bg).slice(0,4); return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     const tb=bg.filter(typbaar);
-    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+t.naam.charAt(0).toLowerCase()+t.naam.slice(1),
+    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
       uitleg:'Begrippen bij dit thema: '+tb.map(b=>b[0]).join(', ')+'.',
       gen:r=>{ const b=r.pick(tb); return {b,fout:ODD(bg.filter(x=>x!==b).map(x=>x[0]),3,r,[b[0]])} },
       vraag:v=>`Welk begrip past bij deze uitleg?<br><i>${Cap(v.b[1])}.</i><br><span class="zacht klein">Het begint met de letter <b>${v.b[0].charAt(0).toUpperCase()}</b>.</span>`,
@@ -981,7 +981,7 @@ vragen('inspraak',`
 3 | Wat doet een vertegenwoordiger? | Hij spreekt en beslist namens een groep | Hij verkoopt spullen aan de groep | Hij bepaalt alles alleen | Hij let op of iedereen op tijd is | Een vertegenwoordiger spreekt namens anderen, zoals een kind in de leerlingenraad namens de klas of een Kamerlid namens de kiezers.
 3 | Wat betekent inspraak? | Je mag je mening geven voordat er een besluit wordt genomen | Je mag zelf het besluit nemen | Je moet doen wat er is besloten zonder vragen | Je mag een besluit later ongedaan maken | Bij inspraak wordt naar jouw mening gevraagd. Het besluit nemen anderen, maar zij luisteren eerst naar wat jij vindt.
 3 | De klas stemt over een uitje. 14 kinderen kiezen het museum, 13 de bioscoop. Wat is eerlijk om met de 13 kinderen te doen? | Hun mening serieus nemen, bijvoorbeeld door de volgende keer hun keuze mee te wegen | Ze uitlachen omdat ze verloren | Ze thuis laten | Doen alsof hun stem niet telde | In een democratie beslist de meerderheid, maar de minderheid telt ook mee. Je houdt rekening met elkaar.
-4 | Waarom stemmen mensen soms geheim? | Zodat niemand onder druk wordt gezet en iedereen vrij kan kiezen | Omdat stemmen verboden is | Zodat de uitslag sneller bekend is | Omdat niemand het mag weten wie er gewonnen heeft | Bij een geheime stemming kan niemand zien wat je kiest. Zo kun je kiezen wat je echt vindt, zonder dat anderen boos worden.
+4 | Waarom stemmen mensen soms geheim? | Zodat niemand onder druk wordt gezet en iedereen vrij kan kiezen | Omdat stemmen verboden is | Zodat de uitslag sneller bekend is | Omdat niemand mag weten wie er gewonnen heeft | Bij een geheime stemming kan niemand zien wat je kiest. Zo kun je kiezen wat je echt vindt, zonder dat anderen boos worden.
 4 | Op school wordt afgesproken dat de leerlingenraad meebeslist over het geld voor het schoolplein. Wat leren leerlingen daarvan? | Hoe je samen beslist en verantwoordelijkheid neemt | Hoe je geld moet verdienen | Dat volwassenen nooit beslissen | Dat je altijd je zin krijgt | De school is een oefenplaats voor democratie. Door mee te beslissen leer je hoe het in het echt werkt.
 4 | Wat is het verschil tussen meepraten en meebeslissen? | Bij meepraten geef je je mening, bij meebeslissen stem je mee over het besluit | Er is geen verschil | Meebeslissen mag alleen de directeur | Meepraten is alleen voor volwassenen | Meepraten (inspraak) betekent dat er naar je geluisterd wordt. Meebeslissen betekent dat jouw stem ook meetelt bij het besluit.
 5 | In een gemeente is een kinderraad. Wat doet die? | Kinderen geven de gemeente advies over zaken die kinderen aangaan | Kinderen maken de wetten van Nederland | Kinderen kiezen de burgemeester | Kinderen bepalen de belastingen | Sommige gemeenten hebben een kinderraad of kindergemeenteraad. Kinderen geven daar advies, bijvoorbeeld over speelplekken.
@@ -1185,7 +1185,7 @@ vragen('mensenrechten',`
 1 | Mag een kind zeggen wat het vindt over dingen die over hem gaan? | Ja, kinderen hebben recht op een eigen mening | Nee, alleen volwassenen mogen dat | Alleen als ze ouder zijn dan 16 | Alleen op hun verjaardag | Kinderen mogen hun mening geven. Volwassenen moeten daar serieus naar luisteren.
 1 | Welk recht hoort bij ieder kind? | Het recht om beschermd te worden tegen geweld | Het recht om andere kinderen te pesten | Het recht om nooit te helpen | Het recht om alleen te wonen | Kinderen moeten beschermd worden tegen geweld, verwaarlozing en uitbuiting.
 2 | Wat is een kinderrecht? | Een recht dat elk kind heeft, waar het ook woont | Een regel die alleen voor goede leerlingen geldt | Een regel die je zelf bedenkt | Een recht dat je moet kopen | Kinderrechten gelden voor alle kinderen ter wereld, ongeacht waar ze vandaan komen.
-2 | Welk recht heeft elk kind als het ziek is? | Het recht op goede zorg | Het recht om nooit naar de dokter te gaan | Het recht op een cadeau | Het recht om te kiezen welke dokter staakt | Elk kind heeft recht op gezondheidszorg.
+2 | Welk recht heeft elk kind als het ziek is? | Het recht op goede zorg | Het recht om nooit naar de dokter te gaan | Het recht op een cadeau | Het recht om de hele dag tv te kijken | Elk kind heeft recht op gezondheidszorg.
 2 | Bij rechten horen ook plichten. Welke plicht hoort bij het recht op onderwijs? | Leerplicht: je moet naar school gaan | Je moet je leraar betalen | Je moet huiswerk maken voor anderen | Er hoort geen plicht bij | Je hebt recht op onderwijs, maar je moet ook naar school (leerplicht).
 3 | Wie hebben het Kinderrechtenverdrag gemaakt? | De Verenigde Naties | De Nederlandse koning | De Europese Unie | Een groep scholen | Het Kinderrechtenverdrag is in 1989 aangenomen door de Verenigde Naties. Nederland doet sinds 1995 mee.
 3 | Wat zijn mensenrechten? | Rechten die alle mensen hebben, overal ter wereld | Rechten die alleen volwassenen hebben | Rechten voor mensen met geld | Rechten die alleen in Nederland gelden | Mensenrechten zijn universeel: ze gelden voor iedereen, alleen omdat je mens bent.

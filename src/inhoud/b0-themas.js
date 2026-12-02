@@ -49,7 +49,7 @@ function themaLeerdoelen(t){
     const kies=l=>{ const a=l.filter(x=>x.niv<=n); return a.concat(a.filter(x=>x.niv===n)) };
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
-      uitleg:t.kern.slice(0,3).join(' '),
+      uitleg:t.kern.join(' '),
       maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg};
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
@@ -61,7 +61,7 @@ function themaLeerdoelen(t){
       ti.length?{tik:v=>({vraag:v.ti.vraag,woorden:v.ti.woorden,goed:v.ti.goed})}:{},
       sa.length?{sab:v=>v.sa}:{}));
     const bg=t.begrippen.filter(b=>b[2]<=n);
-    if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+t.naam.charAt(0).toLowerCase()+t.naam.slice(1),flits:true,
+    if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       uitleg:'Begrippen bij dit thema: '+bg.map(b=>b[0]).join(', ')+'.',
       maak:r=>{ const b=r.pick(bg), ander=bg.filter(x=>x!==b);
         return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${b[1]}.`}
@@ -69,7 +69,7 @@ function themaLeerdoelen(t){
       koppel:(v,r)=>{ const ks=r.shuffle(bg).slice(0,4); return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     const tb=bg.filter(typbaar);
-    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+t.naam.charAt(0).toLowerCase()+t.naam.slice(1),
+    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
       uitleg:'Begrippen bij dit thema: '+tb.map(b=>b[0]).join(', ')+'.',
       gen:r=>{ const b=r.pick(tb); return {b,fout:ODD(bg.filter(x=>x!==b).map(x=>x[0]),3,r,[b[0]])} },
       vraag:v=>`Welk begrip past bij deze uitleg?<br><i>${Cap(v.b[1])}.</i><br><span class="zacht klein">Het begint met de letter <b>${v.b[0].charAt(0).toUpperCase()}</b>.</span>`,
