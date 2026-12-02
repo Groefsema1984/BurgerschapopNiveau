@@ -23,7 +23,7 @@ bolletje per niveau. Elk thema opent een eigen scherm met de kernpunten, de begr
 De inhoud is neutraal en evenwichtig: geen partijkeuze, bij dilemma's worden argumenten van meerdere kanten gewogen.
 
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen; de bouw ruimt oude app-bestanden op)
-- **Vragenbank:** `src/inhoud/` (`b0-themas.js` thema's, kernpunten en begrippen; `b1`–`b6` vragen per domein; `b9-leerdoelen.js`), 488 leerdoelen
+- **Vragenbank:** `src/inhoud/` (`b0-themas.js` thema's, kernpunten en begrippen; `b1`–`b6` vragen per domein; `b9-leerdoelen.js`; `b7-vormen.js` volgorde, aantikken en De Saboteur), 696 leerdoelen
 - **Burgerschapskaart:** `src/themakaart.js`
 - **Huisstijl:** `huisstijl/` (Op Niveau v1) en `src/huisstijl-app.css` (koppelt de app aan de huisstijl)
 - **Server:** geen eigen Google-server. Ouders en betalen lopen via de ouderomgeving van Op Niveau (Supabase + Mollie, `src/gezin.js`). `server/Code.gs` is er alleen voor de tests.

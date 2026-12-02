@@ -226,7 +226,8 @@ function nakijk(){
     case 'tik': {
       const g=it.tik.goed.slice().sort((a,b)=>a-b), k=(Q.tik||[]).slice().sort((a,b)=>a-b);
       goed=g.length===k.length&&g.every((x,i)=>x===k[i]);
-      gegeven=k.map(i=>it.tik.woorden[i]).join(' '); juist=g.map(i=>it.tik.woorden[i]).join(' ');
+      const sep=it.tik.woorden.some(w=>/\s/.test(w))?', ':' ';   // losse woordgroepen met komma's
+      gegeven=k.map(i=>it.tik.woorden[i]).join(sep); juist=g.map(i=>it.tik.woorden[i]).join(sep);
       $$('.tikwoord').forEach(b=>{ const i=+b.dataset.i; if(g.includes(i)) b.classList.add('goed'); else if(k.includes(i)) b.classList.add('fout') });
       if(!goed) fb=it.tik.uitleg||'';
       if(!goed) mis=it.tik.tag||'';

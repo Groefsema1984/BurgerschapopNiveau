@@ -25,8 +25,18 @@ const leesLijst = t => String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!
 // kd = de kerndoelen en eindtermen waar het thema bij hoort.
 const THEMAS = [];
 const TH = {};
-function thema(t){ t.nr=THEMAS.length+1; t.vragen=[]; t.begrippen=t.begrippen||[]; THEMAS.push(t); TH[t.id]=t; return t }
+function thema(t){ t.nr=THEMAS.length+1; t.vragen=[]; t.volg=[]; t.tik=[]; t.sab=[]; t.begrippen=t.begrippen||[]; THEMAS.push(t); TH[t.id]=t; return t }
 function vragen(id,lijst){ TH[id].vragen.push(...leesLijst(lijst)) }
+// andere vraagvormen (b7-vormen.js): volgorde, aantikken en De Saboteur
+const regels = t => String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('//')).map(x=>x.split('|').map(y=>y.trim()));
+function volgordes(id,lijst){ for(const [n,vraag,delen,uitleg] of regels(lijst)) TH[id].volg.push({niv:+n,vraag,delen:delen.split('>').map(x=>x.trim()),uitleg}) }
+function tikken(id,lijst){ for(const [n,vraag,w,uitleg] of regels(lijst)){ const ws=w.split(';').map(x=>x.trim());
+  TH[id].tik.push({niv:+n,vraag,woorden:ws.map(x=>x.replace(/^\*/,'')),goed:ws.map((x,i)=>x.startsWith('*')?i:-1).filter(i=>i>=0),uitleg}) } }
+function saboteurs(id,lijst){ for(const [n,intro,z,verb,uitleg] of regels(lijst)){ const zs=z.split(';').map(x=>x.trim()), fout=zs.findIndex(x=>x.startsWith('*'));
+  const vrij=verb.startsWith('~'), opts=verb.replace(/^~/,'').split('/').map(x=>x.trim()).filter(Boolean);
+  TH[id].sab.push({niv:+n,intro,stappen:zs.map(x=>x.replace(/^\*/,'')),fout,juist:opts[0],alt:opts.slice(1),vrij,fw:zs[fout].replace(/^\*/,''),uitleg,vraag:'Hoe moet het wel? Schrijf het goede woord of de goede woordgroep op.'}) } }
+// begrippen die je goed kunt intypen: hooguit drie woorden, alleen letters
+const typbaar = b => /^[\p{L}][\p{L} '\-]*$/u.test(b[0]) && b[0].split(' ').length<=3;
 
 // Maakt de leerdoelen van alle thema's (na het inlezen van alle vragen, in b9-leerdoelen.js).
 function themaLeerdoelen(t){
@@ -35,9 +45,21 @@ function themaLeerdoelen(t){
     let pool=alle.filter(q=>q.niv>=n-3); if(pool.length<6) pool=alle;
     // nieuw op dit niveau telt dubbel, zodat de leerling vooral oefent wat bij zijn niveau hoort
     const gewogen=pool.concat(pool.filter(q=>q.niv===n));
-    if(pool.length) MC({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
+    // andere vormen vanaf hun eigen niveau; nieuw op dit niveau telt dubbel
+    const kies=l=>{ const a=l.filter(x=>x.niv<=n); return a.concat(a.filter(x=>x.niv===n)) };
+    const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
+    if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.slice(0,3).join(' '),
-      maak:r=>{ const q=r.pick(gewogen); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg} }});
+      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg};
+        if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); return v },
+      // na het antwoord: de uitleg bij de vorm die de leerling kreeg
+      goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;
+        if(vorm==='volgorde') return v.vo.uitleg;   // de goede volgorde zelf toont de app al (uitwerking)
+        if(vorm==='tik') return v.ti.uitleg;
+        return v.uitleg||'' }},
+      vo.length?{volg:v=>({vraag:v.vo.vraag,delen:v.vo.delen})}:{},
+      ti.length?{tik:v=>({vraag:v.ti.vraag,woorden:v.ti.woorden,goed:v.ti.goed})}:{},
+      sa.length?{sab:v=>v.sa}:{}));
     const bg=t.begrippen.filter(b=>b[2]<=n);
     if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+t.naam.charAt(0).toLowerCase()+t.naam.slice(1),flits:true,
       uitleg:'Begrippen bij dit thema: '+bg.map(b=>b[0]).join(', ')+'.',
@@ -45,6 +67,15 @@ function themaLeerdoelen(t){
         return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${b[1]}.`}
           : {vraag:`Welk begrip past bij deze uitleg?<br><i>${Cap(b[1])}.</i>`,goed:b[0],fout:ander.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${b[1]}.`} },
       koppel:(v,r)=>{ const ks=r.shuffle(bg).slice(0,4); return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
+    // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
+    const tb=bg.filter(typbaar);
+    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+t.naam.charAt(0).toLowerCase()+t.naam.slice(1),
+      uitleg:'Begrippen bij dit thema: '+tb.map(b=>b[0]).join(', ')+'.',
+      gen:r=>{ const b=r.pick(tb); return {b,fout:ODD(bg.filter(x=>x!==b).map(x=>x[0]),3,r,[b[0]])} },
+      vraag:v=>`Welk begrip past bij deze uitleg?<br><i>${Cap(v.b[1])}.</i><br><span class="zacht klein">Het begint met de letter <b>${v.b[0].charAt(0).toUpperCase()}</b>.</span>`,
+      antw:v=>v.b[0],
+      opties:v=>[[v.b[0],true]].concat(v.fout.map(f=>[f,false,'',''])),
+      goedUitleg:v=>`${Cap(v.b[0])}: ${v.b[1]}.`});
   }
 }
 
