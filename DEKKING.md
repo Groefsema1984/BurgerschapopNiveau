@@ -1,6 +1,6 @@
 # Dekking: thema's, kerndoelen burgerschap en eindtermen maatschappijleer
 
-Automatisch gemaakt met `node tools/dekking.js`. **696 leerdoelen**, 28 thema's, 621 meerkeuzevragen, 347 begrippen (ook als koppel- en invulvraag) en 124 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
+Automatisch gemaakt met `node tools/dekking.js`. **696 leerdoelen**, 28 thema's, 676 meerkeuzevragen, 347 begrippen (ook als koppel- en invulvraag) en 124 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
 
 ## Leerdoelen per niveau en domein
 
@@ -60,32 +60,32 @@ po = kerndoelen burgerschap primair onderwijs, vo = kerndoelen onderbouw vo (SLO
 
 | Thema | Domein | Niveaus | Vragen | Begrippen | Volgorde | Aantikken | Saboteur | Kerndoelen en eindtermen |
 |---|---|---|---|---|---|---|---|---|
-| ✋ Meebeslissen en stemmen | Democratie | 1–8 | 21 | 10 | 3 | 1 | 2 | po 21A |
+| ✋ Meebeslissen en stemmen | Democratie | 1–8 | 26 | 10 | 3 | 1 | 2 | po 21A |
 | 🏛️ Gemeente, provincie en waterschap | Democratie | 3–12 | 27 | 14 | 3 | 2 | 3 | po 21A · vo 20A · ML D3 |
 | 👑 Regering en parlement | Democratie | 5–12 | 29 | 16 | 3 | 2 | 3 | po 21A · vo 20A · ML C (havo/vwo), D3 |
 | 🗳️ Verkiezingen en partijen | Democratie | 5–12 | 29 | 15 | 3 | 2 | 3 | po 21A · vo 20A · ML D2, D3 |
 | 🇪🇺 Europa en de wereld | Democratie | 7–12 | 17 | 10 | 1 | 1 | 2 | vo 19A · ML C3, E3 |
 | 📣 Invloed uitoefenen | Democratie | 8–12 | 17 | 12 | 1 | 1 | 1 | po 21A · vo 20A · ML D2, D4 |
-| 📏 Regels en wetten | Rechtsstaat | 1–8 | 20 | 10 | 2 | 2 | 2 | po 20A, 21B |
+| 📏 Regels en wetten | Rechtsstaat | 1–8 | 25 | 10 | 2 | 2 | 2 | po 20A, 21B |
 | 📜 Grondwet en grondrechten | Rechtsstaat | 3–12 | 24 | 14 | 1 | 2 | 2 | po 20A · vo 19A · ML B1 |
-| 🧒 Kinder- en mensenrechten | Rechtsstaat | 1–12 | 24 | 10 | 0 | 1 | 3 | po 20A · vo 19A · ML B1, B3 |
+| 🧒 Kinder- en mensenrechten | Rechtsstaat | 1–12 | 29 | 10 | 0 | 1 | 3 | po 20A · vo 19A · ML B1, B3 |
 | ⚖️ Scheiding der machten | Rechtsstaat | 7–12 | 20 | 11 | 1 | 2 | 1 | vo 20A · ML B1, D2 |
 | 👩‍⚖️ Politie en rechtspraak | Rechtsstaat | 5–12 | 25 | 18 | 3 | 1 | 2 | vo 20A · ML B2, E2 |
-| 🤝 Vrijheid, gelijkwaardigheid en solidariteit | Waarden en dilemma's | 1–12 | 25 | 9 | 0 | 2 | 2 | po 20A · vo 19A · ML B1 (eindterm 6–7) |
-| 🧭 Normen en waarden | Waarden en dilemma's | 1–11 | 18 | 10 | 0 | 1 | 1 | po 19A, 20A · ML C2 |
-| 💬 Praten, luisteren en conflicten | Waarden en dilemma's | 1–10 | 19 | 10 | 2 | 1 | 1 | po 19A, 20A, 21A · vo 18A, 19A |
+| 🤝 Vrijheid, gelijkwaardigheid en solidariteit | Waarden en dilemma's | 1–12 | 30 | 9 | 0 | 2 | 2 | po 20A · vo 19A · ML B1 (eindterm 6–7) |
+| 🧭 Normen en waarden | Waarden en dilemma's | 1–11 | 23 | 10 | 0 | 1 | 1 | po 19A, 20A · ML C2 |
+| 💬 Praten, luisteren en conflicten | Waarden en dilemma's | 1–10 | 24 | 10 | 2 | 1 | 1 | po 19A, 20A, 21A · vo 18A, 19A |
 | 🔀 Dilemma's en botsende waarden | Waarden en dilemma's | 5–12 | 18 | 11 | 1 | 1 | 1 | po 20A · vo 19A · ML B1, E (rechtvaardigheid) |
-| 🪞 Identiteit en groepen | Samenleven en diversiteit | 1–11 | 19 | 10 | 0 | 2 | 1 | po 20B · vo 19B · ML C2 |
-| 🌈 Verschillen tussen mensen | Samenleven en diversiteit | 1–12 | 23 | 12 | 0 | 1 | 2 | po 20B · vo 19B · ML E (pluriforme samenleving), C3 |
+| 🪞 Identiteit en groepen | Samenleven en diversiteit | 1–11 | 24 | 10 | 0 | 2 | 1 | po 20B · vo 19B · ML C2 |
+| 🌈 Verschillen tussen mensen | Samenleven en diversiteit | 1–12 | 28 | 12 | 0 | 1 | 2 | po 20B · vo 19B · ML E (pluriforme samenleving), C3 |
 | 🕊️ Geloof en levensbeschouwing | Samenleven en diversiteit | 3–12 | 22 | 13 | 1 | 1 | 2 | po 20B · vo 19B (godsdienst en levensovertuiging) |
 | 🚫 Vooroordelen en discriminatie | Samenleven en diversiteit | 3–12 | 22 | 12 | 1 | 1 | 1 | po 20B · vo 19B · ML E2, C2 |
 | 🧳 Migratie en samenleven | Samenleven en diversiteit | 7–12 | 18 | 12 | 1 | 1 | 1 | vo 19B · ML E1, E3 (pluriforme samenleving) |
-| 🙋 Bijdragen aan de samenleving | Meedoen en geld | 1–11 | 21 | 11 | 0 | 1 | 2 | po 21B · vo 20B |
+| 🙋 Bijdragen aan de samenleving | Meedoen en geld | 1–11 | 26 | 11 | 0 | 1 | 2 | po 21B · vo 20B |
 | 🌱 Duurzaamheid en de wereld | Meedoen en geld | 3–12 | 22 | 12 | 2 | 1 | 2 | po 21B · vo 20B (duurzaamheidsvraagstukken) |
-| 💶 Omgaan met geld | Meedoen en geld | 1–11 | 28 | 16 | 2 | 2 | 2 | po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E |
+| 💶 Omgaan met geld | Meedoen en geld | 1–11 | 33 | 16 | 2 | 2 | 2 | po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E |
 | 🏥 Werk, belasting en verzorgingsstaat | Meedoen en geld | 7–12 | 22 | 18 | 1 | 1 | 2 | vo 20B · ML D (verzorgingsstaat, havo/vwo), E3 |
 | 📰 Nieuws, feit en mening | Nieuws en media | 3–12 | 24 | 13 | 1 | 1 | 2 | po 19A, digitale geletterdheid 22B · vo 21B · ML C3, D3 |
-| 🔒 Online veilig en respectvol | Nieuws en media | 1–12 | 28 | 14 | 2 | 1 | 2 | po 19A, 24A, 24B · vo 18A, 23A, 23B |
+| 🔒 Online veilig en respectvol | Nieuws en media | 1–12 | 33 | 14 | 2 | 1 | 2 | po 19A, 24A, 24B · vo 18A, 23A, 23B |
 | 🎯 Reclame en algoritmes | Nieuws en media | 4–12 | 20 | 12 | 1 | 1 | 1 | digitale geletterdheid po 22B, 24B, 24C · vo 21B, 23C · ML C3, D3 |
 | 🔎 Nepnieuws en betrouwbaarheid | Nieuws en media | 6–12 | 19 | 12 | 1 | 1 | 1 | digitale geletterdheid po 22B · vo 21B · ML C3, D3, E2 |
 
@@ -178,7 +178,7 @@ Gaten: 0.
 - Regels en wetten
 - Begrippen: regels en wetten
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 
 **Waarden en dilemma's**
@@ -232,8 +232,8 @@ Gaten: 0.
 - Begrippen: regels en wetten
 - Begrippen invullen: regels en wetten
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 
 **Waarden en dilemma's**
@@ -306,8 +306,8 @@ Gaten: 0.
 - Begrippen: regels en wetten
 - Begrippen invullen: regels en wetten
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -390,8 +390,8 @@ Gaten: 0.
 - Begrippen: regels en wetten
 - Begrippen invullen: regels en wetten
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -469,8 +469,8 @@ Gaten: 0.
 - Begrippen: verkiezingen en partijen
 - Begrippen invullen: verkiezingen en partijen
 - Europa en de wereld
-- Begrippen: europa en de wereld
-- Begrippen invullen: europa en de wereld
+- Begrippen: Europa en de wereld
+- Begrippen invullen: Europa en de wereld
 
 **Rechtsstaat**
 
@@ -478,8 +478,8 @@ Gaten: 0.
 - Begrippen: regels en wetten
 - Begrippen invullen: regels en wetten
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -568,8 +568,8 @@ Gaten: 0.
 - Begrippen: verkiezingen en partijen
 - Begrippen invullen: verkiezingen en partijen
 - Europa en de wereld
-- Begrippen: europa en de wereld
-- Begrippen invullen: europa en de wereld
+- Begrippen: Europa en de wereld
+- Begrippen invullen: Europa en de wereld
 - Invloed uitoefenen
 
 **Rechtsstaat**
@@ -578,8 +578,8 @@ Gaten: 0.
 - Begrippen: regels en wetten
 - Begrippen invullen: regels en wetten
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -667,8 +667,8 @@ Gaten: 0.
 - Begrippen: verkiezingen en partijen
 - Begrippen invullen: verkiezingen en partijen
 - Europa en de wereld
-- Begrippen: europa en de wereld
-- Begrippen invullen: europa en de wereld
+- Begrippen: Europa en de wereld
+- Begrippen invullen: Europa en de wereld
 - Invloed uitoefenen
 - Begrippen: invloed uitoefenen
 - Begrippen invullen: invloed uitoefenen
@@ -676,8 +676,8 @@ Gaten: 0.
 **Rechtsstaat**
 
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -765,8 +765,8 @@ Gaten: 0.
 - Begrippen: verkiezingen en partijen
 - Begrippen invullen: verkiezingen en partijen
 - Europa en de wereld
-- Begrippen: europa en de wereld
-- Begrippen invullen: europa en de wereld
+- Begrippen: Europa en de wereld
+- Begrippen invullen: Europa en de wereld
 - Invloed uitoefenen
 - Begrippen: invloed uitoefenen
 - Begrippen invullen: invloed uitoefenen
@@ -774,8 +774,8 @@ Gaten: 0.
 **Rechtsstaat**
 
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -863,8 +863,8 @@ Gaten: 0.
 - Begrippen: verkiezingen en partijen
 - Begrippen invullen: verkiezingen en partijen
 - Europa en de wereld
-- Begrippen: europa en de wereld
-- Begrippen invullen: europa en de wereld
+- Begrippen: Europa en de wereld
+- Begrippen invullen: Europa en de wereld
 - Invloed uitoefenen
 - Begrippen: invloed uitoefenen
 - Begrippen invullen: invloed uitoefenen
@@ -872,8 +872,8 @@ Gaten: 0.
 **Rechtsstaat**
 
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
@@ -958,8 +958,8 @@ Gaten: 0.
 - Begrippen: verkiezingen en partijen
 - Begrippen invullen: verkiezingen en partijen
 - Europa en de wereld
-- Begrippen: europa en de wereld
-- Begrippen invullen: europa en de wereld
+- Begrippen: Europa en de wereld
+- Begrippen invullen: Europa en de wereld
 - Invloed uitoefenen
 - Begrippen: invloed uitoefenen
 - Begrippen invullen: invloed uitoefenen
@@ -967,8 +967,8 @@ Gaten: 0.
 **Rechtsstaat**
 
 - Grondwet en grondrechten
-- Begrippen: grondwet en grondrechten
-- Begrippen invullen: grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
 - Begrippen: kinder- en mensenrechten
 - Begrippen invullen: kinder- en mensenrechten
