@@ -1,6 +1,11 @@
 // ===== Domein Meedoen en geld (M): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('meedoen',`
+1 | Hoe kun je helpen in de klas? | De tafels opruimen na het knutselen | Spullen van anderen verstoppen | Door de klas rennen | Je jas op de grond laten liggen | Als iedereen een beetje helpt, is de klas fijn voor iedereen.
+1 | Waarom haal je zwerfafval op? | Zo blijft de buurt schoon voor iedereen | Omdat afval lekker ruikt | Omdat het een wedstrijd is | Om het in de sloot te gooien | Als jij helpt opruimen, help je de hele buurt.
+1 | Wat is een recht? | Iets wat je mag of krijgt | Iets wat je moet doen | Een straf | Een spel | Rechten en plichten horen bij elkaar: je mag iets, en je moet iets.
+2 | Je oma kan niet goed lopen. Hoe kun je helpen? | Samen met haar boodschappen doen | Haar uitlachen | Niets doen | Haar spullen weggooien | Helpen in je omgeving is ook meedoen in de samenleving.
+2 | Wat doet een collectant? | Geld ophalen voor een goed doel | Brieven bezorgen | De straat vegen | Les geven | Een collectant gaat langs de deuren om geld op te halen voor een goed doel.
 1 | Wat doet een vrijwilliger? | Onbetaald werk voor anderen, zoals helpen bij de sportclub | Werk waarvoor je veel geld krijgt | Alleen werk voor jezelf | Een straf uitvoeren | Vrijwilligers zijn belangrijk voor de samenleving. Zonder hen zouden veel clubs en organisaties niet bestaan.
 1 | Hoe kun je als kind bijdragen in je buurt? | Zwerfafval opruimen of een buurvrouw helpen met boodschappen | Afval op straat gooien | Alleen binnen spelen | Niets, kinderen kunnen niets doen | Ook kleine dingen helpen om de buurt fijn en schoon te houden.
 1 | Wat is een plicht? | Iets wat je moet doen | Iets wat je mag doen | Iets wat je wint | Een cadeau | Rechten en plichten horen bij elkaar.
@@ -49,6 +54,11 @@ vragen('duurzaam',`
 `);
 
 vragen('geld',`
+1 | Waarmee betaal je in Nederland? | Met euro's | Met dollars | Met knikkers | Met plaatjes | In Nederland betaal je met de euro.
+1 | Je hebt 10 euro en een boek kost 7 euro. Hoeveel houd je over? | 3 euro | 7 euro | 17 euro | 4 euro | 10 − 7 = 3. Je houdt 3 euro over.
+1 | Wat is zakgeld? | Geld dat je van je ouders krijgt om zelf te besteden | Geld dat je in de winkel vindt | Geld voor de juf | Geld dat je moet terugbetalen | Met zakgeld leer je zelf kiezen wat je ermee doet.
+2 | Je wilt iets kopen, maar je hebt niet genoeg geld. Wat is slim? | Eerst sparen tot je genoeg hebt | Het pakken zonder te betalen | Het geld van een ander nemen | Huilen in de winkel | Sparen is wachten tot je genoeg geld hebt. Dan hoef je niet te lenen.
+2 | Wat is het verschil tussen iets nodig hebben en iets willen? | Iets wat je nodig hebt, heb je echt nodig om te leven, zoals eten | Er is geen verschil | Iets willen is altijd belangrijker | Iets nodig hebben is altijd duur | Eerst betaal je wat je nodig hebt, daarna kijk je wat je nog wilt.
 1 | Je hebt 5 euro en wilt iets van 3 euro kopen. Hoeveel houd je over? | 2 euro | 3 euro | 8 euro | 1 euro | 5 − 3 = 2. Je kunt geld maar één keer uitgeven.
 1 | Wat is sparen? | Geld bewaren voor later | Geld uitgeven aan snoep | Geld lenen van een vriend | Geld weggeven | Als je spaart, kun je later iets kopen wat duurder is.
 1 | Wat zijn inkomsten? | Geld dat je krijgt, zoals zakgeld | Geld dat je uitgeeft | Geld dat je verliest | Geld in de winkel | Inkomsten komen binnen, uitgaven gaan eruit.

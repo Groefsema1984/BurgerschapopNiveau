@@ -1,6 +1,11 @@
 // ===== Domein Rechtsstaat (R): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('regels',`
+1 | Waarom steek je je vinger op in de klas? | Zodat niet iedereen door elkaar praat | Omdat je arm moe is | Om de juf te groeten | Om te laten zien dat je klaar bent met eten | Met je vinger opsteken krijgt iedereen een beurt en blijft het rustig.
+1 | Welke regel geldt bij het oversteken? | Eerst goed kijken of het veilig is | Zo snel mogelijk rennen | Met je ogen dicht oversteken | Op je telefoon kijken | Goed kijken voor je oversteekt, houdt je veilig.
+1 | Wat is een regel? | Een afspraak over wat wel en niet mag | Een cadeau | Een liedje | Een spel zonder einde | Regels zeggen wat wel en niet mag. Dan weet iedereen waar hij aan toe is.
+2 | Waarom gelden regels voor iedereen, ook voor de juf? | Dan is het eerlijk | Omdat de juf het niet weet | Omdat regels saai zijn | Dat is niet zo, regels zijn alleen voor kinderen | Regels zijn eerlijk als ze voor iedereen gelden.
+2 | Wat is een wet? | Een regel die voor iedereen in het land geldt | Een regel die alleen thuis geldt | Een spelregel van een bordspel | Een afspraak tussen twee vrienden | Wetten worden gemaakt door de overheid en gelden voor iedereen.
 1 | Waarom zijn er regels in de klas? | Zodat iedereen fijn en veilig kan werken en spelen | Zodat de juf de baas kan spelen | Om kinderen te pesten | Omdat het moet van de koning | Regels helpen om goed met elkaar om te gaan. Iedereen weet wat wel en niet mag.
 1 | Wat gebeurt er als je een regel in de klas overtreedt? | Er volgt een gevolg, bijvoorbeeld een gesprek of je moet iets goedmaken | Er gebeurt nooit iets | Je moet een boete betalen aan de politie | Je mag nooit meer naar school | Bij een overtreding hoort een gevolg. Zo leer je dat regels serieus zijn.
 1 | Welke regel past bij 'We gaan respectvol met elkaar om'? | Je laat anderen uitpraten | Je mag iemand uitlachen als hij iets fout zegt | Je mag duwen bij de rij | Je hoeft niet te luisteren | Uitpraten laten is een manier om de ander te respecteren.
@@ -51,6 +56,11 @@ vragen('grondrechten',`
 `);
 
 vragen('mensenrechten',`
+1 | Heeft elk kind recht op eten en een veilig huis? | Ja, elk kind | Nee, alleen kinderen met rijke ouders | Alleen kinderen in Nederland | Alleen kinderen die goed leren | Elk kind heeft recht op eten, drinken en een veilige plek om te wonen.
+1 | Elk kind heeft een eigen naam. Is dat een kinderrecht? | Ja, elk kind heeft recht op een naam | Nee, dat is een regel van school | Nee, alleen volwassenen hebben een naam | Alleen als je ouders dat willen | Elk kind heeft recht op een naam en hoort bij een land.
+1 | Wat is een recht? | Iets wat je mag of krijgt, omdat het eerlijk is | Iets wat je moet kopen | Een straf | Een spelletje | Een recht is iets waar je recht op hebt, zoals onderwijs of spelen.
+2 | Voor wie gelden kinderrechten? | Voor alle kinderen in de wereld | Alleen voor kinderen in Nederland | Alleen voor jongens | Alleen voor kinderen die braaf zijn | Kinderrechten gelden voor ieder kind, waar het ook woont.
+2 | Een kind wordt thuis geslagen. Welk recht wordt dan geschonden? | Het recht op bescherming tegen geweld | Het recht op spelen | Het recht op een naam | Het recht op zakgeld | Kinderen moeten beschermd worden tegen geweld. Je kunt hulp vragen, bijvoorbeeld bij de Kindertelefoon.
 1 | Welk recht heeft elk kind? | Het recht om naar school te gaan | Het recht om nooit huiswerk te maken | Het recht op een eigen telefoon | Het recht om alles te kopen | Elk kind heeft recht op onderwijs. Dat staat in het Kinderrechtenverdrag.
 1 | Welk recht heeft elk kind volgens het Kinderrechtenverdrag? | Het recht om te spelen | Het recht om de baas te zijn over volwassenen | Het recht om nooit naar bed te gaan | Het recht op snoep | Kinderen hebben recht op spel en vrije tijd. Spelen is belangrijk voor je ontwikkeling.
 1 | Mag een kind zeggen wat het vindt over dingen die over hem gaan? | Ja, kinderen hebben recht op een eigen mening | Nee, alleen volwassenen mogen dat | Alleen als ze ouder zijn dan 16 | Alleen op hun verjaardag | Kinderen mogen hun mening geven. Volwassenen moeten daar serieus naar luisteren.

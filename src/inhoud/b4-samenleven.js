@@ -1,6 +1,11 @@
 // ===== Domein Samenleven en diversiteit (S): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('identiteit',`
+1 | Wat maakt jou bijzonder? | Wat je leuk vindt, wat je kunt en hoe je bent | Alleen je schoenmaat | Alleen je kleur fiets | Niets | Iedereen is bijzonder door een eigen mix van hobby's, karakter en talenten.
+1 | Bij welke groep hoor je als je op voetbal zit? | Bij je voetbalteam | Bij de brandweer | Bij de regering | Bij een orkest | Een sportclub is een van de groepen waar je bij hoort.
+1 | Wat is een talent? | Iets waar je goed in bent | Een soort snoep | Een straf | Een regel | Ieder kind heeft talenten, zoals tekenen, rekenen of goed luisteren.
+2 | Kun je bij een groep horen en toch anders zijn dan de rest? | Ja, in een groep mag iedereen zichzelf zijn | Nee, in een groep moet iedereen hetzelfde zijn | Nee, dan moet je weg | Alleen als je de baas bent | Je hoort bij een groep en blijft toch jezelf.
+2 | Hoe kan je identiteit veranderen als je ouder wordt? | Je krijgt nieuwe hobby's, vrienden en ideeën | Je krijgt een andere naam | Dat kan nooit | Je wordt iemand anders | Je identiteit groeit mee met wat je meemaakt.
 1 | Wat betekent identiteit? | Wie je bent en hoe je jezelf ziet | Je naam op je paspoort | Je huisnummer | Je cijfer voor rekenen | Je identiteit is wie je bent: wat je leuk vindt, wat je belangrijk vindt en bij welke groepen je hoort.
 1 | Bij welke groepen kun je tegelijk horen? | Je gezin, je klas en je sportclub | Maar bij één groep tegelijk | Alleen bij je gezin | Bij geen enkele groep | Iedereen hoort bij meerdere groepen. Samen maken ze deel uit van wie je bent.
 1 | Wat hoort bij jouw identiteit? | Je hobby's, je karakter en wat je belangrijk vindt | Alleen je lengte | Alleen je kleren | Alleen je schoolcijfers | Je identiteit bestaat uit veel dingen tegelijk.
@@ -22,6 +27,11 @@ vragen('identiteit',`
 `);
 
 vragen('diversiteit',`
+1 | Kinderen in de klas vieren verschillende feesten. Wat is daaraan leuk? | Je leert over elkaars feesten | Er mag maar één feest bestaan | Je moet elkaar uitlachen | Het is niet leuk | Door verschillen leer je veel over elkaar.
+1 | Een klasgenoot praat thuis een andere taal. Wat vind jij daarvan? | Mooi, hij kan twee talen spreken | Dat mag niet | Dan hoort hij er niet bij | Dat is raar | Veel kinderen spreken thuis een andere taal. Dat is juist knap.
+1 | Mogen jongens en meisjes allebei voetballen en dansen? | Ja, iedereen mag kiezen wat hij leuk vindt | Nee, voetbal is alleen voor jongens | Nee, dansen is alleen voor meisjes | Alleen met toestemming van de koning | Jongens en meisjes zijn gelijkwaardig en mogen allebei doen wat ze leuk vinden.
+2 | Wat is discriminatie? | Iemand slechter behandelen omdat hij anders is | Iemand helpen | Iemand een cadeau geven | Samen spelen | Discriminatie is niet eerlijk en is in Nederland verboden.
+2 | Een kind mag niet meedoen omdat het een bril heeft. Wat vind je daarvan? | Dat is niet eerlijk, iedereen mag meedoen | Dat is goed | Dat moet zo | Dat maakt niets uit | Niemand mag buitengesloten worden omdat hij er anders uitziet.
 1 | Wat betekent diversiteit? | Dat er veel verschillende mensen zijn | Dat iedereen hetzelfde is | Dat er veel boeken zijn | Dat iedereen hetzelfde eet | Diversiteit betekent verscheidenheid. Mensen verschillen in afkomst, geloof, uiterlijk en nog veel meer.
 1 | In de klas zitten kinderen met ouders uit verschillende landen. Wat is daaraan fijn? | Je kunt van elkaar leren en verschillende gewoonten leren kennen | Niets | Dan hoef je niet samen te werken | Dan is er altijd ruzie | Verschillen maken de klas rijker. Je leert over andere talen, gerechten en feesten.
 1 | Een klasgenoot zit in een rolstoel. Hoe zorg je dat hij mee kan doen met een spel? | Een spel kiezen of aanpassen zodat hij mee kan doen | Hem laten toekijken | Zeggen dat hij niet mag meedoen | Niets doen | Meedoen moet voor iedereen mogelijk zijn. Soms is daar een kleine aanpassing voor nodig.

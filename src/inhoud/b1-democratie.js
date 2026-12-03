@@ -1,6 +1,11 @@
 // ===== Domein Democratie (D): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('inspraak',`
+1 | Wie mag stemmen als de klas iets kiest? | Ieder kind in de klas | Alleen de oudste kinderen | Alleen de kinderen van de juf | Alleen wie het hardst roept | Bij een stemming in de klas telt de stem van ieder kind even zwaar.
+1 | Hoeveel stemmen heeft elk kind bij een stemming in de klas? | Eén stem | Twee stemmen | Zoveel als hij wil | Geen stem | Iedereen heeft één stem. Zo is het eerlijk.
+1 | Je steekt je vinger op om te stemmen. Waarom tellen we de vingers? | Om te zien wat de meeste kinderen willen | Om te zien wie de langste arm heeft | Om de les te rekken | Om te zien wie er ziek is | Door te tellen zie je welke keuze de meeste stemmen krijgt.
+2 | Bij een geheime stemming schrijf je je keuze op een briefje. Waarom is dat handig? | Niemand ziet wat jij kiest, dus je kiest echt zelf | Dan hoef je niet te kiezen | Dan wint altijd de juf | Dan mag je twee keer stemmen | Bij een geheime stemming kan niemand je onder druk zetten.
+2 | Wat doet een vertegenwoordiger in de leerlingenraad? | Hij vertelt wat de klas vindt | Hij beslist alles alleen voor zichzelf | Hij deelt straf uit | Hij maakt het huiswerk | Een vertegenwoordiger praat mee namens de hele klas.
 1 | De klas mag kiezen: buitenspelen of een film kijken. Hoe beslis je dat eerlijk? | Iedereen stemt en de meeste stemmen winnen | De juf kiest wat zij zelf het leukst vindt | Wie het hardst roept, mag kiezen | De kinderen die vooraan zitten kiezen | Bij stemmen telt ieders stem even zwaar. De keuze met de meeste stemmen wint. Zo beslis je eerlijk met z'n allen.
 1 | In de klas stemmen 18 kinderen voor voetbal en 9 voor trefbal. Wat wint er? | Voetbal | Trefbal | Allebei evenveel | Niemand, want het is niet gelijk | 18 is meer dan 9. De meerderheid koos voetbal, dus voetbal wint.
 1 | Wat is een meerderheid? | Meer dan de helft van de stemmen | Precies de helft van de stemmen | De stem van de leraar | De kleinste groep | Een meerderheid is de grootste groep: meer dan de helft. Bij stemmen beslist meestal de meerderheid.

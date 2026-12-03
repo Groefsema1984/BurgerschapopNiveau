@@ -1,6 +1,11 @@
 // ===== Domein Waarden en dilemma's (W): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('basiswaarden',`
+1 | Wat betekent eerlijk delen? | Iedereen krijgt een goed deel | De sterkste krijgt alles | Jij krijgt het meest | Niemand krijgt iets | Eerlijk delen laat zien dat iedereen evenveel waard is.
+1 | Een nieuw kind in de klas staat alleen op het plein. Wat doe je? | Vragen of het mee wil spelen | Het negeren | Het uitlachen | Weglopen | Door iemand te helpen die erbij wil horen, laat je zien dat je om anderen geeft.
+1 | Mag je zelf kiezen met wie je speelt? | Ja, maar je sluit niemand expres buiten | Nee, nooit | Ja, en je mag anderen pesten | Alleen als de juf het zegt | Vrijheid betekent dat je zelf mag kiezen, maar zonder anderen pijn te doen.
+2 | Wat betekent solidariteit? | Opkomen voor elkaar en elkaar helpen | Alleen aan jezelf denken | Altijd winnen | Alles alleen doen | Solidair ben je als je anderen helpt, ook als jij er zelf niets aan hebt.
+2 | Iedereen in Nederland mag zeggen wat hij denkt. Welke waarde is dat? | Vrijheid | Solidariteit | Gehoorzaamheid | Spaarzaamheid | Vrijheid van meningsuiting is een belangrijke vrijheid in Nederland.
 1 | Noor helpt een klasgenoot die is gevallen. Welke waarde laat Noor zien? | Solidariteit: zorgen voor elkaar | Vrijheid | Wedstrijd winnen | Gehoorzaamheid | Solidariteit betekent dat je opkomt voor anderen en helpt als iemand het moeilijk heeft.
 1 | In de klas mag iedereen meedoen, of je nu jongen of meisje bent. Welke waarde hoort hierbij? | Gelijkwaardigheid: iedereen is evenveel waard | Vrijheid | Rijkdom | Eerlijk delen van snoep | Gelijkwaardigheid betekent dat iedereen evenveel waard is en gelijk behandeld wordt.
 1 | Je mag zelf kiezen welk boek je leest bij het vrij lezen. Welke waarde is dat? | Vrijheid | Solidariteit | Gelijkwaardigheid | Gehoorzaamheid | Vrijheid betekent dat je zelf mag kiezen, zolang je anderen niet schaadt.
@@ -29,6 +34,11 @@ vragen('basiswaarden',`
 `);
 
 vragen('normen',`
+1 | Welke norm hoort bij aan tafel eten? | Je wacht tot iedereen eten heeft | Je pakt alles als eerste | Je eet van andermans bord | Je gooit met eten | Normen zijn gewoontes over hoe je je gedraagt, ook aan tafel.
+1 | Je botst per ongeluk tegen iemand aan. Wat is de norm? | Sorry zeggen | Hard weglopen | Lachen | Niets zeggen en doorlopen | Sorry zeggen laat zien dat je rekening houdt met de ander.
+1 | Welke norm past bij de waarde 'behulpzaam zijn'? | Je helpt iemand die iets laat vallen | Je kijkt de andere kant op | Je lacht iemand uit | Je loopt in de weg | Behulpzaam zijn betekent anderen helpen als dat nodig is.
+2 | Je vindt het belangrijk dat de natuur schoon blijft. Welke norm past daarbij? | Je gooit je afval in de prullenbak | Je laat je afval in het park liggen | Je trapt bloemen kapot | Je gooit papiertjes in de sloot | Een schone natuur is een waarde; afval opruimen is de norm die erbij hoort.
+2 | Waarom hebben mensen normen? | Zodat ze prettig met elkaar kunnen omgaan | Om elkaar te pesten | Omdat het moet van de koning | Om sneller te kunnen rennen | Normen helpen om samen te leven zonder ruzie.
 1 | Wat is een waarde? | Iets wat je heel belangrijk vindt, zoals eerlijkheid | Een cijfer op je rapport | Een regel in het verkeer | Geld dat je spaart | Waarden zijn dingen die je belangrijk vindt, zoals vriendschap, eerlijkheid of respect.
 1 | Wat is een norm? | Een regel voor hoe je je hoort te gedragen | Iets wat je heel belangrijk vindt | Een wet van de regering | Een cijfer voor gedrag | Een norm is een gedragsregel, zoals 'je zegt sorry als je iemand pijn doet'.
 1 | Je vindt eerlijkheid belangrijk. Welke norm past daarbij? | Je spreekt de waarheid | Je bent altijd als eerste klaar | Je deelt nooit iets | Je zegt nooit iets | Normen komen voort uit waarden. Uit de waarde eerlijkheid volgt de norm: niet liegen.
@@ -50,6 +60,11 @@ vragen('normen',`
 `);
 
 vragen('dialoog',`
+1 | Hoe laat je zien dat je goed luistert? | Je kijkt de ander aan en laat hem uitpraten | Je kijkt naar buiten | Je praat er doorheen | Je speelt met je pen | Goed luisteren zie je aan je ogen, je houding en geduld.
+1 | Je bent boos op een klasgenoot. Wat is slim? | Eerst rustig worden en dan praten | Meteen gaan slaan | Gaan schreeuwen | Iets van hem kapotmaken | Als je eerst rustig wordt, kun je beter praten over het probleem.
+1 | Welke zin is een ik-boodschap? | Ik word verdrietig als je mij niet laat meedoen | Jij bent altijd gemeen | Jij doet alles fout | Hou op, sukkel | Bij een ik-boodschap vertel je wat jij voelt, zonder de ander uit te schelden.
+2 | Twee kinderen hebben ruzie. Een ander kind helpt ze om samen een oplossing te vinden. Hoe heet dat? | Bemiddelen | Pesten | Stemmen | Straffen | Bij bemiddelen helpt iemand anders om de ruzie op te lossen, zonder partij te kiezen.
+2 | Je bent het niet eens met een vriend. Wat is een goede reactie? | Zeggen wat jij denkt en vragen waarom hij het anders ziet | Hem uitlachen | Niet meer met hem praten | Hem dwingen om het met jou eens te zijn | Je mag het oneens zijn. Vraag naar de mening van de ander en leg die van jou uit.
 1 | Wat doe je als iemand anders aan het woord is? | Je luistert en laat hem uitpraten | Je praat er doorheen | Je gaat iets anders doen | Je lacht hem uit | Goed luisteren laat zien dat je de ander respecteert.
 1 | Je hebt ruzie met een vriend over een spel. Wat is een goede eerste stap? | Rustig vertellen wat jij voelt en luisteren naar de ander | Hard gaan schreeuwen | De vriend nooit meer spreken | Het spel kapotmaken | Een ruzie los je op door te praten en te luisteren, niet door te schreeuwen.
 1 | Wat is een ik-boodschap? | Je vertelt wat jij voelt, zonder de ander te beschuldigen | Je zegt alleen 'ik' | Je praat alleen over jezelf | Je zegt wat de ander fout doet | Bijvoorbeeld: 'Ik vind het vervelend als je mijn gum pakt zonder te vragen' in plaats van 'Jij bent altijd zo irritant'.
