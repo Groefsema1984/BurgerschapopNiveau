@@ -28,6 +28,11 @@ vragen('nieuws',`
 `);
 
 vragen('online',`
+1 | Wat doe je als je op internet iets ziet waar je van schrikt? | Het meteen aan een volwassene vertellen | Het geheimhouden | Het doorsturen naar vrienden | Er nog langer naar kijken | Een volwassene kan je helpen als je iets naars ziet.
+1 | Mag je zomaar je adres op internet zetten? | Nee, dat houd je voor jezelf | Ja, dat is handig | Ja, als je het mooi opschrijft | Ja, voor iedereen | Je adres is persoonlijk. Dat deel je niet online.
+1 | Je speelt een spel en een onbekende wil afspreken. Wat doe je? | Niet doen en het tegen je ouders zeggen | Meteen afspreken | Je adres geven | Een foto sturen | Spreek nooit af met iemand die je alleen van internet kent.
+2 | Iemand plaatst een gemene opmerking over een klasgenoot in de groepsapp. Wat doe je? | Niet meedoen en het tegen een volwassene zeggen | Er een lachende smiley bij zetten | Het doorsturen | Er nog iets gemeners bij zetten | Online pesten is net zo erg als pesten op het plein.
+2 | Waarom maken veel gezinnen een afspraak over schermtijd? | Zodat er genoeg tijd overblijft voor buiten spelen, slapen en vrienden | Omdat schermen verboden zijn | Zodat je langer kunt gamen | Omdat de tv anders kapotgaat | Een afspraak over schermtijd helpt om ook tijd te houden voor andere dingen.
 1 | Wat doe je met je wachtwoord? | Geheimhouden, ook voor vrienden | Aan je vrienden vertellen | Op je schrift schrijven | Online zetten | Een wachtwoord is geheim. Alleen jij (en eventueel je ouders) mogen het weten.
 1 | Iemand die je niet kent, vraagt online om je adres. Wat doe je? | Het niet geven en het tegen je ouders zeggen | Je adres sturen | Een foto van je huis sturen | Afspreken om te spelen | Persoonlijke gegevens geef je nooit aan onbekenden.
 1 | Iemand stuurt je online een naar bericht. Wat is slim? | Het aan een volwassene laten zien | Een nog naarder bericht terugsturen | Het geheim houden | Het doorsturen naar de hele klas | Vertel het altijd aan iemand die je vertrouwt.

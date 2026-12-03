@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '20ba4f24c6';
+const BOUW = '74486e345f';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap loopt door van groep 5 tot en met de bovenbouw (maatschappijleer):
 // de kerndoelen burgerschap gelden voor het po en de onderbouw vo, maatschappijleer bouwt daarop voort (vmbo klas 3-4, havo/vwo klas 4).
@@ -979,6 +979,11 @@ thema({id:'desinfo',dom:'N',naam:'Nepnieuws en betrouwbaarheid',ic:'🔎',van:6,
 // ===== Domein Democratie (D): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('inspraak',`
+1 | Wie mag stemmen als de klas iets kiest? | Ieder kind in de klas | Alleen de oudste kinderen | Alleen de kinderen van de juf | Alleen wie het hardst roept | Bij een stemming in de klas telt de stem van ieder kind even zwaar.
+1 | Hoeveel stemmen heeft elk kind bij een stemming in de klas? | Eén stem | Twee stemmen | Zoveel als hij wil | Geen stem | Iedereen heeft één stem. Zo is het eerlijk.
+1 | Je steekt je vinger op om te stemmen. Waarom tellen we de vingers? | Om te zien wat de meeste kinderen willen | Om te zien wie de langste arm heeft | Om de les te rekken | Om te zien wie er ziek is | Door te tellen zie je welke keuze de meeste stemmen krijgt.
+2 | Bij een geheime stemming schrijf je je keuze op een briefje. Waarom is dat handig? | Niemand ziet wat jij kiest, dus je kiest echt zelf | Dan hoef je niet te kiezen | Dan wint altijd de juf | Dan mag je twee keer stemmen | Bij een geheime stemming kan niemand je onder druk zetten.
+2 | Wat doet een vertegenwoordiger in de leerlingenraad? | Hij vertelt wat de klas vindt | Hij beslist alles alleen voor zichzelf | Hij deelt straf uit | Hij maakt het huiswerk | Een vertegenwoordiger praat mee namens de hele klas.
 1 | De klas mag kiezen: buitenspelen of een film kijken. Hoe beslis je dat eerlijk? | Iedereen stemt en de meeste stemmen winnen | De juf kiest wat zij zelf het leukst vindt | Wie het hardst roept, mag kiezen | De kinderen die vooraan zitten kiezen | Bij stemmen telt ieders stem even zwaar. De keuze met de meeste stemmen wint. Zo beslis je eerlijk met z'n allen.
 1 | In de klas stemmen 18 kinderen voor voetbal en 9 voor trefbal. Wat wint er? | Voetbal | Trefbal | Allebei evenveel | Niemand, want het is niet gelijk | 18 is meer dan 9. De meerderheid koos voetbal, dus voetbal wint.
 1 | Wat is een meerderheid? | Meer dan de helft van de stemmen | Precies de helft van de stemmen | De stem van de leraar | De kleinste groep | Een meerderheid is de grootste groep: meer dan de helft. Bij stemmen beslist meestal de meerderheid.
@@ -1141,6 +1146,11 @@ vragen('invloed',`
 // ===== Domein Rechtsstaat (R): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('regels',`
+1 | Waarom steek je je vinger op in de klas? | Zodat niet iedereen door elkaar praat | Omdat je arm moe is | Om de juf te groeten | Om te laten zien dat je klaar bent met eten | Met je vinger opsteken krijgt iedereen een beurt en blijft het rustig.
+1 | Welke regel geldt bij het oversteken? | Eerst goed kijken of het veilig is | Zo snel mogelijk rennen | Met je ogen dicht oversteken | Op je telefoon kijken | Goed kijken voor je oversteekt, houdt je veilig.
+1 | Wat is een regel? | Een afspraak over wat wel en niet mag | Een cadeau | Een liedje | Een spel zonder einde | Regels zeggen wat wel en niet mag. Dan weet iedereen waar hij aan toe is.
+2 | Waarom gelden regels voor iedereen, ook voor de juf? | Dan is het eerlijk | Omdat de juf het niet weet | Omdat regels saai zijn | Dat is niet zo, regels zijn alleen voor kinderen | Regels zijn eerlijk als ze voor iedereen gelden.
+2 | Wat is een wet? | Een regel die voor iedereen in het land geldt | Een regel die alleen thuis geldt | Een spelregel van een bordspel | Een afspraak tussen twee vrienden | Wetten worden gemaakt door de overheid en gelden voor iedereen.
 1 | Waarom zijn er regels in de klas? | Zodat iedereen fijn en veilig kan werken en spelen | Zodat de juf de baas kan spelen | Om kinderen te pesten | Omdat het moet van de koning | Regels helpen om goed met elkaar om te gaan. Iedereen weet wat wel en niet mag.
 1 | Wat gebeurt er als je een regel in de klas overtreedt? | Er volgt een gevolg, bijvoorbeeld een gesprek of je moet iets goedmaken | Er gebeurt nooit iets | Je moet een boete betalen aan de politie | Je mag nooit meer naar school | Bij een overtreding hoort een gevolg. Zo leer je dat regels serieus zijn.
 1 | Welke regel past bij 'We gaan respectvol met elkaar om'? | Je laat anderen uitpraten | Je mag iemand uitlachen als hij iets fout zegt | Je mag duwen bij de rij | Je hoeft niet te luisteren | Uitpraten laten is een manier om de ander te respecteren.
@@ -1191,6 +1201,11 @@ vragen('grondrechten',`
 `);
 
 vragen('mensenrechten',`
+1 | Heeft elk kind recht op eten en een veilig huis? | Ja, elk kind | Nee, alleen kinderen met rijke ouders | Alleen kinderen in Nederland | Alleen kinderen die goed leren | Elk kind heeft recht op eten, drinken en een veilige plek om te wonen.
+1 | Elk kind heeft een eigen naam. Is dat een kinderrecht? | Ja, elk kind heeft recht op een naam | Nee, dat is een regel van school | Nee, alleen volwassenen hebben een naam | Alleen als je ouders dat willen | Elk kind heeft recht op een naam en hoort bij een land.
+1 | Wat is een recht? | Iets wat je mag of krijgt, omdat het eerlijk is | Iets wat je moet kopen | Een straf | Een spelletje | Een recht is iets waar je recht op hebt, zoals onderwijs of spelen.
+2 | Voor wie gelden kinderrechten? | Voor alle kinderen in de wereld | Alleen voor kinderen in Nederland | Alleen voor jongens | Alleen voor kinderen die braaf zijn | Kinderrechten gelden voor ieder kind, waar het ook woont.
+2 | Een kind wordt thuis geslagen. Welk recht wordt dan geschonden? | Het recht op bescherming tegen geweld | Het recht op spelen | Het recht op een naam | Het recht op zakgeld | Kinderen moeten beschermd worden tegen geweld. Je kunt hulp vragen, bijvoorbeeld bij de Kindertelefoon.
 1 | Welk recht heeft elk kind? | Het recht om naar school te gaan | Het recht om nooit huiswerk te maken | Het recht op een eigen telefoon | Het recht om alles te kopen | Elk kind heeft recht op onderwijs. Dat staat in het Kinderrechtenverdrag.
 1 | Welk recht heeft elk kind volgens het Kinderrechtenverdrag? | Het recht om te spelen | Het recht om de baas te zijn over volwassenen | Het recht om nooit naar bed te gaan | Het recht op snoep | Kinderen hebben recht op spel en vrije tijd. Spelen is belangrijk voor je ontwikkeling.
 1 | Mag een kind zeggen wat het vindt over dingen die over hem gaan? | Ja, kinderen hebben recht op een eigen mening | Nee, alleen volwassenen mogen dat | Alleen als ze ouder zijn dan 16 | Alleen op hun verjaardag | Kinderen mogen hun mening geven. Volwassenen moeten daar serieus naar luisteren.
@@ -1271,6 +1286,11 @@ vragen('recht',`
 // ===== Domein Waarden en dilemma's (W): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('basiswaarden',`
+1 | Wat betekent eerlijk delen? | Iedereen krijgt een goed deel | De sterkste krijgt alles | Jij krijgt het meest | Niemand krijgt iets | Eerlijk delen laat zien dat iedereen evenveel waard is.
+1 | Een nieuw kind in de klas staat alleen op het plein. Wat doe je? | Vragen of het mee wil spelen | Het negeren | Het uitlachen | Weglopen | Door iemand te helpen die erbij wil horen, laat je zien dat je om anderen geeft.
+1 | Mag je zelf kiezen met wie je speelt? | Ja, maar je sluit niemand expres buiten | Nee, nooit | Ja, en je mag anderen pesten | Alleen als de juf het zegt | Vrijheid betekent dat je zelf mag kiezen, maar zonder anderen pijn te doen.
+2 | Wat betekent solidariteit? | Opkomen voor elkaar en elkaar helpen | Alleen aan jezelf denken | Altijd winnen | Alles alleen doen | Solidair ben je als je anderen helpt, ook als jij er zelf niets aan hebt.
+2 | Iedereen in Nederland mag zeggen wat hij denkt. Welke waarde is dat? | Vrijheid | Solidariteit | Gehoorzaamheid | Spaarzaamheid | Vrijheid van meningsuiting is een belangrijke vrijheid in Nederland.
 1 | Noor helpt een klasgenoot die is gevallen. Welke waarde laat Noor zien? | Solidariteit: zorgen voor elkaar | Vrijheid | Wedstrijd winnen | Gehoorzaamheid | Solidariteit betekent dat je opkomt voor anderen en helpt als iemand het moeilijk heeft.
 1 | In de klas mag iedereen meedoen, of je nu jongen of meisje bent. Welke waarde hoort hierbij? | Gelijkwaardigheid: iedereen is evenveel waard | Vrijheid | Rijkdom | Eerlijk delen van snoep | Gelijkwaardigheid betekent dat iedereen evenveel waard is en gelijk behandeld wordt.
 1 | Je mag zelf kiezen welk boek je leest bij het vrij lezen. Welke waarde is dat? | Vrijheid | Solidariteit | Gelijkwaardigheid | Gehoorzaamheid | Vrijheid betekent dat je zelf mag kiezen, zolang je anderen niet schaadt.
@@ -1299,6 +1319,11 @@ vragen('basiswaarden',`
 `);
 
 vragen('normen',`
+1 | Welke norm hoort bij aan tafel eten? | Je wacht tot iedereen eten heeft | Je pakt alles als eerste | Je eet van andermans bord | Je gooit met eten | Normen zijn gewoontes over hoe je je gedraagt, ook aan tafel.
+1 | Je botst per ongeluk tegen iemand aan. Wat is de norm? | Sorry zeggen | Hard weglopen | Lachen | Niets zeggen en doorlopen | Sorry zeggen laat zien dat je rekening houdt met de ander.
+1 | Welke norm past bij de waarde 'behulpzaam zijn'? | Je helpt iemand die iets laat vallen | Je kijkt de andere kant op | Je lacht iemand uit | Je loopt in de weg | Behulpzaam zijn betekent anderen helpen als dat nodig is.
+2 | Je vindt het belangrijk dat de natuur schoon blijft. Welke norm past daarbij? | Je gooit je afval in de prullenbak | Je laat je afval in het park liggen | Je trapt bloemen kapot | Je gooit papiertjes in de sloot | Een schone natuur is een waarde; afval opruimen is de norm die erbij hoort.
+2 | Waarom hebben mensen normen? | Zodat ze prettig met elkaar kunnen omgaan | Om elkaar te pesten | Omdat het moet van de koning | Om sneller te kunnen rennen | Normen helpen om samen te leven zonder ruzie.
 1 | Wat is een waarde? | Iets wat je heel belangrijk vindt, zoals eerlijkheid | Een cijfer op je rapport | Een regel in het verkeer | Geld dat je spaart | Waarden zijn dingen die je belangrijk vindt, zoals vriendschap, eerlijkheid of respect.
 1 | Wat is een norm? | Een regel voor hoe je je hoort te gedragen | Iets wat je heel belangrijk vindt | Een wet van de regering | Een cijfer voor gedrag | Een norm is een gedragsregel, zoals 'je zegt sorry als je iemand pijn doet'.
 1 | Je vindt eerlijkheid belangrijk. Welke norm past daarbij? | Je spreekt de waarheid | Je bent altijd als eerste klaar | Je deelt nooit iets | Je zegt nooit iets | Normen komen voort uit waarden. Uit de waarde eerlijkheid volgt de norm: niet liegen.
@@ -1320,6 +1345,11 @@ vragen('normen',`
 `);
 
 vragen('dialoog',`
+1 | Hoe laat je zien dat je goed luistert? | Je kijkt de ander aan en laat hem uitpraten | Je kijkt naar buiten | Je praat er doorheen | Je speelt met je pen | Goed luisteren zie je aan je ogen, je houding en geduld.
+1 | Je bent boos op een klasgenoot. Wat is slim? | Eerst rustig worden en dan praten | Meteen gaan slaan | Gaan schreeuwen | Iets van hem kapotmaken | Als je eerst rustig wordt, kun je beter praten over het probleem.
+1 | Welke zin is een ik-boodschap? | Ik word verdrietig als je mij niet laat meedoen | Jij bent altijd gemeen | Jij doet alles fout | Hou op, sukkel | Bij een ik-boodschap vertel je wat jij voelt, zonder de ander uit te schelden.
+2 | Twee kinderen hebben ruzie. Een ander kind helpt ze om samen een oplossing te vinden. Hoe heet dat? | Bemiddelen | Pesten | Stemmen | Straffen | Bij bemiddelen helpt iemand anders om de ruzie op te lossen, zonder partij te kiezen.
+2 | Je bent het niet eens met een vriend. Wat is een goede reactie? | Zeggen wat jij denkt en vragen waarom hij het anders ziet | Hem uitlachen | Niet meer met hem praten | Hem dwingen om het met jou eens te zijn | Je mag het oneens zijn. Vraag naar de mening van de ander en leg die van jou uit.
 1 | Wat doe je als iemand anders aan het woord is? | Je luistert en laat hem uitpraten | Je praat er doorheen | Je gaat iets anders doen | Je lacht hem uit | Goed luisteren laat zien dat je de ander respecteert.
 1 | Je hebt ruzie met een vriend over een spel. Wat is een goede eerste stap? | Rustig vertellen wat jij voelt en luisteren naar de ander | Hard gaan schreeuwen | De vriend nooit meer spreken | Het spel kapotmaken | Een ruzie los je op door te praten en te luisteren, niet door te schreeuwen.
 1 | Wat is een ik-boodschap? | Je vertelt wat jij voelt, zonder de ander te beschuldigen | Je zegt alleen 'ik' | Je praat alleen over jezelf | Je zegt wat de ander fout doet | Bijvoorbeeld: 'Ik vind het vervelend als je mijn gum pakt zonder te vragen' in plaats van 'Jij bent altijd zo irritant'.
@@ -1367,6 +1397,11 @@ vragen('dilemma',`
 // ===== Domein Samenleven en diversiteit (S): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('identiteit',`
+1 | Wat maakt jou bijzonder? | Wat je leuk vindt, wat je kunt en hoe je bent | Alleen je schoenmaat | Alleen je kleur fiets | Niets | Iedereen is bijzonder door een eigen mix van hobby's, karakter en talenten.
+1 | Bij welke groep hoor je als je op voetbal zit? | Bij je voetbalteam | Bij de brandweer | Bij de regering | Bij een orkest | Een sportclub is een van de groepen waar je bij hoort.
+1 | Wat is een talent? | Iets waar je goed in bent | Een soort snoep | Een straf | Een regel | Ieder kind heeft talenten, zoals tekenen, rekenen of goed luisteren.
+2 | Kun je bij een groep horen en toch anders zijn dan de rest? | Ja, in een groep mag iedereen zichzelf zijn | Nee, in een groep moet iedereen hetzelfde zijn | Nee, dan moet je weg | Alleen als je de baas bent | Je hoort bij een groep en blijft toch jezelf.
+2 | Hoe kan je identiteit veranderen als je ouder wordt? | Je krijgt nieuwe hobby's, vrienden en ideeën | Je krijgt een andere naam | Dat kan nooit | Je wordt iemand anders | Je identiteit groeit mee met wat je meemaakt.
 1 | Wat betekent identiteit? | Wie je bent en hoe je jezelf ziet | Je naam op je paspoort | Je huisnummer | Je cijfer voor rekenen | Je identiteit is wie je bent: wat je leuk vindt, wat je belangrijk vindt en bij welke groepen je hoort.
 1 | Bij welke groepen kun je tegelijk horen? | Je gezin, je klas en je sportclub | Maar bij één groep tegelijk | Alleen bij je gezin | Bij geen enkele groep | Iedereen hoort bij meerdere groepen. Samen maken ze deel uit van wie je bent.
 1 | Wat hoort bij jouw identiteit? | Je hobby's, je karakter en wat je belangrijk vindt | Alleen je lengte | Alleen je kleren | Alleen je schoolcijfers | Je identiteit bestaat uit veel dingen tegelijk.
@@ -1388,6 +1423,11 @@ vragen('identiteit',`
 `);
 
 vragen('diversiteit',`
+1 | Kinderen in de klas vieren verschillende feesten. Wat is daaraan leuk? | Je leert over elkaars feesten | Er mag maar één feest bestaan | Je moet elkaar uitlachen | Het is niet leuk | Door verschillen leer je veel over elkaar.
+1 | Een klasgenoot praat thuis een andere taal. Wat vind jij daarvan? | Mooi, hij kan twee talen spreken | Dat mag niet | Dan hoort hij er niet bij | Dat is raar | Veel kinderen spreken thuis een andere taal. Dat is juist knap.
+1 | Mogen jongens en meisjes allebei voetballen en dansen? | Ja, iedereen mag kiezen wat hij leuk vindt | Nee, voetbal is alleen voor jongens | Nee, dansen is alleen voor meisjes | Alleen met toestemming van de koning | Jongens en meisjes zijn gelijkwaardig en mogen allebei doen wat ze leuk vinden.
+2 | Wat is discriminatie? | Iemand slechter behandelen omdat hij anders is | Iemand helpen | Iemand een cadeau geven | Samen spelen | Discriminatie is niet eerlijk en is in Nederland verboden.
+2 | Een kind mag niet meedoen omdat het een bril heeft. Wat vind je daarvan? | Dat is niet eerlijk, iedereen mag meedoen | Dat is goed | Dat moet zo | Dat maakt niets uit | Niemand mag buitengesloten worden omdat hij er anders uitziet.
 1 | Wat betekent diversiteit? | Dat er veel verschillende mensen zijn | Dat iedereen hetzelfde is | Dat er veel boeken zijn | Dat iedereen hetzelfde eet | Diversiteit betekent verscheidenheid. Mensen verschillen in afkomst, geloof, uiterlijk en nog veel meer.
 1 | In de klas zitten kinderen met ouders uit verschillende landen. Wat is daaraan fijn? | Je kunt van elkaar leren en verschillende gewoonten leren kennen | Niets | Dan hoef je niet samen te werken | Dan is er altijd ruzie | Verschillen maken de klas rijker. Je leert over andere talen, gerechten en feesten.
 1 | Een klasgenoot zit in een rolstoel. Hoe zorg je dat hij mee kan doen met een spel? | Een spel kiezen of aanpassen zodat hij mee kan doen | Hem laten toekijken | Zeggen dat hij niet mag meedoen | Niets doen | Meedoen moet voor iedereen mogelijk zijn. Soms is daar een kleine aanpassing voor nodig.
@@ -1490,6 +1530,11 @@ vragen('identiteit',`
 // ===== Domein Meedoen en geld (M): vragen per thema =====
 // Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
 vragen('meedoen',`
+1 | Hoe kun je helpen in de klas? | De tafels opruimen na het knutselen | Spullen van anderen verstoppen | Door de klas rennen | Je jas op de grond laten liggen | Als iedereen een beetje helpt, is de klas fijn voor iedereen.
+1 | Waarom haal je zwerfafval op? | Zo blijft de buurt schoon voor iedereen | Omdat afval lekker ruikt | Omdat het een wedstrijd is | Om het in de sloot te gooien | Als jij helpt opruimen, help je de hele buurt.
+1 | Wat is een recht? | Iets wat je mag of krijgt | Iets wat je moet doen | Een straf | Een spel | Rechten en plichten horen bij elkaar: je mag iets, en je moet iets.
+2 | Je oma kan niet goed lopen. Hoe kun je helpen? | Samen met haar boodschappen doen | Haar uitlachen | Niets doen | Haar spullen weggooien | Helpen in je omgeving is ook meedoen in de samenleving.
+2 | Wat doet een collectant? | Geld ophalen voor een goed doel | Brieven bezorgen | De straat vegen | Les geven | Een collectant gaat langs de deuren om geld op te halen voor een goed doel.
 1 | Wat doet een vrijwilliger? | Onbetaald werk voor anderen, zoals helpen bij de sportclub | Werk waarvoor je veel geld krijgt | Alleen werk voor jezelf | Een straf uitvoeren | Vrijwilligers zijn belangrijk voor de samenleving. Zonder hen zouden veel clubs en organisaties niet bestaan.
 1 | Hoe kun je als kind bijdragen in je buurt? | Zwerfafval opruimen of een buurvrouw helpen met boodschappen | Afval op straat gooien | Alleen binnen spelen | Niets, kinderen kunnen niets doen | Ook kleine dingen helpen om de buurt fijn en schoon te houden.
 1 | Wat is een plicht? | Iets wat je moet doen | Iets wat je mag doen | Iets wat je wint | Een cadeau | Rechten en plichten horen bij elkaar.
@@ -1538,6 +1583,11 @@ vragen('duurzaam',`
 `);
 
 vragen('geld',`
+1 | Waarmee betaal je in Nederland? | Met euro's | Met dollars | Met knikkers | Met plaatjes | In Nederland betaal je met de euro.
+1 | Je hebt 10 euro en een boek kost 7 euro. Hoeveel houd je over? | 3 euro | 7 euro | 17 euro | 4 euro | 10 − 7 = 3. Je houdt 3 euro over.
+1 | Wat is zakgeld? | Geld dat je van je ouders krijgt om zelf te besteden | Geld dat je in de winkel vindt | Geld voor de juf | Geld dat je moet terugbetalen | Met zakgeld leer je zelf kiezen wat je ermee doet.
+2 | Je wilt iets kopen, maar je hebt niet genoeg geld. Wat is slim? | Eerst sparen tot je genoeg hebt | Het pakken zonder te betalen | Het geld van een ander nemen | Huilen in de winkel | Sparen is wachten tot je genoeg geld hebt. Dan hoef je niet te lenen.
+2 | Wat is het verschil tussen iets nodig hebben en iets willen? | Iets wat je nodig hebt, heb je echt nodig om te leven, zoals eten | Er is geen verschil | Iets willen is altijd belangrijker | Iets nodig hebben is altijd duur | Eerst betaal je wat je nodig hebt, daarna kijk je wat je nog wilt.
 1 | Je hebt 5 euro en wilt iets van 3 euro kopen. Hoeveel houd je over? | 2 euro | 3 euro | 8 euro | 1 euro | 5 − 3 = 2. Je kunt geld maar één keer uitgeven.
 1 | Wat is sparen? | Geld bewaren voor later | Geld uitgeven aan snoep | Geld lenen van een vriend | Geld weggeven | Als je spaart, kun je later iets kopen wat duurder is.
 1 | Wat zijn inkomsten? | Geld dat je krijgt, zoals zakgeld | Geld dat je uitgeeft | Geld dat je verliest | Geld in de winkel | Inkomsten komen binnen, uitgaven gaan eruit.
@@ -1626,6 +1676,11 @@ vragen('nieuws',`
 `);
 
 vragen('online',`
+1 | Wat doe je als je op internet iets ziet waar je van schrikt? | Het meteen aan een volwassene vertellen | Het geheimhouden | Het doorsturen naar vrienden | Er nog langer naar kijken | Een volwassene kan je helpen als je iets naars ziet.
+1 | Mag je zomaar je adres op internet zetten? | Nee, dat houd je voor jezelf | Ja, dat is handig | Ja, als je het mooi opschrijft | Ja, voor iedereen | Je adres is persoonlijk. Dat deel je niet online.
+1 | Je speelt een spel en een onbekende wil afspreken. Wat doe je? | Niet doen en het tegen je ouders zeggen | Meteen afspreken | Je adres geven | Een foto sturen | Spreek nooit af met iemand die je alleen van internet kent.
+2 | Iemand plaatst een gemene opmerking over een klasgenoot in de groepsapp. Wat doe je? | Niet meedoen en het tegen een volwassene zeggen | Er een lachende smiley bij zetten | Het doorsturen | Er nog iets gemeners bij zetten | Online pesten is net zo erg als pesten op het plein.
+2 | Waarom maken veel gezinnen een afspraak over schermtijd? | Zodat er genoeg tijd overblijft voor buiten spelen, slapen en vrienden | Omdat schermen verboden zijn | Zodat je langer kunt gamen | Omdat de tv anders kapotgaat | Een afspraak over schermtijd helpt om ook tijd te houden voor andere dingen.
 1 | Wat doe je met je wachtwoord? | Geheimhouden, ook voor vrienden | Aan je vrienden vertellen | Op je schrift schrijven | Online zetten | Een wachtwoord is geheim. Alleen jij (en eventueel je ouders) mogen het weten.
 1 | Iemand die je niet kent, vraagt online om je adres. Wat doe je? | Het niet geven en het tegen je ouders zeggen | Je adres sturen | Een foto van je huis sturen | Afspreken om te spelen | Persoonlijke gegevens geef je nooit aan onbekenden.
 1 | Iemand stuurt je online een naar bericht. Wat is slim? | Het aan een volwassene laten zien | Een nog naarder bericht terugsturen | Het geheim houden | Het doorsturen naar de hele klas | Vertel het altijd aan iemand die je vertrouwt.
