@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a4e74749ac';
+const BOUW = '3ad466a581';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap loopt door van groep 5 tot en met de bovenbouw (maatschappijleer):
 // de kerndoelen burgerschap gelden voor het po en de onderbouw vo, maatschappijleer bouwt daarop voort (vmbo klas 3-4, havo/vwo klas 4).
@@ -875,7 +875,7 @@ thema({id:'inspraak',dom:'D',naam:'Meebeslissen en stemmen',ic:'✋',van:1,tot:8
   begrippen:[['democratie','iedereen mag meepraten en meebeslissen, vaak door te stemmen',1],['meerderheid','de grootste groep, meer dan de helft',1],['minderheid','de kleinere groep die niet won bij het stemmen',1],['compromis','een oplossing waarbij iedereen een beetje toegeeft',2],['leerlingenraad','groep leerlingen die namens alle leerlingen meepraat over de school',1],['inspraak','het recht om je mening te geven voordat er een besluit valt',3],['vertegenwoordiger','iemand die namens een groep spreekt of beslist',3],['stemronde','het moment waarop iedereen zijn stem uitbrengt',1],['argument','een reden waarom je iets vindt',2],['geheime stemming','stemmen zonder dat anderen zien wat je kiest',4]]});
 thema({id:'bestuur',dom:'D',naam:'Gemeente, provincie en waterschap',ic:'🏛️',van:3,tot:12,kd:'po 21A · vo 20A · ML D3',
   kern:['De gemeente regelt zaken dichtbij: straten, speeltuinen, afval, paspoorten en bijstand.','De gemeenteraad wordt gekozen en bepaalt de hoofdlijnen. Het college van burgemeester en wethouders voert uit.','De provincie regelt onder meer natuur, wegen tussen steden en openbaar vervoer in de streek. Provinciale Staten worden gekozen.','Het waterschap zorgt voor dijken, schoon water en de waterstand.'],
-  begrippen:[['gemeente','het bestuur van een stad of dorp met de omgeving',3],['gemeenteraad','de gekozen volksvertegenwoordiging van de gemeente',3],['burgemeester','voorzitter van de gemeenteraad en het college, verantwoordelijk voor de openbare orde',3],['wethouder','bestuurder van de gemeente die een onderwerp beheert, zoals onderwijs of verkeer',3],['college van B en W','het dagelijks bestuur van de gemeente: burgemeester en wethouders',5],['provincie','bestuurslaag tussen gemeente en Rijk; Nederland heeft er twaalf',3],['Provinciale Staten','de gekozen volksvertegenwoordiging van de provincie',5],['Gedeputeerde Staten','het dagelijks bestuur van de provincie',7],['Commissaris van de Koning','voorzitter van Provinciale Staten en Gedeputeerde Staten',7],['waterschap','bestuur dat zorgt voor dijken, waterpeil en schoon water',3],['dijkgraaf','voorzitter van het waterschap',7],['gemeentehuis','gebouw waar de gemeente werkt en de raad vergadert',3],['decentralisatie','taken van het Rijk overdragen aan gemeenten of provincies',11],['dualisme','gescheiden rollen: de raad controleert, het college bestuurt',11]]});
+  begrippen:[['gemeente','het bestuur van een stad of dorp met de omgeving',3],['gemeenteraad','de gekozen volksvertegenwoordiging van de gemeente',3],['burgemeester','voorzitter van de gemeenteraad en het college, verantwoordelijk voor de openbare orde',3],['wethouder','bestuurder van de gemeente die een onderwerp beheert, zoals onderwijs of verkeer',3],['college van B en W','het dagelijks bestuur van de gemeente: burgemeester en wethouders',5],['provincie','bestuurslaag tussen gemeente en Rijk; Nederland heeft er twaalf',3],['Provinciale Staten','de gekozen volksvertegenwoordiging van de provincie',5],['Gedeputeerde Staten','het dagelijks bestuur van de provincie',7],['commissaris van de Koning','voorzitter van Provinciale Staten en Gedeputeerde Staten',7],['waterschap','bestuur dat zorgt voor dijken, waterpeil en schoon water',3],['dijkgraaf','voorzitter van het waterschap',7],['gemeentehuis','gebouw waar de gemeente werkt en de raad vergadert',3],['decentralisatie','taken van het Rijk overdragen aan gemeenten of provincies',11],['dualisme','gescheiden rollen: de raad controleert, het college bestuurt',11]]});
 thema({id:'rijk',dom:'D',naam:'Regering en parlement',ic:'👑',van:5,tot:12,kd:'po 21A · vo 20A · ML C (havo/vwo), D3',
   kern:['Nederland is een constitutionele monarchie: er is een koning, maar de ministers zijn verantwoordelijk.','De regering bestaat uit de koning en de ministers. De ministers en staatssecretarissen samen heten het kabinet.','Het parlement (de Staten-Generaal) bestaat uit de Tweede Kamer (150 leden) en de Eerste Kamer (75 leden).','Het parlement maakt samen met de regering de wetten en controleert de regering.'],
   begrippen:[['kabinet','alle ministers en staatssecretarissen samen',5],['minister','bewindspersoon die een ministerie leidt',5],['minister-president','de leider van het kabinet, ook premier genoemd',5],['Tweede Kamer','de gekozen kamer van 150 leden die wetten maakt en de regering controleert',5],['Eerste Kamer','kamer van 75 leden die wetsvoorstellen nog eens controleert',5],['Staten-Generaal','het parlement: Eerste en Tweede Kamer samen',7],['Prinsjesdag','derde dinsdag van september: de koning leest de troonrede voor',5],['troonrede','toespraak waarin de regering haar plannen voor het nieuwe jaar vertelt',5],['Miljoenennota','de begroting: wat het Rijk het komende jaar uitgeeft en ontvangt',7],['ministeriële verantwoordelijkheid','de minister legt verantwoording af aan het parlement, ook voor wat de koning doet',9],['motie','voorstel van Kamerleden om de regering iets te vragen of te laten weten',9],['amendement','voorstel om een wetsvoorstel te veranderen',9],['recht van enquête','recht van het parlement om een groot onderzoek te doen, met getuigen onder ede',11],['budgetrecht','het parlement beslist over de begroting van de regering',11],['Raad van State','adviseert de regering over nieuwe wetten',9],['constitutionele monarchie','land met een koning of koningin waarin de macht door de grondwet is beperkt',7]]});
@@ -912,7 +912,7 @@ thema({id:'basiswaarden',dom:'W',naam:'Vrijheid, gelijkwaardigheid en solidarite
   begrippen:[['vrijheid','zelf kunnen kiezen wat je denkt, zegt en doet, zonder anderen te schaden',1],['gelijkwaardigheid','iedereen is evenveel waard',1],['solidariteit','opkomen voor en zorgen voor elkaar',2],['basiswaarde','belangrijk uitgangspunt waarop de samenleving rust',5],['respect','een ander serieus nemen, ook als je het niet met hem eens bent',1],['tolerantie','andere meningen en levenswijzen verdragen, ook als je ze niet deelt',5],['verantwoordelijkheid','zorgen voor iets of iemand en de gevolgen van je keuzes dragen',3],['rechtvaardigheid','dat mensen krijgen wat eerlijk is',5],['gelijke behandeling','gelijke gevallen worden op dezelfde manier behandeld',4]]});
 thema({id:'normen',dom:'W',naam:'Normen en waarden',ic:'🧭',van:1,tot:11,kd:'po 19A, 20A · ML C2',
   kern:['Waarden zijn dingen die je belangrijk vindt, zoals eerlijkheid of vriendschap.','Normen zijn regels voor gedrag die uit waarden voortkomen. Bijvoorbeeld: je spreekt de waarheid (uit de waarde eerlijkheid).','Normen kunnen per groep, land en tijd verschillen.','Je leert normen en waarden van je ouders, school, vrienden en media. Dat heet socialisatie.'],
-  begrippen:[['waarde','iets wat je heel belangrijk vindt, zoals eerlijkheid',1],['norm','regel voor hoe je je hoort te gedragen',2],['beleefdheid','vriendelijk en netjes omgaan met anderen',1],['eerlijkheid','de waarheid vertellen en niet vals spelen',1],['socialisatie','het aanleren van normen, waarden en gewoonten van de groep waarin je opgroeit',9],['socialisator','persoon of groep van wie je normen en waarden leert, zoals ouders of vrienden',10],['cultuur','alles wat een groep mensen aanleert en deelt: taal, normen, waarden, gewoonten',7],['subcultuur','groep binnen een samenleving met eigen gewoonten en normen',10],['sociale controle','mensen letten op elkaar en spreken elkaar aan op gedrag',9],['sanctie','beloning of straf voor gedrag',10]]});
+  begrippen:[['waarde','iets wat je heel belangrijk vindt, zoals eerlijkheid',1],['norm','regel voor hoe je je hoort te gedragen',2],['beleefdheid','vriendelijk en netjes omgaan met anderen',1],['eerlijkheid','de waarheid vertellen en niet valsspelen',1],['socialisatie','het aanleren van normen, waarden en gewoonten van de groep waarin je opgroeit',9],['socialisator','persoon of groep van wie je normen en waarden leert, zoals ouders of vrienden',10],['cultuur','alles wat een groep mensen aanleert en deelt: taal, normen, waarden, gewoonten',7],['subcultuur','groep binnen een samenleving met eigen gewoonten en normen',10],['sociale controle','mensen letten op elkaar en spreken elkaar aan op gedrag',9],['sanctie','beloning of straf voor gedrag',10]]});
 thema({id:'dialoog',dom:'W',naam:'Praten, luisteren en conflicten',ic:'💬',van:1,tot:10,kd:'po 19A, 20A, 21A · vo 18A, 19A',
   kern:['Bij een goed gesprek luister je echt naar elkaar en laat je de ander uitpraten.','Je mag het oneens zijn, maar je blijft respectvol: je valt de mening aan, niet de persoon.','Bij een ruzie kun je samen een oplossing zoeken. Soms helpt een bemiddelaar, zoals een mediator.','Een dialoog is een gesprek om elkaar te begrijpen. Een discussie is een gesprek om te overtuigen.'],
   begrippen:[['luisteren','echt aandacht hebben voor wat de ander zegt',1],['ik-boodschap','vertellen wat jij voelt, zonder de ander te beschuldigen',2],['conflict','ruzie of botsing van belangen of meningen',2],['bemiddelaar','iemand die helpt een ruzie op te lossen, zonder partij te kiezen',3],['mediator','getrainde bemiddelaar die helpt bij een conflict',5],['dialoog','gesprek om elkaar beter te begrijpen',5],['discussie','gesprek waarin je met argumenten probeert te overtuigen',4],['standpunt','wat je vindt over een onderwerp',3],['oordeel uitstellen','eerst luisteren en begrijpen, pas daarna een mening vormen',7],['perspectief','de manier waarop iemand vanuit zijn eigen situatie naar iets kijkt',7]]});
@@ -943,7 +943,7 @@ thema({id:'meedoen',dom:'M',naam:'Bijdragen aan de samenleving',ic:'🙋',van:1,
   begrippen:[['vrijwilliger','iemand die onbetaald werk doet voor anderen',1],['vereniging','club van mensen met hetzelfde doel of dezelfde hobby',2],['goed doel','organisatie die geld en hulp inzamelt voor anderen',1],['plicht','iets wat je moet doen',1],['recht','iets waar je aanspraak op kunt maken',1],['buurt','de mensen en straten om je huis heen',1],['mantelzorg','onbetaald zorgen voor een ziek familielid of iemand in je omgeving',5],['voedselbank','organisatie die gratis eten geeft aan mensen met weinig geld',4],['maatschappelijke stage','een stage waarin je vrijwilligerswerk doet voor de samenleving',9],['maatschappelijk middenveld','organisaties tussen overheid en burger, zoals verenigingen, vakbonden en goede doelen',11],['burgerschap','meedoen en bijdragen aan de democratische samenleving',5]]});
 thema({id:'duurzaam',dom:'M',naam:'Duurzaamheid en de wereld',ic:'🌱',van:3,tot:12,kd:'po 21B · vo 20B (duurzaamheidsvraagstukken)',
   kern:['Duurzaam leven betekent zo leven dat mensen later ook nog goed kunnen leven op aarde.','Duurzaamheidsvraagstukken gaan bijvoorbeeld over klimaat, energie, biodiversiteit, voeding en afval.','Bij zulke vraagstukken botsen belangen: van mensen nu en later, hier en elders.','Je kunt zelf bijdragen, bijvoorbeeld door minder te verspillen en te recyclen, en door mee te praten.'],
-  begrippen:[['duurzaam','zo dat het lang meegaat en de aarde niet uitput',3],['recyclen','afval opnieuw gebruiken als grondstof',3],['klimaatverandering','het klimaat op aarde verandert, vooral door uitstoot van broeikasgassen',5],['broeikasgas','gas zoals CO2 dat warmte vasthoudt in de atmosfeer',7],['biodiversiteit','de verscheidenheid aan planten en dieren',7],['fossiele brandstof','brandstof uit de grond, zoals olie, gas en steenkool',5],['duurzame energie','energie die niet opraakt, zoals zon- en windenergie',5],['ecologische voetafdruk','hoeveel ruimte en grondstoffen jouw manier van leven gebruikt',7],['Klimaatakkoord van Parijs','afspraak van bijna alle landen (2015) om de opwarming van de aarde te beperken',9],['eerlijke handel','handel waarbij producenten een eerlijke prijs krijgen',8],['duurzame ontwikkelingsdoelen','17 doelen van de Verenigde Naties voor een betere wereld in 2030',10],['circulaire economie','economie zonder afval: grondstoffen worden steeds opnieuw gebruikt',10]]});
+  begrippen:[['duurzaam','zo gemaakt of gebruikt dat het lang meegaat en de aarde niet uitput',3],['recyclen','afval opnieuw gebruiken als grondstof',3],['klimaatverandering','het klimaat op aarde verandert, vooral door uitstoot van broeikasgassen',5],['broeikasgas','gas zoals CO2 dat warmte vasthoudt in de atmosfeer',7],['biodiversiteit','de verscheidenheid aan planten en dieren',7],['fossiele brandstof','brandstof uit de grond, zoals olie, gas en steenkool',5],['duurzame energie','energie die niet opraakt, zoals zon- en windenergie',5],['ecologische voetafdruk','hoeveel ruimte en grondstoffen jouw manier van leven gebruikt',7],['Klimaatakkoord van Parijs','afspraak van bijna alle landen (2015) om de opwarming van de aarde te beperken',9],['eerlijke handel','handel waarbij producenten een eerlijke prijs krijgen',8],['duurzame ontwikkelingsdoelen','17 doelen van de Verenigde Naties voor een betere wereld in 2030',10],['circulaire economie','economie zonder afval: grondstoffen worden steeds opnieuw gebruikt',10]]});
 thema({id:'geld',dom:'M',naam:'Omgaan met geld',ic:'💶',van:1,tot:11,kd:'po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E',
   kern:['Je kunt geld maar één keer uitgeven. Maak een plan: wat komt erin (inkomsten) en wat gaat eruit (uitgaven)?','Sparen is geld bewaren voor later. Lenen kost geld: je betaalt rente terug.','Reclame en aanbiedingen proberen je iets te laten kopen dat je misschien niet nodig hebt.','Pas op met achteraf betalen en abonnementen: kleine bedragen kunnen samen een schuld worden.'],
   begrippen:[['inkomsten','het geld dat je krijgt, zoals zakgeld of loon',1],['uitgaven','het geld dat je uitgeeft',1],['sparen','geld bewaren voor later',1],['budget','het bedrag dat je voor iets kunt uitgeven',3],['lenen','geld krijgen dat je later terug moet betalen',2],['rente','extra geld dat je betaalt als je leent, of krijgt als je spaart',4],['schuld','geld dat je nog moet terugbetalen',2],['pinnen','betalen met je bankpas',2],['abonnement','vaste betaling elke maand of elk jaar voor een dienst',4],['impulsaankoop','iets kopen zonder erover na te denken',5],['bruto loon','je loon voordat er belasting en premies af gaan',7],['netto loon','het loon dat je echt op je rekening krijgt',7],['achteraf betalen','nu iets kopen en later betalen; dat is een vorm van lenen',7],['phishing','oplichting via een nepbericht of nepsite om je bankgegevens te stelen',7],['geldezel','iemand die zijn bankrekening uitleent aan criminelen; dat is strafbaar',9],['BKR-registratie','registratie van leningen en betalingsachterstanden',10]]});
@@ -1008,7 +1008,7 @@ vragen('bestuur',`
 6 | De gemeente wil een nieuwe sporthal bouwen. Wie neemt het besluit? | De gemeenteraad | De koning | Het waterschap | De sportclub | De gemeenteraad is het hoogste orgaan van de gemeente. De raad neemt de belangrijke besluiten; het college voert ze uit.
 6 | Welk bestuur gaat over het waterpeil in de sloten? | Het waterschap | De gemeente | De provincie | De Europese Unie | Het waterschap regelt het waterpeil, zuivert afvalwater en onderhoudt de dijken.
 7 | Wat doen Gedeputeerde Staten? | Ze vormen het dagelijks bestuur van de provincie | Ze kiezen de koning | Ze zijn rechters in de provincie | Ze maken de Grondwet | Gedeputeerde Staten zijn het dagelijks bestuur van de provincie, zoals het college van B en W bij de gemeente.
-7 | Wie is de voorzitter van Provinciale Staten? | De Commissaris van de Koning | De burgemeester van de hoofdstad | De minister-president | De dijkgraaf | De Commissaris van de Koning is voorzitter van Provinciale Staten en van Gedeputeerde Staten. Hij wordt benoemd door de regering.
+7 | Wie is de voorzitter van Provinciale Staten? | De commissaris van de Koning | De burgemeester van de hoofdstad | De minister-president | De dijkgraaf | De commissaris van de Koning is voorzitter van Provinciale Staten en van Gedeputeerde Staten. Hij wordt benoemd door de regering.
 7 | Bij de verkiezingen voor Provinciale Staten kiezen inwoners ook indirect de Eerste Kamer. Hoe gaat dat? | De Statenleden kiezen daarna de leden van de Eerste Kamer | De Eerste Kamer wordt door de koning gekozen | De gemeenteraad kiest de Eerste Kamer | De Eerste Kamer wordt geloot | De leden van Provinciale Staten (en van de kiescolleges) kiezen de Eerste Kamer. Zo heeft de provinciale verkiezing ook landelijk invloed.
 8 | Wat is de taak van de gemeenteraad tegenover het college van B en W? | De raad controleert het college | Het college controleert de raad | De raad voert alles zelf uit | De raad benoemt de burgemeester | De gemeenteraad stelt de hoofdlijnen vast en controleert of het college zijn werk goed doet.
 9 | Welk orgaan van de gemeente kun je het beste vergelijken met de Tweede Kamer? | De gemeenteraad | Het college van B en W | De burgemeester | De ambtenaren | De gemeenteraad is net als de Tweede Kamer gekozen door de burgers, maakt regels en controleert het dagelijks bestuur.
@@ -2089,7 +2089,7 @@ const REGELKAART = {
   regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
   werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
   leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
+  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
   letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
   afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
   hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
@@ -2480,6 +2480,7 @@ function toonFeedback(it,res){
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel') fb.insertAdjacentHTML('beforeend','<p class="zacht klein">Geen zorgen: je oefent dit onderdeel straks nog eens met tussenstappen.</p>');
   }
+  try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -2702,7 +2703,7 @@ naRender=function(){
 const SJ_KEY='burgniveau-sjablonen';
 let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],t:0} })();
 const sjKey = (ld,vorm) => ld+'|'+vorm;
-const sjGeblokkeerd = k => SJ.blok.includes(k);
+const sjGeblokkeerd = k => (SJ.blok.includes(k)&&!VRIJGEGEVEN.includes(k))||UITGEZET.includes(k);
 // welke vormen mag maakItem kiezen? geblokkeerde eruit (behalve als er dan niets overblijft), sterke dubbel
 function sjabloonFilter(ld,vs){
   const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
@@ -2711,7 +2712,7 @@ function sjabloonFilter(ld,vs){
 async function haalSjablonen(){
   if(!serverModus()||demoModus) return;
   if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
-  try{ const j=await api('sjablonen',{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+  try{ const j=await api('sjablonen',S&&S.gezin?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
 }
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
@@ -2719,6 +2720,63 @@ function itemEvent(it,res,skip=false){
   if(!it||!S||['spiegel','herhaal'].includes(it.bron)) return;   // die zijn gekozen op zwakte: geen eerlijke meting
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it)});
+}
+
+// ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
+// 1. Onder de feedback staat "Klopt deze vraag niet?". Een melding gaat als event mee met de gewone opslag.
+// 2. De server zet een vraag automatisch uit als twee of meer kinderen hem melden, en een opgavesjabloon als de
+//    cijfers slecht zijn (bijna iedereen fout, vaak overgeslagen, sterke leerlingen fout). De app haalt die lijst op.
+// 3. Elke maand komt er een rapport (kwaliteit/rapporten/ in de repo rekentrainer). Claude kijkt elke twijfelvraag na,
+//    vervangt hem door een betere en zet hem tot die tijd hieronder vast uit.
+// Sleutels: 'leerdoel|vorm' (een hele opgavesjabloon) of 'vq:…' (één vraag, zie vraagCode).
+const UITGEZET = [
+];
+// door de maandcontrole nagekeken en in orde bevonden: niet meer automatisch uitzetten
+const VRIJGEGEVEN = [
+];
+// vaste code per vraag: vraagtekst + goed antwoord (de vraagtekst alleen is vaak gelijk, bv. "Welke zin is goed?")
+function vraagCode(it){
+  const goed=it&&it.opties?((it.opties.find(o=>o.goed)||{}).t||''):(it&&it.antw!=null?it.antw:'');
+  const t=String((it&&it.vraag||'')+'|'+goed).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) }
+  return 'vq:'+(h>>>0).toString(36);
+}
+const GEMELD_KEY=SJ_KEY+'-gemeld';
+let GEMELD=(()=>{ try{ return JSON.parse(localStorage.getItem(GEMELD_KEY)||'[]') }catch(e){ return [] } })();
+function vraagUit(it){ const c=vraagCode(it); return !VRIJGEGEVEN.includes(c)&&(UITGEZET.includes(c)||SJ.blok.includes(c)||GEMELD.includes(c)) }
+// maakItem: een uitgezette vraag niet tonen, maar een andere uit hetzelfde leerdoel
+if(typeof maakItem==='function'){
+  const maakItemOrigineel=maakItem;
+  maakItem=function(ldId,opt={}){
+    let it=maakItemOrigineel(ldId,opt);
+    for(let i=1;i<=12&&vraagUit(it);i++) it=maakItemOrigineel(ldId,Object.assign({},opt,{seed:(opt.seed||it.seed||1)+i*7919}));
+    return it;
+  };
+}
+let MELD=null;
+const MELD_REDENEN=[['antwoord','Het goede antwoord klopt niet'],['meer','Er zijn meer goede antwoorden'],['onduidelijk','De vraag is onduidelijk'],['taal','Er staat een taalfout in']];
+function meldKnop(it,res){
+  MELD=null; const fb=$('#qfb');
+  if(!fb||!it||!S||!S.id||S.demo||demoModus||!serverModus()) return;
+  MELD={it,res};
+  fb.insertAdjacentHTML('beforeend',`<div id="meldVak" style="margin-top:10px"><button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button></div>`);
+}
+function meldOpen(){
+  const vak=$('#meldVak'); if(!vak||!MELD) return;
+  vak.innerHTML=`<div class="kaart" style="padding:14px"><b>Wat klopt er niet?</b>
+    ${MELD_REDENEN.map(([k,t],i)=>`<label style="display:block;margin-top:8px"><input type="radio" name="meldReden" value="${k}"${i?'':' checked'}> ${t}</label>`).join('')}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
+}
+function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+function meldStuur(){
+  if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
+  const vc=vraagCode(it);
+  event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
+    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(res&&res.gegeven,120),goed:!!(res&&res.goed)});
+  if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
+  MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
 
 // ===== Gespreide herhaling, zichtbaar voor de leerling =====
