@@ -6,34 +6,35 @@ const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werk
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
 const BOUW = '/*BOUW*/';
 const APP_NAAM = 'Burgerschap op Niveau';
-// Groepen en klassen. Burgerschap loopt door van groep 5 tot en met de bovenbouw (maatschappijleer):
-// de kerndoelen burgerschap gelden voor het po en de onderbouw vo, maatschappijleer bouwt daarop voort (vmbo klas 3-4, havo/vwo klas 4).
-const GROEPEN = ['groep 5','groep 6','groep 7','groep 8'];
-const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:8,doel:11},{id:'havo',jaren:4,start:8,doel:12},{id:'vwo',jaren:4,start:8,doel:12}];
+// Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
+// Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
+// Niveau 9 = klas 3 (vmbo maatschappijleer), Niveau 10-12 = klas 4-6 (maatschappijleer en vraagstukken havo/vwo).
+const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
+const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:6,doel:9},{id:'havo',jaren:5,start:6,doel:11},{id:'vwo',jaren:6,start:6,doel:12}];
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
-const VER = 2;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
+const VER = 3;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
 const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'burgniveau-dev-staat' : 'burgniveau-v1';
 const OUTBOX = 'burgniveau-outbox';
 const IDLE_MS = 90*1000;
 
-// De niveaus volgen de opbouw van de kerndoelen: in het po verkennen, beschrijven en ervaren (Niveau 1–8), in de onderbouw
-// inzicht tonen, herkennen en reflecteren (Niveau 9–11), en in de bovenbouw de domeinen van maatschappijleer (Niveau 11–12).
+// De niveaus volgen de opbouw van de kerndoelen: in het po ervaren, verkennen en beschrijven (Niveau 1-6), in de onderbouw
+// inzicht tonen en reflecteren (Niveau 7-8), daarna maatschappijleer en maatschappelijke vraagstukken (Niveau 9-12).
 // ref = groep of klas waar het niveau bij hoort.
 const NIVEAUS = [
-  {n:1,ref:'Groep 5',titel:'Samen in de klas',              sub:'Regels, meebeslissen, eerlijk delen en verschillen tussen mensen'},
-  {n:2,ref:'Groep 5',titel:'Rechten en plichten',           sub:'Kinderrechten, afspraken en ruzie oplossen'},
-  {n:3,ref:'Groep 6',titel:'Wie bestuurt de gemeente?',     sub:'Gemeente, burgemeester, gemeenteraad en de Grondwet'},
-  {n:4,ref:'Groep 6',titel:'Iedereen telt mee',             sub:'Vooroordelen, geloven, online veilig en omgaan met geld'},
-  {n:5,ref:'Groep 7',titel:'Nederland is een democratie',   sub:'Koning, regering, parlement en verkiezingen'},
-  {n:6,ref:'Groep 7',titel:'Recht en onrecht',              sub:'Politie, rechter, grondrechten en nieuws'},
-  {n:7,ref:'Groep 8',titel:'Nederland in Europa',           sub:'Machtenscheiding, Europese Unie, migratie en mediawijsheid'},
-  {n:8,ref:'Groep 8',titel:'Klaar voor de brugklas',        sub:'Alles van de basisschool, met dilemma\'s over vrijheid en gelijkwaardigheid'},
-  {n:9,ref:'Klas 1',titel:'De democratische rechtsstaat',   sub:'Basiswaarden, grondrechten, bestuurslagen en invloed uitoefenen'},
-  {n:10,ref:'Klas 2',titel:'Macht en meedoen',              sub:'Trias politica, partijen, rechtspraak, identiteit en discriminatie'},
-  {n:11,ref:'Klas 3 · vmbo maatschappijleer',titel:'Politiek en samenleving', sub:'Wetgeving, verzorgingsstaat, sociale cohesie en media'},
-  {n:12,ref:'Bovenbouw havo/vwo',titel:'Maatschappijleer',  sub:'Rechtsstaat, parlementaire democratie, verzorgingsstaat, pluriforme samenleving'}
+  {n:1,ref:'Groep 3',titel:'Samen in de klas',              sub:'Om de beurt, eerlijk delen, regels in de klas en iedereen is anders'},
+  {n:2,ref:'Groep 4',titel:'Wat mag ik en wat moet ik?',    sub:'Kinderrechten, afspraken, stemmen in de klas en ruzie oplossen'},
+  {n:3,ref:'Groep 5',titel:'Meepraten en meedoen',          sub:'Regels en wetten, meepraten, verschillen tussen mensen en geld'},
+  {n:4,ref:'Groep 6',titel:'Welke rechten heeft iedereen?', sub:'Gemeente, Grondwet, vooroordelen, geloven, nieuws en online veilig'},
+  {n:5,ref:'Groep 7',titel:'Nederland is een democratie',   sub:'Regering, parlement, verkiezingen, politie, rechter en dilemma\'s'},
+  {n:6,ref:'Groep 8',titel:'Klaar als burger',              sub:'Eindniveau basisschool: machtenscheiding, Europa, invloed, migratie en nepnieuws'},
+  {n:7,ref:'Klas 1',titel:'De democratische rechtsstaat',   sub:'Basiswaarden, grondrechten, bestuurslagen en invloed uitoefenen'},
+  {n:8,ref:'Klas 2',titel:'Macht en meedoen',               sub:'Eind onderbouw: trias politica, partijen, rechtspraak, identiteit en discriminatie'},
+  {n:9,ref:'Klas 3 · vmbo maatschappijleer',titel:'Politiek en samenleving', sub:'Wetgeving, verzorgingsstaat, sociale cohesie en media'},
+  {n:10,ref:'Klas 4 havo/vwo',titel:'Maatschappijleer',     sub:'Rechtsstaat, parlementaire democratie, verzorgingsstaat, pluriforme samenleving'},
+  {n:11,ref:'Klas 5 havo/vwo',titel:'Vraagstukken van meer kanten', sub:'Een vraagstuk ontleden: belangen, waarden, macht en oplossingen'},
+  {n:12,ref:'Klas 6 vwo',titel:'Een eigen oordeel',         sub:'Rechtvaardigheid, democratie onder druk en een onderbouwd oordeel'}
 ];
 // Subdomeinen (onderdelen) = de thema's. Het wiel op de domeinpagina heeft per thema een ring per niveau.
 // De thema's zelf (met kernpunten en begrippen) staan in src/inhoud/b0-themas.js.
@@ -45,13 +46,19 @@ const SUBDOMEINEN = {
   M:[{id:'meedoen',naam:'Bijdragen aan de samenleving'},{id:'duurzaam',naam:'Duurzaamheid en de wereld'},{id:'geld',naam:'Omgaan met geld'},{id:'verzorgingsstaat',naam:'Werk, belasting en verzorgingsstaat'}],
   N:[{id:'nieuws',naam:'Nieuws, feit en mening'},{id:'online',naam:'Online veilig en respectvol'},{id:'beinvloeding',naam:'Reclame en algoritmes'},{id:'desinfo',naam:'Nepnieuws en betrouwbaarheid'}]
 };
-// Startniveau van de instaptoets: groep 5 = Niveau 1, groep 6 = 3, groep 7 = 5, groep 8 = 7; klas 1 = 9, klas 2 = 10, klas 3 = 11, klas 4 = 12.
-// Het doelniveau: vmbo Niveau 11, havo en vwo Niveau 12.
-function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return Math.max(1,Math.min(7,2*(+g[1]-5)+1));
+// Startniveau van de instaptoets: groep 3 = Niveau 1 ... groep 8 = 6; klas 1 = 7, klas 2 = 8, klas 3 = 9, klas 4 = 10, klas 5 = 11, klas 6 = 12.
+// Het doelniveau: vmbo Niveau 9, havo Niveau 11, vwo Niveau 12.
+function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return Math.max(1,Math.min(6,+g[1]-2));
   const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 5 }
-function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:12}).doel:12 }
+function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:12}).doel:6 }
 const STARTNIVEAU_KLAS = Object.fromEntries(KLASSEN.map(k=>[k,startNiveau(k)]));
-function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return st }
+// Versie 3 (10-12-2026): nieuwe niveau-indeling (groep 3 t/m 6 vwo). Een oude staat krijgt het overeenkomstige niveau;
+// voortgang per leerdoel en diploma's horen bij de oude indeling en beginnen opnieuw.
+const NIV_OUD_NAAR_NIEUW = {1:2,2:3,3:4,4:4,5:5,6:5,7:6,8:6,9:7,10:8,11:9,12:10};
+function migreer(st){ if(!st||typeof st!=='object') return st; if(!st.ver) st.ver=VER;
+  if(st.ver<3){ const m=n=>NIV_OUD_NAAR_NIEUW[n]||n; if(st.niv) st.niv=m(st.niv); if(st.max) st.max=m(st.max);
+    if(st.plaatsing&&st.plaatsing.niv) st.plaatsing.niv=m(st.plaatsing.niv); st.ld={}; st.diplomas={}; st.ver=3 }
+  return st }
 // Zes domeinen, afgeleid van de kerndoelen burgerschap (SLO, 2025), digitale geletterdheid (mediawijsheid) en maatschappijleer.
 const DOMEINEN = [
   {id:'D',naam:'Democratie',kort:'Democratie',k:'#2F6FB3',ic:'🗳️'},

@@ -705,6 +705,25 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
 
+/* ---------- klassenopdrachten (lesbrieven.js) ---------- */
+.lesniv{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.lesraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lescel{text-align:left;cursor:pointer;border:1px solid var(--lijn);font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px}
+.lescel h3{margin:6px 0 0}
+.lescel p{margin:0}
+.lescel:hover,.lescel:focus-visible{border-color:var(--knop)}
+.lestaak{font-size:13px;align-self:flex-start}
+.lestaak-A{border-color:#2F6FB3}.lestaak-B{border-color:#127F76}.lestaak-C{border-color:#7B55D6}.lestaak-D{border-color:#C8651A}.lestaak-E{border-color:#596278}
+.lesdoel{border-left:5px solid var(--knop)}
+.lesstappen li{margin:0 0 10px}
+.leslink{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leslink code{background:var(--achter,#f3f4f6);padding:6px 10px;border-radius:6px;font-size:13px;word-break:break-all}
+.lesklaar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lesgevoelig{background:#fff7e6;border-left:4px solid #C8651A;padding:10px 12px;border-radius:6px;font-size:15px}
+.terugknoppen{display:flex;flex-wrap:wrap;gap:8px}
+.terugknoppen .knop{min-height:44px;padding:10px 16px}
+@media print{.geenprint,.lesbrief .knop{display:none!important}.lesbrief .sectie{break-after:avoid}}
+
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Burgerschap op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
    één gedempte vakkleur (burgerschap #B03A48 op wit, #F08A96 op nachtblauw). Koppen Montserrat, tekst Lexend. */
@@ -791,7 +810,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.3dabe4bd68.js"></script>
+<script src="app.ca48612c18.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

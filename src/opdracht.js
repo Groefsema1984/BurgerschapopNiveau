@@ -18,8 +18,8 @@ function opdrachtKaart(){
 }
 function startOpdracht(){
   const o=opdrachtNu(); if(!o) return go('home');
-  const modus=o.ld?'ld':o.dom?'domein':'slim';
-  startOefen({modus,niv:o.niv,dom:o.dom,ld:o.ld,opdracht:opdrachtSleutel(o),n:o.n});
+  const modus=o.ld?'ld':o.tv&&THEMAS[o.tv-1]?'tijdvak':o.dom?'domein':'slim';
+  startOefen({modus,niv:o.niv,dom:o.dom,ld:o.ld,tv:o.tv,opdracht:opdrachtSleutel(o),n:o.n});
 }
 // na elke oefensessie: telt de sessie mee voor de opdracht?
 function opdrachtBijwerken(){

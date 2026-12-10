@@ -1,6 +1,6 @@
 # Bronnen: kerndoelen en eindtermen
 
-Burgerschap op Niveau volgt één doorlopende lijn van groep 5 tot en met maatschappijleer. De inhoud is gebouwd op de officiële
+Burgerschap op Niveau volgt één doorlopende lijn van groep 3 tot en met 6 vwo. Niveau 6 (groep 8) dekt alle kerndoelen van het po, niveau 8 (klas 2) die van de onderbouw vo. De inhoud is gebouwd op de officiële
 kerndoelen en eindtermen hieronder. Per thema staat in de app (themascherm, regel "Hoort bij") en in [DEKKING.md](DEKKING.md)
 welke kerndoelen en eindtermen erbij horen.
 
@@ -40,7 +40,7 @@ grondrechten, internationale verdragen en de Europese Unie.
 - **Concept-examenprogramma's vmbo (sept 2024) en havo (sept 2026, invoering 2029-2030)**: A vaardigheden, B waarden en
   grondrechten, C sociale cohesie, D politiek en macht, E dilemma's en rechtvaardigheid (eindtermen 1–29).
 
-Niveau 11 (klas 3, vmbo maatschappijleer) en niveau 12 (bovenbouw havo/vwo) dekken de domeinen hierboven. In de kolom
+Niveau 9 (klas 3, vmbo maatschappijleer) en niveau 10 tot en met 12 (bovenbouw havo/vwo) dekken de domeinen hierboven. In de kolom
 "Kerndoelen en eindtermen" van [DEKKING.md](DEKKING.md) staat "ML" voor maatschappijleer, met het domein en waar mogelijk de eindterm.
 
 ## 4. Overige bronnen voor de inhoud

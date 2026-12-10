@@ -2,7 +2,7 @@
 // Paginakoppen: geen foto's meer (huisstijl Op Niveau: nachtblauwe banner, geen externe verbinding met een fotodienst).
 // foto(k) bestaat nog zodat oude aanroepen blijven werken; de kleur komt uit .foto in huisstijl-app.css.
 const foto=()=>'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Burgerschap op <span class="o">Niveau</span></b><span>Democratie, rechtsstaat en samenleven, adaptief geoefend van groep 5 tot en met de bovenbouw.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span>${voetSociaal()}</div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Burgerschap op <span class="o">Niveau</span></b><span>Democratie, rechtsstaat en samenleven, adaptief geoefend van groep 3 tot en met 6 vwo.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span>${voetSociaal()}</div></footer>`;
 // socialemediaknoppen (src/sociaal.js), niet in de schoolomgeving: daar alleen de app zelf
 const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undefined'&&S&&S.pilot)||(typeof schoolthema==='function'&&schoolthema()))?'':sociaalKnoppen();
 
@@ -157,7 +157,7 @@ niveaus(){
     return `<div class="levelkaart ${dicht?'dicht':''}"><div class="boven"><span>Niveau ${x.n} · ${esc(x.ref)}</span><span>${dip?'🎓':x.n===S.niv?'📍':dicht?'🔒':''}</span></div><h3>${esc(x.titel)}</h3><p>${esc(x.sub)}</p>
      ${dicht?'':`${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(x.n,d.id),d.k)}<b>${domB(x.n,d.id)}%</b></div>`).join('')}`}
      <div class="onder">${dicht?'<span class="zacht">Haal eerst de toets van het niveau ervoor</span>':`<button class="knop zacht klein" onclick="startOefen({modus:'slim',niv:${x.n}})">Oefen dit niveau</button>`}${dip?`<span class="zacht">${dip.score}%</span>`:''}</div></div>` }).join('')}</div>
-   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 8 horen bij groep 5 tot en met 8: de basis van democratie, rechtsstaat en samenleven. Niveau 9 tot en met 11 horen bij klas 1 tot en met 3 (de democratische rechtsstaat), Niveau 12 bij maatschappijleer in de bovenbouw van havo en vwo. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
+   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 6 horen bij groep 3 tot en met 8: de basis van democratie, rechtsstaat en samenleven. Niveau 6 is het eindniveau van de basisschool. Niveau 7 en 8 horen bij klas 1 en 2 (de democratische rechtsstaat), Niveau 9 bij maatschappijleer in klas 3 en Niveau 10 tot en met 12 bij de bovenbouw van havo en vwo. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
 },
 fouten(){
   const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].t-a[1].t));
@@ -344,6 +344,7 @@ function eindeSessie(){
     <p class="zacht">${g/n>=.8?'Sterk gewerkt!':g/n>=.5?'Goed bezig. De fouten komen later terug in je foutenbank.':'Lastige ronde. Juist hiervan leer je het meest: je fouten komen terug met uitleg.'}</p>
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
+    ${SES.ctx.les?lesNaOefenHtml(SES.ctx.les):''}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
     <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
 }
@@ -381,6 +382,12 @@ function start(){
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   if(S&&S.rustig) document.body.classList.add('rustig');
   if(location.hash==='#docent') return go('docentLogin');
+  // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
+  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?$/);
+    if(h){ const id=h[2]; if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
+      if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
+      if(S&&S.naam&&S.niv&&KLASSEN.includes(S.klas)) return lesStart(id);
+      melding('Log eerst in. Open daarna de link van je leerkracht opnieuw.',6000); return go(S&&S.naam?'home':'inloggen') } }
   if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
   if(location.hash==='#installeren') return go('installeren');
   if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');

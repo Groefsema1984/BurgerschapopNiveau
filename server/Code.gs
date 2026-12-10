@@ -58,7 +58,7 @@ const VER = 2;
 function startNiveau_(klas) {
   const g = String(klas).match(/^groep (\d)/); if (g) return Number(g[1]) - 2;
   const m = String(klas).match(/^klas (\d) (\w+)/); if (!m) return 5;
-  const t = { vmbo: [4, 8], havo: [5, 11], vwo: [6, 12] }[m[2]] || [6, 12];
+  const t = { vmbo: [6, 9], havo: [6, 11], vwo: [6, 12] }[m[2]] || [6, 12];   // zelfde als startNiveau in de app (core.js)
   return Math.min(t[1], t[0] + Number(m[1]));
 }
 // oude namen (8 niveaus) → nieuwe namen
@@ -391,7 +391,7 @@ function leerling_(d) {
 
 /**
  * Instelling per klas: startniveau, hoogst toegestane niveau, regelkaart-modus en of de toets vrij is.
- * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tot} | null }
+ * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tv?, tot} | null }
  */
 function klasinstelling_(d) {
   checkDocent_(d);
@@ -425,6 +425,7 @@ function schoonOpdracht_(o) {
   if (DOMEIN_IDS.indexOf(o.dom) >= 0) r.dom = o.dom;
   if (o.sub) r.sub = String(o.sub).replace(/[^a-z]/g, '').slice(0, 20);
   if (o.ld) r.ld = String(o.ld).replace(/[^A-Za-z0-9.]/g, '').slice(0, 40);
+  if (Number(o.tv) >= 1 && Number(o.tv) <= 60) r.tv = Math.floor(Number(o.tv));   // thema (klassenopdracht)
   if (/^\d{4}-\d{2}-\d{2}$/.test(String(o.tot || ''))) r.tot = String(o.tot);
   r.n = Math.max(5, Math.min(40, Number(o.n) || 10));
   return r;
