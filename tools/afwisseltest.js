@@ -6,7 +6,7 @@ const URL='http://127.0.0.1:8765/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 (async()=>{
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:900,height:900}});
-  await c.addInitScript(()=>{ window.TON_ENDPOINT=''; if(!localStorage.getItem('burgniveau-v1')) localStorage.setItem('burgniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'klas 1',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
+  await c.addInitScript(()=>{ window.TON_ENDPOINT=''; if(!localStorage.getItem('burgniveau-v1')) localStorage.setItem('burgniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'klas 1',niv:7,max:7,ver:3,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
   await c.route(/unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(700);

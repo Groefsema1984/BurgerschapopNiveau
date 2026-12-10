@@ -6,8 +6,8 @@ const src=path.join(__dirname,'..','src');
 const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,RegExp,isFinite,isNaN,parseFloat,parseInt,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
-const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;',ctx,{filename:'alles.js'});
+const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f))).concat([path.join(src,'lesbrief-inhoud.js')]);
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;globalThis.LESBRIEVEN=LESBRIEVEN;globalThis.TH=TH;globalThis.LESTAKEN=LESTAKEN;',ctx,{filename:'alles.js'});
 const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ctx; let fouten=0, waarsch=0; const meld=(ld,m)=>{ if(fouten<80) console.log('✗',ld.id,m); fouten++ };
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
 const N=+process.env.N||300;
@@ -51,4 +51,17 @@ const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of DOMEINEN.map(x=>x.id)){ const k=tel[n+'.'+d]||0; if(k<1){ console.log('✗ Niveau '+n+' '+d+': geen leerdoelen'); fouten++ } else if(k<3){ console.log('⚠ Niveau '+n+' '+d+': '+k+' leerdoelen'); waarsch++ } }
 const perNiv=NIVEAUS.map(x=>LDS.filter(l=>l.niv===x.n).length).join(' · ');
 console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten gecontroleerd: '+fouten+' fouten, '+waarsch+' waarschuwingen');
+// ---------- klassenopdrachten (src/lesbrief-inhoud.js): vijf per niveau, één per taak, thema past bij het niveau ----------
+{ const {LESBRIEVEN,TH,LESTAKEN}=ctx; let lf=0; const lm=(l,m)=>{ console.log('✗ lesbrief',l.id,m); lf++ };
+  const ids=new Set();
+  for(const l of LESBRIEVEN){
+    if(ids.has(l.id)) lm(l,'dubbele id'); ids.add(l.id);
+    if(!LESTAKEN[l.taak]) lm(l,'onbekende taak '+l.taak);
+    if(l.th){ const t=TH[l.th]; if(!t) lm(l,'onbekend thema '+l.th); else if(l.niv<t.van||l.niv>t.tot) lm(l,'thema '+l.th+' loopt van '+t.van+' tot '+t.tot); }
+    else if(!DOMEINEN.some(d=>d.id===l.dom)) lm(l,'geen thema en geen domein');
+    for(const k of ['titel','vorm','kd','doel','nodig','mak','moe']) if(!l[k]||String(l[k]).length<4) lm(l,'veld '+k+' ontbreekt');
+    if(!(l.stap&&l.stap.length>=3)) lm(l,'minder dan 3 stappen'); if(!(l.vraag&&l.vraag.length>=2)) lm(l,'minder dan 2 doorvraagvragen'); if(!(l.kijk&&l.kijk.length>=2)) lm(l,'kijkwijzer te kort');
+    if(l.niv<=2&&/[;]/.test(l.doel)) lm(l,'doel te ingewikkeld voor groep 3-4'); }
+  for(const N of NIVEAUS){ const t=LESBRIEVEN.filter(l=>l.niv===N.n).map(l=>l.taak).sort().join(''); if(t!=='ABCDE'){ console.log('✗ lesbrieven niveau '+N.n+': '+t+' (moet ABCDE zijn)'); lf++ } }
+  console.log(LESBRIEVEN.length+' lesbrieven gecontroleerd: '+lf+' fouten'); fouten+=lf; }
 process.exit(fouten?1:0);

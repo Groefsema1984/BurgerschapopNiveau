@@ -17,7 +17,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const dk=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   const dag={}; for(let i=0;i<4;i++){ const x=new Date(); x.setDate(x.getDate()-i); dag[dk(x)]=600 }
   await c.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' });
-  await p.addInitScript(([acc,dag])=>{ if(!localStorage.getItem('burgniveau-v1')) localStorage.setItem('burgniveau-v1',JSON.stringify({id:acc.id,code:acc.code,naam:'Anna Proef',klas:'klas 1 vwo',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag,week:{},tijd:2400,upd:Date.now()})) },[acc,dag]);
+  await p.addInitScript(([acc,dag])=>{ if(!localStorage.getItem('burgniveau-v1')) localStorage.setItem('burgniveau-v1',JSON.stringify({id:acc.id,code:acc.code,naam:'Anna Proef',klas:'klas 1 vwo',niv:7,max:7,ver:3,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag,week:{},tijd:2400,upd:Date.now()})) },[acc,dag]);
   await p.goto(URL); await p.waitForTimeout(800);
   const wk=await p.locator('.weekkaart').innerText().catch(()=>'');
   ok(/Weekdoel/.test(wk)&&/oefendag/.test(wk),'dashboard toont weekdoel en reeks: '+wk.replace(/\n+/g,' | ').slice(0,140));

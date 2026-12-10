@@ -1,0 +1,115 @@
+// ===== Burgerschap op Niveau · Niveau 1 (groep 3): de eerste stappen =====
+// Leesniveau groep 3 (KWALITEIT.md): korte zinnen, alledaagse woorden, geen bijzinnen in de vraag. De opdracht wordt
+// vanzelf voorgelezen (jong.js). Eerst tikken (meerkeuze, aantikken, volgorde), geen "Wat klopt er niet?" (Saboteur).
+// Didactiek: dicht bij het kind (klas, plein, thuis), eerst ervaren en herkennen; de klassenopdrachten van niveau 1
+// (src/lesbrieven.js) laten de kinderen het daarna zelf doen. Kerndoelen po 19A, 20A, 20B, 21A, 21B en 24.
+// Regel: niveau | vraag | goed antwoord | fout | fout | fout | uitleg
+
+vragen('inspraak',`
+1 | Hoe kiest de klas samen een spel? | We stemmen allemaal | De juf kiest alleen | Wie het hardst roept | Wie het eerst is | Bij stemmen telt ieder kind mee. Zo kies je samen.
+1 | Hoeveel stemmen heb jij in de klas? | Eén | Twee | Drie | Geen | Ieder kind heeft één stem. Dat is eerlijk.
+1 | Tien kinderen willen tekenen. Vier willen zingen. Wat wint? | Tekenen | Zingen | Niets | Allebei tegelijk | Tien is meer dan vier. De meeste kinderen kozen tekenen.
+1 | Jouw keuze wint niet. Wat doe je? | Je doet toch gewoon mee | Je gaat boos weg | Je gaat heel hard roepen | Je zegt dat het niet telt | Je keuze won niet. Toch doe je mee. Volgende keer mag je weer kiezen.
+1 | Hoe laat je zien dat je wilt praten? | Je steekt je vinger op | Je roept door de klas | Je loopt naar de deur | Je trekt aan een jas | Met je vinger omhoog wacht je op je beurt. Dan kan iedereen praten.
+1 | Wie mag stemmen in de klas? | Alle kinderen | Alleen de jongens | Alleen de meisjes | Alleen de grote kinderen | Alle kinderen mogen stemmen. Niemand wordt overgeslagen.
+1 | Waarom mag iedereen in de kring praten? | Iedereen telt mee | Dan duurt het lang | Dan is het lekker druk | Alleen de juf telt | In de kring telt ieder kind. Iedereen mag zeggen wat hij vindt.
+`);
+vragen('regels',`
+1 | Waarom zijn er regels in de klas? | Dan is het fijn en veilig | Dan kan de juf slapen | Dan wordt het saai | Dan mag niemand spelen | Regels helpen. Dan is het rustig en veilig voor iedereen.
+1 | Welke regel past in de klas? | We luisteren naar elkaar | We rennen door de klas | We gooien met spullen | We pakken elkaars spullen | Naar elkaar luisteren is een goede regel. Dan hoort iedereen elkaar.
+1 | Daan wil de pen van Mila. Wat doet hij? | Hij vraagt het eerst | Hij pakt hem gewoon | Hij verstopt hem | Hij gooit hem weg | Je vraagt eerst of je iets mag lenen. Dat is een regel.
+1 | Kun je samen klassenregels maken? | Ja, met de hele klas | Nee, dat kan nooit | Alleen in de vakantie | Alleen als het regent | Veel klassen maken samen regels. Dan snapt iedereen ze goed.
+1 | Wat doe je bij een rood stoplicht? | Je wacht | Je rent snel over | Je fietst door | Je gaat dansen | Rood betekent stoppen. Die regel geldt voor iedereen.
+1 | Iemand houdt zich niet aan een regel. Wie helpt? | De juf of meester | Niemand | Een vreemde op straat | De poes | De juf of meester praat erover. Zo leer je ervan.
+`);
+vragen('mensenrechten',`
+1 | Wat heeft elk kind nodig? | Eten, een huis en zorg | Een eigen auto | Een eigen winkel | Een eigen paard | Elk kind heeft recht op eten, een huis en zorg.
+1 | Mogen alle kinderen naar school? | Ja, elk kind | Nee, alleen jongens | Nee, alleen meisjes | Nee, alleen grote kinderen | Elk kind heeft recht op school. Dat is een kinderrecht.
+1 | Elk kind mag spelen. Hoe heet dat? | Een kinderrecht | Een straf | Een toets | Een liedje | Spelen is een recht van elk kind. Dat heet een kinderrecht.
+1 | Iemand doet een kind pijn. Wat is goed? | Hulp vragen aan een volwassene | Niets zeggen | Terugslaan | Het snel vergeten | Niemand mag een kind pijn doen. Vraag hulp aan een volwassene die je vertrouwt.
+1 | Voor wie zijn kinderrechten? | Voor alle kinderen | Alleen voor kinderen hier | Alleen voor meisjes | Alleen voor jongens | Kinderrechten gelden voor alle kinderen op de hele wereld.
+`);
+vragen('basiswaarden',`
+1 | Er zijn vier koekjes voor twee kinderen. Wat is eerlijk? | Ieder twee | Eén kind krijgt er drie | Eén kind krijgt alles | Niemand krijgt iets | Vier koekjes en twee kinderen: ieder twee. Zo is het eerlijk.
+1 | Noor valt op het plein. Wat doe je? | Je helpt haar | Je lacht haar uit | Je loopt door | Je duwt haar | Helpen als iemand pijn heeft, is goed. Zo zorg je voor elkaar.
+1 | Yusuf is nieuw. Mag hij meedoen met tikkertje? | Ja, iedereen mag meedoen | Nee, hij is nieuw | Nee, hij is te klein | Alleen als hij snoep geeft | Iedereen mag meedoen. Niemand is minder waard.
+1 | Wat mag jij zelf kiezen? | Met welk speelgoed je speelt | Hoe laat school begint | Wat de juf eet | Of het gaat regenen | Sommige dingen kies je zelf. Dat heet vrijheid.
+1 | Is een meisje evenveel waard als een jongen? | Ja, precies evenveel | Nee, minder | Nee, meer | Alleen op zondag | Iedereen is evenveel waard. Jongens en meisjes ook.
+`);
+vragen('normen',`
+1 | Wat zeg je als je iets krijgt? | Dank je wel | Ga weg | Niets | Nog meer | Je zegt dank je wel. Dat is beleefd.
+1 | Je duwt iemand per ongeluk. Wat zeg je? | Sorry | Jammer dan | Ha ha | Niets | Sorry zeggen laat zien dat je het niet expres deed.
+1 | Wat is eerlijk bij een spelletje? | Je speelt niet vals | Je kijkt stiekem | Je pakt extra kaarten | Je verandert de regels | Eerlijk spelen is niet valsspelen. Dan is het leuk voor iedereen.
+1 | Daan zegt iets wat niet waar is. Hoe heet dat? | Liegen | Lachen | Lezen | Luisteren | Iets zeggen wat niet waar is, heet liegen. Eerlijk zijn is beter.
+1 | Iemand is aan het praten. Wat doe jij? | Je luistert en wacht | Je praat er doorheen | Je loopt weg | Je gaat zingen | Laat iemand uitpraten. Daarna ben jij aan de beurt.
+`);
+vragen('dialoog',`
+1 | Twee kinderen willen dezelfde bal. Wat is slim? | Om de beurt spelen | Ruziemaken | De bal weggooien | Huilen tot je hem krijgt | Om de beurt is eerlijk. Zo kunnen allebei spelen.
+1 | Je bent boos. Wat kun je doen? | Zeggen wat je voelt | Iemand slaan | Spullen gooien | Hard schreeuwen | Je mag boos zijn. Zeg wat je voelt. Dan kan de ander je helpen.
+1 | Mila kijkt verdrietig. Wat vraag je? | Wat is er? | Doe niet zo raar | Ga weg | Ben je gek? | Vraag wat er is. Zo laat je zien dat je om haar geeft.
+1 | Jullie hebben ruzie. Wie kan helpen? | De juf of meester | Niemand | Een vreemde op straat | De poes | Kom je er samen niet uit? Vraag de juf of meester om hulp.
+1 | Je praat met iemand. Wat doe je? | Je kijkt de ander aan | Je draait je om | Je doet je ogen dicht | Je praat tegen de muur | Aankijken laat zien dat je luistert.
+`);
+vragen('identiteit',`
+1 | Bij welke groepen hoor jij? | Bij je gezin en je klas | Bij niemand | Alleen bij de juf | Bij een auto | Je hoort bij groepen: je gezin, je klas, je club.
+1 | Wat zegt iets over wie jij bent? | Wat je leuk vindt | De kleur van de lucht | Het weer van vandaag | Het getal tien | Wat je leuk vindt, hoort bij wie jij bent.
+1 | Sem houdt van voetbal. Aya houdt van dansen. Mag dat? | Ja, iedereen mag iets anders leuk vinden | Nee, ze moeten hetzelfde kiezen | Nee, voetbal is beter | Nee, dansen is beter | Ieder kind is anders. Dat is prima.
+1 | Kinderen die samen leren, zijn een ... | klas | stoel | taart | fiets | Een klas is een groep kinderen die samen leren.
+`);
+vragen('diversiteit',`
+1 | Zijn alle kinderen hetzelfde? | Nee, iedereen is anders | Ja, precies hetzelfde | Alleen jongens zijn anders | Alleen meisjes zijn anders | Iedereen is anders. Dat maakt de klas mooi.
+1 | Liam zit in een rolstoel. Mag hij meedoen? | Ja, natuurlijk | Nee, nooit | Hij mag alleen kijken | Alleen in de pauze | Liam hoort erbij. Samen zoek je een manier waarop hij kan meedoen.
+1 | Fatima praat thuis Arabisch. Mag dat? | Ja, dat mag | Nee, dat mag niet | Alleen op zondag | Alleen in de vakantie | Veel kinderen praten thuis een andere taal. Dat mag gewoon.
+1 | Is een kind met een andere huidskleur anders waard? | Nee, iedereen is evenveel waard | Ja, minder | Ja, meer | Alleen als het lief is | Huidskleur zegt niets over wat je waard bent.
+`);
+vragen('meedoen',`
+1 | Hoe help je in de klas? | De tafels opruimen | Rommel maken | Spullen verstoppen | Alles laten liggen | Opruimen helpt de hele klas.
+1 | Opa kan niet goed lopen. Hoe help je? | Zijn tas dragen | Hard weglopen | Zijn stok afpakken | Hem uitlachen | Een klein beetje helpen is ook helpen.
+1 | Er ligt afval op het plein. Wat doe je? | Je gooit het in de prullenbak | Je laat het liggen | Je gooit er meer bij | Je schopt het weg | Afval in de prullenbak houdt het plein schoon voor iedereen.
+1 | Wat is een taakje in de klas? | De plantjes water geven | De school kopen | Een huis bouwen | Auto rijden | In de klas heeft iedereen een taak. Samen houd je de klas fijn.
+`);
+vragen('geld',`
+1 | Waarmee betaal je in de winkel? | Met geld | Met stenen | Met bladeren | Met knikkers | In de winkel betaal je met geld of met een pasje.
+1 | Je wilt een bal. Je hebt te weinig geld. Wat doe je? | Sparen | De bal stiekem pakken | Huilen | De bal stukmaken | Als je spaart, heb je later genoeg geld. Stelen mag niet.
+1 | Waar bewaar je je spaargeld? | In een spaarpot | In de vuilnisbak | Op straat | In de zandbak | In een spaarpot bewaar je je geld veilig.
+1 | Wat kost het meeste geld? | Een fiets | Een snoepje | Een gum | Een potlood | Een fiets kost veel meer geld dan een snoepje.
+`);
+vragen('online',`
+1 | Deel je zomaar een foto van een ander? | Nee, ik vraag het eerst | Ja, altijd | Ja, als hij grappig is | Ja, met iedereen | Vraag het eerst. Op een foto van iemand anders mag die ander ook iets zeggen.
+1 | Een vreemde online vraagt waar je woont. Wat doe je? | Niets zeggen en het een ouder vertellen | Je adres geven | Een foto sturen | Afspreken | Je adres geef je nooit aan een vreemde. Vertel het aan je ouder.
+1 | Je ziet iets engs op de tablet. Wat doe je? | Je vertelt het meteen aan een volwassene | Je houdt het geheim | Je stuurt het door | Je kijkt verder | Zie je iets engs? Vertel het aan een volwassene. Die kan je helpen.
+1 | Wat is aardig in een appje? | Een lief berichtje | Een gemeen berichtje | Iemand uitschelden | Iemand buitensluiten | Ook online ben je aardig voor elkaar.
+1 | Je wachtwoord is geheim. Wie mag het weten? | Alleen je ouders | De hele klas | Een vreemde | Iedereen online | Je wachtwoord deel je alleen met je ouders of verzorgers.
+`);
+
+// andere vormen op niveau 1 (groep 3): aantikken en volgorde, zodat het nooit drie keer meerkeuze achter elkaar is
+tikken('inspraak', `
+1 | Tik alles aan wat eerlijk is bij stemmen. | *iedereen heeft één stem ; *iedereen mag kiezen ; de juf telt dubbel ; wie het hardst roept, wint | Bij eerlijk stemmen heeft iedereen één stem en mag iedereen kiezen.
+`);
+tikken('mensenrechten', `
+1 | Tik aan wat elk kind nodig heeft. | *eten ; *een huis ; *naar school gaan ; een eigen telefoon ; *spelen | Eten, een huis, school en spelen zijn kinderrechten. Een eigen telefoon is geen recht.
+`);
+tikken('normen', `
+1 | Tik alle beleefde woorden aan. | *dank je wel ; *alsjeblieft ; *sorry ; ga weg ; jammer dan | Dank je wel, alsjeblieft en sorry zijn beleefde woorden.
+`);
+tikken('meedoen', `
+1 | Tik alles aan waarmee je een ander helpt. | *opruimen ; *iets uitlenen ; *de deur openhouden ; iemand uitlachen ; voordringen | Opruimen, uitlenen en de deur openhouden helpen een ander.
+`);
+tikken('diversiteit', `
+1 | Tik aan waarin kinderen anders kunnen zijn. | *haarkleur ; *de taal thuis ; *wat ze leuk vinden ; *lengte ; hoeveel ze waard zijn | Kinderen verschillen in veel dingen. Maar iedereen is evenveel waard.
+`);
+tikken('online', `
+1 | Tik aan wat je geheimhoudt voor vreemden. | *je wachtwoord ; *je adres ; *je telefoonnummer ; je lievelingskleur | Je wachtwoord, adres en telefoonnummer houd je geheim voor vreemden.
+`);
+volgordes('dialoog', `
+1 | Je hebt ruzie. Zet de stappen in de goede volgorde. | Stoppen en rustig worden > Zeggen wat je voelt > Luisteren naar de ander > Samen een oplossing kiezen | Eerst rustig worden, dan praten en luisteren. Daarna kies je samen een oplossing.
+`);
+volgordes('geld', `
+1 | Zo koop je een bal. Zet de stappen in de goede volgorde. | Je spaart geld > Je gaat naar de winkel > Je betaalt bij de kassa > Je neemt de bal mee | Eerst sparen, dan naar de winkel. Na het betalen is de bal van jou.
+`);
+volgordes('regels', `
+1 | Zo maakt de klas een regel. Zet de stappen in de goede volgorde. | Iedereen noemt een idee > De juf schrijft de ideeën op > De klas stemt > De regel hangt aan de muur | Eerst ideeën, dan stemmen. De regel komt aan de muur, zodat iedereen hem kent.
+`);
+volgordes('basiswaarden', `
+1 | Er is één bal voor de hele klas. Zet de stappen in de goede volgorde. | Iedereen wil de bal > Jullie maken een beurtenlijst > Iedereen speelt om de beurt | Met een beurtenlijst komt iedereen aan de beurt. Zo deel je eerlijk.
+`);

@@ -7,13 +7,13 @@ const VP = {
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
   basis: 'https://taalenrekenenopniveau.nl/',
   kop: 'Leren meedoen in een democratie',
-  intro: 'Burgerschap op Niveau is een online oefenprogramma van groep 5 tot en met maatschappijleer in de bovenbouw. Leerlingen leren over democratie, de rechtsstaat, grondrechten, samenleven, geld en media, precies op hun eigen niveau en met uitleg bij elke fout. Hun burgerschapskaart loopt zichtbaar vol.',
+  intro: 'Burgerschap op Niveau is een online oefenprogramma van groep 3 tot en met 6 vwo. Leerlingen leren over democratie, de rechtsstaat, grondrechten, samenleven, geld en media, precies op hun eigen niveau en met uitleg bij elke fout. Hun burgerschapskaart loopt zichtbaar vol.',
   usp: ['Op jouw niveau', 'Gebouwd op de kerndoelen burgerschap', 'Een kaart die volloopt'],
   domeinen: 'Democratie · Rechtsstaat · Waarden · Samenleven · Meedoen en geld · Nieuws en media',
-  niveaus: 'Twaalf niveaus: in groep 5 tot en met 8 de basis van democratie en samenleven, in klas 1 tot en met 3 de democratische rechtsstaat, en daarna maatschappijleer.',
+  niveaus: 'Twaalf niveaus: in groep 3 tot en met 8 de basis van democratie en samenleven (niveau 6 is het eindniveau van de basisschool), in klas 1 en 2 de democratische rechtsstaat, en daarna maatschappijleer en maatschappelijke vraagstukken.',
   kenmerken: [
     ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
-    ['🗺️', 'Een kaart die volloopt', 'Zesentwintig thema\'s in zes domeinen. Elk thema kleurt in zodra je het beheerst. Zo zie je je kennis groeien, van de leerlingenraad tot de Tweede Kamer.'],
+    ['🗺️', 'Een kaart die volloopt', 'Achtentwintig thema\'s in zes domeinen. Elk thema kleurt in zodra je het beheerst. Zo zie je je kennis groeien, van de leerlingenraad tot de Tweede Kamer.'],
     ['💡', 'Uitleg bij elke fout', 'Bij een fout lees je waarom. De vraag komt later in een andere vorm terug, tot je het echt weet.'],
     ['⚖️', 'Neutraal en volgens de kerndoelen', 'Gebaseerd op de kerndoelen burgerschap en digitale geletterdheid van SLO en de eindtermen maatschappijleer. Feiten en verschillende standpunten, geen politieke kleur.']
   ],
@@ -25,7 +25,7 @@ const VP = {
   ],
   scholenKop: 'Burgerschap op Niveau in de klas',
   startKop: 'Al een account?',
-  scholen: 'Scholen kunnen Burgerschap op Niveau gebruiken naast hun eigen burgerschapsonderwijs. Het sluit aan op de wettelijke burgerschapsopdracht en de nieuwe kerndoelen. Neem contact op voor de mogelijkheden.'
+  scholen: 'Scholen kunnen Burgerschap op Niveau gebruiken naast hun eigen burgerschapsonderwijs. Het sluit aan op de wettelijke burgerschapsopdracht en de nieuwe kerndoelen. Bij elk niveau horen vijf klassenopdrachten: de leerlingen oefenen eerst in de app, doen en bespreken het daarna in de klas en blikken terug in de app.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
@@ -42,7 +42,7 @@ SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
   return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
-    <span class="eyebrow">${esc(VP.app)} · groep 5 tot en met de bovenbouw</span>
+    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met 6 vwo</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
     <div class="heldknoppen"><button class="knop groot" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : typeof demoStart === 'function' ? '<button class="knop groot filmknop" type="button" onclick="demoStart()">Probeer de demo</button>' : ''}</div>
@@ -56,7 +56,7 @@ SCHERMEN.welkom = function () {
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin">
     <span class="eyebrow vpey">Voor wie?</span>
-    <h2>Van groep 5 tot en met de bovenbouw</h2>
+    <h2>Van groep 3 tot en met 6 vwo</h2>
     <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
     <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
    </div></section>
@@ -72,7 +72,7 @@ SCHERMEN.welkom = function () {
      <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
      <p>${esc(VP.scholen)}</p>
-     <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
+     <div class="vprij"><button class="knop" onclick="go('lesbrieven')">Bekijk de klassenopdrachten</button><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
    </div></div></section>
    <section class="vpblok"><div class="vpin">
     <div class="kaart vpprivacy"><h3>Veilig en zonder reclame</h3><ul>
