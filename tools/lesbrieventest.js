@@ -29,6 +29,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   for(const i of [0,1,2]){ await q.click(`.terugknoppen >> nth=${i} >> button >> nth=1`); await q.waitForTimeout(100) }
   await q.click('.voet .knop.vol'); await q.waitForTimeout(200);
   ok(await q.evaluate(()=>S.terug&&S.terug['5a']&&S.terug['5a'].a.join()==='1,1,1'&&!JSON.stringify(S.terug).match(/[a-z]{12}/i)),'terugblik bewaard als keuzes, zonder tekst');
+  // 3. kerndoelenkaart: lesbrief aanvinken telt mee
+  await p.goto(URL+'#lesbrief=3a'); await p.reload(); await p.waitForTimeout(500);
+  await p.check('.lesgegeven input'); await p.waitForTimeout(100);
+  await p.evaluate(()=>go('kerndoelen',{sec:'po'})); await p.waitForTimeout(200);
+  ok(await p.evaluate(()=>document.querySelectorAll('.kdtabel tbody tr').length===6&&/✓ 1 gegeven/.test(document.querySelector('.kdtabel').innerText)&&!/[a-z]{3,}@|leerling/i.test(localStorage.getItem('bon_gegeven'))),'kerndoelenkaart: zes kerndoelen po, gegeven lesbrief telt mee, alleen ids op het apparaat');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close(); console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle lesbrieftests geslaagd'); process.exit(fouten?1:0);
 })();

@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd70e41a1a3';
+const BOUW = '56b638e3a6';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -3892,7 +3892,7 @@ SCHERMEN.lokaal=function(){
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go(S&&S.naam?'home':'lesbrieven')">← Terug</button><h1>Mijn gemeente</h1></div>
    <div class="kaart"><p style="margin-top:0">Wie beslist er in jouw dorp of stad? Oefen met vragen over je eigen gemeente: de burgemeester, de gemeenteraad, de provincie en het waterschap.</p>
    ${lokaalKiesHtml("go('lokaal')")}
-   ${k?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="lokaalStart()">Oefen met ${esc(k.kern)}</button></div>${lokaalActueel(k.g)?'':'<p class="zacht klein">Een paar vragen staan even uit, omdat de gegevens over de gemeente opnieuw gecontroleerd moeten worden.</p>'}`:''}</div></div>${VOET()}`;
+   ${k?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="lokaalStart()">Oefen met ${esc(k.kern)}</button></div>${lokaalActueel(k.g)?'':'<p class="zacht klein">Sommige vragen staan even uit, omdat de gegevens over de gemeente opnieuw gecontroleerd moeten worden.</p>'}`:''}</div></div>${VOET()}`;
 };
 SCHERMEN.lokaalQuiz=function(){
   if(!LQ||!LQ.rij.length) return SCHERMEN.lokaal();
@@ -4659,7 +4659,8 @@ SCHERMEN.lesbrieven=function(p){
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
-     ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p></button>`).join('')}</div>
+     ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p>${lesGegeven()[l.id]?`<span class="chip">✓ gegeven op ${esc(new Date(lesGegeven()[l.id]).toLocaleDateString('nl-NL'))}</span>`:''}</button>`).join('')}</div>
+   <div class="voet geenprint" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('kerndoelen',{sec:${niv}<=6?'po':${niv}<=8?'vo':'ml'})">🗺 Kerndoelenkaart</button></div>
    <p class="zacht klein" style="margin-top:18px">De lesbrieven sluiten aan op de kerndoelen burgerschap (SLO, 2025) en de eindtermen maatschappijleer. De didactische keuzes en de onderbouwing uit onderzoek staan op de pagina <a href="#" onclick="go('lesDidactiek');return false">Zo zijn de lesbrieven opgebouwd</a>.</p>
   </div>${VOET()}`;
 };
@@ -4687,6 +4688,7 @@ SCHERMEN.lesbrief=function(p){
    <h2 class="sectie">4 · Terugblik in de app (3 minuten, na de les)</h2>
    <div class="kaart"><p style="margin-top:0">Drie korte vragen met knoppen, zonder namen en zonder open tekst. De leerling kijkt terug op het doel, op het gesprek en op wat hij of zij meeneemt.</p>
     <div class="leslink"><code>${esc(lesLink('terugblik',l))}</code><button class="knop zacht klein geenprint" onclick="lesKopieer('${esc(lesLink('terugblik',l))}')">Kopieer</button></div></div>
+   <div class="kaart geenprint lesgegeven"><label><input type="checkbox" ${lesGegeven()[l.id]?'checked':''} onchange="lesZetGegeven('${l.id}',this.checked);melding(this.checked?'Op de kerndoelenkaart gezet.':'Van de kerndoelenkaart gehaald.')"> Deze lesbrief heb ik gegeven <span class="zacht klein">(telt mee op de kerndoelenkaart, blijft op dit apparaat)</span></label></div>
    <h2 class="sectie">Kijkwijzer: zo ziet u dat het lukt</h2>
    <div class="kaart">${lijst(l.kijk)}</div>
    <h2 class="sectie">Differentiëren</h2>
@@ -4742,6 +4744,70 @@ SCHERMEN.lesDidactiek=function(){
    </ol>
    <p>De vijf lesbrieven per niveau volgen de burgerschapstaken van Ten Dam en collega's (2011): democratisch handelen, omgaan met verschillen, omgaan met conflicten, verantwoordelijkheid nemen, aangevuld met media en informatie (digitale geletterdheid).</p>
    <p class="zacht klein" style="margin-bottom:0">Meer uitleg en de volledige bronnen staan in DIDACTIEK.md in de broncode van de app.</p></div></div>${VOET()}`;
+};
+
+// ===== Kerndoelenkaart: welke kerndoelen burgerschap komen aan bod, per niveau, in de app en in de klas =====
+// Voor de leerkracht, de intern begeleider en het gesprek met de inspectie (standaard OP0: doelgericht, samenhangend,
+// herkenbaar). De kaart leest de kerndoelen uit de thema's (veld kd) en uit de lesbrieven (veld kd). Welke lesbrieven
+// gegeven zijn, vinkt de leerkracht zelf aan; dat staat alleen op dit apparaat (sleutel bon_gegeven), zonder namen.
+const KERNDOELEN = {
+  po:{naam:'Basisschool',niv:[1,2,3,4,5,6],doelen:[
+    ['19A','School als oefenplaats','oefenen met democratisch handelen in de klas en op school'],
+    ['20A','Basiswaarden en rechten','vrijheid, gelijkwaardigheid, solidariteit, grondrechten en kinderrechten'],
+    ['20B','Omgaan met verschillen','achtergrond, cultuur, levensbeschouwing, gender, beperking'],
+    ['21A','Democratie en bestuur','samen besluiten, gemeente, provincie, Rijk en verkiezingen'],
+    ['21B','Bijdragen aan de samenleving','meedoen, duurzaamheid en omgaan met geld'],
+    ['dig','Digitale geletterdheid','nieuws, informatie beoordelen, veilig en respectvol online']]},
+  vo:{naam:'Onderbouw voortgezet onderwijs',niv:[7,8],doelen:[
+    ['18A','School als oefenplaats','dialoog, meningsvorming en democratische besluitvorming'],
+    ['19A','Basiswaarden en rechtsstaat','grondrechten, machtenscheiding, rechtspraak en verdragen'],
+    ['19B','Omgaan met verschillen','diversiteit, discriminatie en levensbeschouwing'],
+    ['20A','Democratie','bestuurslagen, parlement, verkiezingen en de Europese Unie'],
+    ['20B','Maatschappelijke vraagstukken','duurzaamheid, werk, zorg en solidariteit'],
+    ['dig','Digitale geletterdheid','mediawijsheid, algoritmes en desinformatie']]},
+  ml:{naam:'Maatschappijleer (bovenbouw)',niv:[9,10,11,12],doelen:[
+    ['B','Rechtsstaat en waarden','grondrechten, rechtspraak (programma 2007 en concepten)'],
+    ['C','Democratie en sociale cohesie','parlementaire democratie, binding en media'],
+    ['D','Politiek, macht en verzorgingsstaat','besluitvorming, partijen, sociale zekerheid'],
+    ['E','Samenleving, dilemma\'s en rechtvaardigheid','pluriforme samenleving, migratie, rechtvaardigheid']]}
+};
+// kd-tekst naar codes, bijvoorbeeld 'po 19A, digitale geletterdheid 22B · vo 21B · ML C3' -> po:19A, po:dig, vo:dig, ml:C
+function kdCodes(kd){
+  const uit=new Set();
+  String(kd||'').split('·').forEach(seg=>{
+    const s=seg.trim();
+    const ml=s.match(/^(?:ML|maatschappijleer)\b/i);
+    if(ml){ (s.match(/\b([B-E])\d*\b/g)||[]).forEach(x=>uit.add('ml:'+x[0])); if(/maatschappijleer/i.test(s)&&!/\b[B-E]\d*\b/.test(s)) uit.add('ml:alg'); return }
+    const sec=(s.match(/\b(po|vo)\b/)||[])[1]; if(!sec) return;
+    (s.match(/\b(1[89]|2[0-4])([A-C])?\b/g)||[]).forEach(c=>{ const n=parseInt(c), l=c.replace(/\d+/,'');
+      const dig=sec==='po'?n>=22:n>=21; uit.add(sec+':'+(dig?'dig':n+(l||'A'))) });
+  });
+  return [...uit];
+}
+const lesGegeven = () => { try{ return JSON.parse(localStorage.getItem('bon_gegeven')||'{}') }catch(e){ return {} } };
+function lesZetGegeven(id,aan){ const g=lesGegeven(); if(aan) g[id]=Date.now(); else delete g[id]; try{ localStorage.setItem('bon_gegeven',JSON.stringify(g)) }catch(e){} }
+// het aanbod per kerndoel en niveau: thema's in de app en lesbrieven
+function kerndoelAanbod(sec,code,niv){
+  const key=sec+':'+code;
+  const th=THEMAS.filter(t=>niv>=t.van&&niv<=t.tot&&kdCodes(t.kd).includes(key));
+  const lb=LESBRIEVEN.filter(l=>l.niv===niv&&(kdCodes(l.kd).includes(key)||(sec==='ml'&&kdCodes(l.kd).includes('ml:alg')&&(l.th&&kdCodes((TH[l.th]||{}).kd).includes(key)))));
+  return {th,lb};
+}
+SCHERMEN.kerndoelen=function(p){
+  const sec=(p&&p.sec)||(DOC.kdSec)||'po'; DOC.kdSec=sec; const K=KERNDOELEN[sec], geg=lesGegeven();
+  const cel=(code,n)=>{ const a=kerndoelAanbod(sec,code,n); const gg=a.lb.filter(l=>geg[l.id]);
+    if(!a.th.length&&!a.lb.length) return '<td class="kdcel leeg">–</td>';
+    return `<td class="kdcel"><span title="${esc(a.th.map(t=>t.naam).join(', '))}">${a.th.length?'📱 '+a.th.length:''}</span>${a.lb.length?` <span title="${esc(a.lb.map(l=>l.titel).join(', '))}">📋 ${gg.length}/${a.lb.length}</span>`:''}</td>` };
+  const totaal=code=>{ const r=K.niv.map(n=>kerndoelAanbod(sec,code,n)); const th=r.some(a=>a.th.length), lb=r.flatMap(a=>a.lb), gg=lb.filter(l=>geg[l.id]);
+    return `<td class="kdcel">${th?'✓ app':'<span class="zacht">geen app</span>'} · ${gg.length?`<b>✓ ${gg.length} gegeven</b>`:lb.length?'<span class="zacht">nog niet gegeven</span>':'<span class="zacht">geen lesbrief</span>'}</td>` };
+  return `<div class="wrap"><div class="top geenprint"><button class="terug" onclick="go('lesbrieven')">← Klassenopdrachten</button><h1>Kerndoelenkaart</h1><button class="knop zacht klein" onclick="window.print()">🖨 Printen</button></div>
+   <h1 class="alleenprint">Kerndoelenkaart burgerschap · ${esc(K.naam)}</h1>
+   <p class="zacht">Per kerndoel en per niveau ziet u wat er in het aanbod zit: 📱 het aantal thema's waarmee leerlingen in de app oefenen, 📋 het aantal klassenopdrachten (gegeven/beschikbaar). Vink in een lesbrief aan dat u hem gegeven hebt; dat blijft op dit apparaat. Zo laat u zien dat het burgerschapsonderwijs doelgericht, samenhangend en herkenbaar is.</p>
+   <div class="nivkeuze geenprint" role="group" aria-label="Schoolsoort">${Object.entries(KERNDOELEN).map(([k,x])=>`<button class="${k===sec?'aan':''}" onclick="go('kerndoelen',{sec:'${k}'})">${esc(x.naam)}</button>`).join('')}</div>
+   <div class="kaart tabelwrap" style="margin-top:12px"><table class="kdtabel"><thead><tr><th>Kerndoel</th>${K.niv.map(n=>`<th title="${esc(NIVEAUS[n-1].ref)}">Niv. ${n}<br><span class="zacht klein">${esc(NIVEAUS[n-1].ref)}</span></th>`).join('')}<th>Samen</th></tr></thead>
+   <tbody>${K.doelen.map(([code,naam,uit])=>`<tr><th scope="row">${sec==='ml'?'Domein':''} ${code==='dig'?'':esc(code)} ${esc(naam)}<br><span class="zacht klein">${esc(uit)}</span></th>${K.niv.map(n=>cel(code,n)).join('')}${totaal(code)}</tr>`).join('')}</tbody></table></div>
+   <p class="zacht klein">Bronnen: SLO, definitieve conceptkerndoelen burgerschap en digitale geletterdheid (juli 2025), van kracht vanaf 1 augustus 2027; examenprogramma maatschappijleer. Afgedrukt op ${new Date().toLocaleDateString('nl-NL')}.</p>
+  </div>${VOET()}`;
 };
 
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====

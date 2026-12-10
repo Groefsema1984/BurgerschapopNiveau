@@ -425,3 +425,11 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .lokfb.goed{background:#e8f6ef}.lokfb.fout{background:#fbeceb}
 .optie.kies{border-color:var(--knop);box-shadow:0 0 0 2px var(--knop) inset}
 .optie.goed{border-color:#1f9d6b;background:#e8f6ef}.optie.fout{border-color:#c0392b;background:#fbeceb}
+/* kerndoelenkaart */
+.kdtabel th[scope=row]{text-align:left;min-width:220px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);background:var(--kaart)}
+.kdtabel th[scope=row] .klein{font-weight:400}
+.kdcel{text-align:center;white-space:nowrap}
+.kdcel.leeg{color:var(--zacht)}
+.alleenprint{display:none}
+@media print{.alleenprint{display:block}}
+.lesgegeven label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}

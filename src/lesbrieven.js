@@ -19,7 +19,8 @@ SCHERMEN.lesbrieven=function(p){
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
-     ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p></button>`).join('')}</div>
+     ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p>${lesGegeven()[l.id]?`<span class="chip">✓ gegeven op ${esc(new Date(lesGegeven()[l.id]).toLocaleDateString('nl-NL'))}</span>`:''}</button>`).join('')}</div>
+   <div class="voet geenprint" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('kerndoelen',{sec:${niv}<=6?'po':${niv}<=8?'vo':'ml'})">🗺 Kerndoelenkaart</button></div>
    <p class="zacht klein" style="margin-top:18px">De lesbrieven sluiten aan op de kerndoelen burgerschap (SLO, 2025) en de eindtermen maatschappijleer. De didactische keuzes en de onderbouwing uit onderzoek staan op de pagina <a href="#" onclick="go('lesDidactiek');return false">Zo zijn de lesbrieven opgebouwd</a>.</p>
   </div>${VOET()}`;
 };
@@ -47,6 +48,7 @@ SCHERMEN.lesbrief=function(p){
    <h2 class="sectie">4 · Terugblik in de app (3 minuten, na de les)</h2>
    <div class="kaart"><p style="margin-top:0">Drie korte vragen met knoppen, zonder namen en zonder open tekst. De leerling kijkt terug op het doel, op het gesprek en op wat hij of zij meeneemt.</p>
     <div class="leslink"><code>${esc(lesLink('terugblik',l))}</code><button class="knop zacht klein geenprint" onclick="lesKopieer('${esc(lesLink('terugblik',l))}')">Kopieer</button></div></div>
+   <div class="kaart geenprint lesgegeven"><label><input type="checkbox" ${lesGegeven()[l.id]?'checked':''} onchange="lesZetGegeven('${l.id}',this.checked);melding(this.checked?'Op de kerndoelenkaart gezet.':'Van de kerndoelenkaart gehaald.')"> Deze lesbrief heb ik gegeven <span class="zacht klein">(telt mee op de kerndoelenkaart, blijft op dit apparaat)</span></label></div>
    <h2 class="sectie">Kijkwijzer: zo ziet u dat het lukt</h2>
    <div class="kaart">${lijst(l.kijk)}</div>
    <h2 class="sectie">Differentiëren</h2>

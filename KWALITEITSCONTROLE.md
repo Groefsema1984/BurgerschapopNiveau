@@ -33,3 +33,21 @@ Elke stap hieronder noemt wat er gebouwd is, hoe het is gecontroleerd en wat de 
 
 **Beperking.** Er is nu één gemeente (Castricum, met Castricum, Limmen, Akersloot en Bakkum). Andere gemeenten komen erbij zodra een school
 daar begint; per gemeente kost dat een kwartier controleren in de primaire bronnen.
+
+## Stap 2 · Kerndoelenkaart
+
+**Gebouwd.** Een kaart per schoolsoort (basisschool, onderbouw, maatschappijleer) met per kerndoel en per niveau het aantal thema's in de
+app en het aantal klassenopdrachten (gegeven/beschikbaar). De leerkracht vinkt in een lesbrief aan dat hij gegeven is. De kaart is te printen.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Inspectie: doelgericht | Elk kerndoel staat met naam en omschrijving op de kaart; elke lesbrief noemt zijn kerndoelen | Voldoet |
+| Inspectie: samenhangend | Per kerndoel is de lijn over de leerjaren te zien, in app en klas samen | Voldoet |
+| Inspectie: zicht op aanbod | Printbaar overzicht met datum, voor het gesprek met de inspectie | Voldoet |
+| Kerndoelen volledig gedekt | controleer.js eist dat elk kerndoel in zijn schoolsoort zowel een app-thema als een klassenopdracht heeft | Voldoet: alle 16 rijen (6 po, 6 vo, 4 maatschappijleer) gedekt |
+| Anoniem | Alleen lesbrief-ids met een datum in localStorage (`bon_gegeven`), geen namen | Voldoet, getest in tools/lesbrieventest.js |
+| Eerlijke claim | De kaart toont het *aanbod* en wat de leerkracht gaf, niet wat leerlingen beheersen; dat staat in de uitleg | Voldoet |
+| Taal | Taalcheck 0 nieuwe meldingen | Voldoet |
+
+**Let op.** De maatschappijleer-domeinen B tot en met E combineren het programma van 2007 en de concepten (vmbo 2024, havo 2026), omdat de
+thema's naar beide verwijzen. De namen op de kaart zeggen dat ook.
