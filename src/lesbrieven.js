@@ -44,7 +44,10 @@ SCHERMEN.lesbrief=function(p){
    ${lokaalLesHtml(l)}
    <h2 class="sectie">3 · Bespreken</h2>
    <div class="kaart"><p style="margin-top:0"><b>Gespreksregels</b></p>${lijst(regels)}<p><b>Doorvragen</b></p>${lijst(l.vraag)}
+    <p><b>Vast of open?</b> <span class="klein">Dit staat vast: ${esc(VAST_OPEN[l.taak].vast)} Dit is een open vraag, waarover redelijke mensen verschillen (blijf hier neutraal): ${esc(VAST_OPEN[l.taak].open)}</span></p>
     ${l.gevoelig?`<p class="lesgevoelig">${esc(GEVOELIG)}</p>`:''}</div>
+   <h2 class="sectie">Thuisvraag</h2>
+   <div class="kaart lesthuis"><p style="margin-top:0">🏠 <b>${esc(l.thuis)}</b></p><p class="zacht klein" style="margin-bottom:0">Geef de vraag mee naar huis. Praten over democratie thuis maakt de kans groter dat kinderen later meedoen. De vraag is vrijwillig: niemand hoeft in de klas te vertellen wat er thuis gezegd is of wat ouders stemmen.</p></div>
    <h2 class="sectie">4 · Terugblik in de app (3 minuten, na de les)</h2>
    <div class="kaart"><p style="margin-top:0">Drie korte vragen met knoppen, zonder namen en zonder open tekst. De leerling kijkt terug op het doel, op het gesprek en op wat hij of zij meeneemt.</p>
     <div class="leslink"><code>${esc(lesLink('terugblik',l))}</code><button class="knop zacht klein geenprint" onclick="lesKopieer('${esc(lesLink('terugblik',l))}')">Kopieer</button></div></div>
@@ -70,6 +73,7 @@ function lesStart(id){
 }
 function lesNaOefenHtml(id){ const l=LB[id]; if(!l) return '';
   return `<div class="kaart melden" style="text-align:left"><b>Straks in de klas: ${esc(l.titel)}.</b><br>${esc(l.doel)}</div>` }
+function lesThuisHtml(id){ const l=LB[id]; return l&&l.thuis?`<div class="kaart lesthuis" style="text-align:left">🏠 <b>Thuisvraag:</b> ${esc(l.thuis)}</div>`:'' }
 const TERUGVRAGEN = [
   {v:'Hoe goed lukte het doel van de les?',o:['Nog niet','Een beetje','Goed','Heel goed']},
   {v:'Wat deed jij in het gesprek?',o:['Ik zei wat ik vond','Ik luisterde vooral','Ik vond het lastig om mee te doen']},
@@ -89,7 +93,7 @@ function terugKies(id,i,j){ DOC.terug=DOC.terug||{}; const a=(DOC.terug[id]=DOC.
 function terugKlaar(id){
   const a=(DOC.terug||{})[id]; if(!a) return;
   if(S&&S.naam){ S.terug=Object.assign({},S.terug||{},{[id]:{t:Date.now(),a:a.slice()}}); bewaar() }
-  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">🙌</div><h2 style="margin-top:0">Dank je wel!</h2><p class="zacht">Terugkijken helpt je om te onthouden wat je geleerd hebt.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="go(S&&S.naam?'home':'welkom')">Verder</button></div></div></div>`});
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">🙌</div><h2 style="margin-top:0">Dank je wel!</h2><p class="zacht">Terugkijken helpt je om te onthouden wat je geleerd hebt.</p>${lesThuisHtml(id)}<div class="voet" style="justify-content:center"><button class="knop" onclick="go(S&&S.naam?'home':'welkom')">Verder</button></div></div></div>`});
 }
 
 // ---------- uitleg over de opbouw ----------

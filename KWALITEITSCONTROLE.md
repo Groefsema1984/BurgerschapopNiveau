@@ -51,3 +51,18 @@ app en het aantal klassenopdrachten (gegeven/beschikbaar). De leerkracht vinkt i
 
 **Let op.** De maatschappijleer-domeinen B tot en met E combineren het programma van 2007 en de concepten (vmbo 2024, havo 2026), omdat de
 thema's naar beide verwijzen. De namen op de kaart zeggen dat ook.
+
+## Stap 3 · Thuisvraag en "vast of open" bij elke klassenopdracht
+
+**Gebouwd.** Elke lesbrief (60) heeft een eigen thuisvraag. De leerling ziet die ook na de terugblik in de app. Bij het klassengesprek staat
+per burgerschapstaak wat vaststaat (de basiswaarden van de rechtsstaat) en wat een open vraag is, waarbij de leerkracht neutraal blijft.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Wetenschap: ouders betrekken | Kids Voting-onderzoek (Donbavand en Hoskins, 2021): thuis praten over democratie vergroot later meedoen | Voldoet: 60 thuisvragen |
+| Wetenschap: open klasklimaat en neutraliteit | Hess en McAvoy (2015): onderscheid tussen vaste waarden en open vragen | Voldoet: vast/open bij elke taak |
+| Regering: basiswaarden vrijheid, gelijkwaardigheid, solidariteit | De vaste punten noemen gelijkwaardigheid, artikel 1, onafhankelijke rechter, rechten van minderheden | Voldoet |
+| Inspectie en Eerste Kamer: geen ideologische sturing | Open vragen zijn expliciet open; geen standpunt van de app | Voldoet |
+| Privacy van het gezin | Thuisvragen zijn vrijwillig; controleer.js weigert een thuisvraag die naar stemgedrag vraagt; vraag 5a zegt er zelfs bij dat ouders hun stem niet hoeven te vertellen | Voldoet |
+| Leesniveau | Thuisvragen niveau 1-2 in korte zinnen voor ouder en kind samen | Voldoet |
+| Taal | Taalcheck: één melding ("w-vragen") nagekeken, juist volgens de Woordenlijst, op de akkoordlijst | Voldoet |

@@ -14,6 +14,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>[...document.querySelectorAll('.lescel h3')].map(x=>x.textContent).includes('AI en de rechtsstaat')),'bibliotheek: niveau 12 kiezen werkt');
   await p.click('.lescel >> nth=0'); await p.waitForTimeout(200);
   ok(await p.evaluate(()=>scherm==='lesbrief'&&/Oefenen in de app/.test(document.body.innerText)&&/Kijkwijzer/.test(document.body.innerText)&&/#les=12a/.test(document.body.innerText)),'lesbrief: vier stappen, kijkwijzer en oefenlink');
+  ok(await p.evaluate(()=>/Thuisvraag/.test(document.body.innerText)&&/Vast of open\?/.test(document.body.innerText)),'lesbrief: thuisvraag en vast of open');
   await p.goto(URL+'#lesbrief=4c'); await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(()=>/Plagen of pesten/.test(document.body.innerText)&&/Gevoelig onderwerp/.test(document.body.innerText)),'lesbrief via link, met aanpak voor een gevoelig onderwerp');
   // 2. leerling: oefenlink en terugblik
@@ -29,6 +30,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   for(const i of [0,1,2]){ await q.click(`.terugknoppen >> nth=${i} >> button >> nth=1`); await q.waitForTimeout(100) }
   await q.click('.voet .knop.vol'); await q.waitForTimeout(200);
   ok(await q.evaluate(()=>S.terug&&S.terug['5a']&&S.terug['5a'].a.join()==='1,1,1'&&!JSON.stringify(S.terug).match(/[a-z]{12}/i)),'terugblik bewaard als keuzes, zonder tekst');
+  ok(await q.evaluate(()=>/Thuisvraag:/.test(document.body.innerText)),'na de terugblik: thuisvraag voor de leerling');
   // 3. kerndoelenkaart: lesbrief aanvinken telt mee
   await p.goto(URL+'#lesbrief=3a'); await p.reload(); await p.waitForTimeout(500);
   await p.check('.lesgegeven input'); await p.waitForTimeout(100);

@@ -104,6 +104,7 @@ MORFOLOGIK_RULE_NL_NL | w-vragen | Het bericht beantwoordt de vijf w-vragen.
 MORFOLOGIK_RULE_NL_NL | w-vragen | Ik kan een nieuwsbericht schrijven met de vijf w-vragen, en feiten en meningen gescheiden houden.
 MORFOLOGIK_RULE_NL_NL | w-vragen | Schrijven: het bericht beantwoordt de vijf w-vragen. Een mening staat erbij als citaat met wie het zegt.
 MORFOLOGIK_RULE_NL_NL | w-vragen | Start: bekijk een kort kindernieuwsbericht. Welke w-vragen worden beantwoord?
+MORFOLOGIK_RULE_NL_NL | w-vragen | Vertel thuis een nieuwsbericht na met de vijf w-vragen: wie, wat, waar, wanneer, waarom.
 MORFOLOGIK_RULE_NL_NL | wc-kaartje | Je pakt het wc-kaartje
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
 MORFOLOGIK_RULE_NL_NL | zakgeldplan | Mijn zakgeldplan
