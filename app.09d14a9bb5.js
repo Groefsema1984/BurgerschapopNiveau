@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ca48612c18';
+const BOUW = '09d14a9bb5';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2290,6 +2290,191 @@ volgordes('basiswaarden', `
 1 | Er is één bal voor de hele klas. Zet de stappen in de goede volgorde. | Iedereen wil de bal > Jullie maken een beurtenlijst > Iedereen speelt om de beurt | Met een beurtenlijst komt iedereen aan de beurt. Zo deel je eerlijk.
 `);
 
+// ===== Burgerschap op Niveau · eigen vragen voor niveau 11 (klas 5) en 12 (klas 6 vwo) =====
+// Niveau 11: vraagstukken van meer kanten bekijken (conceptexamenprogramma maatschappijleer havo 2026, domein D politiek en
+// macht en E dilemma's en rechtvaardigheid). Niveau 12: een eigen, onderbouwd oordeel (politieke filosofie, kernconcepten
+// maatschappijwetenschappen: vorming, verhouding, binding, verandering). Vraagsoorten: bronfragment met begrip toepassen,
+// argumenten wegen, theorieën vergelijken. Feiten nagekeken in primaire bronnen (Grondwet, wetten.nl, EU-verdragen) en
+// standaardliteratuur; jaartallen alleen als ze vaststaan.
+
+// ---------------- Democratie ----------------
+vragen('bestuur', `
+11 | Sinds 2015 zorgen gemeenten voor jeugdhulp, hulp in het huishouden en begeleiding naar werk. Hoe heet het overdragen van taken van het Rijk naar gemeenten? | Decentralisatie | Centralisatie | Privatisering | Deregulering | In 2015 kregen gemeenten taken uit de Jeugdwet, de Wmo 2015 en de Participatiewet. Het idee: besluiten dichter bij de burger.
+11 | Gemeenten klagen dat ze steeds meer taken krijgen zonder genoeg geld. Wat is de kern van hun kritiek? | Ze krijgen verantwoordelijkheid zonder de middelen om die waar te maken | Ze hebben te veel macht | Ze mogen geen enkele belasting heffen | Ze worden door de Europese Unie bestuurd | Gemeenten krijgen het grootste deel van hun geld van het Rijk, via het gemeentefonds. Groeien de taken sneller dan het geld, dan ontstaan tekorten.
+12 | Wat is het verschil tussen autonomie en medebewind van een gemeente? | Bij autonomie regelt de gemeente zelf zaken die het Rijk niet regelt; bij medebewind voert ze wetten van het Rijk uit | Er is geen verschil | Medebewind betekent dat de provincie de gemeente bestuurt | Autonomie betekent dat de gemeente zich niet aan wetten hoeft te houden | Een eigen APV is autonomie. Het uitvoeren van de bijstand is medebewind.
+12 | Sinds 2018 staat de manier van aanstellen van de burgemeester niet meer in de Grondwet. Welke afweging speelt in de discussie over een gekozen burgemeester? | Meer democratische legitimiteit tegenover het risico dat de burgemeester een partijpoliticus wordt in plaats van een onpartijdige hoeder van de openbare orde | Lagere kosten tegenover hogere kosten | De wens van de koning tegenover die van de rechter | Er is geen discussie over | Voorstanders willen dat inwoners zelf kiezen. Tegenstanders vrezen dat de burgemeester minder boven de partijen staat. De burgemeester wordt nog steeds benoemd.
+`);
+vragen('rijk', `
+11 | Bron: "De Kamer neemt een motie van wantrouwen aan tegen de minister van Financiën." Wat volgt daaruit volgens de vertrouwensregel? | De minister treedt af | De minister mag blijven tot de verkiezingen | De Eerste Kamer beslist of de minister blijft | De koning stuurt de Kamer naar huis | De vertrouwensregel is ongeschreven staatsrecht: een minister die het vertrouwen van de Kamer kwijt is, stapt op.
+11 | Welk recht van de Tweede Kamer is het zwaarste controlemiddel, waarbij de Kamer getuigen onder ede kan verhoren? | Het recht van enquête | Het vragenrecht | Het recht van amendement | Het budgetrecht | Bij een parlementaire enquête moeten getuigen verschijnen en onder ede de waarheid spreken, zoals bij de enquête Fraudebeleid en Dienstverlening.
+12 | Wat regelt artikel 42 van de Grondwet over de koning en de ministers? | De koning is onschendbaar; de ministers zijn verantwoordelijk | De koning is verantwoordelijk tegenover de Kamer | De ministers zijn onschendbaar | De koning en de ministers zijn samen onschendbaar | Door de ministeriële verantwoordelijkheid kan het parlement de regering controleren zonder de koning aan te spreken.
+12 | Coalitiepartijen leggen alles vooraf vast in een gedetailleerd regeerakkoord en hun fracties stemmen daarna steeds mee. Waarom noemen politicologen dat een vorm van monisme? | Kabinet en coalitiefracties werken als één blok, waardoor de controle door de Kamer zwakker wordt | Er zit dan maar één partij in de Kamer | De koning bepaalt dan alles | De Eerste Kamer is dan afgeschaft | Dualisme betekent dat de Kamer los van het kabinet staat en het controleert. Een dichtgetimmerd akkoord maakt de verhouding monistischer.
+`);
+vragen('verkiezingen', `
+11 | Nederland heeft evenredige vertegenwoordiging met één landelijke uitslag. Wat is daarvan een gevolg? | Er zitten veel partijen in de Kamer en er is bijna altijd een coalitie nodig | Er zijn maar twee grote partijen | De grootste partij krijgt alle zetels | Kleine partijen krijgen nooit een zetel | Voor één zetel is ongeveer 1/150 van de stemmen nodig (de kiesdeler, ongeveer 0,67 procent).
+11 | Wat is het verschil tussen een districtenstelsel en evenredige vertegenwoordiging? | In een districtenstelsel wint per district de kandidaat met de meeste stemmen; bij evenredige vertegenwoordiging krijgt een partij zetels naar verhouding van haar stemmen | Er is geen verschil | In een districtenstelsel mag niemand stemmen | Bij evenredige vertegenwoordiging kiest de koning de Kamerleden | Het Verenigd Koninkrijk heeft een districtenstelsel. Daar winnen grote partijen vaker een meerderheid.
+12 | Steeds meer kiezers beslissen pas in de laatste week en wisselen vaak van partij. Hoe heet dit verschijnsel? | Electorale volatiliteit | Verzuiling | Opkomstplicht | Monisme | Zwevende kiezers zorgen voor grote verschuivingen. De ontzuiling sinds de jaren zestig is een van de oorzaken.
+12 | Wat is een argument tegen het invoeren van een kiesdrempel van bijvoorbeeld 3 procent? | Kiezers van kleine partijen zijn dan niet meer vertegenwoordigd | Er komen dan meer partijen in de Kamer | Een coalitie vormen wordt dan moeilijker | De opkomst stijgt dan altijd | Een kiesdrempel maakt het parlement minder versplinterd, maar gaat ten koste van de evenredigheid.
+`);
+vragen('europa', `
+11 | Welke instelling van de Europese Unie doet voorstellen voor nieuwe Europese wetten (het recht van initiatief)? | De Europese Commissie | Het Europees Parlement | De Europese Raad | Het Hof van Justitie | Het Europees Parlement en de Raad van de EU beslissen samen over de voorstellen van de Commissie.
+11 | Bron: "Een Nederlandse wet botst met een Europese verordening." Wat geldt dan? | De Europese verordening gaat voor | De Nederlandse wet gaat altijd voor | De rechter mag niets doen | De koning beslist welke regel geldt | Het Unierecht heeft voorrang boven nationaal recht. Dat stelde het Hof van Justitie al in 1964 vast.
+12 | Waarom spreken critici van een democratisch tekort in de Europese Unie? | Belangrijke besluiten vallen bij instellingen die burgers niet rechtstreeks kiezen, en Europese verkiezingen trekken weinig kiezers | De EU heeft geen parlement | In de EU mag niemand stemmen | De EU houdt te veel referenda | Voorstanders wijzen erop dat het Europees Parlement direct gekozen is en steeds meer macht heeft gekregen.
+12 | Een lidstaat zet de onafhankelijkheid van rechters onder druk. Welke procedure kan de EU dan starten? | De procedure van artikel 7, die kan leiden tot het schorsen van stemrechten | Het land automatisch uit de EU zetten | Het land een oorlog verklaren | Niets, want de EU gaat niet over de rechtsstaat | De procedure van artikel 7 van het EU-Verdrag is gestart tegen Polen (2017) en Hongarije (2018).
+`);
+vragen('invloed', `
+11 | Wat is lobbyen? | Proberen beleidsmakers te beïnvloeden namens een groep of organisatie, vaak buiten de openbaarheid | Stemmen bij verkiezingen | Een rechtszaak beginnen | Demonstreren op straat | Lobby is een normale manier van invloed, maar roept vragen op over gelijke toegang: grote organisaties hebben meer middelen.
+11 | Wat is een burgerinitiatief bij de Tweede Kamer? | Een voorstel van burgers dat de Kamer bespreekt als minstens 40.000 mensen het steunen | Een wet die burgers zelf invoeren | Een referendum | Een klacht bij de Nationale ombudsman | De Kamer is niet verplicht het voorstel over te nemen, wel om het te bespreken.
+12 | Wat zegt het pluralisme over macht in een democratie? | Macht is verdeeld over veel groepen die met elkaar om invloed concurreren | Een kleine elite heeft alle macht | Alleen de regering heeft macht | In een democratie bestaat geen macht | Tegenover het pluralisme staat de elitetheorie: een kleine groep bepaalt in feite de besluiten.
+12 | Actievoerders blokkeren een snelweg om aandacht te vragen voor het klimaat en nemen de straf voor lief. Welk begrip past daarbij, en welke waarden botsen? | Burgerlijke ongehoorzaamheid; het demonstratierecht botst met de openbare orde | Lobbyen; er botsen geen waarden | Een referendum; de uitslag is bindend | Een petitie; alleen de privacy speelt | Bij burgerlijke ongehoorzaamheid overtreden mensen bewust een regel om een moreel doel. De burgemeester weegt het demonstratierecht af tegen de veiligheid.
+`);
+// ---------------- Rechtsstaat ----------------
+vragen('grondrechten', `
+11 | Wat is het verschil tussen klassieke en sociale grondrechten? | Klassieke grondrechten beschermen tegen de overheid; sociale grondrechten vragen de overheid om iets te doen | Er is geen verschil | Sociale grondrechten zijn ouder | Klassieke grondrechten gelden alleen voor ouderen | Vrijheid van meningsuiting is een klassiek grondrecht. Het recht op onderwijs en de zorg voor de volksgezondheid zijn sociale grondrechten.
+11 | Waarom mag de Nederlandse rechter een wet niet toetsen aan de Grondwet? | Artikel 120 van de Grondwet verbiedt dat | De Grondwet bevat geen rechten | Rechters mogen geen wetten lezen | De koning beslist daarover | De rechter mag een wet wel toetsen aan verdragen, zoals het EVRM (artikel 94). Over een constitutioneel hof wordt al lang gediscussieerd.
+12 | Wat betekent horizontale werking van grondrechten? | Grondrechten spelen ook een rol tussen burgers en bedrijven onderling, niet alleen tussen burger en overheid | Grondrechten gelden alleen voor de overheid | Grondrechten gelden alleen in het buitenland | Alle grondrechten zijn even belangrijk | Een voorbeeld is een werkgever die een sollicitant weigert om zijn geloof. Dan speelt artikel 1 ook tussen burgers.
+12 | Een grondrecht mag alleen worden beperkt als een wet daar de basis voor geeft. Welk beginsel ligt daaraan ten grondslag? | Het legaliteitsbeginsel | Het gelijkheidsbeginsel | Het vertrouwensbeginsel | Het subsidiariteitsbeginsel | De overheid mag alleen ingrijpen op basis van een wet die het parlement heeft goedgekeurd. Zo beschermt de rechtsstaat burgers tegen willekeur.
+`);
+vragen('mensenrechten', `
+11 | Op welk verdrag kan een Nederlandse burger zich beroepen bij het Europees Hof voor de Rechten van de Mens in Straatsburg? | Het Europees Verdrag voor de Rechten van de Mens (EVRM) | Het Verdrag van Maastricht | Het Handvest van de Verenigde Naties | Het Verdrag van Lissabon | Het EVRM hoort bij de Raad van Europa, niet bij de EU. Je kunt pas naar Straatsburg als je de Nederlandse rechtsgang hebt doorlopen.
+11 | Wat is het verschil tussen het Europees Hof voor de Rechten van de Mens en het Hof van Justitie van de EU? | Het EHRM in Straatsburg toetst aan het EVRM voor de landen van de Raad van Europa; het Hof van Justitie in Luxemburg legt het EU-recht uit | Ze zijn hetzelfde | Het Hof van Justitie zit in Straatsburg | Het EHRM hoort bij de Verenigde Naties | De Raad van Europa heeft 46 lidstaten, de EU 27.
+12 | Mensenrechten heten universeel. Wat is de kritiek van het cultuurrelativisme? | Opvattingen over rechten verschillen per cultuur, dus westerse opvattingen zouden niet zomaar overal moeten gelden | Mensenrechten gelden alleen in Azië | Mensenrechten bestaan niet | Alle culturen hebben dezelfde wetten | Voorstanders van universaliteit wijzen erop dat bijna alle landen de mensenrechtenverdragen hebben ondertekend.
+12 | Een staat houdt verdachten jarenlang vast zonder dat een rechter naar hun zaak kijkt, met terrorismebestrijding als reden. Welk recht wordt dan geschonden? | Het recht op een eerlijk proces | Het recht op onderwijs | De vrijheid van godsdienst | Het kiesrecht | Het EVRM (artikel 5 en 6) beschermt ook in tijden van dreiging tegen vasthouden zonder rechter.
+`);
+vragen('machten', `
+11 | Montesquieu bedacht de trias politica. Waarom is er in Nederland geen strikte scheiding der machten? | Regering en parlement maken samen de wetten, dus de uitvoerende macht doet mee aan de wetgeving | Er is geen rechterlijke macht | De koning heeft alle macht | De rechter maakt de wetten | Nederland kent eerder machtenspreiding met wederzijdse controle (checks and balances).
+11 | Welke instelling adviseert de regering over elk wetsvoorstel voordat het naar de Tweede Kamer gaat? | De Raad van State | De Algemene Rekenkamer | De Nationale ombudsman | De Hoge Raad | De Raad van State is ook de hoogste algemene bestuursrechter.
+12 | Welk Hoog College van Staat controleert of het Rijk het geld rechtmatig en doelmatig uitgeeft? | De Algemene Rekenkamer | De Raad van State | De Eerste Kamer | De Hoge Raad | De Algemene Rekenkamer onderzoekt elk jaar de rekeningen van de ministeries en rapporteert aan het parlement.
+12 | Wat is het verschil tussen een parlementair en een presidentieel stelsel? | In een parlementair stelsel heeft de regering het vertrouwen van het parlement nodig; in een presidentieel stelsel wordt de president apart gekozen en kan het parlement hem niet zomaar wegsturen | Er is geen verschil | Een presidentieel stelsel heeft geen parlement | In een parlementair stelsel kiest de koning de regering zonder parlement | Nederland heeft een parlementair stelsel, de Verenigde Staten een presidentieel stelsel.
+`);
+vragen('recht', `
+11 | Wat is het verschil tussen strafrecht en civiel recht? | Strafrecht gaat over strafbare feiten die de staat vervolgt; civiel recht gaat over geschillen tussen burgers of bedrijven | Er is geen verschil | Civiel recht gaat alleen over geweld | Strafrecht gaat over huurruzies | In het strafrecht vervolgt het Openbaar Ministerie. Bij een huurgeschil stap je zelf naar de civiele rechter.
+11 | Wat betekent het opportuniteitsbeginsel? | Het Openbaar Ministerie mag zelf beslissen of het een zaak vervolgt | Iedereen moet altijd worden vervolgd | De rechter kiest de straf door loting | Alleen de rechter beslist of iemand wordt vervolgd | Het OM kan een zaak seponeren (niet vervolgen) als vervolgen niet nodig of zinvol is.
+12 | Onderzoek laat zien dat de kans om gepakt te worden beter afschrikt dan een zwaardere straf. Wat betekent dat voor beleid dat vooral straffen wil verhogen? | Hogere straffen leveren minder preventie op dan meer kans op pakken | Hogere straffen schrikken altijd het best af | Straffen hebben geen enkel effect | Pakkans en strafhoogte werken precies even sterk | Criminologen spreken van generale preventie. Zekerheid van straf weegt zwaarder dan de hoogte ervan.
+12 | Wat is het verschil tussen de klassieke en de moderne richting in het strafrecht? | De klassieke richting kijkt vooral naar de daad en vergelding; de moderne richting kijkt naar de dader en wat de straf hem en de samenleving oplevert | Er is geen verschil | De moderne richting wil geen straffen meer | De klassieke richting is pas na 2000 ontstaan | Een taakstraf met begeleiding past bij de moderne richting, een vaste straf per delict bij de klassieke.
+`);
+// ---------------- Waarden en dilemma's ----------------
+vragen('basiswaarden', `
+11 | Bron: "Gelijke gevallen moeten gelijk worden behandeld, ongelijke gevallen naar de mate van hun ongelijkheid." Welk beginsel wordt hier beschreven? | Het gelijkheidsbeginsel | Het vrijheidsbeginsel | Solidariteit | Het legaliteitsbeginsel | Zo uitgelegd kan een ongelijke behandeling soms juist gelijkwaardig zijn, bijvoorbeeld extra hulp voor wie een beperking heeft.
+11 | Je betaalt premie voor de zorgverzekering en betaalt zo mee aan de zorg voor zieke mensen die je niet kent. Welke vorm van solidariteit is dat? | Georganiseerde solidariteit | Spontane solidariteit | Vrijwilligerswerk | Liefdadigheid | Bij georganiseerde solidariteit is het geregeld via wetten en premies. Spontane solidariteit is dat je zelf iemand helpt.
+12 | Wat zegt het schadebeginsel van John Stuart Mill? | De overheid mag je vrijheid alleen beperken om schade aan anderen te voorkomen | Je mag niets doen zonder toestemming van de overheid | Vrijheid geldt alleen voor de meerderheid | Schade aan jezelf moet altijd verboden worden | Mill schreef dit in On Liberty (1859). Het is een kerngedachte van het liberalisme.
+12 | Waarom zien veel denkers een spanning tussen vrijheid en gelijkheid? | Meer gelijkheid vraagt vaak overheidsingrijpen, zoals herverdelen via belasting, en dat beperkt de vrijheid van sommigen | Vrijheid en gelijkheid betekenen hetzelfde | Gelijkheid vergroot altijd de vrijheid van iedereen | Er is geen verband tussen de twee | Hoe je deze waarden weegt, verschilt per politieke stroming. Dat is een open vraag in een democratie.
+`);
+vragen('dilemma', `
+11 | De programmeur van een zelfrijdende auto laat de auto bij een onvermijdelijk ongeluk kiezen voor de minste slachtoffers. Welke ethische theorie volgt hij? | Het utilisme | De plichtethiek | De deugdethiek | Het cultuurrelativisme | Het utilisme (gevolgenethiek) zoekt het grootste geluk voor het grootste aantal mensen.
+11 | Welk argument gaat uit van een recht in plaats van van de gevolgen? | Iedereen heeft recht op privacy, dus de overheid mag mijn berichten niet lezen, ook als dat veiligheid oplevert | Het levert de meeste mensen het meeste op | De meerderheid wil het | Het is goedkoper | Argumenten vanuit rechten en plichten en argumenten vanuit gevolgen kunnen tot een andere keuze leiden.
+12 | Volgens John Rawls kies je de regels voor een rechtvaardige samenleving achter een sluier van onwetendheid. Wat betekent dat? | Je kiest de regels zonder te weten welke plek je zelf krijgt, rijk of arm, gezond of ziek | Je mag niets weten over de samenleving | De overheid beslist in het geheim | Je kiest wat voor jezelf het beste is | Rawls (A Theory of Justice, 1971) vindt ongelijkheid alleen rechtvaardig als die de zwaksten ten goede komt.
+12 | Robert Nozick vindt herverdeling via belasting onrechtvaardig als bezit eerlijk is verkregen. Bij welke stroming hoort dat? | Het libertarisme | Het socialisme | Het utilisme | Het communitarisme | Nozick schreef Anarchy, State, and Utopia (1974) als reactie op Rawls.
+12 | Communitaristen hebben kritiek op het liberalisme. Wat is de kern daarvan? | Mensen zijn geen losse individuen; ze worden gevormd door hun gemeenschap, en gedeelde waarden en plichten verdienen meer aandacht | Mensen moeten zo vrij mogelijk zijn van elkaar | De markt moet alles regelen | Gemeenschappen zijn gevaarlijk | Bekende communitaristen zijn Michael Sandel en Amitai Etzioni.
+`);
+// ---------------- Samenleven en diversiteit ----------------
+vragen('diversiteit', `
+11 | Wat is intersectionaliteit? | Het idee dat kenmerken als gender, afkomst en klasse samen bepalen hoe iemand wordt behandeld | Het idee dat iedereen precies gelijk is | Een stroming in de wiskunde | Het verbieden van groepen | Het begrip komt van de Amerikaanse juriste Kimberlé Crenshaw (1989).
+11 | Wat bedoelen sociologen met sociale cohesie? | De mate waarin mensen in een samenleving zich met elkaar verbonden voelen en elkaar vertrouwen | Het aantal inwoners van een land | Het aantal wetten in een land | De economische groei | Sociale cohesie is een kernbegrip in het nieuwe examenprogramma maatschappijleer.
+12 | Een onderzoeker meet hoeveel contact mensen met een andere achtergrond met elkaar hebben in hun buurt. Welk begrip van Robert Putnam past daarbij? | Overbruggend sociaal kapitaal | Bindend sociaal kapitaal | Cultureel kapitaal | Economisch kapitaal | Putnam onderscheidt bindend kapitaal (binnen de eigen groep) en overbruggend kapitaal (tussen groepen).
+12 | Wat zegt de contacthypothese van Gordon Allport? | Onder de juiste voorwaarden, zoals gelijke status en een gezamenlijk doel, vermindert contact tussen groepen vooroordelen | Contact tussen groepen leidt altijd tot conflict | Vooroordelen verdwijnen vanzelf met de tijd | Alleen wetten verminderen vooroordelen | Allport beschreef dit in 1954. Een grote meta-analyse van Pettigrew en Tropp (2006) bevestigde het effect.
+`);
+vragen('levensbeschouwing', `
+11 | Wat betekent de scheiding van kerk en staat in Nederland? | De overheid bemoeit zich niet met de inhoud van het geloof, en kerken hebben geen macht in de staat | Geloof is verboden in het openbaar | De koning is het hoofd van de kerk | Alle scholen moeten openbaar zijn | Gelovigen mogen wel meedoen aan de politiek. Er bestaan ook partijen met een religieuze grondslag.
+11 | Artikel 23 van de Grondwet regelt de vrijheid van onderwijs. Wat betekent dat? | Je mag een school stichten op basis van een geloof of overtuiging, en die wordt onder voorwaarden door de overheid betaald | Alle scholen moeten openbaar zijn | Op scholen mag niet over geloof worden gesproken | Alleen de overheid mag scholen stichten | Dit is het resultaat van de schoolstrijd, beslecht met de pacificatie van 1917.
+12 | Wat bedoelt men met secularisering? | Het proces waarin godsdienst minder invloed heeft in de samenleving en minder mensen bij een kerk horen | Het ontstaan van nieuwe religies | Het verbieden van religie | Het samengaan van kerk en staat | Volgens het CBS rekent sinds ongeveer 2017 meer dan de helft van de Nederlanders zich niet tot een religieuze groepering.
+12 | Een school wil een leraar weigeren omdat hij homoseksueel is, met een beroep op de vrijheid van onderwijs. Welke grondrechten botsen hier? | De vrijheid van onderwijs en het verbod op discriminatie | Het kiesrecht en de privacy | De vrijheid van meningsuiting en het briefgeheim | Er botsen geen grondrechten | Sinds 2015 mag een school een leraar niet meer weigeren alleen omdat hij homoseksueel is.
+`);
+vragen('discriminatie', `
+11 | Wat is institutioneel racisme? | Discriminatie die vastzit in regels en werkwijzen van organisaties, ook als niemand bewust discrimineert | Iemand die een ander uitscheldt | Een wet die discriminatie verbiedt | Een onderzoek naar racisme | In 2022 erkende de regering dat er sprake was van institutioneel racisme bij de Belastingdienst, onder meer in de toeslagenaffaire.
+11 | Waar kun je in Nederland gratis een oordeel vragen als je denkt dat je bij een sollicitatie bent gediscrimineerd? | Bij het College voor de Rechten van de Mens | Bij de Eerste Kamer | Bij de Algemene Rekenkamer | Bij de Raad van State | Het oordeel van het College is niet bindend, maar organisaties volgen het meestal wel op.
+12 | Een werkgever kiest altijd sollicitanten die goed in het team passen, en dat blijken steeds mensen met dezelfde achtergrond als het team. Hoe heet dit? | Indirecte discriminatie door een neutraal lijkend criterium | Positieve actie | Een eerlijke selectie | Een praktijktest | Bij indirecte discriminatie benadeelt een regel die neutraal lijkt in feite een groep. Ook dat is verboden, tenzij er een goede reden is.
+12 | Wat kun je met een praktijktest (correspondentietest) aantonen? | Of werkgevers sollicitanten met dezelfde cv maar een andere naam anders behandelen | Hoeveel mensen werkloos zijn | Of werknemers tevreden zijn | Hoeveel een baan verdient | Uit zulke tests blijkt herhaaldelijk dat sollicitanten met een niet-westerse naam minder vaak worden uitgenodigd.
+`);
+vragen('migratie', `
+11 | Wat is het verschil tussen een vluchteling en een arbeidsmigrant? | Een vluchteling vlucht voor vervolging of oorlog en kan asiel aanvragen; een arbeidsmigrant komt voor werk | Er is geen verschil | Een arbeidsmigrant krijgt altijd asiel | Een vluchteling komt alleen voor werk | Wie een vluchteling is, staat in het Vluchtelingenverdrag van 1951.
+11 | Wat zijn push- en pullfactoren bij migratie? | Push: redenen om weg te gaan, zoals oorlog; pull: redenen om naar een land te komen, zoals werk of familie | Push: wetten die migratie verbieden; pull: grenscontroles | Ze betekenen hetzelfde | Het zijn namen van verdragen | Migratie heeft bijna altijd meer dan één oorzaak.
+12 | Wat is het verschil tussen assimilatie en integratie? | Bij assimilatie past de nieuwkomer zich volledig aan en verdwijnt de eigen cultuur; bij integratie doet hij volwaardig mee en houdt hij ook eigen kenmerken | Er is geen verschil | Bij assimilatie past de samenleving zich aan de nieuwkomer aan | Bij integratie leven groepen gescheiden | Multiculturalisme gaat verder: groepen houden hun eigen cultuur en de overheid erkent dat.
+12 | Een land wil minder asielzoekers toelaten. Welk beginsel uit het Vluchtelingenverdrag beperkt hoe ver het daarin mag gaan? | Het verbod om iemand terug te sturen naar een land waar hij vervolgd wordt (non-refoulement) | Het subsidiariteitsbeginsel | Het opportuniteitsbeginsel | Het legaliteitsbeginsel | Het non-refoulementbeginsel volgt ook uit artikel 3 van het EVRM.
+`);
+// ---------------- Meedoen en geld ----------------
+vragen('duurzaam', `
+11 | Wat is de tragedie van de meent? | Als iedereen vrij gebruik mag maken van een gedeelde bron, raakt die uitgeput omdat ieder het eigen belang zoekt | Een toneelstuk over de natuur | Het idee dat de overheid alles moet regelen | Een klimaatverdrag | Overbevissing is een voorbeeld. Elinor Ostrom liet zien dat gemeenschappen gedeelde bronnen ook zelf goed kunnen beheren.
+11 | Welk beleidsinstrument maakt vervuilen duurder, zodat bedrijven zelf minder gaan uitstoten? | Een CO2-heffing of handel in uitstootrechten | Een subsidie voor vervuilers | Een voorlichtingscampagne | Meer parkeerplaatsen | Het principe heet "de vervuiler betaalt". Normen en subsidies voor schone technieken zijn andere instrumenten.
+12 | Wat bedoelt men met klimaatrechtvaardigheid? | De vraag wie de lasten van klimaatverandering en klimaatbeleid draagt, terwijl rijke landen meer hebben uitgestoten en arme landen vaak het hardst worden getroffen | Dat het klimaat overal hetzelfde moet zijn | Dat alleen arme landen moeten betalen | Een rechtszaak tegen het weer | Bij klimaatrechtvaardigheid gaat het ook om de verdeling tussen generaties.
+12 | In de Urgenda-zaak (2019) besliste de Hoge Raad dat de Staat de uitstoot sneller moest verminderen. Waarom vonden critici dat een probleem voor de machtenscheiding? | De rechter bepaalde volgens hen beleid dat aan regering en parlement is | De rechter verbood alle auto's | De Hoge Raad schafte de Tweede Kamer af | Er was geen kritiek | Voorstanders zeggen dat de rechter alleen toetste aan bestaande mensenrechten uit het EVRM (artikel 2 en 8).
+`);
+vragen('verzorgingsstaat', `
+11 | Wat is het verschil tussen een volksverzekering en een werknemersverzekering? | Een volksverzekering geldt voor iedereen, zoals de AOW; een werknemersverzekering alleen voor werknemers, zoals de WW | Er is geen verschil | Een volksverzekering is alleen voor kinderen | Een werknemersverzekering is vrijwillig | De volksverzekeringen zijn onder meer de AOW, de Anw en de Wlz.
+11 | Waarom staat de AOW onder druk door de vergrijzing? | Er komen meer ouderen en relatief minder werkenden die de AOW via premies betalen | Ouderen willen geen AOW meer | De AOW wordt door de EU betaald | Jongeren betalen geen belasting | De AOW werkt met een omslagstelsel: wie nu werkt, betaalt de uitkeringen van nu. Daarom stijgt de AOW-leeftijd mee met de levensverwachting.
+12 | Wat is volgens Esping-Andersen het verschil tussen een liberale en een sociaaldemocratische verzorgingsstaat? | Een liberale geeft lage, vaak inkomensafhankelijke uitkeringen; een sociaaldemocratische geeft brede, ruime voorzieningen voor iedereen | Er is geen verschil | Een liberale verzorgingsstaat heft geen belasting | Een sociaaldemocratische verzorgingsstaat heeft geen uitkeringen | Esping-Andersen (1990) noemt ook het corporatistische model. Nederland heeft kenmerken van meerdere modellen.
+12 | Wat is het Matteüseffect in de verzorgingsstaat? | Voorzieningen komen vooral terecht bij mensen die het al goed hebben | Ouderen krijgen meer dan jongeren | Iedereen krijgt precies evenveel | Arme mensen betalen meer belasting | Een subsidie voor zonnepanelen bereikt bijvoorbeeld vaker huiseigenaren met een hoger inkomen.
+`);
+// ---------------- Nieuws en media ----------------
+vragen('nieuws', `
+11 | Wat is agendasetting? | Media bepalen niet wat je denkt, maar wel waarover je nadenkt, door sommige onderwerpen veel aandacht te geven | Media schrijven voor wat je moet stemmen | De Kamer bepaalt wat in de krant komt | De agenda van de minister-president | De theorie komt van McCombs en Shaw (1972).
+11 | Wat is de waakhondfunctie van de media? | Journalisten controleren de macht en brengen misstanden aan het licht | Media bewaken gebouwen | Media maken reclame voor de regering | Media verbieden nepnieuws | Onderzoeksjournalisten brachten bijvoorbeeld de toeslagenaffaire mede aan het licht.
+12 | Wat is het verschil tussen framing en priming? | Framing is de manier waarop een onderwerp wordt neergezet; priming is dat media bepalen met welke maatstaven we politici beoordelen | Er is geen verschil | Framing is liegen, priming is de waarheid vertellen | Priming gaat alleen over reclame | Wie migratie steeds als veiligheidsprobleem brengt, framet het. Wie vooral over economie bericht, zorgt dat kiezers politici daarop beoordelen.
+12 | Welk argument noemen voorstanders van een publieke omroep voor de democratie? | Hij informeert onafhankelijk en voor iedereen, ook over onderwerpen die commercieel weinig opleveren | Hij maakt meer winst dan commerciële zenders | Hij bepaalt wat partijen mogen zeggen | Hij moet de regering steunen | Tegenstanders vinden dat de overheid geen omroep hoort te betalen. Over deze afweging verschillen partijen van mening.
+`);
+vragen('online', `
+11 | Welke Europese wet geeft je het recht om te zien welke persoonsgegevens een organisatie van je heeft? | De Algemene verordening gegevensbescherming (AVG) | Het EVRM | Artikel 23 van de Grondwet | Het Verdrag van Maastricht | De AVG geldt sinds 2018 en geeft je onder meer recht op inzage en verwijdering.
+11 | Wat is doxing? | Persoonlijke gegevens van iemand online verspreiden, zoals een adres, om die persoon bang te maken | Een back-up maken | Een soort computervirus | Een manier van factchecken | Doxing is in Nederland sinds 1 januari 2024 strafbaar.
+12 | Waarom vinden sommigen dat grote techplatforms een vorm van politieke macht hebben? | Met hun regels en algoritmes bepalen ze wat miljoenen mensen te zien krijgen en wie zich mag uiten | Ze hebben zetels in de Tweede Kamer | Ze schrijven de wetten | Ze benoemen rechters | De Digital Services Act van de EU verplicht zeer grote platforms om risico's voor de democratie aan te pakken.
+`);
+vragen('beinvloeding', `
+11 | Wat is microtargeting in de politiek? | Partijen sturen met data verschillende boodschappen naar kleine groepen kiezers | Een partij praat met één kiezer op straat | Een verbod op politieke reclame | Een peiling | Bij microtargeting zien kiezers niet wat anderen te zien krijgen. Dat maakt het publieke debat lastiger.
+11 | Wat is een filterbubbel? | Een situatie waarin algoritmes je vooral informatie laten zien die past bij wat je al vindt | Een computervirus | Een groep journalisten | Een wet tegen reclame | De term komt van Eli Pariser (2011). Onderzoek laat zien dat het effect per persoon en platform verschilt.
+12 | Berichten die boosheid oproepen, worden vaker gedeeld. Wat betekent dat voor een platform dat aan aandacht verdient? | Het algoritme kan boze en polariserende berichten belonen, omdat die meer aandacht trekken | Boze berichten worden automatisch verwijderd | Het platform verdient er niets aan | Algoritmes laten alleen nieuws zien | Dit verdienmodel heet de aandachtseconomie.
+12 | Wat regelt de Europese verordening over politieke reclame, die sinds oktober 2025 geldt? | Dat duidelijk moet zijn wie een politieke advertentie betaalt, met strenge regels voor gerichte advertenties op basis van persoonsgegevens | Een verbod op alle verkiezingsposters | Dat alleen de regering reclame mag maken | Dat partijen geen website mogen hebben | Doel is eerlijke verkiezingen en minder heimelijke beïnvloeding.
+`);
+vragen('desinfo', `
+11 | Wat is het verschil tussen misinformatie en desinformatie? | Desinformatie wordt bewust verspreid om te misleiden; misinformatie is onjuist maar zonder opzet gedeeld | Er is geen verschil | Misinformatie is altijd waar | Desinformatie gaat alleen over het weer | Wie een fout bericht doorstuurt omdat hij het gelooft, verspreidt misinformatie.
+11 | Wat doe je bij lateraal lezen? | Je verlaat de website en zoekt bij andere bronnen wat zij over die website en de bewering zeggen | Je leest de tekst van links naar rechts | Je leest alleen de kop | Je deelt het bericht eerst | Onderzoekers van Stanford (Wineburg en McGrew) zagen dat professionele factcheckers zo werken.
+12 | Wat is een deepfake, en waarom is die een risico vlak voor verkiezingen? | Een met AI gemaakte nepvideo of nepopname van een echt persoon, die veel kiezers kan misleiden voordat hij is ontkracht | Een echte video van slechte kwaliteit | Een nepaccount zonder foto | Een wet tegen AI | Hoe korter voor de verkiezingen, hoe minder tijd er is om een nepbericht te weerleggen.
+12 | Wat bedoelt men met het leugenaarsdividend? | Omdat iedereen weet dat deepfakes bestaan, kunnen mensen ook echte opnames afdoen als nep | Geld dat leugenaars verdienen | Een belasting op desinformatie | Een prijs voor factcheckers | Chesney en Citron (2019) waarschuwden dat zo ook het vertrouwen in echt bewijs afneemt.
+`);
+
+// ---------------- andere vormen op niveau 11 en 12 ----------------
+volgordes('rijk', `
+11 | Zo komt een wet tot stand. Zet de stappen in de goede volgorde. | Het kabinet maakt een wetsvoorstel > De Raad van State geeft advies > De Tweede Kamer behandelt en stemt, en kan het voorstel wijzigen > De Eerste Kamer stemt > De koning en de minister ondertekenen de wet | De Tweede Kamer kan wijzigen met amendementen. De Eerste Kamer kan alleen ja of nee zeggen.
+`);
+volgordes('verkiezingen', `
+12 | Zo verloopt een kabinetsformatie. Zet de stappen in de goede volgorde. | De Tweede Kamer stelt een verkenner aan > Een informateur zoekt uit welke coalitie mogelijk is > De partijen sluiten een coalitieakkoord > Een formateur zoekt de ministers > De koning beëdigt het nieuwe kabinet | Sinds 2012 heeft de Tweede Kamer zelf de regie over de formatie, niet meer de koning.
+`);
+volgordes('recht', `
+11 | Zo verloopt een strafzaak. Zet de stappen in de goede volgorde. | De politie houdt een verdachte aan > Het Openbaar Ministerie besluit te vervolgen > De rechtbank behandelt de zaak op een zitting > De rechtbank doet uitspraak > Hoger beroep bij het gerechtshof > Cassatie bij de Hoge Raad | Bij cassatie kijkt de Hoge Raad alleen of het recht goed is toegepast, niet opnieuw naar de feiten.
+`);
+volgordes('europa', `
+12 | Zo komt een Europese richtlijn tot stand. Zet de stappen in de goede volgorde. | De Europese Commissie doet een voorstel > Het Europees Parlement en de Raad van de EU bespreken en wijzigen het voorstel > Parlement en Raad nemen het voorstel allebei aan > De lidstaten zetten de richtlijn om in hun eigen wetten | Een richtlijn moet worden omgezet in nationale wetten. Een verordening geldt meteen in alle lidstaten.
+`);
+tikken('verzorgingsstaat', `
+11 | Tik de volksverzekeringen aan. | *AOW ; *Anw ; WW ; *Wlz ; WIA | AOW, Anw en Wlz gelden voor iedereen. WW en WIA zijn werknemersverzekeringen.
+`);
+tikken('grondrechten', `
+11 | Tik de sociale grondrechten aan. | *recht op onderwijs ; vrijheid van meningsuiting ; *zorg voor de volksgezondheid ; kiesrecht ; *zorg voor werkgelegenheid | Sociale grondrechten vragen de overheid om iets te doen. Vrijheid van meningsuiting en kiesrecht zijn klassieke grondrechten.
+`);
+tikken('dilemma', `
+12 | Tik de argumenten aan die uitgaan van de gevolgen (utilisme). | *Het levert het meeste geluk op voor de meeste mensen ; Iedereen heeft recht op privacy ; *Zo vallen er minder slachtoffers ; Liegen is altijd verkeerd ; *De baten zijn groter dan de kosten | Het utilisme weegt gevolgen. Argumenten over rechten en plichten horen bij de plichtethiek.
+`);
+tikken('desinfo', `
+11 | Tik de signalen aan die wijzen op een mogelijk onbetrouwbaar bericht. | *Er staat geen bron of auteur bij ; *De kop roept heel sterke emoties op ; Andere grote nieuwsmedia melden hetzelfde ; *De foto blijkt bij een andere gebeurtenis te horen ; De auteur is een bekende deskundige op dit gebied | Controleer de bron, de afzender en het beeld. Lees lateraal: wat zeggen anderen erover?
+`);
+saboteurs('machten', `
+12 | Lees de uitleg over de Hoge Colleges van Staat. | De Raad van State adviseert over wetsvoorstellen. ; De Algemene Rekenkamer controleert de uitgaven van het Rijk. ; *De Nationale ombudsman doet uitspraak in strafzaken. ; Ook de Staten-Generaal zijn een Hoog College van Staat. | klachten over de overheid / klachten / klachten van burgers over de overheid | De Nationale ombudsman behandelt klachten van burgers over de overheid. Strafzaken zijn voor de rechter.
+`);
+saboteurs('verkiezingen', `
+11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens 5 procent van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | 0,67 procent / 0,67% / ongeveer 0,67 procent | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
+`);
+
+// ---------------- begrippen voor niveau 11 en 12 ----------------
+[['bestuur','decentralisatie','het overdragen van taken van het Rijk naar gemeenten of provincies',11],['bestuur','medebewind','het uitvoeren van wetten van het Rijk door een gemeente of provincie',12],
+ ['rijk','vertrouwensregel','de ongeschreven regel dat een minister opstapt als de Kamer het vertrouwen opzegt',11],['rijk','recht van enquête','het recht van de Kamer om zelf onderzoek te doen en getuigen onder ede te horen',11],
+ ['verkiezingen','kiesdeler','het aantal stemmen dat nodig is voor één zetel',11],['verkiezingen','volatiliteit','de mate waarin kiezers van partij wisselen',12],
+ ['invloed','lobby','proberen beleidsmakers te beïnvloeden namens een groep',11],['invloed','pluralisme','de opvatting dat macht verdeeld is over veel concurrerende groepen',12],
+ ['grondrechten','horizontale werking','de werking van grondrechten tussen burgers onderling',12],['recht','opportuniteitsbeginsel','het recht van het OM om zelf te beslissen of het vervolgt',11],
+ ['diversiteit','sociale cohesie','de mate waarin mensen zich met elkaar verbonden voelen',11],['diversiteit','intersectionaliteit','het samengaan van kenmerken als gender, afkomst en klasse',11],
+ ['levensbeschouwing','secularisering','het proces waarin godsdienst minder invloed heeft in de samenleving',12],['discriminatie','indirecte discriminatie','benadeling door een regel die neutraal lijkt',12],
+ ['verzorgingsstaat','omslagstelsel','werkenden betalen met hun premie de uitkeringen van nu',11],['nieuws','agendasetting','media bepalen waarover we nadenken door aandacht te geven',11],
+ ['nieuws','framing','de manier waarop een onderwerp wordt neergezet',12],['desinfo','desinformatie','onjuiste informatie die bewust wordt verspreid om te misleiden',11],
+ ['desinfo','deepfake','een met AI gemaakte nepvideo of nepopname van een echt persoon',12],['beinvloeding','microtargeting','met data verschillende boodschappen naar kleine groepen sturen',11]
+].forEach(([th,b,u,n])=>{ if(!THEMAS.some(t=>t.begrippen.some(x=>x[0].toLowerCase()===b))) TH[th].begrippen.push([b,u,n]) });
+
 // ===== Burgerschap op Niveau · alle leerdoelen maken (na het inlezen van alle thema's en vragen) =====
 THEMAS.forEach(themaLeerdoelen);
 
@@ -2392,6 +2577,7 @@ const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undef
 let scherm='welkom', param={};
 function go(naam,p={}){
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
+  if(typeof metingEerst==='function') naam=metingEerst(naam);   // klas met meting: eerst de startmeting of de eindmeting (meting.js)
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
   scherm=naam; param=p; document.body.dataset.scherm=naam;
@@ -2510,6 +2696,7 @@ home(){
       ${weekKaart()}
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
+        <button class="verder" onclick="lokaalKeuze()?lokaalStart():go('lokaal')"><b>Mijn gemeente</b><small>Wie beslist er in jouw dorp of stad?${lokaalKeuze()?' · '+esc(lokaalKeuze().kern):''}</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Begrippenflits · 2 minuten</b><small>Begrippen vlot en foutloos herkennen${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
@@ -2766,8 +2953,10 @@ function start(){
   if(S&&S.rustig) document.body.classList.add('rustig');
   if(location.hash==='#docent') return go('docentLogin');
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
-  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?$/);
-    if(h){ const id=h[2]; if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
+  if(location.hash==='#lokaal') return go('lokaal');
+  if(location.hash==='#kalender') return go('kalender');
+  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z]+))?$/);
+    if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
       if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
       if(S&&S.naam&&S.niv&&KLASSEN.includes(S.klas)) return lesStart(id);
       melding('Log eerst in. Open daarna de link van je leerkracht opnieuw.',6000); return go(S&&S.naam?'home':'inloggen') } }
@@ -3611,7 +3800,7 @@ SCHERMEN.docent=function(){
   return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="go('lesbrieven')">📋 Klassenopdrachten</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
-   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px"><input type="checkbox" ${inst.meting?'checked':''} onchange="klasInstZet('${esc(DOC.klas)}','meting',this.checked)"> Start- en eindmeting</label>${inst.meting?`<label style="margin-left:16px"><input type="checkbox" ${inst.nameting?'checked':''} onchange="klasInstZet('${esc(DOC.klas)}','nameting',this.checked)"> Eindmeting open</label>`:''}${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
@@ -3644,6 +3833,7 @@ async function opdrachtOpslaan(klas,leeg){
     opdracht={titel,niv,dom:ld?LD[ld].dom:dom||undefined,ld:ld||undefined,n:+$('#oN').value||10,tot:$('#oTot').value||undefined} }
   try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,opdracht}); DOC.data.klasinst[klas]=j.klasinst; melding(opdracht?'Opdracht klaargezet.':'Opdracht weggehaald.'); go('docent') }catch(e){ melding(esc(e.message)) }
 }
+async function klasInstZet(klas,veld,waarde){ try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,[veld]:waarde}); DOC.data.klasinst[klas]=j.klasinst; melding(veld==='nameting'?(waarde?'De eindmeting staat open: leerlingen krijgen hem bij de volgende keer inloggen.':'De eindmeting staat weer dicht.'):veld==='meting'?(waarde?'Leerlingen van deze klas maken eerst één keer de startmeting.':'De meting staat uit voor deze klas.'):'Opgeslagen'); go('docent') }catch(e){ melding(esc(e.message)) } }
 async function klasInst(klas,vrij){ try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,toetsVrij:vrij}); DOC.data.klasinst[klas]=j.klasinst; melding('Opgeslagen') }catch(e){ melding(esc(e.message)) } }
 async function docentLeerling(id){
   let j;
@@ -3756,6 +3946,159 @@ function bordOpgave(ldId,i){
     <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere opgave</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
 }
+
+// ===== Burgerschap op Niveau · lokaal profiel: de eigen gemeente in vragen en klassenopdrachten =====
+// De school (of de ouder) kiest de plaats. Dat is een gegeven over de school, niet over een kind: het blijft op het
+// apparaat en gaat nooit naar de server (anoniem door ontwerp).
+// Elk feit heeft een controledatum. Feiten die ouder zijn dan LOKAAL_GELDIG dagen worden niet meer gevraagd, zodat er
+// nooit een verouderd antwoord in een oefening of toets komt. tools/controleer.js waarschuwt ruim van tevoren.
+// Bronnen per gemeente staan in het veld bron. Kerndoelen: po 21A (gemeente, verkiezingen) en 21B, vo 20A.
+const LOKAAL_GELDIG = 183;
+const GEMEENTEN = {
+  castricum:{naam:'Castricum',kernen:['Castricum','Limmen','Akersloot','Bakkum'],provincie:'Noord-Holland',
+    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'Raadhuisplein 1 in Castricum',
+    burgemeester:'Ben Tap',wethouders:['Roel Beems','Judith Schram','Andries de Rooij','Ivor Balke'],
+    raad:25,zetels:[['Lokaal Vitaal',7],['PRO',4],['VVD',4],['D66',3],['Forza! Castricum',3],['CDA',2],['Partij voor de Dieren',1],['De VrijeLijst',1]],
+    coalitie:['Lokaal Vitaal','VVD','D66'],periode:'2026-2030',
+    buren:['Heiloo','Uitgeest','Bergen','Heemskerk','Alkmaar'],nietInRaad:['PVV','SP','BBB'],
+    gecontroleerd:'2026-12-10',
+    bron:['https://organisaties.overheid.nl/35518/Gemeente_Castricum','https://www.rodi.nl/castricum/gemeentenieuws/499346/nieuwe-college-castricum-bekend-dit-zijn-de-wethouders-en-hun-taken']}
+};
+// Ter vergelijking (afleiders): bestaande provincies en waterschappen.
+const PROVINCIES = ['Noord-Holland','Zuid-Holland','Utrecht','Flevoland','Friesland','Gelderland'];
+const WATERSCHAPPEN = ['Hoogheemraadschap Hollands Noorderkwartier','Hoogheemraadschap van Rijnland','Waterschap Amstel, Gooi en Vecht','Waterschap Zuiderzeeland'];
+
+// De lokale klassenopdracht hoort bij de taak van de lesbrief (A-E) en de leeftijd (band 1-6: niveau 1-2, 3-4 ... 11-12).
+// {gemeente} {kern} {burgemeester} {provincie} {waterschap} {raad} {huis} worden ingevuld.
+const LOKAAL_OPDRACHT = {
+  A:['Wandel met de klas een rondje om de school. Kijk wat van iedereen is: de speeltuin, een bankje, de stoep. Vraag: wie zorgt daarvoor? Vertel dat de gemeente {gemeente} dat regelt en dat de burgemeester {burgemeester} heet.',
+     'Kies met de klas één ding dat beter kan in {kern}, zoals een zebrapad of een speelplek. Stem in de klas en maak samen een tekening-brief voor burgemeester {burgemeester} van de gemeente {gemeente}.',
+     'Speel een raadsvergadering na. De gemeenteraad van {gemeente} heeft {raad} leden. Verdeel de klas in groepjes die elk een partij zijn, bespreek één voorstel voor {kern} en stem af. Wie heeft de meerderheid?',
+     'Bekijk met de klas een stukje van een raadsvergadering van {gemeente} (live of terugkijken). Noteer welk onderwerp besproken werd, welke partijen iets zeiden en wat er besloten werd.',
+     'Kies een onderwerp dat in {gemeente} speelt. Zoek op welke partijen in de raad zitten en wat zij erover zeggen. Schrijf een brief aan de gemeenteraad of vraag of je mag inspreken.',
+     'Kies een lokaal vraagstuk uit het coalitieakkoord van {gemeente}. Bekijk het vanuit de bestuurskunde: wie beslist, welke belangen spelen, welke invloed hebben inwoners? Geef een advies aan de raad.'],
+  B:['Wie wonen er in {kern}? Laat kinderen vertellen wie ze kennen in hun straat: jong, oud, met een hond, met een winkel. Iedereen hoort erbij.',
+     'Maak een klassenkaart van {kern}. Iedereen zet een stip bij een plek waar hij graag komt. Bespreek: welke plekken zijn voor iedereen, en voor wie is een plek lastig te bereiken?',
+     'Onderzoek of {kern} goed te gebruiken is voor iemand in een rolstoel of met een kinderwagen. Loop een route rond school en noteer wat goed gaat en wat niet. Stuur de tips naar de gemeente {gemeente}.',
+     'Interview iemand uit {kern} die anders leeft dan jij (een oudere, een nieuwkomer, een ondernemer). Wat vindt die persoon belangrijk in het dorp of de stad? Vergelijk de antwoorden in de klas.',
+     'Zoek uit welke groepen in {gemeente} minder goed vertegenwoordigd zijn in de gemeenteraad (jongeren, ouderen, nieuwkomers). Bedenk hoe de gemeente hen beter kan laten meepraten.',
+     'Analyseer de samenstelling van de gemeenteraad van {gemeente} ({raad} zetels). Wie stemt er en wie niet? Vergelijk met de opkomst landelijk en bespreek wat dat betekent voor de legitimiteit.'],
+  C:['Op het plein of in de straat is er weleens ruzie over wie ergens mag spelen. Speel na hoe je dat oplost met stop, praat, kies. Wie in {kern} kan helpen als het niet lukt?',
+     'In {kern} willen sommige mensen meer parkeerplekken en anderen meer groen. Laat twee groepen elk hun kant uitleggen. Kan de klas een oplossing vinden waar beide groepen mee kunnen leven?',
+     'Kies een echt dilemma uit {gemeente}, zoals nieuwe huizen bouwen op een weiland. Verdeel rollen (bewoner, boer, gezin dat een huis zoekt, wethouder) en voer het gesprek.',
+     'De gemeenteraad van {gemeente} moet kiezen. Zoek een besluit waar inwoners het niet over eens waren. Zet de argumenten voor en tegen op een rij en bespreek welke waarden botsen.',
+     'Ga na hoe een inwoner van {gemeente} bezwaar kan maken tegen een besluit van de gemeente. Speel de stappen na: besluit, bezwaar, bezwaarcommissie, beroep bij de rechter.',
+     'Kies een lokaal conflict in {gemeente} en beoordeel het met twee rechtvaardigheidstheorieën. Welke uitkomst kiest elke theorie, en welke vind jij het sterkst?'],
+  D:['Wat kan de klas doen voor {kern}? Raap samen zwerfafval rond school (met handschoenen) en tel wat je vindt. Vertel wie normaal de straat schoonhoudt.',
+     'Bedenk met de klas een kleine actie voor de buurt in {kern}: een tekening voor een verzorgingshuis, een opruimactie of een kaart voor de buren. Voer hem uit en vertel wat het opleverde.',
+     'Het waterschap ({waterschap}) zorgt voor droge voeten in {kern}. Zoek uit wat het waterschap doet en bedenk wat inwoners zelf kunnen doen tegen wateroverlast.',
+     'Zoek een vrijwilligersorganisatie in {gemeente}. Wat doen ze, en wat zou er gebeuren als niemand dat werk deed? Presenteer het aan de klas.',
+     'Kies een duurzaamheidsdoel van de gemeente {gemeente} of van de provincie {provincie}. Maak een plan voor een actie op school die bij dat doel past en meet het effect.',
+     'Bedenk een burgerinitiatief voor {gemeente}. Werk het uit tot een voorstel met een doel, een begroting en steun van inwoners, en presenteer het alsof je inspreekt bij de raad.'],
+  E:['Laat een foto zien van een plek in {kern}. Wie zou de foto gemaakt hebben? Waar zou je de foto kunnen tegenkomen?',
+     'Zoek met de klas een bericht over {kern} of {gemeente} in de lokale krant of op de website van de gemeente. Is het een feit of een mening? Hoe weet je dat?',
+     'Vergelijk twee berichten over hetzelfde onderwerp in {gemeente}: één van de gemeente en één uit de lokale krant. Wat is hetzelfde, wat is anders, en waarom?',
+     'Bekijk wat raadsleden of partijen uit {gemeente} op sociale media zeggen over een onderwerp. Zoek de feiten erbij op. Klopt wat ze zeggen?',
+     'Lokale nieuwsmedia verdwijnen op veel plaatsen. Zoek uit welke nieuwsbronnen er over {gemeente} berichten. Wie controleert de gemeente als er geen lokale journalist meer is?',
+     'Analyseer hoe er online gesproken wordt over een lokaal besluit in {gemeente}. Welke rol spelen algoritmes en polarisatie? Schrijf een advies aan de gemeente over goede online informatie.']
+};
+const lokaalBand = niv => Math.min(6,Math.max(1,Math.ceil(niv/2)));
+function lokaalVul(t,g,kern){
+  return t.replace(/\{gemeente\}/g,g.naam).replace(/\{kern\}/g,kern||g.naam).replace(/\{burgemeester\}/g,g.burgemeester)
+    .replace(/\{provincie\}/g,g.provincie).replace(/\{waterschap\}/g,g.waterschap).replace(/\{raad\}/g,g.raad).replace(/\{huis\}/g,g.gemeentehuis);
+}
+const lokaalDagenOud = g => Math.floor((Date.now()-new Date(g.gecontroleerd).getTime())/864e5);
+const lokaalActueel = g => lokaalDagenOud(g)<=LOKAAL_GELDIG;
+
+// Lokale vragen. vorm 'mc' (kies één) of 'tik' (tik alle goede). Vragen met actuele feiten (act:true) vervallen na
+// LOKAAL_GELDIG dagen. Afleiders zijn echte namen van andere functies, buurgemeenten, provincies en waterschappen.
+function lokaleVragen(g,kern,niv){
+  const k=kern||g.kernen[0], grootste=g.zetels[0], meer=Math.floor(g.raad/2)+1, coal=g.coalitie.reduce((s,p)=>s+(g.zetels.find(z=>z[0]===p)||[0,0])[1],0);
+  const andereKern=g.kernen.find(x=>x!==k)||k;
+  const v=[
+    {niv:1,vorm:'mc',act:true,vraag:`Wie is de burgemeester van de gemeente ${g.naam}?`,goed:g.burgemeester,fout:g.wethouders.slice(0,3),uitleg:`${g.burgemeester} is de burgemeester. De anderen zijn wethouder: zij besturen samen met de burgemeester de gemeente.`},
+    {niv:1,vorm:'mc',vraag:`${k} hoort bij een gemeente. Welke?`,goed:g.naam,fout:g.buren.slice(0,3),uitleg:`${k} hoort bij de gemeente ${g.naam}. ${g.buren.slice(0,3).join(', ')} zijn buurgemeenten.`},
+    {niv:2,vorm:'mc',vraag:`Wie zorgt in ${k} voor de speeltuinen, de stoep en het ophalen van het afval?`,goed:'De gemeente',fout:['De koning','De school','De politie'],uitleg:`Dat regelt de gemeente ${g.naam}. Daar betaal je samen voor met belasting.`},
+    {niv:1,vorm:'tik',vraag:`Tik alles wat de gemeente ${g.naam} regelt.`,woorden:shuffle(['Afval ophalen','Speeltuinen','Stoepen en fietspaden','Het leger','De Tweede Kamer','Het geld (de euro)']),goed:['Afval ophalen','Speeltuinen','Stoepen en fietspaden'],uitleg:'De gemeente zorgt voor dingen dicht bij huis, zoals afval, speeltuinen en stoepen. Het leger en het geld regelt het Rijk.'},
+    {niv:2,vorm:'tik',vraag:`Tik wie er meebeslissen in de gemeente ${g.naam}.`,woorden:shuffle(['De burgemeester','De wethouders','De gemeenteraad','De koning','De minister-president']),goed:['De burgemeester','De wethouders','De gemeenteraad'],uitleg:'In de gemeente beslissen de gemeenteraad, de burgemeester en de wethouders. De koning en de minister-president werken voor heel Nederland.'},
+    {niv:4,vorm:'tik',act:true,vraag:`Tik de partijen die in de gemeenteraad van ${g.naam} zitten.`,woorden:shuffle(g.zetels.slice(0,3).map(z=>z[0]).concat(g.nietInRaad)),goed:g.zetels.slice(0,3).map(z=>z[0]),uitleg:`In de raad van ${g.naam} zitten onder meer ${g.zetels.slice(0,3).map(z=>z[0]).join(', ')}. ${g.nietInRaad.join(', ')} hebben daar geen zetels.`},
+    {niv:3,vorm:'tik',vraag:`Tik alle plaatsen die bij de gemeente ${g.naam} horen.`,woorden:shuffle(g.kernen.concat(g.buren.slice(0,3))),goed:g.kernen,uitleg:`De gemeente ${g.naam} bestaat uit ${g.kernen.join(', ')}.`},
+    {niv:3,vorm:'mc',vraag:`In welke provincie ligt ${k}?`,goed:g.provincie,fout:PROVINCIES.filter(p=>p!==g.provincie).slice(0,3),uitleg:`${k} ligt in de provincie ${g.provincie}.`},
+    {niv:4,vorm:'mc',vraag:`Waar vergadert de gemeenteraad van ${g.naam}?`,goed:'In het gemeentehuis',fout:['In het provinciehuis','In de Tweede Kamer','In de rechtbank'],uitleg:`De gemeenteraad vergadert in het gemeentehuis, aan het ${g.gemeentehuis}.`},
+    {niv:4,vorm:'mc',act:true,vraag:`Hoeveel leden heeft de gemeenteraad van ${g.naam}?`,goed:String(g.raad),fout:[String(g.raad-10),String(g.raad+14),'150'],uitleg:`De gemeenteraad van ${g.naam} heeft ${g.raad} leden. Hoe meer inwoners een gemeente heeft, hoe groter de raad. De Tweede Kamer heeft 150 leden.`},
+    {niv:5,vorm:'mc',vraag:`Welk waterschap zorgt in ${k} voor de dijken en schoon water?`,goed:g.waterschap,fout:WATERSCHAPPEN.filter(w=>w!==g.waterschap).slice(0,3),uitleg:`In ${k} is dat het ${g.waterschap}. Ook voor het waterschap zijn er verkiezingen.`},
+    {niv:5,vorm:'mc',act:true,vraag:`${g.wethouders[0]} is in ${g.naam}...`,goed:'wethouder',fout:['burgemeester','Tweede Kamerlid','commissaris van de Koning'],uitleg:`${g.wethouders[0]} is wethouder. Burgemeester en wethouders vormen samen het college; zij voeren uit wat de raad besluit.`},
+    {niv:6,vorm:'mc',act:true,vraag:`Welke partij heeft de meeste zetels in de gemeenteraad van ${g.naam}?`,goed:grootste[0],fout:g.zetels.slice(1,4).map(z=>z[0]),uitleg:`${grootste[0]} heeft ${grootste[1]} van de ${g.raad} zetels.`},
+    {niv:6,vorm:'mc',vraag:`Hoeveel zetels heb je in de gemeenteraad van ${g.naam} nodig voor een meerderheid?`,goed:String(meer),fout:[String(meer-1),String(g.raad),String(Math.ceil(g.raad/3))],uitleg:`De raad heeft ${g.raad} zetels. Meer dan de helft is ${meer}.`},
+    {niv:7,vorm:'tik',act:true,vraag:`Tik de partijen die samen de coalitie vormen in ${g.naam} (${g.periode}).`,woorden:shuffle(g.zetels.slice(0,6).map(z=>z[0])),goed:g.coalitie,uitleg:`De coalitie bestaat uit ${g.coalitie.join(', ')}. Samen hebben ze ${coal} van de ${g.raad} zetels.`},
+    {niv:8,vorm:'mc',act:true,vraag:`De coalitie in ${g.naam} heeft ${coal} van de ${g.raad} zetels. Wat betekent dat?`,goed:coal>=meer?'Ze hebben een meerderheid in de raad':'Ze hebben geen meerderheid en hebben steun van andere partijen nodig',fout:coal>=meer?['Ze hebben geen meerderheid','Ze mogen zonder de raad besluiten','De burgemeester beslist als het gelijk staat']:['Ze hebben een meerderheid','Ze mogen zonder de raad besluiten','De burgemeester beslist als het gelijk staat'],uitleg:`Voor een meerderheid zijn ${meer} zetels nodig.`},
+    {niv:9,vorm:'mc',vraag:`Hoe wordt de burgemeester van ${g.naam} benoemd?`,goed:'Door de regering (de Kroon), op aanbeveling van de gemeenteraad',fout:['Door de inwoners bij verkiezingen','Door de wethouders','Door de commissaris van de Koning alleen'],uitleg:'In Nederland kies je de burgemeester niet zelf. De gemeenteraad doet een aanbeveling en de regering benoemt de burgemeester voor zes jaar.'},
+    {niv:10,vorm:'mc',vraag:`Een inwoner van ${andereKern} is het niet eens met een besluit van de gemeente ${g.naam}. Wat is de eerste formele stap?`,goed:'Bezwaar maken bij de gemeente',fout:['Meteen naar de Hoge Raad','Een brief aan de koning','Een referendum aanvragen bij de provincie'],uitleg:'Eerst maak je bezwaar bij de gemeente zelf. Daarna kun je in beroep bij de bestuursrechter.'},
+    {niv:11,vorm:'mc',vraag:`Wie controleert het college van burgemeester en wethouders in ${g.naam}?`,goed:'De gemeenteraad',fout:['De provincie '+g.provincie,'De Tweede Kamer','Het waterschap'],uitleg:'De gemeenteraad is het hoogste orgaan van de gemeente en controleert het college. Dat is het dualisme op lokaal niveau.'}
+  ];
+  const ok=lokaalActueel(g);
+  return v.filter(q=>q.niv<=niv&&(ok||!q.act));
+}
+
+// ===== Lokaal profiel: plaats kiezen, oefenen met vragen over de eigen gemeente en lokale klassenopdrachten =====
+// De gekozen plaats staat alleen in localStorage op dit apparaat (sleutel bon_gemeente), nooit bij een leerling of op de
+// server. Een leerkracht kan de plaats meegeven in de link van een lesbrief (&g=castricum.limmen); het apparaat van de
+// leerling onthoudt hem dan.
+const LOK_SLEUTEL='bon_gemeente';
+function lokaalKeuze(){ try{ const [g,k]=String(localStorage.getItem(LOK_SLEUTEL)||'').split('.'); if(GEMEENTEN[g]) return {id:g,g:GEMEENTEN[g],kern:GEMEENTEN[g].kernen.find(x=>x.toLowerCase()===k)||GEMEENTEN[g].kernen[0]} }catch(e){} return null }
+function lokaalZet(waarde){ try{ if(waarde) localStorage.setItem(LOK_SLEUTEL,waarde); else localStorage.removeItem(LOK_SLEUTEL) }catch(e){} }
+const lokaalCode = k => k?k.id+'.'+k.kern.toLowerCase():'';
+function lokaalKiesHtml(na){
+  const k=lokaalKeuze();
+  const opties=Object.entries(GEMEENTEN).flatMap(([id,g])=>g.kernen.map(kern=>[id+'.'+kern.toLowerCase(),`${kern} (gemeente ${g.naam})`]));
+  return `<label class="lokkies"><span>📍 Plaats van de school</span><select aria-label="Plaats van de school" onchange="lokaalZet(this.value);${na}">
+    <option value="">Geen plaats gekozen</option>${opties.map(([v,t])=>`<option value="${v}" ${lokaalCode(k)===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+    <p class="zacht klein" style="margin:4px 0 0">Staat uw plaats er niet bij? Laat het weten via <a href="#" onclick="go('contact');return false">Contact</a>, dan voegen we hem toe. De keuze blijft op dit apparaat.</p>`;
+}
+// De lokale versie bij een lesbrief (in het lesbriefscherm, onder "Doen in de klas").
+function lokaalLesHtml(l){
+  const k=lokaalKeuze();
+  if(!k) return `<div class="kaart lokaal geenprint"><b>📍 Lokale versie</b><p class="klein" style="margin:6px 0">Kies de plaats van uw school, dan krijgt deze opdracht een versie over uw eigen gemeente.</p>${lokaalKiesHtml(`go('lesbrief',{id:'${l.id}'})`)}</div>`;
+  const t=lokaalVul(LOKAAL_OPDRACHT[l.taak][lokaalBand(l.niv)-1],k.g,k.kern);
+  return `<div class="kaart lokaal"><b>📍 Lokale versie: ${esc(k.kern)} (gemeente ${esc(k.g.naam)})</b><p style="margin:6px 0 0">${esc(t)}</p>
+    <p class="zacht klein geenprint" style="margin:8px 0 0">Feiten over de gemeente gecontroleerd op ${esc(new Date(k.g.gecontroleerd).toLocaleDateString('nl-NL'))}. <a href="#" onclick="lokaalZet('');go('lesbrief',{id:'${l.id}'});return false">Andere plaats kiezen</a></p></div>`;
+}
+
+// ---------- oefenen: Mijn gemeente ----------
+let LQ=null;
+function lokaalStart(){
+  const k=lokaalKeuze(); if(!k){ go('lokaal'); return }
+  const niv=(S&&S.niv)||6, alle=lokaleVragen(k.g,k.kern,niv);
+  // afwisselen: nooit meer dan twee keer achter elkaar dezelfde vorm (KWALITEIT.md)
+  const mc=shuffle(alle.filter(q=>q.vorm==='mc')), tik=shuffle(alle.filter(q=>q.vorm==='tik')), rij=[];
+  while(rij.length<8&&(mc.length||tik.length)){ const laatste2=rij.slice(-2).map(q=>q.vorm).join(); rij.push(laatste2==='mc,mc'&&tik.length?tik.shift():mc.length?mc.shift():tik.shift()) }
+  LQ={k,rij:rij.map(q=>Object.assign({},q,{opts:q.vorm==='mc'?shuffle([q.goed].concat(q.fout)):q.woorden})),i:0,goed:0,keuze:[],klaar:false};
+  go('lokaalQuiz');
+}
+SCHERMEN.lokaal=function(){
+  const k=lokaalKeuze();
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go(S&&S.naam?'home':'lesbrieven')">← Terug</button><h1>Mijn gemeente</h1></div>
+   <div class="kaart"><p style="margin-top:0">Wie beslist er in jouw dorp of stad? Oefen met vragen over je eigen gemeente: de burgemeester, de gemeenteraad, de provincie en het waterschap.</p>
+   ${lokaalKiesHtml("go('lokaal')")}
+   ${k?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="lokaalStart()">Oefen met ${esc(k.kern)}</button></div>${lokaalActueel(k.g)?'':'<p class="zacht klein">Sommige vragen staan even uit, omdat de gegevens over de gemeente opnieuw gecontroleerd moeten worden.</p>'}`:''}</div></div>${VOET()}`;
+};
+SCHERMEN.lokaalQuiz=function(){
+  if(!LQ||!LQ.rij.length) return SCHERMEN.lokaal();
+  if(LQ.i>=LQ.rij.length) return `<div class="wrap smal"><div class="kaart mid"><div class="groot">📍</div><h2 style="margin-top:0">${LQ.goed} van de ${LQ.rij.length} goed</h2><p class="zacht">Je weet nu meer over wie er beslist in ${esc(LQ.k.kern)}.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="lokaalStart()">Nog een keer</button><button class="knop zacht" onclick="go(S&&S.naam?'home':'lokaal')">Klaar</button></div></div></div>`;
+  const q=LQ.rij[LQ.i], tik=q.vorm==='tik';
+  const cls=(o,j)=>{ if(!LQ.klaar) return LQ.keuze.includes(j)?'kies':''; const g=tik?q.goed.includes(o):o===q.goed; return g?'goed':LQ.keuze.includes(j)?'fout':'' };
+  return `<div class="wrap smal"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Mijn gemeente · vraag ${LQ.i+1} van ${LQ.rij.length}</span>
+   <h2 style="margin:8px 0 14px">${esc(q.vraag)}</h2>${tik?'<p class="zacht klein" style="margin-top:-6px">Tik alles wat klopt en kies dan Controleer.</p>':''}
+   <div class="opties">${q.opts.map((o,j)=>`<button class="optie ${cls(o,j)}" ${LQ.klaar?'disabled':''} onclick="lokaalKies(${j})"><span>${esc(o)}</span></button>`).join('')}</div>
+   ${LQ.klaar?`<p class="lokfb ${LQ.ok?'goed':'fout'}"><b>${LQ.ok?'Goed!':'Niet helemaal.'}</b> ${esc(q.uitleg)}</p>`:''}
+   <div class="voet">${LQ.klaar?`<button class="knop" onclick="LQ.i++;LQ.klaar=false;LQ.keuze=[];go('lokaalQuiz')">Volgende →</button>`:tik?`<button class="knop" ${LQ.keuze.length?'':'disabled'} onclick="lokaalControleer()">Controleer</button>`:''}</div></div></div>`;
+};
+function lokaalKies(j){ const q=LQ.rij[LQ.i]; if(LQ.klaar) return;
+  if(q.vorm==='tik'){ LQ.keuze=LQ.keuze.includes(j)?LQ.keuze.filter(x=>x!==j):LQ.keuze.concat(j); go('lokaalQuiz'); return }
+  LQ.keuze=[j]; lokaalControleer() }
+function lokaalControleer(){ const q=LQ.rij[LQ.i];
+  const ok=q.vorm==='tik'?(LQ.keuze.length===q.goed.length&&LQ.keuze.every(j=>q.goed.includes(q.opts[j]))):q.opts[LQ.keuze[0]]===q.goed;
+  LQ.ok=ok; if(ok) LQ.goed++; LQ.klaar=true; go('lokaalQuiz') }
 
 // ===== Burgerschap op Niveau · klassenopdrachten (lesbrieven) =====
 // Vijf per niveau, één per burgerschapstaak, zodat de leerkracht kan kiezen welke hij aanbiedt. Elke lesbrief volgt dezelfde
@@ -4483,6 +4826,135 @@ lesbrief({id:'12e',niv:12,taak:'E',th:'beinvloeding',titel:'AI en de rechtsstaat
   mak:'Werk met een samenvatting van de uitspraak.',
   moe:'Leerlingen vergelijken met het gebruik van AI in een ander land.'});
 
+// ---------------- Thuisvraag bij elke lesbrief ----------------
+// Een korte vraag om thuis te bespreken (Kids Voting-bewijs: thuis praten over democratie vergroot later meedoen;
+// Donbavand en Hoskins, 2021). Altijd vrijwillig: een leerling hoeft niets te vertellen over thuis of over wat
+// ouders stemmen, en de leerkracht vraagt er niet naar.
+const THUISVRAGEN = {
+  '1a':'Welke regel hebben jullie thuis? Waarom is die regel er?',
+  '1b':'Waarin lijk jij op iemand bij jou thuis, en waarin ben je anders?',
+  '1c':'Vertel thuis over stop, praat, kies. Wat doen jullie thuis als er ruzie is?',
+  '1d':'Welke taak doe jij thuis die het hele gezin helpt?',
+  '1e':'Vraag thuis: wat mag ik wel en niet delen als ik online ben?',
+  '2a':'Wie beslist er bij jullie thuis over het eten in het weekend? Kun je dat ook samen beslissen?',
+  '2b':'Wat zit er in jouw rugzak van thuis: een feest, een gerecht of een gewoonte?',
+  '2c':'Hoe verdelen jullie thuis de taken? Is dat eerlijk, en waarom?',
+  '2d':'Zoek thuis samen een kinderrecht dat jij elke dag merkt.',
+  '2e':'Kijk samen naar een reclame. Wat wil de reclame dat je doet?',
+  '3a':'Wat zou jij veranderen in je buurt? Vraag thuis wat zij zouden veranderen.',
+  '3b':'Zoek samen een zin die een mening is, en een zin die een feit is.',
+  '3c':'Bedenk samen een regel thuis en een wet die voor iedereen geldt. Wat is het verschil?',
+  '3d':'Vraag thuis hoe zij vroeger met zakgeld omgingen.',
+  '3e':'Bekijk samen een nieuwsbericht. Wijs een feit en een mening aan.',
+  '4a':'Vraag thuis: weet jij hoe de burgemeester van onze gemeente heet?',
+  '4b':'Lees thuis artikel 1 van de Grondwet voor. Wat betekent het volgens jullie?',
+  '4c':'Praat thuis over het verschil tussen plagen en pesten. Wat kun je doen als je het ziet?',
+  '4d':'Tel een dag lang hoeveel afval jullie thuis weggooien. Wat kan er minder?',
+  '4e':'Vertel thuis een nieuwsbericht na met de vijf w-vragen: wie, wat, waar, wanneer, waarom.',
+  '5a':'Vraag thuis wat zij belangrijk vinden als ze stemmen. Wat ze stemmen, hoeven ze niet te vertellen.',
+  '5b':'Welk feest of welke traditie is bij jullie thuis belangrijk, en waarom?',
+  '5c':'Leg thuis het dilemma uit de klas voor. Kiezen jullie hetzelfde als jij?',
+  '5d':'Vraag thuis waaraan de overheid volgens hen het meeste geld moet uitgeven.',
+  '5e':'Laat thuis de checklist voor nepnieuws zien en test samen een bericht.',
+  '6a':'Zoek samen op hoe je in onze gemeente een probleem kunt melden.',
+  '6b':'Vraag thuis: zijn er in onze familie mensen verhuisd naar een andere stad of een ander land? Waarom?',
+  '6c':'Vertel thuis wat de rechter, de officier van justitie en de advocaat doen.',
+  '6d':'Vertel thuis over jullie burgerschapsproject. Wat vinden zij ervan?',
+  '6e':'Zoek samen een plaatje online. Hoe weet je of het echt is?',
+  '7a':'Zoek samen een nieuwsbericht waarin de rechter of de Kamer de regering controleert.',
+  '7b':'Wat vind jij een belangrijk deel van wie je bent? Vraag hetzelfde aan iemand thuis.',
+  '7c':'Bespreek thuis: mag je alles zeggen, ook als het een ander kwetst?',
+  '7d':'Als jullie 1000 euro voor de buurt mochten uitgeven, waaraan zou dat zijn?',
+  '7e':'Vergelijk thuis wat jij en iemand anders te zien krijgen op dezelfde app.',
+  '8a':'Kies thuis een stelling en zoek elk een argument voor de andere kant.',
+  '8b':'Bespreek thuis een vooroordeel dat je weleens hoort. Klopt het?',
+  '8c':'Vraag thuis hoe zij een ruzie oplossen tussen twee mensen die ze allebei kennen.',
+  '8d':'Kennen jullie thuis een organisatie die iets probeert te veranderen? Wat doen ze?',
+  '8e':'Lees thuis hetzelfde nieuws bij twee verschillende bronnen. Wat valt op?',
+  '9a':'Zoek samen een wet die onlangs is veranderd. Merken jullie daar iets van?',
+  '9b':'Vraag thuis: hoe goed kennen jullie de buren, en waardoor komt dat?',
+  '9c':'Bespreek thuis: waarvoor is een straf bedoeld, voor de dader, het slachtoffer of de samenleving?',
+  '9d':'Vraag thuis welke voorziening (zorg, uitkering, kinderopvang) zij belangrijk vinden, en waarom.',
+  '9e':'Kies samen een nieuwsbericht van deze week en bespreek wat het met jullie te maken heeft.',
+  '10a':'Bespreek thuis: is het goed dat partijen moeten samenwerken in een coalitie?',
+  '10b':'Vraag thuis hoe zij samenleven met mensen die anders denken of leven.',
+  '10c':'Bespreek thuis een zaak waarin de overheid fouten maakte. Hoe kun je dat herstellen?',
+  '10d':'Vraag thuis hoe zij denken over de zorg en de AOW als jij later volwassen bent.',
+  '10e':'Kijk samen naar een talkshow of nieuwsitem. Welk frame wordt er gebruikt?',
+  '11a':'Leg thuis het vraagstuk van het burgerberaad voor. Komen jullie samen tot een advies?',
+  '11b':'Bespreek thuis: welke kansen had jij die anderen misschien niet hadden?',
+  '11c':'Kies thuis een nieuwsonderwerp en bekijk het met één van de vier brillen.',
+  '11d':'Bespreek thuis: wie moet het meeste betalen voor klimaatmaatregelen?',
+  '11e':'Bespreek thuis hoe je kunt nagaan of een bericht over de verkiezingen klopt.',
+  '12a':'Bespreek thuis: hoe merk je dat een democratie gezond is?',
+  '12b':'Moet een democratie ook partijen toelaten die de democratie willen afschaffen? Bespreek het thuis.',
+  '12c':'Bedenk thuis samen een eerlijke verdeling als je niet weet welke plek je zelf krijgt.',
+  '12d':'Bespreek thuis een besluit dat Europa nam. Was het beter geweest als Nederland het zelf besliste?',
+  '12e':'Bespreek thuis: zou jij het goed vinden als de overheid AI gebruikt om over jou te beslissen?'
+};
+for(const l of LESBRIEVEN) l.thuis=THUISVRAGEN[l.id];
+// Vast of open? Bij elke taak wat vaststaat (de basiswaarden van de rechtsstaat) en wat een open vraag is, waarover
+// redelijke mensen verschillen (Hess en McAvoy, 2015). Bij open vragen blijft de leerkracht neutraal.
+const VAST_OPEN = {
+  A:{vast:'Iedereen mag meepraten en meestemmen; de uitslag geldt ook voor wie verloor; minderheden houden hun rechten.',open:'Welk voorstel het beste is en welke partij of keuze je steunt.'},
+  B:{vast:'Iedereen is gelijkwaardig; discriminatie is verboden (artikel 1 van de Grondwet).',open:'Hoe je je eigen identiteit invult en hoe je samenleven het best regelt.'},
+  C:{vast:'Geen geweld; ieder heeft recht op een eerlijk proces; de rechter is onafhankelijk.',open:'Welke afweging het best is bij een dilemma waar waarden botsen.'},
+  D:{vast:'Iedereen kan iets bijdragen; de overheid moet kiezen en verantwoorden waaraan ze geld uitgeeft.',open:'Wat de belangrijkste problemen zijn en wie wat moet betalen.'},
+  E:{vast:'Feiten kun je controleren; je beschermt je eigen gegevens en die van anderen; je kwetst niemand online.',open:'Welke bronnen je het meest vertrouwt en hoe je over het nieuws denkt.'}
+};
+
+// ---------------- vmbo-spoor (niveau 7 tot en met 9) ----------------
+// Extra aanwijzingen voor vmbo basis en kader: minder lezen, meer doen, korte stappen en een succeservaring, met aandacht
+// voor politiek zelfvertrouwen (brief staatssecretaris 29-6-2026: extra inzet vmbo; ICCS 2022: vmbo-leerlingen voelen zich
+// minder bekwaam om mee te praten). Zie ook ProDemos, Handboek burgerschapsonderwijs vo.
+const VMBO_TIPS = {
+  '7a':'Speel de drie machten letterlijk na met drie tafels en naambordjes. Laat de "rechter" echt een uitspraak voorlezen. Bespreek pas daarna het begrip trias politica.',
+  '7b':'Werk met plaatjes en woordkaartjes in plaats van zelf schrijven. Laat leerlingen drie kaartjes kiezen die bij hen passen en één uitleggen.',
+  '7c':'Gebruik één casus uit het dagelijks leven, zoals een filmpje van een klasgenoot online zetten. Laat leerlingen eerst kiezen met een kaart (mag wel / mag niet) en dan pas uitleggen.',
+  '7d':'Geef echt speelgeld of fiches. Groepjes kiezen uit vier plaatjes met voorstellen voor de buurt. De keuze uitleggen mag in één zin: "Wij kiezen ... omdat ...".',
+  '7e':'Laat leerlingen op hun eigen telefoon kijken (zonder te delen) welke drie filmpjes ze als eerste zien. Bespreek alleen klassikaal: waarom denk je dat je dit ziet?',
+  '8a':'Begin met een stelling over school (mobiel in de klas). Geef kaartjes met het begin van een zin ("Ik vind ... omdat ...", "Ik ben het niet eens, want ..."). Iedereen zegt minstens één zin.',
+  '8b':'Gebruik een herkenbaar voorbeeld uit sport of muziek. Werk het schema samen uit op het bord in plaats van in groepjes.',
+  '8c':'Laat de bemiddelaar een stappenkaart vasthouden met vier vragen. Oefen eerst met een luchtig conflict (wie mag de bal) voordat je een echter conflict kiest.',
+  '8d':'Laat leerlingen een organisatie kiezen die ze kennen (dierenasiel, voedselbank, sportclub). Een poster met drie vakken is genoeg: doel, wat ze doen, één resultaat.',
+  '8e':'Vergelijk twee korte filmpjes in plaats van twee teksten. Werk met een kijklijst van vier vragen die leerlingen kunnen afvinken.',
+  '9a':'Kies een wet die leerlingen raakt, zoals de leeftijd voor een scooter of vuurwerk. Gebruik een tijdlijn met plaatjes. Laat zien dat jongeren invloed hebben door een echte reactie van een Kamerlid of jongerenorganisatie te bekijken.',
+  '9b':'Neem de enquête af op school of in de eigen straat met vijf vragen met smileys. Maak samen één grafiek op het bord.',
+  '9c':'Werk met een herkenbare casus over een jongere. Laat leerlingen eerst kiezen uit drie straffen en daarna uitleggen. Een bezoek aan of van Halt maakt het concreet.',
+  '9d':'Speel het levensloopspel met een bord en pionnen. Bij elk vak trekken leerlingen een kaart met een gebeurtenis en zoeken ze de voorziening op een overzichtskaart.',
+  '9e':'Kies een nieuwsbericht van een jongerennieuwsbron of een kort filmpje. De analysekaart heeft drie vragen: wat gebeurde er, wie heeft er last of voordeel van, wat vind jij?'
+};
+for(const l of LESBRIEVEN) if(VMBO_TIPS[l.id]) l.vmbo=VMBO_TIPS[l.id];
+
+// ---------------- Jaarkalender: burgerschap aan echte momenten koppelen ----------------
+// van en tot: [maand, dag]. Zo verschijnt een moment een paar weken vooraf in de bibliotheek.
+const KALENDER = [
+  {id:'prinsjesdag',naam:'Prinsjesdag',wanneer:'derde dinsdag van september',van:[8,25],tot:[9,25],les:['5d','10d'],
+    po:'Kijk samen naar de koets en de troonrede (of een kinderversie). Wat gaat de regering volgend jaar doen met ons geld?',
+    vo:'Zoek drie maatregelen uit de miljoenennota. Wie gaat erop vooruit en wie erop achteruit? Bespreek wat een coalitie daarbij moet afwegen.'},
+  {id:'democratie',naam:'Internationale Dag van de Democratie',wanneer:'15 september',van:[9,1],tot:[9,16],les:['2a','8a'],
+    po:'Houd een klassenvergadering over een echte keuze in de klas en laat iedereen stemmen.',
+    vo:'Houd een lagerhuisdebat over een stelling uit het nieuws en vergelijk de stemming vooraf en achteraf.'},
+  {id:'kinderrechten',naam:'Dag van de Rechten van het Kind',wanneer:'20 november',van:[11,1],tot:[11,21],les:['2d','4b'],
+    po:'Speur als detective door de school naar kinderrechten: waar zie je een kinderrecht in de praktijk?',
+    vo:'Zoek een land waar een kinderrecht onder druk staat en vergelijk met Nederland. Wie houdt toezicht op het Kinderrechtenverdrag?'},
+  {id:'mensenrechten',naam:'Dag van de Rechten van de Mens',wanneer:'10 december',van:[11,25],tot:[12,11],les:['4b','7c'],
+    po:'Lees artikel 1 van de Grondwet samen en bedenk een voorbeeld uit de klas.',
+    vo:'Kies twee grondrechten die kunnen botsen en speel een korte rechtszaak na.'},
+  {id:'racisme',naam:'Internationale Dag tegen Racisme en Discriminatie',wanneer:'21 maart',van:[3,7],tot:[3,22],les:['3b','8b'],
+    po:'Bespreek het verschil tussen een feit, een mening en een vooroordeel met voorbeelden uit de klas.',
+    vo:'Laat zien hoe een stereotype via een vooroordeel tot discriminatie kan leiden, en hoe je dat proces doorbreekt.'},
+  {id:'herdenking',naam:'Nationale Herdenking en Bevrijdingsdag',wanneer:'4 en 5 mei',van:[4,18],tot:[5,6],les:['1b','12b'],
+    po:'Wat betekent vrijheid voor jou? Maak samen een vrijheidsmuur met tekeningen en zinnen.',
+    vo:'Bespreek: welke vrijheden kregen we terug in 1945, en wat hoort een democratie te doen tegen wie die vrijheid wil afschaffen?'},
+  {id:'ketikoti',naam:'Keti Koti, herdenking van de afschaffing van de slavernij',wanneer:'1 juli',van:[6,15],tot:[7,2],les:['5b','10b'],
+    po:'Vertel wat Keti Koti betekent (de ketenen zijn gebroken) en bespreek wat gelijkwaardigheid is.',
+    vo:'Waarom herdenken we de slavernij nog steeds? Bespreek hoe het verleden doorwerkt in ongelijkheid nu, met bronnen.'},
+  {id:'verkiezingen2027',naam:'Verkiezingen Provinciale Staten en waterschappen',wanneer:'maart 2027',van:[2,1],tot:[3,20],jaar:2027,les:['5a','10a'],
+    po:'Organiseer een klassenverkiezing over iets in de buurt. Wat doen de provincie en het waterschap?',
+    vo:'Doe mee aan scholierenverkiezingen of houd er zelf een. Vergelijk daarna de uitslag in de klas met de echte uitslag.'}
+];
+
 // ===== Klassenopdrachten: bibliotheek met lesbrieven, oefenset delen en terugblik =====
 // De inhoud staat in src/lesbrief-inhoud.js (vijf lesbrieven per niveau, één per burgerschapstaak). De cyclus per
 // lesbrief (zie DIDACTIEK.md): 1) oefenen in de app, 2) doen in de klas, 3) bespreken, 4) terugblikken in de app.
@@ -4490,7 +4962,7 @@ lesbrief({id:'12e',niv:12,taak:'E',th:'beinvloeding',titel:'AI en de rechtsstaat
 // keuzeknoppen zonder open tekst en blijft op het apparaat van de leerling (in S.terug).
 const lesThema = l => l.th?TH[l.th]:null;
 const lesOefenNaam = l => { const t=lesThema(l); return t?`${t.ic} ${t.naam}`:DOM[l.dom].naam };
-const lesLink = (soort,l) => location.origin+location.pathname+'#'+soort+'='+l.id;
+const lesLink = (soort,l) => { const k=lokaalKeuze(); return location.origin+location.pathname+'#'+soort+'='+l.id+(k&&soort==='les'?'&g='+lokaalCode(k):'') };
 function lesOefenCtx(l){ const t=lesThema(l); return t?{modus:'tijdvak',tv:t.nr,niv:l.niv,les:l.id,n:10}:{modus:'domein',dom:l.dom,niv:l.niv,les:l.id,n:10} }
 const lesTaakChip = l => `<span class="chip lestaak lestaak-${l.taak}">${LESTAKEN[l.taak].ic} ${esc(LESTAKEN[l.taak].naam)}</span>`;
 
@@ -4500,10 +4972,13 @@ SCHERMEN.lesbrieven=function(p){
   const lijst=LESBRIEVEN.filter(l=>l.niv===niv);
   return `<div class="wrap"><div class="top"><button class="terug" onclick="go(DOC.data?'docent':S&&S.naam?'home':'docentLogin')">← Terug</button><h1>Klassenopdrachten</h1></div>
    <p class="zacht">Vijf lesbrieven per niveau, één per burgerschapstaak. Kies wat bij uw groep past. Elke lesbrief heeft dezelfde opbouw: eerst oefenen in de app, dan doen en bespreken in de klas, en tot slot een korte terugblik in de app.</p>
+   <div class="kaart lokaal geenprint" style="margin-bottom:14px">${lokaalKiesHtml("go('lesbrieven',{niv:"+niv+"})")}</div>
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
+   ${kalenderNuHtml(niv)}
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
-     ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p></button>`).join('')}</div>
+     ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p>${lesGegeven()[l.id]?`<span class="chip">✓ gegeven op ${esc(new Date(lesGegeven()[l.id]).toLocaleDateString('nl-NL'))}</span>`:''}</button>`).join('')}</div>
+   <div class="voet geenprint" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('kerndoelen',{sec:${niv}<=6?'po':${niv}<=8?'vo':'ml'})">🗺 Kerndoelenkaart</button></div>
    <p class="zacht klein" style="margin-top:18px">De lesbrieven sluiten aan op de kerndoelen burgerschap (SLO, 2025) en de eindtermen maatschappijleer. De didactische keuzes en de onderbouwing uit onderzoek staan op de pagina <a href="#" onclick="go('lesDidactiek');return false">Zo zijn de lesbrieven opgebouwd</a>.</p>
   </div>${VOET()}`;
 };
@@ -4524,16 +4999,22 @@ SCHERMEN.lesbrief=function(p){
     ${klaarzet}</div>
    <h2 class="sectie">2 · Doen in de klas</h2>
    <div class="kaart"><ol class="lesstappen">${l.stap.map(x=>{ const m=x.match(/^([^:]{2,24}): (.*)$/); return `<li>${m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(x)}</li>` }).join('')}</ol></div>
+   ${lokaalLesHtml(l)}
    <h2 class="sectie">3 · Bespreken</h2>
    <div class="kaart"><p style="margin-top:0"><b>Gespreksregels</b></p>${lijst(regels)}<p><b>Doorvragen</b></p>${lijst(l.vraag)}
+    <p><b>Vast of open?</b> <span class="klein">Dit staat vast: ${esc(VAST_OPEN[l.taak].vast)} Dit is een open vraag, waarover redelijke mensen verschillen (blijf hier neutraal): ${esc(VAST_OPEN[l.taak].open)}</span></p>
     ${l.gevoelig?`<p class="lesgevoelig">${esc(GEVOELIG)}</p>`:''}</div>
+   <h2 class="sectie">Thuisvraag</h2>
+   <div class="kaart lesthuis"><p style="margin-top:0">🏠 <b>${esc(l.thuis)}</b></p><p class="zacht klein" style="margin-bottom:0">Geef de vraag mee naar huis. Praten over democratie thuis maakt de kans groter dat kinderen later meedoen. De vraag is vrijwillig: niemand hoeft in de klas te vertellen wat er thuis gezegd is of wat ouders stemmen.</p></div>
    <h2 class="sectie">4 · Terugblik in de app (3 minuten, na de les)</h2>
    <div class="kaart"><p style="margin-top:0">Drie korte vragen met knoppen, zonder namen en zonder open tekst. De leerling kijkt terug op het doel, op het gesprek en op wat hij of zij meeneemt.</p>
     <div class="leslink"><code>${esc(lesLink('terugblik',l))}</code><button class="knop zacht klein geenprint" onclick="lesKopieer('${esc(lesLink('terugblik',l))}')">Kopieer</button></div></div>
+   <div class="kaart geenprint lesgegeven"><label><input type="checkbox" ${lesGegeven()[l.id]?'checked':''} onchange="lesZetGegeven('${l.id}',this.checked);melding(this.checked?'Op de kerndoelenkaart gezet.':'Van de kerndoelenkaart gehaald.')"> Deze lesbrief heb ik gegeven <span class="zacht klein">(telt mee op de kerndoelenkaart, blijft op dit apparaat)</span></label></div>
    <h2 class="sectie">Kijkwijzer: zo ziet u dat het lukt</h2>
    <div class="kaart">${lijst(l.kijk)}</div>
    <h2 class="sectie">Differentiëren</h2>
-   <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p></div>
+   <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p>${l.vmbo?`<p style="margin-bottom:0"><b>Voor vmbo-basis en vmbo-kader:</b> ${esc(l.vmbo)}</p>`:''}</div>
+   ${kkHtml(l)}
   </div>${VOET()}`;
 };
 function lesKopieer(t){ try{ navigator.clipboard.writeText(t).then(()=>melding('Link gekopieerd.'),()=>melding('Kopiëren lukte niet. Selecteer de link en kopieer hem zelf.')) }catch(e){ melding('Kopiëren lukte niet. Selecteer de link en kopieer hem zelf.') } }
@@ -4551,6 +5032,7 @@ function lesStart(id){
 }
 function lesNaOefenHtml(id){ const l=LB[id]; if(!l) return '';
   return `<div class="kaart melden" style="text-align:left"><b>Straks in de klas: ${esc(l.titel)}.</b><br>${esc(l.doel)}</div>` }
+function lesThuisHtml(id){ const l=LB[id]; return l&&l.thuis?`<div class="kaart lesthuis" style="text-align:left">🏠 <b>Thuisvraag:</b> ${esc(l.thuis)}</div>`:'' }
 const TERUGVRAGEN = [
   {v:'Hoe goed lukte het doel van de les?',o:['Nog niet','Een beetje','Goed','Heel goed']},
   {v:'Wat deed jij in het gesprek?',o:['Ik zei wat ik vond','Ik luisterde vooral','Ik vond het lastig om mee te doen']},
@@ -4570,7 +5052,7 @@ function terugKies(id,i,j){ DOC.terug=DOC.terug||{}; const a=(DOC.terug[id]=DOC.
 function terugKlaar(id){
   const a=(DOC.terug||{})[id]; if(!a) return;
   if(S&&S.naam){ S.terug=Object.assign({},S.terug||{},{[id]:{t:Date.now(),a:a.slice()}}); bewaar() }
-  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">🙌</div><h2 style="margin-top:0">Dank je wel!</h2><p class="zacht">Terugkijken helpt je om te onthouden wat je geleerd hebt.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="go(S&&S.naam?'home':'welkom')">Verder</button></div></div></div>`});
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">🙌</div><h2 style="margin-top:0">Dank je wel!</h2><p class="zacht">Terugkijken helpt je om te onthouden wat je geleerd hebt.</p>${lesThuisHtml(id)}<div class="voet" style="justify-content:center"><button class="knop" onclick="go(S&&S.naam?'home':'welkom')">Verder</button></div></div></div>`});
 }
 
 // ---------- uitleg over de opbouw ----------
@@ -4585,6 +5067,130 @@ SCHERMEN.lesDidactiek=function(){
    </ol>
    <p>De vijf lesbrieven per niveau volgen de burgerschapstaken van Ten Dam en collega's (2011): democratisch handelen, omgaan met verschillen, omgaan met conflicten, verantwoordelijkheid nemen, aangevuld met media en informatie (digitale geletterdheid).</p>
    <p class="zacht klein" style="margin-bottom:0">Meer uitleg en de volledige bronnen staan in DIDACTIEK.md in de broncode van de app.</p></div></div>${VOET()}`;
+};
+
+// ---------- jaarkalender: momenten die nu of binnenkort spelen ----------
+function kalenderNu(d=new Date()){
+  const md=d.getMonth()+1, dag=d.getDate(), x=md*100+dag;
+  return KALENDER.filter(k=>{ if(k.jaar&&k.jaar!==d.getFullYear()) return false; const v=k.van[0]*100+k.van[1], t=k.tot[0]*100+k.tot[1]; return v<=t?(x>=v&&x<=t):(x>=v||x<=t) });
+}
+function kalenderNuHtml(niv){
+  const nu=kalenderNu(); if(!nu.length) return `<p class="klein geenprint" style="margin:0 0 10px"><a href="#" onclick="go('kalender');return false">📅 Jaarkalender: burgerschap bij echte momenten</a></p>`;
+  return nu.map(k=>`<div class="kaart lokaal" style="margin:0 0 12px"><b>📅 Binnenkort: ${esc(k.naam)} (${esc(k.wanneer)})</b><p style="margin:6px 0">${esc(niv<=6?k.po:k.vo)}</p><p class="klein" style="margin:0">Past bij: ${k.les.map(id=>`<a href="#" onclick="go('lesbrief',{id:'${id}'});return false">${esc(LB[id].titel)}</a>`).join(' · ')} · <a href="#" onclick="go('kalender');return false">Hele jaarkalender</a></p></div>`).join('');
+}
+SCHERMEN.kalender=function(){
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('lesbrieven')">← Klassenopdrachten</button><h1>Jaarkalender</h1><button class="knop zacht klein geenprint" onclick="window.print()">🖨 Printen</button></div>
+   <p class="zacht">Burgerschap wordt herkenbaarder als het aansluit bij wat er in het land gebeurt. Bij elk moment staat een korte opdracht voor de basisschool en voor het voortgezet onderwijs, met de lesbrieven die erbij passen.</p>
+   ${KALENDER.map(k=>`<div class="kaart" style="margin-top:12px"><span class="eyebrow" style="color:var(--knop)">${esc(k.wanneer)}</span><h3 style="margin:6px 0">${esc(k.naam)}</h3>
+     <p style="margin:0 0 6px"><b>Basisschool:</b> ${esc(k.po)}</p><p style="margin:0 0 6px"><b>Voortgezet onderwijs:</b> ${esc(k.vo)}</p>
+     <p class="klein" style="margin:0">Lesbrieven: ${k.les.map(id=>`<a href="#" onclick="go('lesbrief',{id:'${id}'});return false">${esc(LB[id].titel)} (niveau ${LB[id].niv})</a>`).join(' · ')}</p></div>`).join('')}
+  </div>${VOET()}`;
+};
+
+// ===== Vaardighedenkaart: na de klassenopdracht legt de leerkracht in een paar tikken vast hoe het in de klas ging =====
+// Op klasniveau, nooit per kind (anoniem door ontwerp). Per kijkwijzerpunt: nog niet, deels of goed. Plus de terugblik
+// van de klas in één tik. Zo ontstaat zicht op vaardigheden zonder zelfrapportage van kinderen (Nieuwelink, 2026), en de
+// app stelt de volgende lesbrief voor. Alles staat alleen op dit apparaat (sleutel bon_klaskaart).
+const KK_SCHAAL=['Nog niet','Deels','Goed'];
+const KK_TERUG=['Minder dan de helft','Ongeveer de helft','Meer dan de helft'];
+const klasKaart = () => { try{ return JSON.parse(localStorage.getItem('bon_klaskaart')||'{}') }catch(e){ return {} } };
+function kkZet(id,i,x){ const k=klasKaart(); const r=k[id]||{t:Date.now(),s:[]}; r.s[i]=x; r.t=Date.now(); k[id]=r; try{ localStorage.setItem('bon_klaskaart',JSON.stringify(k)) }catch(e){} lesZetGegeven(id,true); go('lesbrief',{id}) }
+// score 0-100 voor één lesbrief (alleen ingevulde punten tellen)
+function kkScore(id){ const r=klasKaart()[id]; if(!r) return null; const s=r.s.filter(x=>x!=null); return s.length?Math.round(s.reduce((a,b)=>a+b,0)/(s.length*2)*100):null }
+// advies voor de volgende les
+function kkAdvies(l){
+  const sc=kkScore(l.id); if(sc==null) return '';
+  const geg=lesGegeven(), zelfde=LESBRIEVEN.filter(x=>x.niv===l.niv&&!geg[x.id]&&x.id!==l.id);
+  if(sc<50){ const lager=LESBRIEVEN.find(x=>x.niv===l.niv-1&&x.taak===l.taak);
+    return `Deze vaardigheid heeft nog oefening nodig. Herhaal de opdracht met de makkelijkere variant (${esc(l.mak)})${lager?`, of neem eerst <a href="#" onclick="go('lesbrief',{id:'${lager.id}'});return false">${esc(lager.titel)}</a> van niveau ${lager.niv}`:''}.` }
+  if(sc<80) return `Dit gaat de goede kant op. Kies een volgende lesbrief en let opnieuw op ${esc(LESTAKEN[l.taak].uitleg)}.${zelfde.length?` Op dit niveau staat nog open: <a href="#" onclick="go('lesbrief',{id:'${zelfde[0].id}'});return false">${esc(zelfde[0].titel)}</a>.`:''}`;
+  const hoger=LESBRIEVEN.find(x=>x.niv===l.niv+1&&x.taak===l.taak);
+  return `Dit beheerst de klas goed.${zelfde.length?` Kies een andere taak op dit niveau, bijvoorbeeld <a href="#" onclick="go('lesbrief',{id:'${zelfde[0].id}'});return false">${esc(zelfde[0].titel)}</a>`:''}${hoger?`${zelfde.length?', of':' Ga door met'} <a href="#" onclick="go('lesbrief',{id:'${hoger.id}'});return false">${esc(hoger.titel)}</a> van niveau ${hoger.niv}`:''}. Probeer ook de moeilijkere variant: ${esc(l.moe)}`;
+}
+function kkHtml(l){
+  const r=klasKaart()[l.id]||{s:[]};
+  const rij=(tekst,i,schaal)=>`<div class="kkrij"><span>${esc(tekst)}</span><div class="kkknop" role="group" aria-label="${esc(tekst)}">${schaal.map((o,x)=>`<button class="knop klein ${r.s[i]===x?'':'zacht'}" onclick="kkZet('${l.id}',${i},${x})">${esc(o)}</button>`).join('')}</div></div>`;
+  const ad=kkAdvies(l);
+  return `<h2 class="sectie geenprint">Na de les: hoe ging het in de klas?</h2>
+   <div class="kaart geenprint kk"><p style="margin-top:0" class="klein">Kijk naar de klas als geheel, niet naar één kind. Tik per punt uit de kijkwijzer. Het blijft op dit apparaat en vult de vaardighedenkaart.</p>
+   ${l.kijk.map((k,i)=>rij(k,i,KK_SCHAAL)).join('')}
+   ${rij('Terugblik: hoeveel leerlingen kozen bij het doel "Goed" of "Heel goed"?',l.kijk.length,KK_TERUG)}
+   ${ad?`<p class="kkadvies"><b>Advies voor de volgende les:</b> ${ad}</p>`:''}</div>`;
+}
+// overzicht per burgerschapstaak: gemiddelde van de laatste drie lesbrieven met die taak
+function kkPerTaak(){
+  const k=klasKaart(); return Object.keys(LESTAKEN).map(t=>{ const ids=Object.keys(k).filter(id=>LB[id]&&LB[id].taak===t).sort((a,b)=>k[b].t-k[a].t).slice(0,3);
+    const sc=ids.map(kkScore).filter(x=>x!=null); return {t,n:sc.length,sc:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null} });
+}
+function kkOverzichtHtml(){
+  const r=kkPerTaak(); if(!r.some(x=>x.n)) return `<div class="kaart"><h3 class="kaartkop">Vaardighedenkaart van de klas</h3><p class="zacht klein" style="margin:0">Nog leeg. Vul na een klassenopdracht in hoe het ging; dan verschijnt hier per burgerschapstaak hoe ver de klas is.</p></div>`;
+  return `<div class="kaart"><h3 class="kaartkop">Vaardighedenkaart van de klas</h3><p class="zacht klein">Gemiddelde van de laatste drie klassenopdrachten per taak, zoals u ze na de les beoordeelde.</p>
+   ${r.map(x=>`<div class="minirij"><span>${LESTAKEN[x.t].ic} ${esc(LESTAKEN[x.t].naam)}</span>${x.sc==null?'<span class="zacht klein">nog niet beoordeeld</span>':balk(x.sc,'var(--knop)')+`<b>${x.sc}%</b>`}</div>`).join('')}</div>`;
+}
+
+// ===== Kerndoelenkaart: welke kerndoelen burgerschap komen aan bod, per niveau, in de app en in de klas =====
+// Voor de leerkracht, de intern begeleider en het gesprek met de inspectie (standaard OP0: doelgericht, samenhangend,
+// herkenbaar). De kaart leest de kerndoelen uit de thema's (veld kd) en uit de lesbrieven (veld kd). Welke lesbrieven
+// gegeven zijn, vinkt de leerkracht zelf aan; dat staat alleen op dit apparaat (sleutel bon_gegeven), zonder namen.
+const KERNDOELEN = {
+  po:{naam:'Basisschool',niv:[1,2,3,4,5,6],doelen:[
+    ['19A','School als oefenplaats','oefenen met democratisch handelen in de klas en op school'],
+    ['20A','Basiswaarden en rechten','vrijheid, gelijkwaardigheid, solidariteit, grondrechten en kinderrechten'],
+    ['20B','Omgaan met verschillen','achtergrond, cultuur, levensbeschouwing, gender, beperking'],
+    ['21A','Democratie en bestuur','samen besluiten, gemeente, provincie, Rijk en verkiezingen'],
+    ['21B','Bijdragen aan de samenleving','meedoen, duurzaamheid en omgaan met geld'],
+    ['dig','Digitale geletterdheid','nieuws, informatie beoordelen, veilig en respectvol online']]},
+  vo:{naam:'Onderbouw voortgezet onderwijs',niv:[7,8],doelen:[
+    ['18A','School als oefenplaats','dialoog, meningsvorming en democratische besluitvorming'],
+    ['19A','Basiswaarden en rechtsstaat','grondrechten, machtenscheiding, rechtspraak en verdragen'],
+    ['19B','Omgaan met verschillen','diversiteit, discriminatie en levensbeschouwing'],
+    ['20A','Democratie','bestuurslagen, parlement, verkiezingen en de Europese Unie'],
+    ['20B','Maatschappelijke vraagstukken','duurzaamheid, werk, zorg en solidariteit'],
+    ['dig','Digitale geletterdheid','mediawijsheid, algoritmes en desinformatie']]},
+  ml:{naam:'Maatschappijleer (bovenbouw)',niv:[9,10,11,12],doelen:[
+    ['B','Rechtsstaat en waarden','grondrechten, rechtspraak (programma 2007 en concepten)'],
+    ['C','Democratie en sociale cohesie','parlementaire democratie, binding en media'],
+    ['D','Politiek, macht en verzorgingsstaat','besluitvorming, partijen, sociale zekerheid'],
+    ['E','Samenleving, dilemma\'s en rechtvaardigheid','pluriforme samenleving, migratie, rechtvaardigheid']]}
+};
+// kd-tekst naar codes, bijvoorbeeld 'po 19A, digitale geletterdheid 22B · vo 21B · ML C3' -> po:19A, po:dig, vo:dig, ml:C
+function kdCodes(kd){
+  const uit=new Set();
+  String(kd||'').split('·').forEach(seg=>{
+    const s=seg.trim();
+    const ml=s.match(/^(?:ML|maatschappijleer)\b/i);
+    if(ml){ (s.match(/\b([B-E])\d*\b/g)||[]).forEach(x=>uit.add('ml:'+x[0])); if(/maatschappijleer/i.test(s)&&!/\b[B-E]\d*\b/.test(s)) uit.add('ml:alg'); return }
+    const sec=(s.match(/\b(po|vo)\b/)||[])[1]; if(!sec) return;
+    (s.match(/\b(1[89]|2[0-4])([A-C])?\b/g)||[]).forEach(c=>{ const n=parseInt(c), l=c.replace(/\d+/,'');
+      const dig=sec==='po'?n>=22:n>=21; uit.add(sec+':'+(dig?'dig':n+(l||'A'))) });
+  });
+  return [...uit];
+}
+const lesGegeven = () => { try{ return JSON.parse(localStorage.getItem('bon_gegeven')||'{}') }catch(e){ return {} } };
+function lesZetGegeven(id,aan){ const g=lesGegeven(); if(aan) g[id]=Date.now(); else delete g[id]; try{ localStorage.setItem('bon_gegeven',JSON.stringify(g)) }catch(e){} }
+// het aanbod per kerndoel en niveau: thema's in de app en lesbrieven
+function kerndoelAanbod(sec,code,niv){
+  const key=sec+':'+code;
+  const th=THEMAS.filter(t=>niv>=t.van&&niv<=t.tot&&kdCodes(t.kd).includes(key));
+  const lb=LESBRIEVEN.filter(l=>l.niv===niv&&(kdCodes(l.kd).includes(key)||(sec==='ml'&&kdCodes(l.kd).includes('ml:alg')&&(l.th&&kdCodes((TH[l.th]||{}).kd).includes(key)))));
+  return {th,lb};
+}
+SCHERMEN.kerndoelen=function(p){
+  const sec=(p&&p.sec)||(DOC.kdSec)||'po'; DOC.kdSec=sec; const K=KERNDOELEN[sec], geg=lesGegeven();
+  const cel=(code,n)=>{ const a=kerndoelAanbod(sec,code,n); const gg=a.lb.filter(l=>geg[l.id]);
+    if(!a.th.length&&!a.lb.length) return '<td class="kdcel leeg">–</td>';
+    return `<td class="kdcel"><span title="${esc(a.th.map(t=>t.naam).join(', '))}">${a.th.length?'📱 '+a.th.length:''}</span>${a.lb.length?` <span title="${esc(a.lb.map(l=>l.titel).join(', '))}">📋 ${gg.length}/${a.lb.length}</span>`:''}</td>` };
+  const totaal=code=>{ const r=K.niv.map(n=>kerndoelAanbod(sec,code,n)); const th=r.some(a=>a.th.length), lb=r.flatMap(a=>a.lb), gg=lb.filter(l=>geg[l.id]);
+    return `<td class="kdcel">${th?'✓ app':'<span class="zacht">geen app</span>'} · ${gg.length?`<b>✓ ${gg.length} gegeven</b>`:lb.length?'<span class="zacht">nog niet gegeven</span>':'<span class="zacht">geen lesbrief</span>'}</td>` };
+  return `<div class="wrap"><div class="top geenprint"><button class="terug" onclick="go('lesbrieven')">← Klassenopdrachten</button><h1>Kerndoelenkaart</h1><button class="knop zacht klein" onclick="window.print()">🖨 Printen</button></div>
+   <h1 class="alleenprint">Kerndoelenkaart burgerschap · ${esc(K.naam)}</h1>
+   <p class="zacht">Per kerndoel en per niveau ziet u wat er in het aanbod zit: 📱 het aantal thema's waarmee leerlingen in de app oefenen, 📋 het aantal klassenopdrachten (gegeven/beschikbaar). Vink in een lesbrief aan dat u hem gegeven hebt; dat blijft op dit apparaat. Zo laat u zien dat het burgerschapsonderwijs doelgericht, samenhangend en herkenbaar is.</p>
+   <div class="nivkeuze geenprint" role="group" aria-label="Schoolsoort">${Object.entries(KERNDOELEN).map(([k,x])=>`<button class="${k===sec?'aan':''}" onclick="go('kerndoelen',{sec:'${k}'})">${esc(x.naam)}</button>`).join('')}</div>
+   <div class="kaart tabelwrap" style="margin-top:12px"><table class="kdtabel"><thead><tr><th>Kerndoel</th>${K.niv.map(n=>`<th title="${esc(NIVEAUS[n-1].ref)}">Niv. ${n}<br><span class="zacht klein">${esc(NIVEAUS[n-1].ref)}</span></th>`).join('')}<th>Samen</th></tr></thead>
+   <tbody>${K.doelen.map(([code,naam,uit])=>`<tr><th scope="row">${sec==='ml'?'Domein':''} ${code==='dig'?'':esc(code)} ${esc(naam)}<br><span class="zacht klein">${esc(uit)}</span></th>${K.niv.map(n=>cel(code,n)).join('')}${totaal(code)}</tr>`).join('')}</tbody></table></div>
+   <div style="margin-top:14px">${kkOverzichtHtml()}</div>
+   <p class="zacht klein">Bronnen: SLO, definitieve conceptkerndoelen burgerschap en digitale geletterdheid (juli 2025), van kracht vanaf 1 augustus 2027; examenprogramma maatschappijleer. Afgedrukt op ${new Date().toLocaleDateString('nl-NL')}.</p>
+  </div>${VOET()}`;
 };
 
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
@@ -4759,11 +5365,11 @@ eindeToets=function(){
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
 // met nieuwe opgaven. Zo zijn de twee metingen vergelijkbaar. Geen feedback tijdens de meting, wel een tijdslimiet.
-const METING = {n:20, min:30, minDagen:28};
+const METING = {n:24, min:30, minDagen:28};   // 4 vragen per domein (6 domeinen)
 const metingStaat = () => S.meting||{};
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
-  if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
+  if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/DOMEINEN.length&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
   SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
@@ -4782,7 +5388,7 @@ SCHERMEN.meting=function(){
     ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
     ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
     <div class="voet" style="justify-content:flex-start">
-     ${!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
+     ${(S.pilot||(S.klasinst&&S.klasinst.meting))?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">${m.voor?'De eindmeting komt vanzelf als je leerkracht hem openzet.':'De startmeting komt vanzelf als je naar je startscherm gaat.'}</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
        `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De voormeting is pas ${dagen} dagen geleden. Een nameting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start nameting (niveau ${m.voor.niv})</button>`}
      <button class="knop zacht" onclick="go('oefentoets')">Terug</button></div>
     ${m.voor?`<p class="zacht klein">Voormeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
@@ -4802,13 +5408,43 @@ SCHERMEN.docentEffect=function(){
   return `<div class="wrap"><div class="top"><h1>Effectmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
    <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
     <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de voormeting; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot). Ter vergelijking: een jaar gewoon onderwijs levert vaak al een effect van rond de 0,4 op, dus een groei is pas bijzonder als hij daar duidelijk boven ligt.`:''}</p>
+    <p class="zacht klein">Anoniem: het rapport toont geen namen, alleen de klas en de scores. Gemeten worden kennis en begrip, nooit een mening of wat iemand stemt.</p>
     <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Ook het opnieuw maken van dezelfde soort opgaven geeft al wat winst. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
-   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
+   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Leerling</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
 };
 function exportEffect(){
-  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
+  const e=DOC.effect||{leerlingen:[]}; const r=[['Leerling','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map((l,i)=>[i+1,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
   const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
 }
+// ===== Klas met meting: start- en eindmeting, anoniem per klas (zelfde werkwijze als de schoolpilot van Rekenen) =====
+// Zet de leerkracht bij de klasinstellingen "Start- en eindmeting" aan, dan maakt elke leerling van die klas bij de volgende
+// keer openen één keer de startmeting (= voormeting). De eindmeting (= nameting, dezelfde leerdoelen met andere opgaven) gaat
+// open als de leerkracht "Eindmeting open" aanzet, en ten vroegste na METING.minDagen dagen. Er wordt alleen kennis en
+// begrip gemeten, nooit een mening of houding. Het rapport voor de leerkracht toont geen namen.
+const PILOT_EIND_DAGEN = 14;
+function pilotMetingNodig(){
+  if(!S||!S.niv||S.metingBezig) return null;
+  const k=S.klasinst||{};
+  if(!S.pilot&&k.meting!==true) return null;
+  const m=metingStaat();
+  if(!m.voor) return 'Voormeting';
+  if(m.na) return null;
+  const dagen=Math.floor((Date.now()-m.voor.tijd)/864e5);
+  if(dagen<METING.minDagen) return null;
+  const eind=S.pilotEind?Math.floor((new Date(S.pilotEind+'T23:59:59')-Date.now())/864e5):null;
+  return (k.nameting===true||(eind!==null&&eind<=PILOT_EIND_DAGEN))?'Nameting':null;
+}
+function metingEerst(naam){ return (naam==='home'&&pilotMetingNodig())?'pilotMeting':naam }
+SCHERMEN.pilotMeting=function(){
+  const soort=pilotMetingNodig()||'Voormeting', start=soort==='Voormeting';
+  return `<div class="wrap smal"><div class="top"><h1>${start?'Startmeting':'Eindmeting'}</h1></div>
+   <div class="kaart"><p style="margin-top:0">${start
+     ?'Voordat je gaat oefenen, maak je één keer de startmeting. Zo kunnen we later zien hoeveel je groeit.'
+     :'Je hebt een tijd geoefend. Maak nu de eindmeting. Dan zie je hoeveel je vooruit bent gegaan.'}</p>
+    <ul><li>${METING.n} vragen, maximaal ${Math.round(METING.min*(S.rustig?1.5:1))} minuten.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li><li>Er zijn geen vragen over wat jij vindt of wat je stemt. Het gaat alleen om wat je weet.</li></ul>
+    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startPilotMeting('${soort}')">Start de ${start?'startmeting':'eindmeting'}</button></div></div></div>`;
+};
+function startPilotMeting(soort){ startMeting(soort) }
 
 // ===== Ontwikkelaarsmodus: alle niveaus open, elke opgave en elk vraagtype direct bekijken =====
 // Ontgrendelen: Docent › inloggen met de docentcode (de server controleert die) › Ontwikkelaarsmodus,

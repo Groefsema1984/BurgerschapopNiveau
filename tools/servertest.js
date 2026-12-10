@@ -67,4 +67,19 @@ ok(!bladen.Leerlingen.rijen.some(x=>x[1]==='Belasting Test')&&!bladen.Sjablonen.
   const r=bladen.Contact.rijen[bladen.Contact.getLastRow()-1]; ok(!/^[=+\-@]/.test(r[3])&&!/^[=+\-@]/.test(r[6])&&r[2]==='anders'&&!/</.test(r[3]),'contact: geen formules of HTML in de Sheet');
   for(let i=0;i<25;i++) post(goed); ok(!post(goed).ok,'contact: hooguit 20 berichten per 10 minuten');
 }
+// start- en eindmeting per klas (stap 7): twee vinkjes en een anoniem effectrapport
+{
+  let k=post({actie:'klasinstelling',docentcode:'geheim',klas:'klas 1 vwo',nameting:true});
+  ok(k.ok&&k.klasinst.meting===false&&k.klasinst.nameting===false,'meting: eindmeting kan niet open zonder dat de meting aan staat');
+  k=post({actie:'klasinstelling',docentcode:'geheim',klas:'klas 1 vwo',meting:true});
+  ok(k.ok&&k.klasinst.meting===true&&k.klasinst.nameting===false&&k.klasinst.toetsVrij!==undefined,'meting: startmeting aan, eindmeting nog dicht');
+  k=post({actie:'klasinstelling',docentcode:'geheim',klas:'klas 1 vwo',nameting:true});
+  ok(k.ok&&k.klasinst.meting===true&&k.klasinst.nameting===true,'meting: eindmeting open, startmeting blijft aan');
+  const t=Date.now();
+  post({actie:'sync2',id:a.id,code:a.code,events:[{t:'toets',eid:'m1',soort:'Voormeting',niveau:7,totaal:50,perDomein:{}},{t:'toets',eid:'m2',soort:'Nameting',niveau:7,totaal:70,perDomein:{}}]});
+  post({actie:'sync2',id:b.id,code:b.code,events:[{t:'toets',eid:'m3',soort:'Voormeting',niveau:7,totaal:40,perDomein:{}},{t:'toets',eid:'m4',soort:'Nameting',niveau:7,totaal:50,perDomein:{}}]});
+  const e=post({actie:'effect',docentcode:'geheim'});
+  ok(e.ok&&e.stat&&e.stat.n===2&&e.stat.winst===15,'effectrapport: groei per klas berekend');
+  ok(e.leerlingen.every(l=>l.naam===undefined&&l.id===undefined)&&!/Anna|Bram/.test(JSON.stringify(e)),'effectrapport: geen namen en geen leerlingnummers');
+}
 console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle servertests geslaagd'); process.exit(fouten?1:0);

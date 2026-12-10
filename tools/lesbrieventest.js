@@ -14,6 +14,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>[...document.querySelectorAll('.lescel h3')].map(x=>x.textContent).includes('AI en de rechtsstaat')),'bibliotheek: niveau 12 kiezen werkt');
   await p.click('.lescel >> nth=0'); await p.waitForTimeout(200);
   ok(await p.evaluate(()=>scherm==='lesbrief'&&/Oefenen in de app/.test(document.body.innerText)&&/Kijkwijzer/.test(document.body.innerText)&&/#les=12a/.test(document.body.innerText)),'lesbrief: vier stappen, kijkwijzer en oefenlink');
+  ok(await p.evaluate(()=>/Thuisvraag/.test(document.body.innerText)&&/Vast of open\?/.test(document.body.innerText)),'lesbrief: thuisvraag en vast of open');
   await p.goto(URL+'#lesbrief=4c'); await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(()=>/Plagen of pesten/.test(document.body.innerText)&&/Gevoelig onderwerp/.test(document.body.innerText)),'lesbrief via link, met aanpak voor een gevoelig onderwerp');
   // 2. leerling: oefenlink en terugblik
@@ -29,6 +30,27 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   for(const i of [0,1,2]){ await q.click(`.terugknoppen >> nth=${i} >> button >> nth=1`); await q.waitForTimeout(100) }
   await q.click('.voet .knop.vol'); await q.waitForTimeout(200);
   ok(await q.evaluate(()=>S.terug&&S.terug['5a']&&S.terug['5a'].a.join()==='1,1,1'&&!JSON.stringify(S.terug).match(/[a-z]{12}/i)),'terugblik bewaard als keuzes, zonder tekst');
+  ok(await q.evaluate(()=>/Thuisvraag:/.test(document.body.innerText)),'na de terugblik: thuisvraag voor de leerling');
+  // 3. kerndoelenkaart: lesbrief aanvinken telt mee
+  await p.goto(URL+'#lesbrief=3a'); await p.reload(); await p.waitForTimeout(500);
+  await p.check('.lesgegeven input'); await p.waitForTimeout(100);
+  // vaardighedenkaart: twee keer 'Nog niet' geeft advies om te herhalen
+  await p.click('.kk .kkrij >> nth=0 >> button >> nth=0'); await p.waitForTimeout(100); await p.click('.kk .kkrij >> nth=1 >> button >> nth=0'); await p.waitForTimeout(100);
+  ok(await p.evaluate(()=>/oefening nodig/.test(document.querySelector('.kkadvies').innerText)&&!/[A-Z][a-z]+ [A-Z][a-z]+/.test(localStorage.getItem('bon_klaskaart'))),'vaardighedenkaart: lage score geeft herhaaladvies, alleen scores op het apparaat');
+  await p.click('.kk .kkrij >> nth=0 >> button >> nth=2'); await p.click('.kk .kkrij >> nth=1 >> button >> nth=2'); await p.waitForTimeout(100);
+  ok(await p.evaluate(()=>/beheerst de klas goed/.test(document.querySelector('.kkadvies').innerText)),'vaardighedenkaart: hoge score geeft advies om door te gaan');
+  await p.evaluate(()=>go('kerndoelen',{sec:'po'})); await p.waitForTimeout(200);
+  ok(await p.evaluate(()=>document.querySelectorAll('.kdtabel tbody tr').length===6&&/✓ 1 gegeven/.test(document.querySelector('.kdtabel').innerText)&&!/[a-z]{3,}@|leerling/i.test(localStorage.getItem('bon_gegeven'))),'kerndoelenkaart: zes kerndoelen po, gegeven lesbrief telt mee, alleen ids op het apparaat');
+  ok(await p.evaluate(()=>/Democratisch handelen\s*100%/.test(document.body.innerText)),'vaardighedenkaart van de klas per taak op de kerndoelenkaart');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
+  // stap 6: jaarkalender en vmbo-spoor
+  await p.goto(URL+'#kalender'); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>/Jaarkalender/.test(document.body.innerText)&&/Prinsjesdag/.test(document.body.innerText)&&/Keti Koti/i.test(document.body.innerText)),'jaarkalender toont de vaste momenten');
+  ok(await p.evaluate(()=>{ const d=new Date(2026,11,8); return kalenderNu(d).some(k=>k.id==='mensenrechten') && kalenderNu(new Date(2026,7,1)).length===0 }),'kalender kiest het juiste moment bij de datum');
+  ok(await p.evaluate(()=>kalenderNu(new Date(2026,2,10)).every(k=>k.id!=='verkiezingen2027') && kalenderNu(new Date(2027,2,10)).some(k=>k.id==='verkiezingen2027')),'verkiezingsmoment alleen in het verkiezingsjaar');
+  await p.goto(URL+'#lesbrief=8a'); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>/Voor vmbo-basis en vmbo-kader/.test(document.body.innerText)),'vmbo-tip zichtbaar bij lesbrief klas 2');
+  await p.goto(URL+'#lesbrief=11a'); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>!/Voor vmbo-basis/.test(document.body.innerText)),'geen vmbo-tip bij havo/vwo-lesbrief');
   await b.close(); console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle lesbrieftests geslaagd'); process.exit(fouten?1:0);
 })();

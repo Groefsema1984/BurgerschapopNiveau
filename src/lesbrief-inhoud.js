@@ -723,3 +723,132 @@ lesbrief({id:'12e',niv:12,taak:'E',th:'beinvloeding',titel:'AI en de rechtsstaat
   kijk:['Leerlingen noemen de betrokken grondrechten.','Het advies is concreet en toetsbaar.'],
   mak:'Werk met een samenvatting van de uitspraak.',
   moe:'Leerlingen vergelijken met het gebruik van AI in een ander land.'});
+
+// ---------------- Thuisvraag bij elke lesbrief ----------------
+// Een korte vraag om thuis te bespreken (Kids Voting-bewijs: thuis praten over democratie vergroot later meedoen;
+// Donbavand en Hoskins, 2021). Altijd vrijwillig: een leerling hoeft niets te vertellen over thuis of over wat
+// ouders stemmen, en de leerkracht vraagt er niet naar.
+const THUISVRAGEN = {
+  '1a':'Welke regel hebben jullie thuis? Waarom is die regel er?',
+  '1b':'Waarin lijk jij op iemand bij jou thuis, en waarin ben je anders?',
+  '1c':'Vertel thuis over stop, praat, kies. Wat doen jullie thuis als er ruzie is?',
+  '1d':'Welke taak doe jij thuis die het hele gezin helpt?',
+  '1e':'Vraag thuis: wat mag ik wel en niet delen als ik online ben?',
+  '2a':'Wie beslist er bij jullie thuis over het eten in het weekend? Kun je dat ook samen beslissen?',
+  '2b':'Wat zit er in jouw rugzak van thuis: een feest, een gerecht of een gewoonte?',
+  '2c':'Hoe verdelen jullie thuis de taken? Is dat eerlijk, en waarom?',
+  '2d':'Zoek thuis samen een kinderrecht dat jij elke dag merkt.',
+  '2e':'Kijk samen naar een reclame. Wat wil de reclame dat je doet?',
+  '3a':'Wat zou jij veranderen in je buurt? Vraag thuis wat zij zouden veranderen.',
+  '3b':'Zoek samen een zin die een mening is, en een zin die een feit is.',
+  '3c':'Bedenk samen een regel thuis en een wet die voor iedereen geldt. Wat is het verschil?',
+  '3d':'Vraag thuis hoe zij vroeger met zakgeld omgingen.',
+  '3e':'Bekijk samen een nieuwsbericht. Wijs een feit en een mening aan.',
+  '4a':'Vraag thuis: weet jij hoe de burgemeester van onze gemeente heet?',
+  '4b':'Lees thuis artikel 1 van de Grondwet voor. Wat betekent het volgens jullie?',
+  '4c':'Praat thuis over het verschil tussen plagen en pesten. Wat kun je doen als je het ziet?',
+  '4d':'Tel een dag lang hoeveel afval jullie thuis weggooien. Wat kan er minder?',
+  '4e':'Vertel thuis een nieuwsbericht na met de vijf w-vragen: wie, wat, waar, wanneer, waarom.',
+  '5a':'Vraag thuis wat zij belangrijk vinden als ze stemmen. Wat ze stemmen, hoeven ze niet te vertellen.',
+  '5b':'Welk feest of welke traditie is bij jullie thuis belangrijk, en waarom?',
+  '5c':'Leg thuis het dilemma uit de klas voor. Kiezen jullie hetzelfde als jij?',
+  '5d':'Vraag thuis waaraan de overheid volgens hen het meeste geld moet uitgeven.',
+  '5e':'Laat thuis de checklist voor nepnieuws zien en test samen een bericht.',
+  '6a':'Zoek samen op hoe je in onze gemeente een probleem kunt melden.',
+  '6b':'Vraag thuis: zijn er in onze familie mensen verhuisd naar een andere stad of een ander land? Waarom?',
+  '6c':'Vertel thuis wat de rechter, de officier van justitie en de advocaat doen.',
+  '6d':'Vertel thuis over jullie burgerschapsproject. Wat vinden zij ervan?',
+  '6e':'Zoek samen een plaatje online. Hoe weet je of het echt is?',
+  '7a':'Zoek samen een nieuwsbericht waarin de rechter of de Kamer de regering controleert.',
+  '7b':'Wat vind jij een belangrijk deel van wie je bent? Vraag hetzelfde aan iemand thuis.',
+  '7c':'Bespreek thuis: mag je alles zeggen, ook als het een ander kwetst?',
+  '7d':'Als jullie 1000 euro voor de buurt mochten uitgeven, waaraan zou dat zijn?',
+  '7e':'Vergelijk thuis wat jij en iemand anders te zien krijgen op dezelfde app.',
+  '8a':'Kies thuis een stelling en zoek elk een argument voor de andere kant.',
+  '8b':'Bespreek thuis een vooroordeel dat je weleens hoort. Klopt het?',
+  '8c':'Vraag thuis hoe zij een ruzie oplossen tussen twee mensen die ze allebei kennen.',
+  '8d':'Kennen jullie thuis een organisatie die iets probeert te veranderen? Wat doen ze?',
+  '8e':'Lees thuis hetzelfde nieuws bij twee verschillende bronnen. Wat valt op?',
+  '9a':'Zoek samen een wet die onlangs is veranderd. Merken jullie daar iets van?',
+  '9b':'Vraag thuis: hoe goed kennen jullie de buren, en waardoor komt dat?',
+  '9c':'Bespreek thuis: waarvoor is een straf bedoeld, voor de dader, het slachtoffer of de samenleving?',
+  '9d':'Vraag thuis welke voorziening (zorg, uitkering, kinderopvang) zij belangrijk vinden, en waarom.',
+  '9e':'Kies samen een nieuwsbericht van deze week en bespreek wat het met jullie te maken heeft.',
+  '10a':'Bespreek thuis: is het goed dat partijen moeten samenwerken in een coalitie?',
+  '10b':'Vraag thuis hoe zij samenleven met mensen die anders denken of leven.',
+  '10c':'Bespreek thuis een zaak waarin de overheid fouten maakte. Hoe kun je dat herstellen?',
+  '10d':'Vraag thuis hoe zij denken over de zorg en de AOW als jij later volwassen bent.',
+  '10e':'Kijk samen naar een talkshow of nieuwsitem. Welk frame wordt er gebruikt?',
+  '11a':'Leg thuis het vraagstuk van het burgerberaad voor. Komen jullie samen tot een advies?',
+  '11b':'Bespreek thuis: welke kansen had jij die anderen misschien niet hadden?',
+  '11c':'Kies thuis een nieuwsonderwerp en bekijk het met één van de vier brillen.',
+  '11d':'Bespreek thuis: wie moet het meeste betalen voor klimaatmaatregelen?',
+  '11e':'Bespreek thuis hoe je kunt nagaan of een bericht over de verkiezingen klopt.',
+  '12a':'Bespreek thuis: hoe merk je dat een democratie gezond is?',
+  '12b':'Moet een democratie ook partijen toelaten die de democratie willen afschaffen? Bespreek het thuis.',
+  '12c':'Bedenk thuis samen een eerlijke verdeling als je niet weet welke plek je zelf krijgt.',
+  '12d':'Bespreek thuis een besluit dat Europa nam. Was het beter geweest als Nederland het zelf besliste?',
+  '12e':'Bespreek thuis: zou jij het goed vinden als de overheid AI gebruikt om over jou te beslissen?'
+};
+for(const l of LESBRIEVEN) l.thuis=THUISVRAGEN[l.id];
+// Vast of open? Bij elke taak wat vaststaat (de basiswaarden van de rechtsstaat) en wat een open vraag is, waarover
+// redelijke mensen verschillen (Hess en McAvoy, 2015). Bij open vragen blijft de leerkracht neutraal.
+const VAST_OPEN = {
+  A:{vast:'Iedereen mag meepraten en meestemmen; de uitslag geldt ook voor wie verloor; minderheden houden hun rechten.',open:'Welk voorstel het beste is en welke partij of keuze je steunt.'},
+  B:{vast:'Iedereen is gelijkwaardig; discriminatie is verboden (artikel 1 van de Grondwet).',open:'Hoe je je eigen identiteit invult en hoe je samenleven het best regelt.'},
+  C:{vast:'Geen geweld; ieder heeft recht op een eerlijk proces; de rechter is onafhankelijk.',open:'Welke afweging het best is bij een dilemma waar waarden botsen.'},
+  D:{vast:'Iedereen kan iets bijdragen; de overheid moet kiezen en verantwoorden waaraan ze geld uitgeeft.',open:'Wat de belangrijkste problemen zijn en wie wat moet betalen.'},
+  E:{vast:'Feiten kun je controleren; je beschermt je eigen gegevens en die van anderen; je kwetst niemand online.',open:'Welke bronnen je het meest vertrouwt en hoe je over het nieuws denkt.'}
+};
+
+// ---------------- vmbo-spoor (niveau 7 tot en met 9) ----------------
+// Extra aanwijzingen voor vmbo basis en kader: minder lezen, meer doen, korte stappen en een succeservaring, met aandacht
+// voor politiek zelfvertrouwen (brief staatssecretaris 29-6-2026: extra inzet vmbo; ICCS 2022: vmbo-leerlingen voelen zich
+// minder bekwaam om mee te praten). Zie ook ProDemos, Handboek burgerschapsonderwijs vo.
+const VMBO_TIPS = {
+  '7a':'Speel de drie machten letterlijk na met drie tafels en naambordjes. Laat de "rechter" echt een uitspraak voorlezen. Bespreek pas daarna het begrip trias politica.',
+  '7b':'Werk met plaatjes en woordkaartjes in plaats van zelf schrijven. Laat leerlingen drie kaartjes kiezen die bij hen passen en één uitleggen.',
+  '7c':'Gebruik één casus uit het dagelijks leven, zoals een filmpje van een klasgenoot online zetten. Laat leerlingen eerst kiezen met een kaart (mag wel / mag niet) en dan pas uitleggen.',
+  '7d':'Geef echt speelgeld of fiches. Groepjes kiezen uit vier plaatjes met voorstellen voor de buurt. De keuze uitleggen mag in één zin: "Wij kiezen ... omdat ...".',
+  '7e':'Laat leerlingen op hun eigen telefoon kijken (zonder te delen) welke drie filmpjes ze als eerste zien. Bespreek alleen klassikaal: waarom denk je dat je dit ziet?',
+  '8a':'Begin met een stelling over school (mobiel in de klas). Geef kaartjes met het begin van een zin ("Ik vind ... omdat ...", "Ik ben het niet eens, want ..."). Iedereen zegt minstens één zin.',
+  '8b':'Gebruik een herkenbaar voorbeeld uit sport of muziek. Werk het schema samen uit op het bord in plaats van in groepjes.',
+  '8c':'Laat de bemiddelaar een stappenkaart vasthouden met vier vragen. Oefen eerst met een luchtig conflict (wie mag de bal) voordat je een echter conflict kiest.',
+  '8d':'Laat leerlingen een organisatie kiezen die ze kennen (dierenasiel, voedselbank, sportclub). Een poster met drie vakken is genoeg: doel, wat ze doen, één resultaat.',
+  '8e':'Vergelijk twee korte filmpjes in plaats van twee teksten. Werk met een kijklijst van vier vragen die leerlingen kunnen afvinken.',
+  '9a':'Kies een wet die leerlingen raakt, zoals de leeftijd voor een scooter of vuurwerk. Gebruik een tijdlijn met plaatjes. Laat zien dat jongeren invloed hebben door een echte reactie van een Kamerlid of jongerenorganisatie te bekijken.',
+  '9b':'Neem de enquête af op school of in de eigen straat met vijf vragen met smileys. Maak samen één grafiek op het bord.',
+  '9c':'Werk met een herkenbare casus over een jongere. Laat leerlingen eerst kiezen uit drie straffen en daarna uitleggen. Een bezoek aan of van Halt maakt het concreet.',
+  '9d':'Speel het levensloopspel met een bord en pionnen. Bij elk vak trekken leerlingen een kaart met een gebeurtenis en zoeken ze de voorziening op een overzichtskaart.',
+  '9e':'Kies een nieuwsbericht van een jongerennieuwsbron of een kort filmpje. De analysekaart heeft drie vragen: wat gebeurde er, wie heeft er last of voordeel van, wat vind jij?'
+};
+for(const l of LESBRIEVEN) if(VMBO_TIPS[l.id]) l.vmbo=VMBO_TIPS[l.id];
+
+// ---------------- Jaarkalender: burgerschap aan echte momenten koppelen ----------------
+// van en tot: [maand, dag]. Zo verschijnt een moment een paar weken vooraf in de bibliotheek.
+const KALENDER = [
+  {id:'prinsjesdag',naam:'Prinsjesdag',wanneer:'derde dinsdag van september',van:[8,25],tot:[9,25],les:['5d','10d'],
+    po:'Kijk samen naar de koets en de troonrede (of een kinderversie). Wat gaat de regering volgend jaar doen met ons geld?',
+    vo:'Zoek drie maatregelen uit de miljoenennota. Wie gaat erop vooruit en wie erop achteruit? Bespreek wat een coalitie daarbij moet afwegen.'},
+  {id:'democratie',naam:'Internationale Dag van de Democratie',wanneer:'15 september',van:[9,1],tot:[9,16],les:['2a','8a'],
+    po:'Houd een klassenvergadering over een echte keuze in de klas en laat iedereen stemmen.',
+    vo:'Houd een lagerhuisdebat over een stelling uit het nieuws en vergelijk de stemming vooraf en achteraf.'},
+  {id:'kinderrechten',naam:'Dag van de Rechten van het Kind',wanneer:'20 november',van:[11,1],tot:[11,21],les:['2d','4b'],
+    po:'Speur als detective door de school naar kinderrechten: waar zie je een kinderrecht in de praktijk?',
+    vo:'Zoek een land waar een kinderrecht onder druk staat en vergelijk met Nederland. Wie houdt toezicht op het Kinderrechtenverdrag?'},
+  {id:'mensenrechten',naam:'Dag van de Rechten van de Mens',wanneer:'10 december',van:[11,25],tot:[12,11],les:['4b','7c'],
+    po:'Lees artikel 1 van de Grondwet samen en bedenk een voorbeeld uit de klas.',
+    vo:'Kies twee grondrechten die kunnen botsen en speel een korte rechtszaak na.'},
+  {id:'racisme',naam:'Internationale Dag tegen Racisme en Discriminatie',wanneer:'21 maart',van:[3,7],tot:[3,22],les:['3b','8b'],
+    po:'Bespreek het verschil tussen een feit, een mening en een vooroordeel met voorbeelden uit de klas.',
+    vo:'Laat zien hoe een stereotype via een vooroordeel tot discriminatie kan leiden, en hoe je dat proces doorbreekt.'},
+  {id:'herdenking',naam:'Nationale Herdenking en Bevrijdingsdag',wanneer:'4 en 5 mei',van:[4,18],tot:[5,6],les:['1b','12b'],
+    po:'Wat betekent vrijheid voor jou? Maak samen een vrijheidsmuur met tekeningen en zinnen.',
+    vo:'Bespreek: welke vrijheden kregen we terug in 1945, en wat hoort een democratie te doen tegen wie die vrijheid wil afschaffen?'},
+  {id:'ketikoti',naam:'Keti Koti, herdenking van de afschaffing van de slavernij',wanneer:'1 juli',van:[6,15],tot:[7,2],les:['5b','10b'],
+    po:'Vertel wat Keti Koti betekent (de ketenen zijn gebroken) en bespreek wat gelijkwaardigheid is.',
+    vo:'Waarom herdenken we de slavernij nog steeds? Bespreek hoe het verleden doorwerkt in ongelijkheid nu, met bronnen.'},
+  {id:'verkiezingen2027',naam:'Verkiezingen Provinciale Staten en waterschappen',wanneer:'maart 2027',van:[2,1],tot:[3,20],jaar:2027,les:['5a','10a'],
+    po:'Organiseer een klassenverkiezing over iets in de buurt. Wat doen de provincie en het waterschap?',
+    vo:'Doe mee aan scholierenverkiezingen of houd er zelf een. Vergelijk daarna de uitslag in de klas met de echte uitslag.'}
+];

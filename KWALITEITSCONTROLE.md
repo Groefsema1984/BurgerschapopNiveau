@@ -1,0 +1,154 @@
+# Kwaliteitscontrole uitbreiding burgerschap (december 2026)
+
+Na elke bouwstap is het werk getoetst aan drie dingen:
+
+1. **De eisen van de regering**: de wettelijke burgerschapsopdracht (WPO art. 8 lid 3, WVO art. 2.7), de kerndoelen burgerschap
+   (SLO, juli 2025; van kracht 1 augustus 2027) en de Kamerbrief van staatssecretaris Tielen van 29 juni 2026 (Kamerstuk 31293, nr. 878):
+   jongeren moeten de spelregels van de democratie kennen, ze doorleven en zich erbij betrokken voelen.
+2. **Het toezicht van de inspectie**: standaard OP0 Basisvaardigheden. Burgerschapsonderwijs moet *doelgericht*, *samenhangend* en
+   *herkenbaar in de praktijk* zijn, met aandacht voor schoolcultuur (de school als oefenplaats) en zicht op wat leerlingen leren.
+   De meeste herstelopdrachten in de Staat van het Onderwijs 2026 gingen over deze drie punten.
+3. **De eigen kwaliteitseisen** uit KWALITEIT.md: één goed antwoord, feiten gecontroleerd in een primaire bron, taalcheck zonder nieuwe
+   meldingen, leesniveau passend, nooit meer dan twee keer meerkeuze achter elkaar, anoniem door ontwerp, neutraal bij open vragen.
+
+Elke stap hieronder noemt wat er gebouwd is, hoe het is gecontroleerd en wat de uitkomst is.
+
+## Stap 1 · Lokaal profiel: de eigen gemeente
+
+**Gebouwd.** De school kiest haar plaats (bijvoorbeeld Limmen, gemeente Castricum). Daarna krijgt elke klassenopdracht een lokale versie
+(30 sjablonen: vijf taken maal zes leeftijdsbanden), geeft de oefenlink de plaats mee en kunnen leerlingen oefenen met *Mijn gemeente*
+(22 vragen van groep 3 tot en met 6 vwo, meerkeuze en aantikken afgewisseld).
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Kerndoel po 21A en vo 20A: de eigen gemeente, bestuur en verkiezingen | Vragen over burgemeester, raad, college, coalitie, provincie, waterschap, bezwaar | Voldoet |
+| Kerndoel po 21B en vo 20B: bijdragen aan de eigen omgeving | Taak D per leeftijd: actie in de buurt, waterschap, vrijwilligers, burgerinitiatief | Voldoet |
+| Inspectie: herkenbaar in de praktijk | De opdrachten gaan over echte plekken en mensen in de eigen gemeente | Voldoet |
+| Inspectie: samenhangend | Lokale versie hoort bij dezelfde lesbrief, dezelfde taak en hetzelfde niveau als de landelijke | Voldoet |
+| Feiten kloppen | Castricum gecontroleerd op 10-12-2026 bij [overheid.nl](https://organisaties.overheid.nl/35518/Gemeente_Castricum) en Rodi: 25 zetels, Lokaal Vitaal 7, coalitie LV, VVD en D66 (14 zetels) | Voldoet. controleer.js telt de zetels na en weigert verouderde feiten (na 183 dagen) |
+| Neutraal | Geen oordeel over partijen; vragen over partijen zijn feitelijk (zetels, coalitie) | Voldoet |
+| Anoniem | De plaats staat alleen in localStorage (`bon_gemeente`), niet bij een leerling en niet op de server | Voldoet, getest in tools/lokaaltest.js |
+| Afwisseling vormen | Nooit drie keer meerkeuze achter elkaar | Voldoet, getest |
+| Taal | Taalcheck 0 nieuwe meldingen (één melding verbeterd: "Een paar vragen staan" werd "Sommige vragen staan") | Voldoet |
+
+**Beperking.** Er is nu één gemeente (Castricum, met Castricum, Limmen, Akersloot en Bakkum). Andere gemeenten komen erbij zodra een school
+daar begint; per gemeente kost dat een kwartier controleren in de primaire bronnen.
+
+## Stap 2 · Kerndoelenkaart
+
+**Gebouwd.** Een kaart per schoolsoort (basisschool, onderbouw, maatschappijleer) met per kerndoel en per niveau het aantal thema's in de
+app en het aantal klassenopdrachten (gegeven/beschikbaar). De leerkracht vinkt in een lesbrief aan dat hij gegeven is. De kaart is te printen.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Inspectie: doelgericht | Elk kerndoel staat met naam en omschrijving op de kaart; elke lesbrief noemt zijn kerndoelen | Voldoet |
+| Inspectie: samenhangend | Per kerndoel is de lijn over de leerjaren te zien, in app en klas samen | Voldoet |
+| Inspectie: zicht op aanbod | Printbaar overzicht met datum, voor het gesprek met de inspectie | Voldoet |
+| Kerndoelen volledig gedekt | controleer.js eist dat elk kerndoel in zijn schoolsoort zowel een app-thema als een klassenopdracht heeft | Voldoet: alle 16 rijen (6 po, 6 vo, 4 maatschappijleer) gedekt |
+| Anoniem | Alleen lesbrief-ids met een datum in localStorage (`bon_gegeven`), geen namen | Voldoet, getest in tools/lesbrieventest.js |
+| Eerlijke claim | De kaart toont het *aanbod* en wat de leerkracht gaf, niet wat leerlingen beheersen; dat staat in de uitleg | Voldoet |
+| Taal | Taalcheck 0 nieuwe meldingen | Voldoet |
+
+**Let op.** De maatschappijleer-domeinen B tot en met E combineren het programma van 2007 en de concepten (vmbo 2024, havo 2026), omdat de
+thema's naar beide verwijzen. De namen op de kaart zeggen dat ook.
+
+## Stap 3 · Thuisvraag en "vast of open" bij elke klassenopdracht
+
+**Gebouwd.** Elke lesbrief (60) heeft een eigen thuisvraag. De leerling ziet die ook na de terugblik in de app. Bij het klassengesprek staat
+per burgerschapstaak wat vaststaat (de basiswaarden van de rechtsstaat) en wat een open vraag is, waarbij de leerkracht neutraal blijft.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Wetenschap: ouders betrekken | Kids Voting-onderzoek (Donbavand en Hoskins, 2021): thuis praten over democratie vergroot later meedoen | Voldoet: 60 thuisvragen |
+| Wetenschap: open klasklimaat en neutraliteit | Hess en McAvoy (2015): onderscheid tussen vaste waarden en open vragen | Voldoet: vast/open bij elke taak |
+| Regering: basiswaarden vrijheid, gelijkwaardigheid, solidariteit | De vaste punten noemen gelijkwaardigheid, artikel 1, onafhankelijke rechter, rechten van minderheden | Voldoet |
+| Inspectie en Eerste Kamer: geen ideologische sturing | Open vragen zijn expliciet open; geen standpunt van de app | Voldoet |
+| Privacy van het gezin | Thuisvragen zijn vrijwillig; controleer.js weigert een thuisvraag die naar stemgedrag vraagt; vraag 5a zegt er zelfs bij dat ouders hun stem niet hoeven te vertellen | Voldoet |
+| Leesniveau | Thuisvragen niveau 1-2 in korte zinnen voor ouder en kind samen | Voldoet |
+| Taal | Taalcheck: één melding ("w-vragen") nagekeken, juist volgens de Woordenlijst, op de akkoordlijst | Voldoet |
+
+## Stap 4 · Vaardighedenkaart en koppeling met de terugblik
+
+**Gebouwd.** Onder elke lesbrief beoordeelt de leerkracht na de les de klas als geheel op de punten van de kijkwijzer (nog niet, deels,
+goed) en tikt aan hoeveel leerlingen in de terugblik het doel gehaald vonden. De app geeft dan een advies voor de volgende les: herhalen
+met de makkelijkere variant of de lesbrief van een niveau lager, verder op dit niveau, of door naar het volgende niveau. Op de
+kerndoelenkaart staat de vaardighedenkaart van de klas per burgerschapstaak.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Regering en wetsevaluatie: monitoring van opbrengsten staat "in de kinderschoenen" | Na elke klassenopdracht een beoordeling van de vaardigheden, opgeteld per taak | Voldoet |
+| Inspectie: zicht op ontwikkeling | Kaart per burgerschapstaak (democratisch handelen, verschillen, conflicten, verantwoordelijkheid, media) | Voldoet |
+| Wetenschap: niet alleen zelfrapportage (Nieuwelink, 2026) | De leerkracht beoordeelt wat hij ziet (kijkwijzer); de terugblik van leerlingen telt als aparte rij | Voldoet |
+| Anoniem | Alleen lesbrief-id, tijd en scores 0-2 op het apparaat (`bon_klaskaart`); nooit per kind | Voldoet, getest |
+| Geen extra toetsdruk | Leerlingen doen niets extra; de leerkracht tikt in een minuut | Voldoet |
+| Bruikbaar advies | Advies verwijst naar een bestaande lesbrief en naar de differentiatie (makkelijker of moeilijker) | Voldoet, getest voor laag en hoog |
+| Taal | Taalcheck 0 nieuwe meldingen | Voldoet |
+
+**Beperking.** De kaart is per apparaat. Een leerkracht met meer klassen ziet de klassen samen; een klaskeuze komt pas als het
+scholenplatform (thread 18) dat anoniem kan bewaren.
+
+## Stap 5 · Eigen vragen voor niveau 11 en 12
+
+**Gebouwd.** Nieuw bestand `src/inhoud/b8b-bovenbouw.js`: 94 meerkeuzevragen verdeeld over alle 21 thema's die tot niveau 12 lopen
+(per thema twee op niveau 11 en twee of drie op niveau 12), 10 vormopgaven (volgorde, aantikken, De Saboteur) en tot 20 nieuwe begrippen
+(alleen als het begrip nog niet bestond). Niveau 11 vraagt om begrippen toepassen op een bron of situatie; niveau 12 om theorieën te
+vergelijken en argumenten te wegen (Mill, Rawls, Nozick, communitarisme, Esping-Andersen, Putnam, Allport).
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Examenprogramma maatschappijleer en maatschappijwetenschappen | Domeinen rechtsstaat, democratie, verzorgingsstaat en pluriforme samenleving; concept havo 2026 D en E; kernconcepten vorming, verhouding, binding, verandering | Voldoet |
+| Regering: democratische weerbaarheid en desinformatie | Vragen over deepfakes, leugenaarsdividend, lateraal lezen, microtargeting, EU-regels voor politieke reclame en de DSA | Voldoet |
+| Één goed antwoord | controleer.js (300 opgaven per leerdoel) zonder fouten; per vraag zelf nagelopen dat de afleiders echt fout zijn | Voldoet |
+| Feiten | Grondwet art. 42, 94, 120, 23; burgerinitiatief 40.000; kiesdeler 1/150; artikel 7 EU-Verdrag (Polen 2017, Hongarije 2018); Urgenda 2019; doxing strafbaar sinds 1-1-2024; AVG 2018; Raad van Europa 46 lidstaten | Voldoet |
+| Neutraal | Politieke vragen gaan over begrippen en afwegingen; bij open kwesties (kiesdrempel, gekozen burgemeester, publieke omroep) staan voor- en tegenargumenten | Voldoet |
+| Afwisseling | vormmeting: gemiddeld 47% meerkeuze (norm ≤ 70%); afwisseltest groen | Voldoet |
+| Taal | Taalcheck: één fout verbeterd ("De artikel 7-procedure"); drie vaktermen nagekeken en goedgekeurd (Matteüseffect, non-refoulement, leugenaarsdividend) | Voldoet |
+
+**Nog te doen.** Een docent maatschappijleer kijkt de set na voordat niveau 11 en 12 open gaan voor scholen, net als bij Engels.
+
+## Stap 6 · Jaarkalender en vmbo-spoor
+
+**Gebouwd.** Een jaarkalender (`KALENDER` in `src/lesbrief-inhoud.js`, scherm `#kalender`) met acht echte momenten: Prinsjesdag,
+Dag van de Democratie (15 september), Dag van de Rechten van het Kind (20 november), Dag van de Rechten van de Mens (10 december),
+Dag tegen Racisme en Discriminatie (21 maart), 4 en 5 mei, Keti Koti (1 juli) en de verkiezingen voor Provinciale Staten en
+waterschappen (maart 2027). Elk moment heeft een opdracht voor po en vo en verwijst naar passende lesbrieven. In de weken ervoor
+staat het moment bovenaan de klassenopdrachten. Daarnaast heeft elke lesbrief van klas 1 tot en met 3 (niveau 7 tot en met 9, 15
+lesbrieven) een tip voor vmbo-basis en vmbo-kader: korter, concreter, met steun bij praten en schrijven.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Regering: burgerschap verbinden met de actualiteit en de echte democratie | Momenten sluiten aan op Prinsjesdag, verkiezingen en herdenkingen; verkiezingen alleen in het juiste jaar (getest) | Voldoet |
+| Inspectie OP0: aanbod afgestemd op de leerlingen | Vmbo-spoor bij alle 15 lesbrieven klas 1-3; controleer.js eist de tip | Voldoet |
+| Inspectie: samenhang en planning door de jaren heen | Kalender koppelt aan bestaande lesbrieven (ids gecontroleerd), printbaar als jaarplanning | Voldoet |
+| Neutraal | Opdrachten gaan over hoe het werkt en waarom we herdenken, niet over een partij of mening | Voldoet |
+| Feiten | Data gecontroleerd: Internationale Dag van de Democratie (VN, 15-9), Kinderrechtendag (20-11), Dag van de Mensenrechten (10-12), VN-dag tegen racisme (21-3), Keti Koti (1-7), PS- en waterschapsverkiezingen maart 2027 | Voldoet |
+| Taal | Taalcheck: drie zelfgemaakte samenstellingen herschreven, "vmbo-basis en vmbo-kader" met streepjes | Voldoet |
+| Tests | lesbrieventest: kalender toont momenten, kiest het juiste moment bij een datum, vmbo-tip alleen bij klas 1-3 | Voldoet |
+
+## Stap 7 · Voor- en nameting per klas
+
+**Gebouwd.** Geen nieuwe soort meting, maar dezelfde werkwijze als de schoolpilot van Rekenen (Rekenen op Niveau PR 139): de leerkracht
+zet bij de klasinstellingen **Start- en eindmeting** aan. Elke leerling van die klas maakt bij de volgende keer openen één keer de
+startmeting (24 vragen, 4 per domein, zonder uitleg tussendoor). De **eindmeting** (dezelfde leerdoelen, andere vragen) gaat pas open als
+de leerkracht hem openzet en ten vroegste 28 dagen na de startmeting; de leerling kan hem niet zelf te vroeg starten. Het effectrapport
+voor de leerkracht toont geen namen en geen leerlingnummers meer, alleen klas, scores en de effectgrootte.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Inspectie OP0/KA: school weet wat leerlingen leren en gebruikt dat | Groei per klas met effectgrootte en uitleg (zonder vergelijkingsgroep is het groei, geen bewezen effect); samen met de vaardighedenkaart (stap 4) ziet de school kennis én gedrag in de klas | Voldoet |
+| Regering: resultaten van burgerschap in beeld (peilingen 2028) | Meting per klas, herhaalbaar per schooljaar, past bij de aanpak van de kwaliteitsdashboards | Voldoet |
+| Afspraak onderwijskwaliteit: één mechanisme, geen tweede meting | Zelfde code en schermen als Rekenen PR 139 (startmeting, eindmeting open door leerkracht) | Voldoet |
+| Privacy: anoniem door ontwerp | Rapport zonder naam en id (servertest); alleen twee vinkjes per klas op de server | Voldoet |
+| Privacy: politieke voorkeur is een bijzonder persoonsgegeven | Meting gebruikt alleen leerdoelen met een goed antwoord; nooit een mening of stemkeuze; de leerling leest dat vooraf (metingtest) | Voldoet |
+| Geen extra toetsdruk | Twee keer per periode, alleen als de leerkracht het aanzet | Voldoet |
+| Tests | servertest (5 nieuwe controles), nieuwe metingtest (12 controles) in de automatische controle | Voldoet |
+
+**Beperking.** Een echte effectmeting vraagt een vergelijkingsgroep; het rapport zegt dat er ook bij. Houdingen en gedrag meten we
+bewust niet per leerling; daarvoor is de anonieme vaardighedenkaart van de klas.
+
+## Eindcontrole stap 1-7
+
+Alle controles groen op 10 december 2026: controleer.js 0 fouten (659 leerdoelen, 60 lesbrieven, lokaal profiel, kerndoelenkaart),
+DEKKING 0 gaten, vormmeting 47% meerkeuze, taalcheck 0 nieuwe meldingen, servertest, beveiligingstest, apptest, afwisseltest,
+lesbrieventest, lokaaltest, metingtest, installtest, xsstest, contacttest en voorpaginatest geslaagd. Niets staat live buiten de
+proefsite (noindex).
