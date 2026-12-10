@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ca48612c18';
+const BOUW = 'd70e41a1a3';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2510,6 +2510,7 @@ home(){
       ${weekKaart()}
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
+        <button class="verder" onclick="lokaalKeuze()?lokaalStart():go('lokaal')"><b>Mijn gemeente</b><small>Wie beslist er in jouw dorp of stad?${lokaalKeuze()?' · '+esc(lokaalKeuze().kern):''}</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Begrippenflits · 2 minuten</b><small>Begrippen vlot en foutloos herkennen${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
@@ -2766,8 +2767,9 @@ function start(){
   if(S&&S.rustig) document.body.classList.add('rustig');
   if(location.hash==='#docent') return go('docentLogin');
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
-  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?$/);
-    if(h){ const id=h[2]; if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
+  if(location.hash==='#lokaal') return go('lokaal');
+  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z]+))?$/);
+    if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
       if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
       if(S&&S.naam&&S.niv&&KLASSEN.includes(S.klas)) return lesStart(id);
       melding('Log eerst in. Open daarna de link van je leerkracht opnieuw.',6000); return go(S&&S.naam?'home':'inloggen') } }
@@ -3757,6 +3759,159 @@ function bordOpgave(ldId,i){
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
 }
 
+// ===== Burgerschap op Niveau · lokaal profiel: de eigen gemeente in vragen en klassenopdrachten =====
+// De school (of de ouder) kiest de plaats. Dat is een gegeven over de school, niet over een kind: het blijft op het
+// apparaat en gaat nooit naar de server (anoniem door ontwerp).
+// Elk feit heeft een controledatum. Feiten die ouder zijn dan LOKAAL_GELDIG dagen worden niet meer gevraagd, zodat er
+// nooit een verouderd antwoord in een oefening of toets komt. tools/controleer.js waarschuwt ruim van tevoren.
+// Bronnen per gemeente staan in het veld bron. Kerndoelen: po 21A (gemeente, verkiezingen) en 21B, vo 20A.
+const LOKAAL_GELDIG = 183;
+const GEMEENTEN = {
+  castricum:{naam:'Castricum',kernen:['Castricum','Limmen','Akersloot','Bakkum'],provincie:'Noord-Holland',
+    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'Raadhuisplein 1 in Castricum',
+    burgemeester:'Ben Tap',wethouders:['Roel Beems','Judith Schram','Andries de Rooij','Ivor Balke'],
+    raad:25,zetels:[['Lokaal Vitaal',7],['PRO',4],['VVD',4],['D66',3],['Forza! Castricum',3],['CDA',2],['Partij voor de Dieren',1],['De VrijeLijst',1]],
+    coalitie:['Lokaal Vitaal','VVD','D66'],periode:'2026-2030',
+    buren:['Heiloo','Uitgeest','Bergen','Heemskerk','Alkmaar'],nietInRaad:['PVV','SP','BBB'],
+    gecontroleerd:'2026-12-10',
+    bron:['https://organisaties.overheid.nl/35518/Gemeente_Castricum','https://www.rodi.nl/castricum/gemeentenieuws/499346/nieuwe-college-castricum-bekend-dit-zijn-de-wethouders-en-hun-taken']}
+};
+// Ter vergelijking (afleiders): bestaande provincies en waterschappen.
+const PROVINCIES = ['Noord-Holland','Zuid-Holland','Utrecht','Flevoland','Friesland','Gelderland'];
+const WATERSCHAPPEN = ['Hoogheemraadschap Hollands Noorderkwartier','Hoogheemraadschap van Rijnland','Waterschap Amstel, Gooi en Vecht','Waterschap Zuiderzeeland'];
+
+// De lokale klassenopdracht hoort bij de taak van de lesbrief (A-E) en de leeftijd (band 1-6: niveau 1-2, 3-4 ... 11-12).
+// {gemeente} {kern} {burgemeester} {provincie} {waterschap} {raad} {huis} worden ingevuld.
+const LOKAAL_OPDRACHT = {
+  A:['Wandel met de klas een rondje om de school. Kijk wat van iedereen is: de speeltuin, een bankje, de stoep. Vraag: wie zorgt daarvoor? Vertel dat de gemeente {gemeente} dat regelt en dat de burgemeester {burgemeester} heet.',
+     'Kies met de klas één ding dat beter kan in {kern}, zoals een zebrapad of een speelplek. Stem in de klas en maak samen een tekening-brief voor burgemeester {burgemeester} van de gemeente {gemeente}.',
+     'Speel een raadsvergadering na. De gemeenteraad van {gemeente} heeft {raad} leden. Verdeel de klas in groepjes die elk een partij zijn, bespreek één voorstel voor {kern} en stem af. Wie heeft de meerderheid?',
+     'Bekijk met de klas een stukje van een raadsvergadering van {gemeente} (live of terugkijken). Noteer welk onderwerp besproken werd, welke partijen iets zeiden en wat er besloten werd.',
+     'Kies een onderwerp dat in {gemeente} speelt. Zoek op welke partijen in de raad zitten en wat zij erover zeggen. Schrijf een brief aan de gemeenteraad of vraag of je mag inspreken.',
+     'Kies een lokaal vraagstuk uit het coalitieakkoord van {gemeente}. Bekijk het vanuit de bestuurskunde: wie beslist, welke belangen spelen, welke invloed hebben inwoners? Geef een advies aan de raad.'],
+  B:['Wie wonen er in {kern}? Laat kinderen vertellen wie ze kennen in hun straat: jong, oud, met een hond, met een winkel. Iedereen hoort erbij.',
+     'Maak een klassenkaart van {kern}. Iedereen zet een stip bij een plek waar hij graag komt. Bespreek: welke plekken zijn voor iedereen, en voor wie is een plek lastig te bereiken?',
+     'Onderzoek of {kern} goed te gebruiken is voor iemand in een rolstoel of met een kinderwagen. Loop een route rond school en noteer wat goed gaat en wat niet. Stuur de tips naar de gemeente {gemeente}.',
+     'Interview iemand uit {kern} die anders leeft dan jij (een oudere, een nieuwkomer, een ondernemer). Wat vindt die persoon belangrijk in het dorp of de stad? Vergelijk de antwoorden in de klas.',
+     'Zoek uit welke groepen in {gemeente} minder goed vertegenwoordigd zijn in de gemeenteraad (jongeren, ouderen, nieuwkomers). Bedenk hoe de gemeente hen beter kan laten meepraten.',
+     'Analyseer de samenstelling van de gemeenteraad van {gemeente} ({raad} zetels). Wie stemt er en wie niet? Vergelijk met de opkomst landelijk en bespreek wat dat betekent voor de legitimiteit.'],
+  C:['Op het plein of in de straat is er weleens ruzie over wie ergens mag spelen. Speel na hoe je dat oplost met stop, praat, kies. Wie in {kern} kan helpen als het niet lukt?',
+     'In {kern} willen sommige mensen meer parkeerplekken en anderen meer groen. Laat twee groepen elk hun kant uitleggen. Kan de klas een oplossing vinden waar beide groepen mee kunnen leven?',
+     'Kies een echt dilemma uit {gemeente}, zoals nieuwe huizen bouwen op een weiland. Verdeel rollen (bewoner, boer, gezin dat een huis zoekt, wethouder) en voer het gesprek.',
+     'De gemeenteraad van {gemeente} moet kiezen. Zoek een besluit waar inwoners het niet over eens waren. Zet de argumenten voor en tegen op een rij en bespreek welke waarden botsen.',
+     'Ga na hoe een inwoner van {gemeente} bezwaar kan maken tegen een besluit van de gemeente. Speel de stappen na: besluit, bezwaar, bezwaarcommissie, beroep bij de rechter.',
+     'Kies een lokaal conflict in {gemeente} en beoordeel het met twee rechtvaardigheidstheorieën. Welke uitkomst kiest elke theorie, en welke vind jij het sterkst?'],
+  D:['Wat kan de klas doen voor {kern}? Raap samen zwerfafval rond school (met handschoenen) en tel wat je vindt. Vertel wie normaal de straat schoonhoudt.',
+     'Bedenk met de klas een kleine actie voor de buurt in {kern}: een tekening voor een verzorgingshuis, een opruimactie of een kaart voor de buren. Voer hem uit en vertel wat het opleverde.',
+     'Het waterschap ({waterschap}) zorgt voor droge voeten in {kern}. Zoek uit wat het waterschap doet en bedenk wat inwoners zelf kunnen doen tegen wateroverlast.',
+     'Zoek een vrijwilligersorganisatie in {gemeente}. Wat doen ze, en wat zou er gebeuren als niemand dat werk deed? Presenteer het aan de klas.',
+     'Kies een duurzaamheidsdoel van de gemeente {gemeente} of van de provincie {provincie}. Maak een plan voor een actie op school die bij dat doel past en meet het effect.',
+     'Bedenk een burgerinitiatief voor {gemeente}. Werk het uit tot een voorstel met een doel, een begroting en steun van inwoners, en presenteer het alsof je inspreekt bij de raad.'],
+  E:['Laat een foto zien van een plek in {kern}. Wie zou de foto gemaakt hebben? Waar zou je de foto kunnen tegenkomen?',
+     'Zoek met de klas een bericht over {kern} of {gemeente} in de lokale krant of op de website van de gemeente. Is het een feit of een mening? Hoe weet je dat?',
+     'Vergelijk twee berichten over hetzelfde onderwerp in {gemeente}: één van de gemeente en één uit de lokale krant. Wat is hetzelfde, wat is anders, en waarom?',
+     'Bekijk wat raadsleden of partijen uit {gemeente} op sociale media zeggen over een onderwerp. Zoek de feiten erbij op. Klopt wat ze zeggen?',
+     'Lokale nieuwsmedia verdwijnen op veel plaatsen. Zoek uit welke nieuwsbronnen er over {gemeente} berichten. Wie controleert de gemeente als er geen lokale journalist meer is?',
+     'Analyseer hoe er online gesproken wordt over een lokaal besluit in {gemeente}. Welke rol spelen algoritmes en polarisatie? Schrijf een advies aan de gemeente over goede online informatie.']
+};
+const lokaalBand = niv => Math.min(6,Math.max(1,Math.ceil(niv/2)));
+function lokaalVul(t,g,kern){
+  return t.replace(/\{gemeente\}/g,g.naam).replace(/\{kern\}/g,kern||g.naam).replace(/\{burgemeester\}/g,g.burgemeester)
+    .replace(/\{provincie\}/g,g.provincie).replace(/\{waterschap\}/g,g.waterschap).replace(/\{raad\}/g,g.raad).replace(/\{huis\}/g,g.gemeentehuis);
+}
+const lokaalDagenOud = g => Math.floor((Date.now()-new Date(g.gecontroleerd).getTime())/864e5);
+const lokaalActueel = g => lokaalDagenOud(g)<=LOKAAL_GELDIG;
+
+// Lokale vragen. vorm 'mc' (kies één) of 'tik' (tik alle goede). Vragen met actuele feiten (act:true) vervallen na
+// LOKAAL_GELDIG dagen. Afleiders zijn echte namen van andere functies, buurgemeenten, provincies en waterschappen.
+function lokaleVragen(g,kern,niv){
+  const k=kern||g.kernen[0], grootste=g.zetels[0], meer=Math.floor(g.raad/2)+1, coal=g.coalitie.reduce((s,p)=>s+(g.zetels.find(z=>z[0]===p)||[0,0])[1],0);
+  const andereKern=g.kernen.find(x=>x!==k)||k;
+  const v=[
+    {niv:1,vorm:'mc',act:true,vraag:`Wie is de burgemeester van de gemeente ${g.naam}?`,goed:g.burgemeester,fout:g.wethouders.slice(0,3),uitleg:`${g.burgemeester} is de burgemeester. De anderen zijn wethouder: zij besturen samen met de burgemeester de gemeente.`},
+    {niv:1,vorm:'mc',vraag:`${k} hoort bij een gemeente. Welke?`,goed:g.naam,fout:g.buren.slice(0,3),uitleg:`${k} hoort bij de gemeente ${g.naam}. ${g.buren.slice(0,3).join(', ')} zijn buurgemeenten.`},
+    {niv:2,vorm:'mc',vraag:`Wie zorgt in ${k} voor de speeltuinen, de stoep en het ophalen van het afval?`,goed:'De gemeente',fout:['De koning','De school','De politie'],uitleg:`Dat regelt de gemeente ${g.naam}. Daar betaal je samen voor met belasting.`},
+    {niv:1,vorm:'tik',vraag:`Tik alles wat de gemeente ${g.naam} regelt.`,woorden:shuffle(['Afval ophalen','Speeltuinen','Stoepen en fietspaden','Het leger','De Tweede Kamer','Het geld (de euro)']),goed:['Afval ophalen','Speeltuinen','Stoepen en fietspaden'],uitleg:'De gemeente zorgt voor dingen dicht bij huis, zoals afval, speeltuinen en stoepen. Het leger en het geld regelt het Rijk.'},
+    {niv:2,vorm:'tik',vraag:`Tik wie er meebeslissen in de gemeente ${g.naam}.`,woorden:shuffle(['De burgemeester','De wethouders','De gemeenteraad','De koning','De minister-president']),goed:['De burgemeester','De wethouders','De gemeenteraad'],uitleg:'In de gemeente beslissen de gemeenteraad, de burgemeester en de wethouders. De koning en de minister-president werken voor heel Nederland.'},
+    {niv:4,vorm:'tik',act:true,vraag:`Tik de partijen die in de gemeenteraad van ${g.naam} zitten.`,woorden:shuffle(g.zetels.slice(0,3).map(z=>z[0]).concat(g.nietInRaad)),goed:g.zetels.slice(0,3).map(z=>z[0]),uitleg:`In de raad van ${g.naam} zitten onder meer ${g.zetels.slice(0,3).map(z=>z[0]).join(', ')}. ${g.nietInRaad.join(', ')} hebben daar geen zetels.`},
+    {niv:3,vorm:'tik',vraag:`Tik alle plaatsen die bij de gemeente ${g.naam} horen.`,woorden:shuffle(g.kernen.concat(g.buren.slice(0,3))),goed:g.kernen,uitleg:`De gemeente ${g.naam} bestaat uit ${g.kernen.join(', ')}.`},
+    {niv:3,vorm:'mc',vraag:`In welke provincie ligt ${k}?`,goed:g.provincie,fout:PROVINCIES.filter(p=>p!==g.provincie).slice(0,3),uitleg:`${k} ligt in de provincie ${g.provincie}.`},
+    {niv:4,vorm:'mc',vraag:`Waar vergadert de gemeenteraad van ${g.naam}?`,goed:'In het gemeentehuis',fout:['In het provinciehuis','In de Tweede Kamer','In de rechtbank'],uitleg:`De gemeenteraad vergadert in het gemeentehuis, aan het ${g.gemeentehuis}.`},
+    {niv:4,vorm:'mc',act:true,vraag:`Hoeveel leden heeft de gemeenteraad van ${g.naam}?`,goed:String(g.raad),fout:[String(g.raad-10),String(g.raad+14),'150'],uitleg:`De gemeenteraad van ${g.naam} heeft ${g.raad} leden. Hoe meer inwoners een gemeente heeft, hoe groter de raad. De Tweede Kamer heeft 150 leden.`},
+    {niv:5,vorm:'mc',vraag:`Welk waterschap zorgt in ${k} voor de dijken en schoon water?`,goed:g.waterschap,fout:WATERSCHAPPEN.filter(w=>w!==g.waterschap).slice(0,3),uitleg:`In ${k} is dat het ${g.waterschap}. Ook voor het waterschap zijn er verkiezingen.`},
+    {niv:5,vorm:'mc',act:true,vraag:`${g.wethouders[0]} is in ${g.naam}...`,goed:'wethouder',fout:['burgemeester','Tweede Kamerlid','commissaris van de Koning'],uitleg:`${g.wethouders[0]} is wethouder. Burgemeester en wethouders vormen samen het college; zij voeren uit wat de raad besluit.`},
+    {niv:6,vorm:'mc',act:true,vraag:`Welke partij heeft de meeste zetels in de gemeenteraad van ${g.naam}?`,goed:grootste[0],fout:g.zetels.slice(1,4).map(z=>z[0]),uitleg:`${grootste[0]} heeft ${grootste[1]} van de ${g.raad} zetels.`},
+    {niv:6,vorm:'mc',vraag:`Hoeveel zetels heb je in de gemeenteraad van ${g.naam} nodig voor een meerderheid?`,goed:String(meer),fout:[String(meer-1),String(g.raad),String(Math.ceil(g.raad/3))],uitleg:`De raad heeft ${g.raad} zetels. Meer dan de helft is ${meer}.`},
+    {niv:7,vorm:'tik',act:true,vraag:`Tik de partijen die samen de coalitie vormen in ${g.naam} (${g.periode}).`,woorden:shuffle(g.zetels.slice(0,6).map(z=>z[0])),goed:g.coalitie,uitleg:`De coalitie bestaat uit ${g.coalitie.join(', ')}. Samen hebben ze ${coal} van de ${g.raad} zetels.`},
+    {niv:8,vorm:'mc',act:true,vraag:`De coalitie in ${g.naam} heeft ${coal} van de ${g.raad} zetels. Wat betekent dat?`,goed:coal>=meer?'Ze hebben een meerderheid in de raad':'Ze hebben geen meerderheid en hebben steun van andere partijen nodig',fout:coal>=meer?['Ze hebben geen meerderheid','Ze mogen zonder de raad besluiten','De burgemeester beslist als het gelijk staat']:['Ze hebben een meerderheid','Ze mogen zonder de raad besluiten','De burgemeester beslist als het gelijk staat'],uitleg:`Voor een meerderheid zijn ${meer} zetels nodig.`},
+    {niv:9,vorm:'mc',vraag:`Hoe wordt de burgemeester van ${g.naam} benoemd?`,goed:'Door de regering (de Kroon), op aanbeveling van de gemeenteraad',fout:['Door de inwoners bij verkiezingen','Door de wethouders','Door de commissaris van de Koning alleen'],uitleg:'In Nederland kies je de burgemeester niet zelf. De gemeenteraad doet een aanbeveling en de regering benoemt de burgemeester voor zes jaar.'},
+    {niv:10,vorm:'mc',vraag:`Een inwoner van ${andereKern} is het niet eens met een besluit van de gemeente ${g.naam}. Wat is de eerste formele stap?`,goed:'Bezwaar maken bij de gemeente',fout:['Meteen naar de Hoge Raad','Een brief aan de koning','Een referendum aanvragen bij de provincie'],uitleg:'Eerst maak je bezwaar bij de gemeente zelf. Daarna kun je in beroep bij de bestuursrechter.'},
+    {niv:11,vorm:'mc',vraag:`Wie controleert het college van burgemeester en wethouders in ${g.naam}?`,goed:'De gemeenteraad',fout:['De provincie '+g.provincie,'De Tweede Kamer','Het waterschap'],uitleg:'De gemeenteraad is het hoogste orgaan van de gemeente en controleert het college. Dat is het dualisme op lokaal niveau.'}
+  ];
+  const ok=lokaalActueel(g);
+  return v.filter(q=>q.niv<=niv&&(ok||!q.act));
+}
+
+// ===== Lokaal profiel: plaats kiezen, oefenen met vragen over de eigen gemeente en lokale klassenopdrachten =====
+// De gekozen plaats staat alleen in localStorage op dit apparaat (sleutel bon_gemeente), nooit bij een leerling of op de
+// server. Een leerkracht kan de plaats meegeven in de link van een lesbrief (&g=castricum.limmen); het apparaat van de
+// leerling onthoudt hem dan.
+const LOK_SLEUTEL='bon_gemeente';
+function lokaalKeuze(){ try{ const [g,k]=String(localStorage.getItem(LOK_SLEUTEL)||'').split('.'); if(GEMEENTEN[g]) return {id:g,g:GEMEENTEN[g],kern:GEMEENTEN[g].kernen.find(x=>x.toLowerCase()===k)||GEMEENTEN[g].kernen[0]} }catch(e){} return null }
+function lokaalZet(waarde){ try{ if(waarde) localStorage.setItem(LOK_SLEUTEL,waarde); else localStorage.removeItem(LOK_SLEUTEL) }catch(e){} }
+const lokaalCode = k => k?k.id+'.'+k.kern.toLowerCase():'';
+function lokaalKiesHtml(na){
+  const k=lokaalKeuze();
+  const opties=Object.entries(GEMEENTEN).flatMap(([id,g])=>g.kernen.map(kern=>[id+'.'+kern.toLowerCase(),`${kern} (gemeente ${g.naam})`]));
+  return `<label class="lokkies"><span>📍 Plaats van de school</span><select aria-label="Plaats van de school" onchange="lokaalZet(this.value);${na}">
+    <option value="">Geen plaats gekozen</option>${opties.map(([v,t])=>`<option value="${v}" ${lokaalCode(k)===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+    <p class="zacht klein" style="margin:4px 0 0">Staat uw plaats er niet bij? Laat het weten via <a href="#" onclick="go('contact');return false">Contact</a>, dan voegen we hem toe. De keuze blijft op dit apparaat.</p>`;
+}
+// De lokale versie bij een lesbrief (in het lesbriefscherm, onder "Doen in de klas").
+function lokaalLesHtml(l){
+  const k=lokaalKeuze();
+  if(!k) return `<div class="kaart lokaal geenprint"><b>📍 Lokale versie</b><p class="klein" style="margin:6px 0">Kies de plaats van uw school, dan krijgt deze opdracht een versie over uw eigen gemeente.</p>${lokaalKiesHtml(`go('lesbrief',{id:'${l.id}'})`)}</div>`;
+  const t=lokaalVul(LOKAAL_OPDRACHT[l.taak][lokaalBand(l.niv)-1],k.g,k.kern);
+  return `<div class="kaart lokaal"><b>📍 Lokale versie: ${esc(k.kern)} (gemeente ${esc(k.g.naam)})</b><p style="margin:6px 0 0">${esc(t)}</p>
+    <p class="zacht klein geenprint" style="margin:8px 0 0">Feiten over de gemeente gecontroleerd op ${esc(new Date(k.g.gecontroleerd).toLocaleDateString('nl-NL'))}. <a href="#" onclick="lokaalZet('');go('lesbrief',{id:'${l.id}'});return false">Andere plaats kiezen</a></p></div>`;
+}
+
+// ---------- oefenen: Mijn gemeente ----------
+let LQ=null;
+function lokaalStart(){
+  const k=lokaalKeuze(); if(!k){ go('lokaal'); return }
+  const niv=(S&&S.niv)||6, alle=lokaleVragen(k.g,k.kern,niv);
+  // afwisselen: nooit meer dan twee keer achter elkaar dezelfde vorm (KWALITEIT.md)
+  const mc=shuffle(alle.filter(q=>q.vorm==='mc')), tik=shuffle(alle.filter(q=>q.vorm==='tik')), rij=[];
+  while(rij.length<8&&(mc.length||tik.length)){ const laatste2=rij.slice(-2).map(q=>q.vorm).join(); rij.push(laatste2==='mc,mc'&&tik.length?tik.shift():mc.length?mc.shift():tik.shift()) }
+  LQ={k,rij:rij.map(q=>Object.assign({},q,{opts:q.vorm==='mc'?shuffle([q.goed].concat(q.fout)):q.woorden})),i:0,goed:0,keuze:[],klaar:false};
+  go('lokaalQuiz');
+}
+SCHERMEN.lokaal=function(){
+  const k=lokaalKeuze();
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go(S&&S.naam?'home':'lesbrieven')">← Terug</button><h1>Mijn gemeente</h1></div>
+   <div class="kaart"><p style="margin-top:0">Wie beslist er in jouw dorp of stad? Oefen met vragen over je eigen gemeente: de burgemeester, de gemeenteraad, de provincie en het waterschap.</p>
+   ${lokaalKiesHtml("go('lokaal')")}
+   ${k?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="lokaalStart()">Oefen met ${esc(k.kern)}</button></div>${lokaalActueel(k.g)?'':'<p class="zacht klein">Een paar vragen staan even uit, omdat de gegevens over de gemeente opnieuw gecontroleerd moeten worden.</p>'}`:''}</div></div>${VOET()}`;
+};
+SCHERMEN.lokaalQuiz=function(){
+  if(!LQ||!LQ.rij.length) return SCHERMEN.lokaal();
+  if(LQ.i>=LQ.rij.length) return `<div class="wrap smal"><div class="kaart mid"><div class="groot">📍</div><h2 style="margin-top:0">${LQ.goed} van de ${LQ.rij.length} goed</h2><p class="zacht">Je weet nu meer over wie er beslist in ${esc(LQ.k.kern)}.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="lokaalStart()">Nog een keer</button><button class="knop zacht" onclick="go(S&&S.naam?'home':'lokaal')">Klaar</button></div></div></div>`;
+  const q=LQ.rij[LQ.i], tik=q.vorm==='tik';
+  const cls=(o,j)=>{ if(!LQ.klaar) return LQ.keuze.includes(j)?'kies':''; const g=tik?q.goed.includes(o):o===q.goed; return g?'goed':LQ.keuze.includes(j)?'fout':'' };
+  return `<div class="wrap smal"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Mijn gemeente · vraag ${LQ.i+1} van ${LQ.rij.length}</span>
+   <h2 style="margin:8px 0 14px">${esc(q.vraag)}</h2>${tik?'<p class="zacht klein" style="margin-top:-6px">Tik alles wat klopt en kies dan Controleer.</p>':''}
+   <div class="opties">${q.opts.map((o,j)=>`<button class="optie ${cls(o,j)}" ${LQ.klaar?'disabled':''} onclick="lokaalKies(${j})"><span>${esc(o)}</span></button>`).join('')}</div>
+   ${LQ.klaar?`<p class="lokfb ${LQ.ok?'goed':'fout'}"><b>${LQ.ok?'Goed!':'Niet helemaal.'}</b> ${esc(q.uitleg)}</p>`:''}
+   <div class="voet">${LQ.klaar?`<button class="knop" onclick="LQ.i++;LQ.klaar=false;LQ.keuze=[];go('lokaalQuiz')">Volgende →</button>`:tik?`<button class="knop" ${LQ.keuze.length?'':'disabled'} onclick="lokaalControleer()">Controleer</button>`:''}</div></div></div>`;
+};
+function lokaalKies(j){ const q=LQ.rij[LQ.i]; if(LQ.klaar) return;
+  if(q.vorm==='tik'){ LQ.keuze=LQ.keuze.includes(j)?LQ.keuze.filter(x=>x!==j):LQ.keuze.concat(j); go('lokaalQuiz'); return }
+  LQ.keuze=[j]; lokaalControleer() }
+function lokaalControleer(){ const q=LQ.rij[LQ.i];
+  const ok=q.vorm==='tik'?(LQ.keuze.length===q.goed.length&&LQ.keuze.every(j=>q.goed.includes(q.opts[j]))):q.opts[LQ.keuze[0]]===q.goed;
+  LQ.ok=ok; if(ok) LQ.goed++; LQ.klaar=true; go('lokaalQuiz') }
+
 // ===== Burgerschap op Niveau · klassenopdrachten (lesbrieven) =====
 // Vijf per niveau, één per burgerschapstaak, zodat de leerkracht kan kiezen welke hij aanbiedt. Elke lesbrief volgt dezelfde
 // cyclus (zie DIDACTIEK.md): 1) oefenen in de app (kennis ophalen), 2) doen in de klas (ervaren), 3) bespreken in een open
@@ -4490,7 +4645,7 @@ lesbrief({id:'12e',niv:12,taak:'E',th:'beinvloeding',titel:'AI en de rechtsstaat
 // keuzeknoppen zonder open tekst en blijft op het apparaat van de leerling (in S.terug).
 const lesThema = l => l.th?TH[l.th]:null;
 const lesOefenNaam = l => { const t=lesThema(l); return t?`${t.ic} ${t.naam}`:DOM[l.dom].naam };
-const lesLink = (soort,l) => location.origin+location.pathname+'#'+soort+'='+l.id;
+const lesLink = (soort,l) => { const k=lokaalKeuze(); return location.origin+location.pathname+'#'+soort+'='+l.id+(k&&soort==='les'?'&g='+lokaalCode(k):'') };
 function lesOefenCtx(l){ const t=lesThema(l); return t?{modus:'tijdvak',tv:t.nr,niv:l.niv,les:l.id,n:10}:{modus:'domein',dom:l.dom,niv:l.niv,les:l.id,n:10} }
 const lesTaakChip = l => `<span class="chip lestaak lestaak-${l.taak}">${LESTAKEN[l.taak].ic} ${esc(LESTAKEN[l.taak].naam)}</span>`;
 
@@ -4500,6 +4655,7 @@ SCHERMEN.lesbrieven=function(p){
   const lijst=LESBRIEVEN.filter(l=>l.niv===niv);
   return `<div class="wrap"><div class="top"><button class="terug" onclick="go(DOC.data?'docent':S&&S.naam?'home':'docentLogin')">← Terug</button><h1>Klassenopdrachten</h1></div>
    <p class="zacht">Vijf lesbrieven per niveau, één per burgerschapstaak. Kies wat bij uw groep past. Elke lesbrief heeft dezelfde opbouw: eerst oefenen in de app, dan doen en bespreken in de klas, en tot slot een korte terugblik in de app.</p>
+   <div class="kaart lokaal geenprint" style="margin-bottom:14px">${lokaalKiesHtml("go('lesbrieven',{niv:"+niv+"})")}</div>
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
@@ -4524,6 +4680,7 @@ SCHERMEN.lesbrief=function(p){
     ${klaarzet}</div>
    <h2 class="sectie">2 · Doen in de klas</h2>
    <div class="kaart"><ol class="lesstappen">${l.stap.map(x=>{ const m=x.match(/^([^:]{2,24}): (.*)$/); return `<li>${m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(x)}</li>` }).join('')}</ol></div>
+   ${lokaalLesHtml(l)}
    <h2 class="sectie">3 · Bespreken</h2>
    <div class="kaart"><p style="margin-top:0"><b>Gespreksregels</b></p>${lijst(regels)}<p><b>Doorvragen</b></p>${lijst(l.vraag)}
     ${l.gevoelig?`<p class="lesgevoelig">${esc(GEVOELIG)}</p>`:''}</div>

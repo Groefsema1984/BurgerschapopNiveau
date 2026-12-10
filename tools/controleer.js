@@ -6,8 +6,8 @@ const src=path.join(__dirname,'..','src');
 const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,RegExp,isFinite,isNaN,parseFloat,parseInt,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
-const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f))).concat([path.join(src,'lesbrief-inhoud.js')]);
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;globalThis.LESBRIEVEN=LESBRIEVEN;globalThis.TH=TH;globalThis.LESTAKEN=LESTAKEN;',ctx,{filename:'alles.js'});
+const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f))).concat([path.join(src,'lesbrief-inhoud.js'),path.join(src,'lokaal-inhoud.js')]);
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;globalThis.LESBRIEVEN=LESBRIEVEN;globalThis.TH=TH;globalThis.LESTAKEN=LESTAKEN;globalThis.GEMEENTEN=GEMEENTEN;globalThis.LOKAAL_OPDRACHT=LOKAAL_OPDRACHT;globalThis.lokaleVragen=lokaleVragen;globalThis.lokaalVul=lokaalVul;globalThis.lokaalDagenOud=lokaalDagenOud;globalThis.LOKAAL_GELDIG=LOKAAL_GELDIG;',ctx,{filename:'alles.js'});
 const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ctx; let fouten=0, waarsch=0; const meld=(ld,m)=>{ if(fouten<80) console.log('✗',ld.id,m); fouten++ };
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
 const N=+process.env.N||300;
@@ -64,4 +64,25 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
     if(l.niv<=2&&/[;]/.test(l.doel)) lm(l,'doel te ingewikkeld voor groep 3-4'); }
   for(const N of NIVEAUS){ const t=LESBRIEVEN.filter(l=>l.niv===N.n).map(l=>l.taak).sort().join(''); if(t!=='ABCDE'){ console.log('✗ lesbrieven niveau '+N.n+': '+t+' (moet ABCDE zijn)'); lf++ } }
   console.log(LESBRIEVEN.length+' lesbrieven gecontroleerd: '+lf+' fouten'); fouten+=lf; }
+// ---------- lokaal profiel (src/lokaal-inhoud.js): elke taak en leeftijd een opdracht, alles ingevuld, feiten actueel ----------
+{ const {GEMEENTEN,LOKAAL_OPDRACHT,lokaleVragen,lokaalVul,lokaalDagenOud,LOKAAL_GELDIG}=ctx; let lf=0, lw=0; const lm=m=>{ console.log('✗ lokaal',m); lf++ };
+  for(const t of 'ABCDE'){ const r=LOKAAL_OPDRACHT[t]; if(!r||r.length!==6) lm('taak '+t+': moet 6 leeftijdsbanden hebben'); }
+  for(const [id,g] of Object.entries(GEMEENTEN)){
+    for(const k of ['naam','provincie','waterschap','burgemeester','gemeentehuis','gecontroleerd','periode']) if(!g[k]) lm(id+': veld '+k+' ontbreekt');
+    if(!(g.bron&&g.bron.length)) lm(id+': geen bron');
+    (g.nietInRaad||[]).forEach(p=>{ if(g.zetels.some(z=>z[0]===p)) lm(id+': '+p+' zit wel in de raad') });
+    const som=g.zetels.reduce((s,z)=>s+z[1],0); if(som!==g.raad) lm(id+': zetels tellen op tot '+som+', raad heeft '+g.raad);
+    g.coalitie.forEach(p=>{ if(!g.zetels.some(z=>z[0]===p)) lm(id+': coalitiepartij '+p+' niet in de raad') });
+    const oud=lokaalDagenOud(g); if(oud>LOKAAL_GELDIG) lm(id+': gegevens '+oud+' dagen oud, opnieuw controleren'); else if(oud>LOKAAL_GELDIG-30){ console.log('⚠ lokaal '+id+': gegevens over '+(LOKAAL_GELDIG-oud)+' dagen verlopen'); lw++ }
+    for(const kern of g.kernen){
+      for(const t of 'ABCDE') LOKAAL_OPDRACHT[t].forEach((x,i)=>{ const v=lokaalVul(x,g,kern); if(/[{}]/.test(v)) lm(id+' '+t+(i+1)+': niet ingevuld: '+v) });
+      const qs=lokaleVragen(g,kern,12);
+      for(const q of qs){ const o=q.vorm==='mc'?[q.goed].concat(q.fout):q.woorden;
+        if(new Set(o).size!==o.length) lm(id+'/'+kern+': dubbele optie in "'+q.vraag+'"');
+        if(q.vorm==='mc'&&(q.fout.length<3||q.fout.includes(q.goed))) lm(id+'/'+kern+': afleiders kloppen niet in "'+q.vraag+'"');
+        if(q.vorm==='tik'&&!q.goed.every(x=>q.woorden.includes(x))) lm(id+'/'+kern+': goed antwoord ontbreekt in "'+q.vraag+'"');
+        if(!q.uitleg) lm(id+': geen uitleg bij "'+q.vraag+'"'); }
+      for(let n=1;n<=12;n++) if(lokaleVragen(g,kern,n).length<2) lm(id+'/'+kern+': te weinig vragen op niveau '+n);
+    } }
+  console.log(Object.keys(GEMEENTEN).length+' gemeenten (lokaal profiel) gecontroleerd: '+lf+' fouten'+(lw?', '+lw+' waarschuwingen':'')); fouten+=lf; }
 process.exit(fouten?1:0);

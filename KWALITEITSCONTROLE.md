@@ -1,0 +1,35 @@
+# Kwaliteitscontrole uitbreiding burgerschap (december 2026)
+
+Na elke bouwstap is het werk getoetst aan drie dingen:
+
+1. **De eisen van de regering**: de wettelijke burgerschapsopdracht (WPO art. 8 lid 3, WVO art. 2.7), de kerndoelen burgerschap
+   (SLO, juli 2025; van kracht 1 augustus 2027) en de Kamerbrief van staatssecretaris Tielen van 29 juni 2026 (Kamerstuk 31293, nr. 878):
+   jongeren moeten de spelregels van de democratie kennen, ze doorleven en zich erbij betrokken voelen.
+2. **Het toezicht van de inspectie**: standaard OP0 Basisvaardigheden. Burgerschapsonderwijs moet *doelgericht*, *samenhangend* en
+   *herkenbaar in de praktijk* zijn, met aandacht voor schoolcultuur (de school als oefenplaats) en zicht op wat leerlingen leren.
+   De meeste herstelopdrachten in de Staat van het Onderwijs 2026 gingen over deze drie punten.
+3. **De eigen kwaliteitseisen** uit KWALITEIT.md: één goed antwoord, feiten gecontroleerd in een primaire bron, taalcheck zonder nieuwe
+   meldingen, leesniveau passend, nooit meer dan twee keer meerkeuze achter elkaar, anoniem door ontwerp, neutraal bij open vragen.
+
+Elke stap hieronder noemt wat er gebouwd is, hoe het is gecontroleerd en wat de uitkomst is.
+
+## Stap 1 · Lokaal profiel: de eigen gemeente
+
+**Gebouwd.** De school kiest haar plaats (bijvoorbeeld Limmen, gemeente Castricum). Daarna krijgt elke klassenopdracht een lokale versie
+(30 sjablonen: vijf taken maal zes leeftijdsbanden), geeft de oefenlink de plaats mee en kunnen leerlingen oefenen met *Mijn gemeente*
+(22 vragen van groep 3 tot en met 6 vwo, meerkeuze en aantikken afgewisseld).
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Kerndoel po 21A en vo 20A: de eigen gemeente, bestuur en verkiezingen | Vragen over burgemeester, raad, college, coalitie, provincie, waterschap, bezwaar | Voldoet |
+| Kerndoel po 21B en vo 20B: bijdragen aan de eigen omgeving | Taak D per leeftijd: actie in de buurt, waterschap, vrijwilligers, burgerinitiatief | Voldoet |
+| Inspectie: herkenbaar in de praktijk | De opdrachten gaan over echte plekken en mensen in de eigen gemeente | Voldoet |
+| Inspectie: samenhangend | Lokale versie hoort bij dezelfde lesbrief, dezelfde taak en hetzelfde niveau als de landelijke | Voldoet |
+| Feiten kloppen | Castricum gecontroleerd op 10-12-2026 bij [overheid.nl](https://organisaties.overheid.nl/35518/Gemeente_Castricum) en Rodi: 25 zetels, Lokaal Vitaal 7, coalitie LV, VVD en D66 (14 zetels) | Voldoet. controleer.js telt de zetels na en weigert verouderde feiten (na 183 dagen) |
+| Neutraal | Geen oordeel over partijen; vragen over partijen zijn feitelijk (zetels, coalitie) | Voldoet |
+| Anoniem | De plaats staat alleen in localStorage (`bon_gemeente`), niet bij een leerling en niet op de server | Voldoet, getest in tools/lokaaltest.js |
+| Afwisseling vormen | Nooit drie keer meerkeuze achter elkaar | Voldoet, getest |
+| Taal | Taalcheck 0 nieuwe meldingen (één melding verbeterd: "Een paar vragen staan" werd "Sommige vragen staan") | Voldoet |
+
+**Beperking.** Er is nu één gemeente (Castricum, met Castricum, Limmen, Akersloot en Bakkum). Andere gemeenten komen erbij zodra een school
+daar begint; per gemeente kost dat een kwartier controleren in de primaire bronnen.

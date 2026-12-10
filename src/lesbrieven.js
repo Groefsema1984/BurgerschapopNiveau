@@ -5,7 +5,7 @@
 // keuzeknoppen zonder open tekst en blijft op het apparaat van de leerling (in S.terug).
 const lesThema = l => l.th?TH[l.th]:null;
 const lesOefenNaam = l => { const t=lesThema(l); return t?`${t.ic} ${t.naam}`:DOM[l.dom].naam };
-const lesLink = (soort,l) => location.origin+location.pathname+'#'+soort+'='+l.id;
+const lesLink = (soort,l) => { const k=lokaalKeuze(); return location.origin+location.pathname+'#'+soort+'='+l.id+(k&&soort==='les'?'&g='+lokaalCode(k):'') };
 function lesOefenCtx(l){ const t=lesThema(l); return t?{modus:'tijdvak',tv:t.nr,niv:l.niv,les:l.id,n:10}:{modus:'domein',dom:l.dom,niv:l.niv,les:l.id,n:10} }
 const lesTaakChip = l => `<span class="chip lestaak lestaak-${l.taak}">${LESTAKEN[l.taak].ic} ${esc(LESTAKEN[l.taak].naam)}</span>`;
 
@@ -15,6 +15,7 @@ SCHERMEN.lesbrieven=function(p){
   const lijst=LESBRIEVEN.filter(l=>l.niv===niv);
   return `<div class="wrap"><div class="top"><button class="terug" onclick="go(DOC.data?'docent':S&&S.naam?'home':'docentLogin')">← Terug</button><h1>Klassenopdrachten</h1></div>
    <p class="zacht">Vijf lesbrieven per niveau, één per burgerschapstaak. Kies wat bij uw groep past. Elke lesbrief heeft dezelfde opbouw: eerst oefenen in de app, dan doen en bespreken in de klas, en tot slot een korte terugblik in de app.</p>
+   <div class="kaart lokaal geenprint" style="margin-bottom:14px">${lokaalKiesHtml("go('lesbrieven',{niv:"+niv+"})")}</div>
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
@@ -39,6 +40,7 @@ SCHERMEN.lesbrief=function(p){
     ${klaarzet}</div>
    <h2 class="sectie">2 · Doen in de klas</h2>
    <div class="kaart"><ol class="lesstappen">${l.stap.map(x=>{ const m=x.match(/^([^:]{2,24}): (.*)$/); return `<li>${m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(x)}</li>` }).join('')}</ol></div>
+   ${lokaalLesHtml(l)}
    <h2 class="sectie">3 · Bespreken</h2>
    <div class="kaart"><p style="margin-top:0"><b>Gespreksregels</b></p>${lijst(regels)}<p><b>Doorvragen</b></p>${lijst(l.vraag)}
     ${l.gevoelig?`<p class="lesgevoelig">${esc(GEVOELIG)}</p>`:''}</div>
