@@ -44,6 +44,7 @@ MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = lan
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
+MORFOLOGIK_RULE_NL_NL | Matteüseffect | Wat is het Matteüseffect in de verzorgingsstaat?
 MORFOLOGIK_RULE_NL_NL | Nozick | Korte uitleg van Rawls, Nozick en het utilisme, rollenkaarten met onbekende posities in de samenleving.
 MORFOLOGIK_RULE_NL_NL | Nozick | Vergelijken: hoe zou een utilist en hoe zou Nozick dit stelsel beoordelen?
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
@@ -75,8 +76,10 @@ MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het in
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
+MORFOLOGIK_RULE_NL_NL | leugenaarsdividend | Wat bedoelt men met het leugenaarsdividend?
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod om iemand terug te sturen naar een land waar hij vervolgd wordt (non-refoulement)
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).

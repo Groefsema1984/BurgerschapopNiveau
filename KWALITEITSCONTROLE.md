@@ -86,3 +86,22 @@ kerndoelenkaart staat de vaardighedenkaart van de klas per burgerschapstaak.
 
 **Beperking.** De kaart is per apparaat. Een leerkracht met meer klassen ziet de klassen samen; een klaskeuze komt pas als het
 scholenplatform (thread 18) dat anoniem kan bewaren.
+
+## Stap 5 · Eigen vragen voor niveau 11 en 12
+
+**Gebouwd.** Nieuw bestand `src/inhoud/b8b-bovenbouw.js`: 94 meerkeuzevragen verdeeld over alle 21 thema's die tot niveau 12 lopen
+(per thema twee op niveau 11 en twee of drie op niveau 12), 10 vormopgaven (volgorde, aantikken, De Saboteur) en tot 20 nieuwe begrippen
+(alleen als het begrip nog niet bestond). Niveau 11 vraagt om begrippen toepassen op een bron of situatie; niveau 12 om theorieën te
+vergelijken en argumenten te wegen (Mill, Rawls, Nozick, communitarisme, Esping-Andersen, Putnam, Allport).
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Examenprogramma maatschappijleer en maatschappijwetenschappen | Domeinen rechtsstaat, democratie, verzorgingsstaat en pluriforme samenleving; concept havo 2026 D en E; kernconcepten vorming, verhouding, binding, verandering | Voldoet |
+| Regering: democratische weerbaarheid en desinformatie | Vragen over deepfakes, leugenaarsdividend, lateraal lezen, microtargeting, EU-regels voor politieke reclame en de DSA | Voldoet |
+| Één goed antwoord | controleer.js (300 opgaven per leerdoel) zonder fouten; per vraag zelf nagelopen dat de afleiders echt fout zijn | Voldoet |
+| Feiten | Grondwet art. 42, 94, 120, 23; burgerinitiatief 40.000; kiesdeler 1/150; artikel 7 EU-Verdrag (Polen 2017, Hongarije 2018); Urgenda 2019; doxing strafbaar sinds 1-1-2024; AVG 2018; Raad van Europa 46 lidstaten | Voldoet |
+| Neutraal | Politieke vragen gaan over begrippen en afwegingen; bij open kwesties (kiesdrempel, gekozen burgemeester, publieke omroep) staan voor- en tegenargumenten | Voldoet |
+| Afwisseling | vormmeting: gemiddeld 47% meerkeuze (norm ≤ 70%); afwisseltest groen | Voldoet |
+| Taal | Taalcheck: één fout verbeterd ("De artikel 7-procedure"); drie vaktermen nagekeken en goedgekeurd (Matteüseffect, non-refoulement, leugenaarsdividend) | Voldoet |
+
+**Nog te doen.** Een docent maatschappijleer kijkt de set na voordat niveau 11 en 12 open gaan voor scholen, net als bij Engels.
