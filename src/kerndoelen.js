@@ -58,6 +58,7 @@ SCHERMEN.kerndoelen=function(p){
    <div class="nivkeuze geenprint" role="group" aria-label="Schoolsoort">${Object.entries(KERNDOELEN).map(([k,x])=>`<button class="${k===sec?'aan':''}" onclick="go('kerndoelen',{sec:'${k}'})">${esc(x.naam)}</button>`).join('')}</div>
    <div class="kaart tabelwrap" style="margin-top:12px"><table class="kdtabel"><thead><tr><th>Kerndoel</th>${K.niv.map(n=>`<th title="${esc(NIVEAUS[n-1].ref)}">Niv. ${n}<br><span class="zacht klein">${esc(NIVEAUS[n-1].ref)}</span></th>`).join('')}<th>Samen</th></tr></thead>
    <tbody>${K.doelen.map(([code,naam,uit])=>`<tr><th scope="row">${sec==='ml'?'Domein':''} ${code==='dig'?'':esc(code)} ${esc(naam)}<br><span class="zacht klein">${esc(uit)}</span></th>${K.niv.map(n=>cel(code,n)).join('')}${totaal(code)}</tr>`).join('')}</tbody></table></div>
+   <div style="margin-top:14px">${kkOverzichtHtml()}</div>
    <p class="zacht klein">Bronnen: SLO, definitieve conceptkerndoelen burgerschap en digitale geletterdheid (juli 2025), van kracht vanaf 1 augustus 2027; examenprogramma maatschappijleer. Afgedrukt op ${new Date().toLocaleDateString('nl-NL')}.</p>
   </div>${VOET()}`;
 };

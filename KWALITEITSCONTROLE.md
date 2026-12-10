@@ -66,3 +66,23 @@ per burgerschapstaak wat vaststaat (de basiswaarden van de rechtsstaat) en wat e
 | Privacy van het gezin | Thuisvragen zijn vrijwillig; controleer.js weigert een thuisvraag die naar stemgedrag vraagt; vraag 5a zegt er zelfs bij dat ouders hun stem niet hoeven te vertellen | Voldoet |
 | Leesniveau | Thuisvragen niveau 1-2 in korte zinnen voor ouder en kind samen | Voldoet |
 | Taal | Taalcheck: één melding ("w-vragen") nagekeken, juist volgens de Woordenlijst, op de akkoordlijst | Voldoet |
+
+## Stap 4 · Vaardighedenkaart en koppeling met de terugblik
+
+**Gebouwd.** Onder elke lesbrief beoordeelt de leerkracht na de les de klas als geheel op de punten van de kijkwijzer (nog niet, deels,
+goed) en tikt aan hoeveel leerlingen in de terugblik het doel gehaald vonden. De app geeft dan een advies voor de volgende les: herhalen
+met de makkelijkere variant of de lesbrief van een niveau lager, verder op dit niveau, of door naar het volgende niveau. Op de
+kerndoelenkaart staat de vaardighedenkaart van de klas per burgerschapstaak.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Regering en wetsevaluatie: monitoring van opbrengsten staat "in de kinderschoenen" | Na elke klassenopdracht een beoordeling van de vaardigheden, opgeteld per taak | Voldoet |
+| Inspectie: zicht op ontwikkeling | Kaart per burgerschapstaak (democratisch handelen, verschillen, conflicten, verantwoordelijkheid, media) | Voldoet |
+| Wetenschap: niet alleen zelfrapportage (Nieuwelink, 2026) | De leerkracht beoordeelt wat hij ziet (kijkwijzer); de terugblik van leerlingen telt als aparte rij | Voldoet |
+| Anoniem | Alleen lesbrief-id, tijd en scores 0-2 op het apparaat (`bon_klaskaart`); nooit per kind | Voldoet, getest |
+| Geen extra toetsdruk | Leerlingen doen niets extra; de leerkracht tikt in een minuut | Voldoet |
+| Bruikbaar advies | Advies verwijst naar een bestaande lesbrief en naar de differentiatie (makkelijker of moeilijker) | Voldoet, getest voor laag en hoog |
+| Taal | Taalcheck 0 nieuwe meldingen | Voldoet |
+
+**Beperking.** De kaart is per apparaat. Een leerkracht met meer klassen ziet de klassen samen; een klaskeuze komt pas als het
+scholenplatform (thread 18) dat anoniem kan bewaren.

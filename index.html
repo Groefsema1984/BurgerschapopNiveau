@@ -739,6 +739,11 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .alleenprint{display:none}
 @media print{.alleenprint{display:block}}
 .lesgegeven label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* vaardighedenkaart */
+.kkrij{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--lijn)}
+.kkrij span{flex:1 1 260px}
+.kkknop{display:flex;gap:6px;flex-wrap:wrap}
+.kkadvies{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 8%,var(--kaart))}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Burgerschap op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -826,7 +831,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.d7a6ccc5a6.js"></script>
+<script src="app.d90bfcd8d1.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

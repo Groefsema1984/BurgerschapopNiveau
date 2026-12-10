@@ -433,3 +433,8 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .alleenprint{display:none}
 @media print{.alleenprint{display:block}}
 .lesgegeven label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* vaardighedenkaart */
+.kkrij{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--lijn)}
+.kkrij span{flex:1 1 260px}
+.kkknop{display:flex;gap:6px;flex-wrap:wrap}
+.kkadvies{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 8%,var(--kaart))}

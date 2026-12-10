@@ -34,8 +34,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // 3. kerndoelenkaart: lesbrief aanvinken telt mee
   await p.goto(URL+'#lesbrief=3a'); await p.reload(); await p.waitForTimeout(500);
   await p.check('.lesgegeven input'); await p.waitForTimeout(100);
+  // vaardighedenkaart: twee keer 'Nog niet' geeft advies om te herhalen
+  await p.click('.kk .kkrij >> nth=0 >> button >> nth=0'); await p.waitForTimeout(100); await p.click('.kk .kkrij >> nth=1 >> button >> nth=0'); await p.waitForTimeout(100);
+  ok(await p.evaluate(()=>/oefening nodig/.test(document.querySelector('.kkadvies').innerText)&&!/[A-Z][a-z]+ [A-Z][a-z]+/.test(localStorage.getItem('bon_klaskaart'))),'vaardighedenkaart: lage score geeft herhaaladvies, alleen scores op het apparaat');
+  await p.click('.kk .kkrij >> nth=0 >> button >> nth=2'); await p.click('.kk .kkrij >> nth=1 >> button >> nth=2'); await p.waitForTimeout(100);
+  ok(await p.evaluate(()=>/beheerst de klas goed/.test(document.querySelector('.kkadvies').innerText)),'vaardighedenkaart: hoge score geeft advies om door te gaan');
   await p.evaluate(()=>go('kerndoelen',{sec:'po'})); await p.waitForTimeout(200);
   ok(await p.evaluate(()=>document.querySelectorAll('.kdtabel tbody tr').length===6&&/✓ 1 gegeven/.test(document.querySelector('.kdtabel').innerText)&&!/[a-z]{3,}@|leerling/i.test(localStorage.getItem('bon_gegeven'))),'kerndoelenkaart: zes kerndoelen po, gegeven lesbrief telt mee, alleen ids op het apparaat');
+  ok(await p.evaluate(()=>/Democratisch handelen\s*100%/.test(document.body.innerText)),'vaardighedenkaart van de klas per taak op de kerndoelenkaart');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close(); console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle lesbrieftests geslaagd'); process.exit(fouten?1:0);
 })();

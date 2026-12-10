@@ -56,6 +56,7 @@ SCHERMEN.lesbrief=function(p){
    <div class="kaart">${lijst(l.kijk)}</div>
    <h2 class="sectie">Differentiëren</h2>
    <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p></div>
+   ${kkHtml(l)}
   </div>${VOET()}`;
 };
 function lesKopieer(t){ try{ navigator.clipboard.writeText(t).then(()=>melding('Link gekopieerd.'),()=>melding('Kopiëren lukte niet. Selecteer de link en kopieer hem zelf.')) }catch(e){ melding('Kopiëren lukte niet. Selecteer de link en kopieer hem zelf.') } }
