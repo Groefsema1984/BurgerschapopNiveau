@@ -105,3 +105,22 @@ vergelijken en argumenten te wegen (Mill, Rawls, Nozick, communitarisme, Esping-
 | Taal | Taalcheck: één fout verbeterd ("De artikel 7-procedure"); drie vaktermen nagekeken en goedgekeurd (Matteüseffect, non-refoulement, leugenaarsdividend) | Voldoet |
 
 **Nog te doen.** Een docent maatschappijleer kijkt de set na voordat niveau 11 en 12 open gaan voor scholen, net als bij Engels.
+
+## Stap 6 · Jaarkalender en vmbo-spoor
+
+**Gebouwd.** Een jaarkalender (`KALENDER` in `src/lesbrief-inhoud.js`, scherm `#kalender`) met acht echte momenten: Prinsjesdag,
+Dag van de Democratie (15 september), Dag van de Rechten van het Kind (20 november), Dag van de Rechten van de Mens (10 december),
+Dag tegen Racisme en Discriminatie (21 maart), 4 en 5 mei, Keti Koti (1 juli) en de verkiezingen voor Provinciale Staten en
+waterschappen (maart 2027). Elk moment heeft een opdracht voor po en vo en verwijst naar passende lesbrieven. In de weken ervoor
+staat het moment bovenaan de klassenopdrachten. Daarnaast heeft elke lesbrief van klas 1 tot en met 3 (niveau 7 tot en met 9, 15
+lesbrieven) een tip voor vmbo-basis en vmbo-kader: korter, concreter, met steun bij praten en schrijven.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Regering: burgerschap verbinden met de actualiteit en de echte democratie | Momenten sluiten aan op Prinsjesdag, verkiezingen en herdenkingen; verkiezingen alleen in het juiste jaar (getest) | Voldoet |
+| Inspectie OP0: aanbod afgestemd op de leerlingen | Vmbo-spoor bij alle 15 lesbrieven klas 1-3; controleer.js eist de tip | Voldoet |
+| Inspectie: samenhang en planning door de jaren heen | Kalender koppelt aan bestaande lesbrieven (ids gecontroleerd), printbaar als jaarplanning | Voldoet |
+| Neutraal | Opdrachten gaan over hoe het werkt en waarom we herdenken, niet over een partij of mening | Voldoet |
+| Feiten | Data gecontroleerd: Internationale Dag van de Democratie (VN, 15-9), Kinderrechtendag (20-11), Dag van de Mensenrechten (10-12), VN-dag tegen racisme (21-3), Keti Koti (1-7), PS- en waterschapsverkiezingen maart 2027 | Voldoet |
+| Taal | Taalcheck: drie zelfgemaakte samenstellingen herschreven, "vmbo-basis en vmbo-kader" met streepjes | Voldoet |
+| Tests | lesbrieventest: kalender toont momenten, kiest het juiste moment bij een datum, vmbo-tip alleen bij klas 1-3 | Voldoet |

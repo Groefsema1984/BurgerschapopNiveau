@@ -800,3 +800,55 @@ const VAST_OPEN = {
   D:{vast:'Iedereen kan iets bijdragen; de overheid moet kiezen en verantwoorden waaraan ze geld uitgeeft.',open:'Wat de belangrijkste problemen zijn en wie wat moet betalen.'},
   E:{vast:'Feiten kun je controleren; je beschermt je eigen gegevens en die van anderen; je kwetst niemand online.',open:'Welke bronnen je het meest vertrouwt en hoe je over het nieuws denkt.'}
 };
+
+// ---------------- vmbo-spoor (niveau 7 tot en met 9) ----------------
+// Extra aanwijzingen voor vmbo basis en kader: minder lezen, meer doen, korte stappen en een succeservaring, met aandacht
+// voor politiek zelfvertrouwen (brief staatssecretaris 29-6-2026: extra inzet vmbo; ICCS 2022: vmbo-leerlingen voelen zich
+// minder bekwaam om mee te praten). Zie ook ProDemos, Handboek burgerschapsonderwijs vo.
+const VMBO_TIPS = {
+  '7a':'Speel de drie machten letterlijk na met drie tafels en naambordjes. Laat de "rechter" echt een uitspraak voorlezen. Bespreek pas daarna het begrip trias politica.',
+  '7b':'Werk met plaatjes en woordkaartjes in plaats van zelf schrijven. Laat leerlingen drie kaartjes kiezen die bij hen passen en één uitleggen.',
+  '7c':'Gebruik één casus uit het dagelijks leven, zoals een filmpje van een klasgenoot online zetten. Laat leerlingen eerst kiezen met een kaart (mag wel / mag niet) en dan pas uitleggen.',
+  '7d':'Geef echt speelgeld of fiches. Groepjes kiezen uit vier plaatjes met voorstellen voor de buurt. De keuze uitleggen mag in één zin: "Wij kiezen ... omdat ...".',
+  '7e':'Laat leerlingen op hun eigen telefoon kijken (zonder te delen) welke drie filmpjes ze als eerste zien. Bespreek alleen klassikaal: waarom denk je dat je dit ziet?',
+  '8a':'Begin met een stelling over school (mobiel in de klas). Geef kaartjes met het begin van een zin ("Ik vind ... omdat ...", "Ik ben het niet eens, want ..."). Iedereen zegt minstens één zin.',
+  '8b':'Gebruik een herkenbaar voorbeeld uit sport of muziek. Werk het schema samen uit op het bord in plaats van in groepjes.',
+  '8c':'Laat de bemiddelaar een stappenkaart vasthouden met vier vragen. Oefen eerst met een luchtig conflict (wie mag de bal) voordat je een echter conflict kiest.',
+  '8d':'Laat leerlingen een organisatie kiezen die ze kennen (dierenasiel, voedselbank, sportclub). Een poster met drie vakken is genoeg: doel, wat ze doen, één resultaat.',
+  '8e':'Vergelijk twee korte filmpjes in plaats van twee teksten. Werk met een kijklijst van vier vragen die leerlingen kunnen afvinken.',
+  '9a':'Kies een wet die leerlingen raakt, zoals de leeftijd voor een scooter of vuurwerk. Gebruik een tijdlijn met plaatjes. Laat zien dat jongeren invloed hebben door een echte reactie van een Kamerlid of jongerenorganisatie te bekijken.',
+  '9b':'Neem de enquête af op school of in de eigen straat met vijf vragen met smileys. Maak samen één grafiek op het bord.',
+  '9c':'Werk met een herkenbare casus over een jongere. Laat leerlingen eerst kiezen uit drie straffen en daarna uitleggen. Een bezoek aan of van Halt maakt het concreet.',
+  '9d':'Speel het levensloopspel met een bord en pionnen. Bij elk vak trekken leerlingen een kaart met een gebeurtenis en zoeken ze de voorziening op een overzichtskaart.',
+  '9e':'Kies een nieuwsbericht van een jongerennieuwsbron of een kort filmpje. De analysekaart heeft drie vragen: wat gebeurde er, wie heeft er last of voordeel van, wat vind jij?'
+};
+for(const l of LESBRIEVEN) if(VMBO_TIPS[l.id]) l.vmbo=VMBO_TIPS[l.id];
+
+// ---------------- Jaarkalender: burgerschap aan echte momenten koppelen ----------------
+// van en tot: [maand, dag]. Zo verschijnt een moment een paar weken vooraf in de bibliotheek.
+const KALENDER = [
+  {id:'prinsjesdag',naam:'Prinsjesdag',wanneer:'derde dinsdag van september',van:[8,25],tot:[9,25],les:['5d','10d'],
+    po:'Kijk samen naar de koets en de troonrede (of een kinderversie). Wat gaat de regering volgend jaar doen met ons geld?',
+    vo:'Zoek drie maatregelen uit de miljoenennota. Wie gaat erop vooruit en wie erop achteruit? Bespreek wat een coalitie daarbij moet afwegen.'},
+  {id:'democratie',naam:'Internationale Dag van de Democratie',wanneer:'15 september',van:[9,1],tot:[9,16],les:['2a','8a'],
+    po:'Houd een klassenvergadering over een echte keuze in de klas en laat iedereen stemmen.',
+    vo:'Houd een lagerhuisdebat over een stelling uit het nieuws en vergelijk de stemming vooraf en achteraf.'},
+  {id:'kinderrechten',naam:'Dag van de Rechten van het Kind',wanneer:'20 november',van:[11,1],tot:[11,21],les:['2d','4b'],
+    po:'Speur als detective door de school naar kinderrechten: waar zie je een kinderrecht in de praktijk?',
+    vo:'Zoek een land waar een kinderrecht onder druk staat en vergelijk met Nederland. Wie houdt toezicht op het Kinderrechtenverdrag?'},
+  {id:'mensenrechten',naam:'Dag van de Rechten van de Mens',wanneer:'10 december',van:[11,25],tot:[12,11],les:['4b','7c'],
+    po:'Lees artikel 1 van de Grondwet samen en bedenk een voorbeeld uit de klas.',
+    vo:'Kies twee grondrechten die kunnen botsen en speel een korte rechtszaak na.'},
+  {id:'racisme',naam:'Internationale Dag tegen Racisme en Discriminatie',wanneer:'21 maart',van:[3,7],tot:[3,22],les:['3b','8b'],
+    po:'Bespreek het verschil tussen een feit, een mening en een vooroordeel met voorbeelden uit de klas.',
+    vo:'Laat zien hoe een stereotype via een vooroordeel tot discriminatie kan leiden, en hoe je dat proces doorbreekt.'},
+  {id:'herdenking',naam:'Nationale Herdenking en Bevrijdingsdag',wanneer:'4 en 5 mei',van:[4,18],tot:[5,6],les:['1b','12b'],
+    po:'Wat betekent vrijheid voor jou? Maak samen een vrijheidsmuur met tekeningen en zinnen.',
+    vo:'Bespreek: welke vrijheden kregen we terug in 1945, en wat hoort een democratie te doen tegen wie die vrijheid wil afschaffen?'},
+  {id:'ketikoti',naam:'Keti Koti, herdenking van de afschaffing van de slavernij',wanneer:'1 juli',van:[6,15],tot:[7,2],les:['5b','10b'],
+    po:'Vertel wat Keti Koti betekent (de ketenen zijn gebroken) en bespreek wat gelijkwaardigheid is.',
+    vo:'Waarom herdenken we de slavernij nog steeds? Bespreek hoe het verleden doorwerkt in ongelijkheid nu, met bronnen.'},
+  {id:'verkiezingen2027',naam:'Verkiezingen Provinciale Staten en waterschappen',wanneer:'maart 2027',van:[2,1],tot:[3,20],jaar:2027,les:['5a','10a'],
+    po:'Organiseer een klassenverkiezing over iets in de buurt. Wat doen de provincie en het waterschap?',
+    vo:'Doe mee aan scholierenverkiezingen of houd er zelf een. Vergelijk daarna de uitslag in de klas met de echte uitslag.'}
+];

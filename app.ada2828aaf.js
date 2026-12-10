@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9015f7abba';
+const BOUW = 'ada2828aaf';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2320,7 +2320,7 @@ vragen('europa', `
 11 | Welke instelling van de Europese Unie doet voorstellen voor nieuwe Europese wetten (het recht van initiatief)? | De Europese Commissie | Het Europees Parlement | De Europese Raad | Het Hof van Justitie | Het Europees Parlement en de Raad van de EU beslissen samen over de voorstellen van de Commissie.
 11 | Bron: "Een Nederlandse wet botst met een Europese verordening." Wat geldt dan? | De Europese verordening gaat voor | De Nederlandse wet gaat altijd voor | De rechter mag niets doen | De koning beslist welke regel geldt | Het Unierecht heeft voorrang boven nationaal recht. Dat stelde het Hof van Justitie al in 1964 vast.
 12 | Waarom spreken critici van een democratisch tekort in de Europese Unie? | Belangrijke besluiten vallen bij instellingen die burgers niet rechtstreeks kiezen, en Europese verkiezingen trekken weinig kiezers | De EU heeft geen parlement | In de EU mag niemand stemmen | De EU houdt te veel referenda | Voorstanders wijzen erop dat het Europees Parlement direct gekozen is en steeds meer macht heeft gekregen.
-12 | Een lidstaat zet de onafhankelijkheid van rechters onder druk. Welke procedure kan de EU dan starten? | De artikel 7-procedure, die kan leiden tot het schorsen van stemrechten | Het land automatisch uit de EU zetten | Het land een oorlog verklaren | Niets, want de EU gaat niet over de rechtsstaat | De procedure van artikel 7 van het EU-Verdrag is gestart tegen Polen (2017) en Hongarije (2018).
+12 | Een lidstaat zet de onafhankelijkheid van rechters onder druk. Welke procedure kan de EU dan starten? | De procedure van artikel 7, die kan leiden tot het schorsen van stemrechten | Het land automatisch uit de EU zetten | Het land een oorlog verklaren | Niets, want de EU gaat niet over de rechtsstaat | De procedure van artikel 7 van het EU-Verdrag is gestart tegen Polen (2017) en Hongarije (2018).
 `);
 vragen('invloed', `
 11 | Wat is lobbyen? | Proberen beleidsmakers te beïnvloeden namens een groep of organisatie, vaak buiten de openbaarheid | Stemmen bij verkiezingen | Een rechtszaak beginnen | Demonstreren op straat | Lobby is een normale manier van invloed, maar roept vragen op over gelijke toegang: grote organisaties hebben meer middelen.
@@ -2403,7 +2403,7 @@ vragen('verzorgingsstaat', `
 11 | Wat is het verschil tussen een volksverzekering en een werknemersverzekering? | Een volksverzekering geldt voor iedereen, zoals de AOW; een werknemersverzekering alleen voor werknemers, zoals de WW | Er is geen verschil | Een volksverzekering is alleen voor kinderen | Een werknemersverzekering is vrijwillig | De volksverzekeringen zijn onder meer de AOW, de Anw en de Wlz.
 11 | Waarom staat de AOW onder druk door de vergrijzing? | Er komen meer ouderen en relatief minder werkenden die de AOW via premies betalen | Ouderen willen geen AOW meer | De AOW wordt door de EU betaald | Jongeren betalen geen belasting | De AOW werkt met een omslagstelsel: wie nu werkt, betaalt de uitkeringen van nu. Daarom stijgt de AOW-leeftijd mee met de levensverwachting.
 12 | Wat is volgens Esping-Andersen het verschil tussen een liberale en een sociaaldemocratische verzorgingsstaat? | Een liberale geeft lage, vaak inkomensafhankelijke uitkeringen; een sociaaldemocratische geeft brede, ruime voorzieningen voor iedereen | Er is geen verschil | Een liberale verzorgingsstaat heft geen belasting | Een sociaaldemocratische verzorgingsstaat heeft geen uitkeringen | Esping-Andersen (1990) noemt ook het corporatistische model. Nederland heeft kenmerken van meerdere modellen.
-12 | Wat is het Mattheuseffect in de verzorgingsstaat? | Voorzieningen komen vooral terecht bij mensen die het al goed hebben | Ouderen krijgen meer dan jongeren | Iedereen krijgt precies evenveel | Arme mensen betalen meer belasting | Een subsidie voor zonnepanelen bereikt bijvoorbeeld vaker huiseigenaren met een hoger inkomen.
+12 | Wat is het Matteüseffect in de verzorgingsstaat? | Voorzieningen komen vooral terecht bij mensen die het al goed hebben | Ouderen krijgen meer dan jongeren | Iedereen krijgt precies evenveel | Arme mensen betalen meer belasting | Een subsidie voor zonnepanelen bereikt bijvoorbeeld vaker huiseigenaren met een hoger inkomen.
 `);
 // ---------------- Nieuws en media ----------------
 vragen('nieuws', `
@@ -2953,6 +2953,7 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
   if(location.hash==='#lokaal') return go('lokaal');
+  if(location.hash==='#kalender') return go('kalender');
   { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z]+))?$/);
     if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
       if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
@@ -4900,6 +4901,58 @@ const VAST_OPEN = {
   E:{vast:'Feiten kun je controleren; je beschermt je eigen gegevens en die van anderen; je kwetst niemand online.',open:'Welke bronnen je het meest vertrouwt en hoe je over het nieuws denkt.'}
 };
 
+// ---------------- vmbo-spoor (niveau 7 tot en met 9) ----------------
+// Extra aanwijzingen voor vmbo basis en kader: minder lezen, meer doen, korte stappen en een succeservaring, met aandacht
+// voor politiek zelfvertrouwen (brief staatssecretaris 29-6-2026: extra inzet vmbo; ICCS 2022: vmbo-leerlingen voelen zich
+// minder bekwaam om mee te praten). Zie ook ProDemos, Handboek burgerschapsonderwijs vo.
+const VMBO_TIPS = {
+  '7a':'Speel de drie machten letterlijk na met drie tafels en naambordjes. Laat de "rechter" echt een uitspraak voorlezen. Bespreek pas daarna het begrip trias politica.',
+  '7b':'Werk met plaatjes en woordkaartjes in plaats van zelf schrijven. Laat leerlingen drie kaartjes kiezen die bij hen passen en één uitleggen.',
+  '7c':'Gebruik één casus uit het dagelijks leven, zoals een filmpje van een klasgenoot online zetten. Laat leerlingen eerst kiezen met een kaart (mag wel / mag niet) en dan pas uitleggen.',
+  '7d':'Geef echt speelgeld of fiches. Groepjes kiezen uit vier plaatjes met voorstellen voor de buurt. De keuze uitleggen mag in één zin: "Wij kiezen ... omdat ...".',
+  '7e':'Laat leerlingen op hun eigen telefoon kijken (zonder te delen) welke drie filmpjes ze als eerste zien. Bespreek alleen klassikaal: waarom denk je dat je dit ziet?',
+  '8a':'Begin met een stelling over school (mobiel in de klas). Geef kaartjes met het begin van een zin ("Ik vind ... omdat ...", "Ik ben het niet eens, want ..."). Iedereen zegt minstens één zin.',
+  '8b':'Gebruik een herkenbaar voorbeeld uit sport of muziek. Werk het schema samen uit op het bord in plaats van in groepjes.',
+  '8c':'Laat de bemiddelaar een stappenkaart vasthouden met vier vragen. Oefen eerst met een luchtig conflict (wie mag de bal) voordat je een echter conflict kiest.',
+  '8d':'Laat leerlingen een organisatie kiezen die ze kennen (dierenasiel, voedselbank, sportclub). Een poster met drie vakken is genoeg: doel, wat ze doen, één resultaat.',
+  '8e':'Vergelijk twee korte filmpjes in plaats van twee teksten. Werk met een kijklijst van vier vragen die leerlingen kunnen afvinken.',
+  '9a':'Kies een wet die leerlingen raakt, zoals de leeftijd voor een scooter of vuurwerk. Gebruik een tijdlijn met plaatjes. Laat zien dat jongeren invloed hebben door een echte reactie van een Kamerlid of jongerenorganisatie te bekijken.',
+  '9b':'Neem de enquête af op school of in de eigen straat met vijf vragen met smileys. Maak samen één grafiek op het bord.',
+  '9c':'Werk met een herkenbare casus over een jongere. Laat leerlingen eerst kiezen uit drie straffen en daarna uitleggen. Een bezoek aan of van Halt maakt het concreet.',
+  '9d':'Speel het levensloopspel met een bord en pionnen. Bij elk vak trekken leerlingen een kaart met een gebeurtenis en zoeken ze de voorziening op een overzichtskaart.',
+  '9e':'Kies een nieuwsbericht van een jongerennieuwsbron of een kort filmpje. De analysekaart heeft drie vragen: wat gebeurde er, wie heeft er last of voordeel van, wat vind jij?'
+};
+for(const l of LESBRIEVEN) if(VMBO_TIPS[l.id]) l.vmbo=VMBO_TIPS[l.id];
+
+// ---------------- Jaarkalender: burgerschap aan echte momenten koppelen ----------------
+// van en tot: [maand, dag]. Zo verschijnt een moment een paar weken vooraf in de bibliotheek.
+const KALENDER = [
+  {id:'prinsjesdag',naam:'Prinsjesdag',wanneer:'derde dinsdag van september',van:[8,25],tot:[9,25],les:['5d','10d'],
+    po:'Kijk samen naar de koets en de troonrede (of een kinderversie). Wat gaat de regering volgend jaar doen met ons geld?',
+    vo:'Zoek drie maatregelen uit de miljoenennota. Wie gaat erop vooruit en wie erop achteruit? Bespreek wat een coalitie daarbij moet afwegen.'},
+  {id:'democratie',naam:'Internationale Dag van de Democratie',wanneer:'15 september',van:[9,1],tot:[9,16],les:['2a','8a'],
+    po:'Houd een klassenvergadering over een echte keuze in de klas en laat iedereen stemmen.',
+    vo:'Houd een lagerhuisdebat over een stelling uit het nieuws en vergelijk de stemming vooraf en achteraf.'},
+  {id:'kinderrechten',naam:'Dag van de Rechten van het Kind',wanneer:'20 november',van:[11,1],tot:[11,21],les:['2d','4b'],
+    po:'Speur als detective door de school naar kinderrechten: waar zie je een kinderrecht in de praktijk?',
+    vo:'Zoek een land waar een kinderrecht onder druk staat en vergelijk met Nederland. Wie houdt toezicht op het Kinderrechtenverdrag?'},
+  {id:'mensenrechten',naam:'Dag van de Rechten van de Mens',wanneer:'10 december',van:[11,25],tot:[12,11],les:['4b','7c'],
+    po:'Lees artikel 1 van de Grondwet samen en bedenk een voorbeeld uit de klas.',
+    vo:'Kies twee grondrechten die kunnen botsen en speel een korte rechtszaak na.'},
+  {id:'racisme',naam:'Internationale Dag tegen Racisme en Discriminatie',wanneer:'21 maart',van:[3,7],tot:[3,22],les:['3b','8b'],
+    po:'Bespreek het verschil tussen een feit, een mening en een vooroordeel met voorbeelden uit de klas.',
+    vo:'Laat zien hoe een stereotype via een vooroordeel tot discriminatie kan leiden, en hoe je dat proces doorbreekt.'},
+  {id:'herdenking',naam:'Nationale Herdenking en Bevrijdingsdag',wanneer:'4 en 5 mei',van:[4,18],tot:[5,6],les:['1b','12b'],
+    po:'Wat betekent vrijheid voor jou? Maak samen een vrijheidsmuur met tekeningen en zinnen.',
+    vo:'Bespreek: welke vrijheden kregen we terug in 1945, en wat hoort een democratie te doen tegen wie die vrijheid wil afschaffen?'},
+  {id:'ketikoti',naam:'Keti Koti, herdenking van de afschaffing van de slavernij',wanneer:'1 juli',van:[6,15],tot:[7,2],les:['5b','10b'],
+    po:'Vertel wat Keti Koti betekent (de ketenen zijn gebroken) en bespreek wat gelijkwaardigheid is.',
+    vo:'Waarom herdenken we de slavernij nog steeds? Bespreek hoe het verleden doorwerkt in ongelijkheid nu, met bronnen.'},
+  {id:'verkiezingen2027',naam:'Verkiezingen Provinciale Staten en waterschappen',wanneer:'maart 2027',van:[2,1],tot:[3,20],jaar:2027,les:['5a','10a'],
+    po:'Organiseer een klassenverkiezing over iets in de buurt. Wat doen de provincie en het waterschap?',
+    vo:'Doe mee aan scholierenverkiezingen of houd er zelf een. Vergelijk daarna de uitslag in de klas met de echte uitslag.'}
+];
+
 // ===== Klassenopdrachten: bibliotheek met lesbrieven, oefenset delen en terugblik =====
 // De inhoud staat in src/lesbrief-inhoud.js (vijf lesbrieven per niveau, één per burgerschapstaak). De cyclus per
 // lesbrief (zie DIDACTIEK.md): 1) oefenen in de app, 2) doen in de klas, 3) bespreken, 4) terugblikken in de app.
@@ -4919,6 +4972,7 @@ SCHERMEN.lesbrieven=function(p){
    <p class="zacht">Vijf lesbrieven per niveau, één per burgerschapstaak. Kies wat bij uw groep past. Elke lesbrief heeft dezelfde opbouw: eerst oefenen in de app, dan doen en bespreken in de klas, en tot slot een korte terugblik in de app.</p>
    <div class="kaart lokaal geenprint" style="margin-bottom:14px">${lokaalKiesHtml("go('lesbrieven',{niv:"+niv+"})")}</div>
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
+   ${kalenderNuHtml(niv)}
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
      ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p>${lesGegeven()[l.id]?`<span class="chip">✓ gegeven op ${esc(new Date(lesGegeven()[l.id]).toLocaleDateString('nl-NL'))}</span>`:''}</button>`).join('')}</div>
@@ -4957,7 +5011,7 @@ SCHERMEN.lesbrief=function(p){
    <h2 class="sectie">Kijkwijzer: zo ziet u dat het lukt</h2>
    <div class="kaart">${lijst(l.kijk)}</div>
    <h2 class="sectie">Differentiëren</h2>
-   <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p></div>
+   <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p>${l.vmbo?`<p style="margin-bottom:0"><b>Voor vmbo-basis en vmbo-kader:</b> ${esc(l.vmbo)}</p>`:''}</div>
    ${kkHtml(l)}
   </div>${VOET()}`;
 };
@@ -5011,6 +5065,24 @@ SCHERMEN.lesDidactiek=function(){
    </ol>
    <p>De vijf lesbrieven per niveau volgen de burgerschapstaken van Ten Dam en collega's (2011): democratisch handelen, omgaan met verschillen, omgaan met conflicten, verantwoordelijkheid nemen, aangevuld met media en informatie (digitale geletterdheid).</p>
    <p class="zacht klein" style="margin-bottom:0">Meer uitleg en de volledige bronnen staan in DIDACTIEK.md in de broncode van de app.</p></div></div>${VOET()}`;
+};
+
+// ---------- jaarkalender: momenten die nu of binnenkort spelen ----------
+function kalenderNu(d=new Date()){
+  const md=d.getMonth()+1, dag=d.getDate(), x=md*100+dag;
+  return KALENDER.filter(k=>{ if(k.jaar&&k.jaar!==d.getFullYear()) return false; const v=k.van[0]*100+k.van[1], t=k.tot[0]*100+k.tot[1]; return v<=t?(x>=v&&x<=t):(x>=v||x<=t) });
+}
+function kalenderNuHtml(niv){
+  const nu=kalenderNu(); if(!nu.length) return `<p class="klein geenprint" style="margin:0 0 10px"><a href="#" onclick="go('kalender');return false">📅 Jaarkalender: burgerschap bij echte momenten</a></p>`;
+  return nu.map(k=>`<div class="kaart lokaal" style="margin:0 0 12px"><b>📅 Binnenkort: ${esc(k.naam)} (${esc(k.wanneer)})</b><p style="margin:6px 0">${esc(niv<=6?k.po:k.vo)}</p><p class="klein" style="margin:0">Past bij: ${k.les.map(id=>`<a href="#" onclick="go('lesbrief',{id:'${id}'});return false">${esc(LB[id].titel)}</a>`).join(' · ')} · <a href="#" onclick="go('kalender');return false">Hele jaarkalender</a></p></div>`).join('');
+}
+SCHERMEN.kalender=function(){
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('lesbrieven')">← Klassenopdrachten</button><h1>Jaarkalender</h1><button class="knop zacht klein geenprint" onclick="window.print()">🖨 Printen</button></div>
+   <p class="zacht">Burgerschap wordt herkenbaarder als het aansluit bij wat er in het land gebeurt. Bij elk moment staat een korte opdracht voor de basisschool en voor het voortgezet onderwijs, met de lesbrieven die erbij passen.</p>
+   ${KALENDER.map(k=>`<div class="kaart" style="margin-top:12px"><span class="eyebrow" style="color:var(--knop)">${esc(k.wanneer)}</span><h3 style="margin:6px 0">${esc(k.naam)}</h3>
+     <p style="margin:0 0 6px"><b>Basisschool:</b> ${esc(k.po)}</p><p style="margin:0 0 6px"><b>Voortgezet onderwijs:</b> ${esc(k.vo)}</p>
+     <p class="klein" style="margin:0">Lesbrieven: ${k.les.map(id=>`<a href="#" onclick="go('lesbrief',{id:'${id}'});return false">${esc(LB[id].titel)} (niveau ${LB[id].niv})</a>`).join(' · ')}</p></div>`).join('')}
+  </div>${VOET()}`;
 };
 
 // ===== Vaardighedenkaart: na de klassenopdracht legt de leerkracht in een paar tikken vast hoe het in de klas ging =====

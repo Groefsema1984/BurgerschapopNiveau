@@ -43,5 +43,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>document.querySelectorAll('.kdtabel tbody tr').length===6&&/✓ 1 gegeven/.test(document.querySelector('.kdtabel').innerText)&&!/[a-z]{3,}@|leerling/i.test(localStorage.getItem('bon_gegeven'))),'kerndoelenkaart: zes kerndoelen po, gegeven lesbrief telt mee, alleen ids op het apparaat');
   ok(await p.evaluate(()=>/Democratisch handelen\s*100%/.test(document.body.innerText)),'vaardighedenkaart van de klas per taak op de kerndoelenkaart');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
+  // stap 6: jaarkalender en vmbo-spoor
+  await p.goto(URL+'#kalender'); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>/Jaarkalender/.test(document.body.innerText)&&/Prinsjesdag/.test(document.body.innerText)&&/Keti Koti/i.test(document.body.innerText)),'jaarkalender toont de vaste momenten');
+  ok(await p.evaluate(()=>{ const d=new Date(2026,11,8); return kalenderNu(d).some(k=>k.id==='mensenrechten') && kalenderNu(new Date(2026,7,1)).length===0 }),'kalender kiest het juiste moment bij de datum');
+  ok(await p.evaluate(()=>kalenderNu(new Date(2026,2,10)).every(k=>k.id!=='verkiezingen2027') && kalenderNu(new Date(2027,2,10)).some(k=>k.id==='verkiezingen2027')),'verkiezingsmoment alleen in het verkiezingsjaar');
+  await p.goto(URL+'#lesbrief=8a'); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>/Voor vmbo-basis en vmbo-kader/.test(document.body.innerText)),'vmbo-tip zichtbaar bij lesbrief klas 2');
+  await p.goto(URL+'#lesbrief=11a'); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>!/Voor vmbo-basis/.test(document.body.innerText)),'geen vmbo-tip bij havo/vwo-lesbrief');
   await b.close(); console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle lesbrieftests geslaagd'); process.exit(fouten?1:0);
 })();

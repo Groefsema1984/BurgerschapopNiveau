@@ -17,6 +17,7 @@ SCHERMEN.lesbrieven=function(p){
    <p class="zacht">Vijf lesbrieven per niveau, één per burgerschapstaak. Kies wat bij uw groep past. Elke lesbrief heeft dezelfde opbouw: eerst oefenen in de app, dan doen en bespreken in de klas, en tot slot een korte terugblik in de app.</p>
    <div class="kaart lokaal geenprint" style="margin-bottom:14px">${lokaalKiesHtml("go('lesbrieven',{niv:"+niv+"})")}</div>
    <div class="nivkeuze lesniv" role="group" aria-label="Niveau">${NIVEAUS.map(x=>`<button class="${x.n===niv?'aan':''}" onclick="go('lesbrieven',{niv:${x.n}})" title="${esc(x.ref)}">${x.n}</button>`).join('')}</div>
+   ${kalenderNuHtml(niv)}
    <h2 class="sectie">Niveau ${niv} · ${esc(N.ref)} · ${esc(N.titel)}</h2>
    <div class="lesraster">${lijst.map(l=>`<button class="kaart lescel" onclick="go('lesbrief',{id:'${l.id}'})">
      ${lesTaakChip(l)}<h3>${esc(l.titel)}</h3><p class="zacht klein">${esc(l.vorm)} · ${l.duur} minuten</p><p class="klein">${esc(l.doel)}</p>${lesGegeven()[l.id]?`<span class="chip">✓ gegeven op ${esc(new Date(lesGegeven()[l.id]).toLocaleDateString('nl-NL'))}</span>`:''}</button>`).join('')}</div>
@@ -55,7 +56,7 @@ SCHERMEN.lesbrief=function(p){
    <h2 class="sectie">Kijkwijzer: zo ziet u dat het lukt</h2>
    <div class="kaart">${lijst(l.kijk)}</div>
    <h2 class="sectie">Differentiëren</h2>
-   <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p></div>
+   <div class="kaart"><p style="margin-top:0"><b>Makkelijker:</b> ${esc(l.mak)}</p><p style="margin-bottom:0"><b>Moeilijker:</b> ${esc(l.moe)}</p>${l.vmbo?`<p style="margin-bottom:0"><b>Voor vmbo-basis en vmbo-kader:</b> ${esc(l.vmbo)}</p>`:''}</div>
    ${kkHtml(l)}
   </div>${VOET()}`;
 };
@@ -109,4 +110,22 @@ SCHERMEN.lesDidactiek=function(){
    </ol>
    <p>De vijf lesbrieven per niveau volgen de burgerschapstaken van Ten Dam en collega's (2011): democratisch handelen, omgaan met verschillen, omgaan met conflicten, verantwoordelijkheid nemen, aangevuld met media en informatie (digitale geletterdheid).</p>
    <p class="zacht klein" style="margin-bottom:0">Meer uitleg en de volledige bronnen staan in DIDACTIEK.md in de broncode van de app.</p></div></div>${VOET()}`;
+};
+
+// ---------- jaarkalender: momenten die nu of binnenkort spelen ----------
+function kalenderNu(d=new Date()){
+  const md=d.getMonth()+1, dag=d.getDate(), x=md*100+dag;
+  return KALENDER.filter(k=>{ if(k.jaar&&k.jaar!==d.getFullYear()) return false; const v=k.van[0]*100+k.van[1], t=k.tot[0]*100+k.tot[1]; return v<=t?(x>=v&&x<=t):(x>=v||x<=t) });
+}
+function kalenderNuHtml(niv){
+  const nu=kalenderNu(); if(!nu.length) return `<p class="klein geenprint" style="margin:0 0 10px"><a href="#" onclick="go('kalender');return false">📅 Jaarkalender: burgerschap bij echte momenten</a></p>`;
+  return nu.map(k=>`<div class="kaart lokaal" style="margin:0 0 12px"><b>📅 Binnenkort: ${esc(k.naam)} (${esc(k.wanneer)})</b><p style="margin:6px 0">${esc(niv<=6?k.po:k.vo)}</p><p class="klein" style="margin:0">Past bij: ${k.les.map(id=>`<a href="#" onclick="go('lesbrief',{id:'${id}'});return false">${esc(LB[id].titel)}</a>`).join(' · ')} · <a href="#" onclick="go('kalender');return false">Hele jaarkalender</a></p></div>`).join('');
+}
+SCHERMEN.kalender=function(){
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('lesbrieven')">← Klassenopdrachten</button><h1>Jaarkalender</h1><button class="knop zacht klein geenprint" onclick="window.print()">🖨 Printen</button></div>
+   <p class="zacht">Burgerschap wordt herkenbaarder als het aansluit bij wat er in het land gebeurt. Bij elk moment staat een korte opdracht voor de basisschool en voor het voortgezet onderwijs, met de lesbrieven die erbij passen.</p>
+   ${KALENDER.map(k=>`<div class="kaart" style="margin-top:12px"><span class="eyebrow" style="color:var(--knop)">${esc(k.wanneer)}</span><h3 style="margin:6px 0">${esc(k.naam)}</h3>
+     <p style="margin:0 0 6px"><b>Basisschool:</b> ${esc(k.po)}</p><p style="margin:0 0 6px"><b>Voortgezet onderwijs:</b> ${esc(k.vo)}</p>
+     <p class="klein" style="margin:0">Lesbrieven: ${k.les.map(id=>`<a href="#" onclick="go('lesbrief',{id:'${id}'});return false">${esc(LB[id].titel)} (niveau ${LB[id].niv})</a>`).join(' · ')}</p></div>`).join('')}
+  </div>${VOET()}`;
 };
