@@ -124,3 +124,31 @@ lesbrieven) een tip voor vmbo-basis en vmbo-kader: korter, concreter, met steun 
 | Feiten | Data gecontroleerd: Internationale Dag van de Democratie (VN, 15-9), Kinderrechtendag (20-11), Dag van de Mensenrechten (10-12), VN-dag tegen racisme (21-3), Keti Koti (1-7), PS- en waterschapsverkiezingen maart 2027 | Voldoet |
 | Taal | Taalcheck: drie zelfgemaakte samenstellingen herschreven, "vmbo-basis en vmbo-kader" met streepjes | Voldoet |
 | Tests | lesbrieventest: kalender toont momenten, kiest het juiste moment bij een datum, vmbo-tip alleen bij klas 1-3 | Voldoet |
+
+## Stap 7 · Voor- en nameting per klas
+
+**Gebouwd.** Geen nieuwe soort meting, maar dezelfde werkwijze als de schoolpilot van Rekenen (Rekenen op Niveau PR 139): de leerkracht
+zet bij de klasinstellingen **Start- en eindmeting** aan. Elke leerling van die klas maakt bij de volgende keer openen één keer de
+startmeting (24 vragen, 4 per domein, zonder uitleg tussendoor). De **eindmeting** (dezelfde leerdoelen, andere vragen) gaat pas open als
+de leerkracht hem openzet en ten vroegste 28 dagen na de startmeting; de leerling kan hem niet zelf te vroeg starten. Het effectrapport
+voor de leerkracht toont geen namen en geen leerlingnummers meer, alleen klas, scores en de effectgrootte.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Inspectie OP0/KA: school weet wat leerlingen leren en gebruikt dat | Groei per klas met effectgrootte en uitleg (zonder vergelijkingsgroep is het groei, geen bewezen effect); samen met de vaardighedenkaart (stap 4) ziet de school kennis én gedrag in de klas | Voldoet |
+| Regering: resultaten van burgerschap in beeld (peilingen 2028) | Meting per klas, herhaalbaar per schooljaar, past bij de aanpak van de kwaliteitsdashboards | Voldoet |
+| Afspraak onderwijskwaliteit: één mechanisme, geen tweede meting | Zelfde code en schermen als Rekenen PR 139 (startmeting, eindmeting open door leerkracht) | Voldoet |
+| Privacy: anoniem door ontwerp | Rapport zonder naam en id (servertest); alleen twee vinkjes per klas op de server | Voldoet |
+| Privacy: politieke voorkeur is een bijzonder persoonsgegeven | Meting gebruikt alleen leerdoelen met een goed antwoord; nooit een mening of stemkeuze; de leerling leest dat vooraf (metingtest) | Voldoet |
+| Geen extra toetsdruk | Twee keer per periode, alleen als de leerkracht het aanzet | Voldoet |
+| Tests | servertest (5 nieuwe controles), nieuwe metingtest (12 controles) in de automatische controle | Voldoet |
+
+**Beperking.** Een echte effectmeting vraagt een vergelijkingsgroep; het rapport zegt dat er ook bij. Houdingen en gedrag meten we
+bewust niet per leerling; daarvoor is de anonieme vaardighedenkaart van de klas.
+
+## Eindcontrole stap 1-7
+
+Alle controles groen op 10 december 2026: controleer.js 0 fouten (659 leerdoelen, 60 lesbrieven, lokaal profiel, kerndoelenkaart),
+DEKKING 0 gaten, vormmeting 47% meerkeuze, taalcheck 0 nieuwe meldingen, servertest, beveiligingstest, apptest, afwisseltest,
+lesbrieventest, lokaaltest, metingtest, installtest, xsstest, contacttest en voorpaginatest geslaagd. Niets staat live buiten de
+proefsite (noindex).

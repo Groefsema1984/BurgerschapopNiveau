@@ -391,7 +391,7 @@ function leerling_(d) {
 
 /**
  * Instelling per klas: startniveau, hoogst toegestane niveau, regelkaart-modus en of de toets vrij is.
- * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tv?, tot} | null }
+ * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, meting?:bool, nameting?:bool, opdracht?:{titel, niv, dom?, sub?, ld?, tv?, tot} | null }
  */
 function klasinstelling_(d) {
   checkDocent_(d);
@@ -402,7 +402,10 @@ function klasinstelling_(d) {
   const max = NIVEAUS.indexOf(Number(d.max)) >= 0 ? Math.max(Number(d.max), start) : Math.max(oud.max, start);
   const toetsVrij = d.toetsVrij === undefined ? oud.toetsVrij : d.toetsVrij !== false;
   const opdracht = d.opdracht === undefined ? (oud.opdracht || null) : schoonOpdracht_(d.opdracht);
-  alle[d.klas] = { start: start, max: max, toetsVrij: toetsVrij, opdracht: opdracht };
+  // start- en eindmeting (zelfde werkwijze als de pilot van Rekenen): alleen twee vinkjes, geen leerlinggegevens
+  const meting = d.meting === undefined ? oud.meting === true : d.meting === true;
+  const nameting = meting && (d.nameting === undefined ? oud.nameting === true : d.nameting === true);
+  alle[d.klas] = { start: start, max: max, toetsVrij: toetsVrij, opdracht: opdracht, meting: meting, nameting: nameting };
   PropertiesService.getScriptProperties().setProperty('KLASINST', JSON.stringify(alle));
   log_('', '', d.klas, 'klasinstelling', JSON.stringify(alle[d.klas]));
   return { ok: true, klasinst: alle[d.klas] };
@@ -435,7 +438,7 @@ function leesKlasInst_() {
 }
 function klasInst_(klas) {
   const k = leesKlasInst_()[klas] || {};
-  return { start: k.start || startNiveau_(klas), max: k.max || 12, toetsVrij: k.toetsVrij !== false, opdracht: k.opdracht || null };
+  return { start: k.start || startNiveau_(klas), max: k.max || 12, toetsVrij: k.toetsVrij !== false, opdracht: k.opdracht || null, meting: k.meting === true, nameting: k.meting === true && k.nameting === true };
 }
 
 // =====================================================================
@@ -708,7 +711,8 @@ function effect_(d) {
   v.forEach(function (x) {
     const soort = String(x[5]); const vor = soort.indexOf('Voormeting') === 0, na = soort.indexOf('Nameting') === 0; if (!vor && !na) return;
     if (d.klas && x[4] !== d.klas) return;
-    const id = String(x[2]); const o = per[id] || (per[id] = { id: id, naam: x[3], klas: x[4], voor: null, na: null });
+    // anoniem: geen naam en geen leerlingnummer in het rapport, alleen klas en scores
+    const id = String(x[2]); const o = per[id] || (per[id] = { klas: x[4], voor: null, na: null });
     const t = x[1] instanceof Date ? x[1].getTime() : x[1];
     const m = { tijd: t, niveau: x[6], totaal: Number(x[8]) };
     if (vor && !o.voor) o.voor = m; if (na) o.na = m;

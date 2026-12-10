@@ -55,3 +55,4 @@ jobs:
           node tools/voorpaginatest.js
           node tools/lesbrieventest.js
           node tools/lokaaltest.js
+          node tools/metingtest.js
