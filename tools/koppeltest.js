@@ -26,6 +26,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(sy&&sy.d.vak&&sy.d.vak.n===5&&sy.d.vak.d.length===6&&!JSON.stringify(sy.d.vak).match(/Kind/),'dossier gaat mee bij opslaan (alleen getallen, zes domeinen)');
   mode='401'; await p.evaluate(()=>{ S.upd=Date.now(); sync() }); await p.waitForTimeout(1200);
   ok(await p.evaluate(()=>scherm==='gezinGesloten'&&S.toegang&&S.toegang.status==='ontkoppeld'),'server kent het apparaat niet meer: scherm "niet meer gekoppeld"');
+  // ongeldige of verlopen koppellink: de fout blijft op het scherm staan
+  const p4=await c.newPage(); p4.on('pageerror',e=>errs.push(e.message));
+  await p4.addInitScript(()=>{ try{ localStorage.clear() }catch(e){} });
+  await p4.route(/pgdnappzbdlukhtjpkhk\.supabase\.co/,r=>r.fulfill({status:400,contentType:'application/json',body:JSON.stringify({ok:false,fout:'Deze koppelcode klopt niet of is verlopen.'})}));
+  await p4.goto(URL+'?koppel=ZZZZ-ZZZZ'); await p4.waitForTimeout(7500);
+  const ui=await p4.evaluate(()=>{ const u=document.getElementById('gzUitleg'); return u?u.textContent:'' });
+  ok(/Koppelen lukte niet/.test(ui)&&/klopt niet/.test(ui)&&!/Even geduld/.test(ui),'verlopen koppellink: fout blijft op het scherm staan');
+  await p4.close();
   // schil van op-niveau.nl
   const p2=await c.newPage(); p2.on('pageerror',e=>errs.push(e.message));
   await p2.route(/supabase\.co/,r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
