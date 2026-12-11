@@ -23,7 +23,17 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   await p.click('text=Inloggen met een kaartje of als leerkracht'); await p.waitForTimeout(300);
   ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'op school: herstellen en nieuw account');
   await p.click('text=Bekijk de demo'); await p.waitForTimeout(400);
-  ok(await p.evaluate(()=>S&&S.demo&&scherm==='instapIntro'),'demo zonder account werkt nog');
+  ok(await p.evaluate(()=>S&&S.demo&&scherm==='klasKiezen'),'demo begint met groep of klas kiezen');
+  await p.selectOption('#kKlas','groep 5'); await p.click('text=Opslaan'); await p.waitForTimeout(400);
+  ok(await p.evaluate(()=>scherm==='home'&&S.niv===3),'demo: daarna meteen oefenen op het niveau van de groep (geen instaptoets)');
+  { const pu=await c.newPage(); pu.on('pageerror',e=>errs.push(e.message)); await pu.goto(URL); await pu.waitForTimeout(500);
+    ok(await pu.evaluate(()=>scherm==='welkom'),'na een demo opent de gewone link weer de uitlegpagina');
+    await pu.goto(URL+'?test=1'); await pu.waitForTimeout(500);
+    ok(await pu.evaluate(()=>scherm==='klasKiezen'&&S.opnTest&&!S.niv),'?test=1: instaptoets begint met groep of klas kiezen');
+    ok(/Gratis instaptoets/i.test(await pu.locator('#app').innerText()),'?test=1: scherm zegt gratis instaptoets');
+    await pu.selectOption('#kKlas','groep 7'); await pu.click('text=Opslaan'); await pu.waitForTimeout(400);
+    ok(await pu.evaluate(()=>scherm==='instapIntro'),'?test=1: na de groepkeuze de instaptoets');
+    await pu.close(); }
   // terugknop browser
   const p2=await c.newPage(); await p2.goto(URL+'#inloggen'); await p2.waitForTimeout(400);
   ok(await p2.evaluate(()=>S&&S.naam&&scherm!=='inloggen'),'met een ingelogde leerling slaat #inloggen over');
