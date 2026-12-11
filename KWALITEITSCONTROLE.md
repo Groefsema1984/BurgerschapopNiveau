@@ -218,3 +218,44 @@ aantal vragen met uitleg (nu 150) mag alleen stijgen.
 | Spelling en grammatica | taalcheck (LanguageTool) | 0 nieuwe meldingen (evenveel, jouw eigen opgelost) |
 | Privacy | uitleg en denkfout blijven op het apparaat; alleen het label gaat mee in het anonieme klasoverzicht, zoals bij de andere vakken | in orde |
 | Werking app | alle browsertests en servertests | groen |
+
+## Verbeterronde 5 (11 december 2026) · Lokaal profiel Heiloo, Uitgeest en Alkmaar
+
+**Gebouwd.** Naast Castricum (met Limmen, Akersloot en Bakkum) kunnen scholen nu ook Heiloo, Uitgeest en Alkmaar (met onder meer Oudorp,
+Koedijk, De Rijp, Graft, Stompetoren en Schermerhorn) kiezen. De vragen en klassenopdrachten gebruiken dan de eigen burgemeester,
+wethouders, raad (19, 15 en 39 zetels), coalitie 2026-2030 en buurgemeenten. Plaatsen met een spatie (De Rijp) werken ook in een lesbrieflink
+(`&g=alkmaar.de-rijp`). Bij een gelijke stand van de grootste partijen (Uitgeest: drie partijen met 3 zetels) vervalt de vraag "Welke partij
+heeft de meeste zetels?", zodat er altijd één goed antwoord is.
+
+**Feiten gecontroleerd op 11-12-2026** met organisaties.overheid.nl (burgemeester, wethouders, aantal zetels), de uitslagen van de
+gemeenteraadsverkiezingen van 18 maart 2026 en de berichten over de nieuwe colleges (bronnen per gemeente in src/lokaal-inhoud.js).
+Het adres van het gemeentehuis is alleen opgenomen waar het in een officiële bron staat (Uitgeest); bij Heiloo en Alkmaar staat alleen de plaats.
+
+**Halfjaarlijkse bijwerkronde.** Feiten vervallen na 183 dagen (vóór 12 juni 2027 bijwerken). De automatische controle draait nu ook elke
+maand op de 1e; 30 dagen voor het verlopen geeft controleer.js een waarschuwing en daarna faalt de controle, zodat bijwerken niet vergeten
+wordt. Werkwijze: per gemeente organisaties.overheid.nl en de gemeentesite nalopen, veld `gecontroleerd` aanpassen, lokaaltest draaien.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Eén goed antwoord | controleer.js lokaal profiel (alle 4 gemeenten, alle niveaus) | 0 fouten |
+| Feiten actueel | bronnen per gemeente, controledatum 2026-12-11 | in orde |
+| Privacy | plaats blijft alleen op het apparaat (localStorage), nooit op de server | ongewijzigd |
+| Werking | lokaaltest (nu ook De Rijp en Uitgeest via link) en alle andere tests | groen |
+
+### Aanvulling ronde 5: nooit twee keer dezelfde vraag in een toets
+
+**Signaal (thread Onderwijskwaliteit, 11-12).** Een begrip kan als kennisvraag én als begripsvraag (b-leerdoel, een niveau hoger) bestaan,
+bijvoorbeeld "Wat betekent decentralisatie?". Gemeten: in 540 gegenereerde toetsen (niveautoetsen 1-12 en oefentoetsen) kwam 526 keer een
+vraag dubbel voor, ook doordat de niveautoets per domein zes keer uit dezelfde pool trekt.
+
+**Gebouwd.** `uniekItem` in toets.js: instaptoets, niveautoets (ook de extra vragen), oefentoets en start-/eindmeting trekken een nieuwe vraag
+als dezelfde vraagtekst al in de toets zat. Op niveau 1 had het domein media maar vijf verschillende vragen voor zes plekken; daar zijn drie
+vragen bijgekomen (schermtijd, kopen in een spel, gemeen bericht). Nieuwe test `tools/toetsdubbeltest.js` (in CI): 540 toetsen, 0 dubbele vragen.
+
+### Aanvulling ronde 5: restjes uit Taal en Geschiedenis opgeruimd (11-12)
+Signaal van thread Onderwijskwaliteit. Gevonden en hersteld:
+- De regelkaart had nog spellingregels van Taal; de sleutel `regels` viel samen met het thema "Regels en wetten", dus daar zag een leerling klankgroepregels. Nu een geheugenkaart per thema (28 thema's).
+- Ouderoverzicht: thuistips en "doe liever niet" waren Taal-tips (bij `regels`: "schrijf het zoals je het hoort"). Nu per thema, zonder eigen mening op te leggen.
+- Begrippenlijst: Taalbegrippen (stam, onderwerp, alinea) werden in vakvragen aangetikt. Nu 30 burgerschapsbegrippen, en alleen in de feedback, omdat veel vragen juist naar de betekenis vragen.
+- Server (Code.gs) kende de domeinen van Geschiedenis (T, P, C, B, R, V): voortgang van 5 van de 6 Burgerschap-domeinen werd niet opgeslagen. Nu D, R, W, S, M, N; docentoverzicht toont dezelfde kolommen. Contact meldt app "burgerschap".
+- controleer.js bewaakt nu dat geheugenkaart en thuistips precies de thema's dekken en dat er geen Taal- of Geschiedenisregels terugkomen.

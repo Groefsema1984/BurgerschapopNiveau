@@ -184,7 +184,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${installLink()}</div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Geheugenkaart uitzetten':'Geheugenkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${installLink()}</div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -226,7 +226,6 @@ function quizHtml(){
 }
 function naRender(){
   if(Q&&!Q.t0) Q.t0=Date.now();
-  try{ woordenMarkeren($('#qbody')) }catch(e){}
   if(Q.it.dictee&&!Q.dicteeGehad){ Q.dicteeGehad=true; setTimeout(spreekDictee,400) }
   const a=$('#antw'); if(a&&!('ontouchstart' in window)) a.focus();
   $$('#qbody input').forEach(x=>x.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); enterGedrukt() } }));
@@ -387,7 +386,7 @@ function start(){
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
   if(location.hash==='#lokaal') return go('lokaal');
   if(location.hash==='#kalender') return go('kalender');
-  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z]+))?$/);
+  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z-]+))?$/);
     if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
       if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
       if(S&&S.naam&&S.niv&&KLASSEN.includes(S.klas)) return lesStart(id);

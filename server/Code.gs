@@ -1,6 +1,6 @@
-// Geschiedenis op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// Burgerschap op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 /**
- * Geschiedenis op Niveau – server (Google Apps Script)
+ * Burgerschap op Niveau – server (Google Apps Script)
  * Zelfde opzet als de economie-apps: leerling maakt een account met naam + klas,
  * krijgt een leerling-ID + herstelcode (6 cijfers), de docent kijkt mee met een docentcode.
  *
@@ -13,7 +13,7 @@
  *   Logboek     – nieuw account, herstel, docentacties
  *
  * Installatie (5 minuten):
- *   1. Maak een nieuwe Google Sheet, bijv. "Geschiedenis op Niveau – resultaten".
+ *   1. Maak een nieuwe Google Sheet, bijv. "Burgerschap op Niveau – resultaten".
  *   2. Extensies > Apps Script. Plak dit hele bestand in Code.gs en sla op.
  *   3. Stel je docentcode in: Projectinstellingen (tandwiel) > Scripteigenschappen > Eigenschap toevoegen:
  *      DOCENT_CODE = <jouw code>. Daar blijft hij staan als je later een nieuwe versie van dit bestand plakt.
@@ -50,8 +50,8 @@ const CFG = {
   SIGNAAL_DAGEN: 14                     // signalen (vastgelopen, snel klikken) zo lang tonen in het docentenscherm
 };
 
-const DOMEINEN = { T: 'Tijd', P: 'Tijdvakken', C: 'Canon', B: 'Begrippen', R: 'Bronnen', V: 'Verbanden' };
-const DOMEIN_IDS = ['T', 'P', 'C', 'B', 'R', 'V'];
+const DOMEINEN = { D: 'Democratie', R: 'Rechtsstaat', W: "Waarden en dilemma's", S: 'Samenleven en diversiteit', M: 'Meedoen en geld', N: 'Nieuws en media' };
+const DOMEIN_IDS = ['D', 'R', 'W', 'S', 'M', 'N'];
 const NIVEAUS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];   // Niveau 1 (groep 3) t/m 12 (vwo-eindniveau)
 const VER = 2;
 // startniveau van de instaptoets per groep/klas (zelfde regel als in de app)
@@ -86,15 +86,15 @@ function migreerLeerling_(r) {
 const KOP = {
   Leerlingen: ['Leerling-ID', 'Naam', 'Klas', 'Herstelcode', 'Aangemaakt', 'Laatst gezien', 'Huidig niveau',
     'Hoogst ontgrendeld', 'Oefentijd totaal (min)', 'Oefentijd deze week (min)', 'Opgaven gemaakt',
-    'Tijd %', 'Tijdvakken %', 'Canon %', 'Begrippen %', 'Bronnen %', 'Verbanden %', 'Open fouten', 'Zeker én fout (open)',
+    'Democratie %', 'Rechtsstaat %', "Waarden en dilemma's %", 'Samenleven en diversiteit %', 'Meedoen en geld %', 'Nieuws en media %', 'Open fouten', 'Zeker én fout (open)',
     'Toetsen geslaagd', 'Mislukte herstelpogingen'],
   Voortgang: ['Sleutel', 'Bijgewerkt', 'Leerling-ID', 'Naam', 'Klas', 'Niveau', 'Domein', 'Beheersing %', 'Status',
     'Opgaven gemaakt', 'Laatst geoefend'],
   Foutenlog: ['Event-ID', 'Datum/tijd', 'Leerling-ID', 'Naam', 'Klas', 'Niveau', 'Domein', 'Leerdoel', 'Opgave-ID',
-    'Vraagtype', 'Trede', 'Gegeven antwoord', 'Juiste antwoord', 'Zeker/gok', 'Fouttype', 'Regelkaart gebruikt',
+    'Vraagtype', 'Trede', 'Gegeven antwoord', 'Juiste antwoord', 'Zeker/gok', 'Fouttype', 'Geheugenkaart gebruikt',
     'Spiegelvraag goed', 'Misconceptie'],
   Toetsen: ['Event-ID', 'Datum/tijd', 'Leerling-ID', 'Naam', 'Klas', 'Soort', 'Niveau', 'Poging', 'Totaal %',
-    'Tijd %', 'Tijdvakken %', 'Canon %', 'Begrippen %', 'Bronnen %', 'Verbanden %', 'Geslaagd', 'Duur (min)', 'Terug naar domeinen'],
+    'Democratie %', 'Rechtsstaat %', "Waarden en dilemma's %", 'Samenleven en diversiteit %', 'Meedoen en geld %', 'Nieuws en media %', 'Geslaagd', 'Duur (min)', 'Terug naar domeinen'],
   Data: ['Leerling-ID', 'Bijgewerkt', 'Staat (deel 1)', 'Staat (deel 2)', 'Staat (deel 3)', 'Staat (deel 4)'],
   Logboek: ['Tijd', 'Leerling-ID', 'Naam', 'Klas', 'Actie', 'Details'],
   Sjablonen: ['Sjabloon', 'Leerdoel', 'Vorm', 'Niveau', 'Pogingen', 'Goed', 'Zeker en fout', 'Overgeslagen', 'Tijd totaal (s)',
@@ -162,7 +162,7 @@ function contact_(d) {
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(mail)) throw new Error('Vul een geldig e-mailadres in, dan kunnen we je antwoorden.');
   if (bericht.length < 5) throw new Error('Vul je bericht in.');
   const rol = CONTACT_ROLLEN.indexOf(String(d.rol)) >= 0 ? String(d.rol) : 'anders';
-  const app = ['rekenen', 'taal', 'geschiedenis', 'website'].indexOf(String(d.app)) >= 0 ? String(d.app) : 'website';
+  const app = ['rekenen', 'taal', 'geschiedenis', 'burgerschap', 'website'].indexOf(String(d.app)) >= 0 ? String(d.app) : 'website';
   remTel_('contact');
   const b = sheet_('Contact') || blad_('Contact', CONTACT_KOP);
   voegToe_(b, [[new Date(), app, rol, naam, mail, schoonTekst_(d.onderwerp, 120), bericht, '']]);
@@ -188,7 +188,7 @@ function doPost(e) {
       case 'nieuw2': return uit_(metSlot_(function () { return nieuw_(d); }));
       case 'herstel2': return uit_(metSlot_(function () { return herstel_(d); }));
       case 'nieuw': case 'herstel': case 'sync':   // oude app-versie (8 niveaus): niet meer mengen met de nieuwe niveaunummers
-        return uit_({ ok: false, fout: 'Er is een nieuwe versie van Geschiedenis op Niveau. Herlaad de pagina.' });
+        return uit_({ ok: false, fout: 'Er is een nieuwe versie van Burgerschap op Niveau. Herlaad de pagina.' });
       case 'overzicht': return uit_(overzicht_(d));
       case 'leerling': return uit_(leerling_(d));
       case 'klasinstelling': return uit_(metSlot_(function () { return klasinstelling_(d); }));

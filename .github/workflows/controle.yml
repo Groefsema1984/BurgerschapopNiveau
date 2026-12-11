@@ -4,6 +4,9 @@ name: Controle
 on:
   push:
   pull_request:
+  # Elke maand op de 1e: zo valt op wanneer de gemeentefeiten van het lokaal profiel bijna verlopen (halfjaarlijkse bijwerkronde).
+  schedule:
+    - cron: '0 6 1 * *'
 jobs:
   controle:
     runs-on: ubuntu-24.04
@@ -56,3 +59,4 @@ jobs:
           node tools/lesbrieventest.js
           node tools/lokaaltest.js
           node tools/metingtest.js
+          node tools/toetsdubbeltest.js

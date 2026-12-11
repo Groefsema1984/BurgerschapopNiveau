@@ -1,4 +1,4 @@
-// ===== Leerdoelen, opgaven maken, tonen en nakijken (taal) =====
+// ===== Leerdoelen, opgaven maken, tonen en nakijken =====
 // Een leerdoel heeft een generator gen(r) die met een seed een opgave kiest uit een vragenbank (woordenlijst,
 // zinnen, teksten) of hem opbouwt met een regel (werkwoordspelling). Elke opgave, spiegelvraag en toetsvraag
 // wordt daaruit gemaakt; tools/controleer.js maakt elk leerdoel honderden keren en controleert het resultaat.

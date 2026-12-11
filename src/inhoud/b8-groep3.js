@@ -80,6 +80,9 @@ vragen('online',`
 1 | Je ziet iets engs op de tablet. Wat doe je? | Je vertelt het meteen aan een volwassene | Je houdt het geheim voor iedereen | Je kijkt nog even verder | Je stuurt het door naar een vriend | Zie je iets engs? Vertel het aan een volwassene. Die kan je helpen.
 1 | Wat is aardig in een appje? | Een lief berichtje | Een gemeen berichtje | Iemand uitschelden | Iemand buitensluiten | Ook online ben je aardig voor elkaar.
 1 | Je wachtwoord is geheim. Wie mag het weten? | Alleen je ouders | De hele klas | Een vreemde | Iedereen online | Je wachtwoord deel je alleen met je ouders of verzorgers.
+1 | Je speelt al heel lang op de tablet. Wat is slim? | Stoppen en iets anders doen | Nog een uur doorspelen | De tablet mee naar bed nemen | Niet meer eten of drinken | Na een tijdje op een scherm is het goed om te bewegen of buiten te spelen.
+1 | Een spelletje vraagt om geld. Wat doe je? | Eerst je ouder vragen | Zelf op kopen drukken | De pas van mama pakken | Snel op ja drukken | Kopen in een spel kost echt geld. Vraag het altijd eerst aan je ouder.
+1 | Iemand stuurt je een gemeen bericht. Wat doe je? | Het laten zien aan een volwassene | Iets gemeens terugsturen | Het doorsturen naar de klas | Het stiekem voor jezelf houden | Vertel het aan een volwassene. Die kan je helpen.
 `);
 
 // andere vormen op niveau 1 (groep 3): aantikken en volgorde, zodat het nooit drie keer meerkeuze achter elkaar is

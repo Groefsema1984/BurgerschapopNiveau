@@ -130,4 +130,16 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
     if(n>=10&&l/n>GRENS&&!BASIS.includes(ld.id)) te.push(ld.id+' '+Math.round(100*l/n)+'%') }
   if(te.length){ fouten++; console.log('✗ lengte-cue: bij '+te.length+' leerdoelen is het goede antwoord te vaak het langst (grens 40%): '+te.slice(0,15).join(', ')) }
   console.log('lengte-cue per leerdoel gecontroleerd: '+te.length+' boven 40% (basislijst '+BASIS.length+')'); }
+// Restjes uit Taal of Geschiedenis (thread Onderwijskwaliteit, 11-12): geheugenkaart, thuistips en 'doe liever niet' horen bij
+// precies de thema's van Burgerschap, en in de app-teksten staan geen spelling- of grammaticaregels meer.
+{ const subs=Object.values(SUBDOMEINEN).flat().map(x=>x.id); const fl=[];
+  const sleutels=(f,naam)=>{ const t=fs.readFileSync(path.join(src,f),'utf8'); const a=t.indexOf('const '+naam+' = {'); const b=t.indexOf('\n};',a);
+    return [...t.slice(a,b).matchAll(/^\s+([a-z]+):/gm)].map(m=>m[1]) };
+  [['didactiek.js','REGELKAART'],['ouders.js','THUISTIP'],['ouders.js','NIET_DOEN']].forEach(([f,n])=>{ const k=sleutels(f,n);
+    k.filter(x=>!subs.includes(x)).forEach(x=>fl.push(n+': "'+x+'" is geen thema'));
+    subs.filter(x=>!k.includes(x)).forEach(x=>fl.push(n+': thema "'+x+'" ontbreekt')) });
+  const VREEMD=/klankgroep|persoonsvorm|kofschip|werkwoordspelling|lijdend voorwerp|zinsdelen|tijdvakken|eeuw berekenen/i;
+  ['didactiek.js','ouders.js','steun.js','docent.js'].forEach(f=>fs.readFileSync(path.join(src,f),'utf8').split('\n').forEach((r,i)=>{ if(VREEMD.test(r)) fl.push(f+':'+(i+1)+' bevat een Taal- of Geschiedenisregel') }));
+  if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ vakteksten: '+x)) }
+  console.log('vakteksten gecontroleerd (geheugenkaart, thuistips): '+fl.length+' fouten'); }
 process.exit(fouten?1:0);
