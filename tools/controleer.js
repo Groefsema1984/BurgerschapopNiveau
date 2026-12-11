@@ -98,4 +98,11 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
     if(!lb) { console.log('✗ kerndoel '+sec+' '+code+' '+naam+': geen klassenopdracht'); kf++ }
     if(process.env.KAART) console.log('  '+sec+' '+code+' '+naam+': '+th+' thema-niveaus, '+lb+' lesbrieven'); }
   console.log('kerndoelenkaart gecontroleerd: '+kf+' fouten'); fouten+=kf; }
+// Afleiders: het goede antwoord mag niet opvallen doordat het veel langer is dan de foute antwoorden (testwijsheid;
+// Haladyna, Downing & Rodriguez 2002). Signaal: goed antwoord minstens 2x zo lang als het langste foute antwoord.
+// Basisschool (niveau 1-6) moet 0 zijn; voor niveau 7-12 mag het aantal alleen dalen (plafond hieronder verlagen na elke ronde).
+{ const AFL_MAX={po:0,vo:178}; const tel={po:[],vo:[]};
+  ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const m=Math.max(...v.fout.map(f=>f.length)); if(v.goed.length>=2*m) tel[v.niv<=6?'po':'vo'].push(t.id+'@'+v.niv+': '+v.vraag) }));
+  let af=0; for(const k of ['po','vo']){ if(tel[k].length>AFL_MAX[k]){ af++; console.log('✗ afleiders '+k+': '+tel[k].length+' vragen met een opvallend lang goed antwoord (max '+AFL_MAX[k]+')'); tel[k].slice(0,10).forEach(x=>console.log('   '+x)) } }
+  console.log('afleiders gecontroleerd: po '+tel.po.length+', vo '+tel.vo.length+' met een opvallend lang goed antwoord'); fouten+=af; }
 process.exit(fouten?1:0);

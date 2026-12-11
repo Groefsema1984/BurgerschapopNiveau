@@ -152,3 +152,24 @@ Alle controles groen op 10 december 2026: controleer.js 0 fouten (659 leerdoelen
 DEKKING 0 gaten, vormmeting 47% meerkeuze, taalcheck 0 nieuwe meldingen, servertest, beveiligingstest, apptest, afwisseltest,
 lesbrieventest, lokaaltest, metingtest, installtest, xsstest, contacttest en voorpaginatest geslaagd. Niets staat live buiten de
 proefsite (noindex).
+
+## Verbeterronde 2 (11 december 2026) · Gelijkwaardige foute antwoorden
+
+**Screening.** Bij 635 van de 814 meerkeuzevragen (78%) was het goede antwoord het langste. Bij 306 vragen was het zelfs minstens twee keer
+zo lang als elk fout antwoord, en vaak was het foute antwoord onzinnig ("Een soort vishaak"). Een kind kan dan raden zonder de stof te
+kennen (testwijsheid). Dat maakt oefenen minder leerzaam en de meting minder betrouwbaar.
+
+**Gebouwd.** Bij alle 128 opvallende vragen van niveau 1 tot en met 6 zijn de foute antwoorden herschreven, en waar nodig is het goede
+antwoord ingekort. De foute antwoorden zijn nu even lang en geloofwaardig, en waar het kan bevatten ze een echte denkfout (bijvoorbeeld
+"Bij meepraten stem je mee, bij meebeslissen geef je alleen je mening"). controleer.js bewaakt dit nu: op de basisschool mag geen enkele
+vraag een opvallend lang goed antwoord hebben; voor niveau 7-12 mag het aantal (nu 178) alleen dalen.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Eén goed antwoord | Elke herschreven vraag zelf nagelopen: de foute antwoorden zijn echt fout, maar wel geloofwaardig | Voldoet |
+| Richtlijnen voor meerkeuzevragen (Haladyna, Downing en Rodriguez 2002) | Opties even lang en van dezelfde soort, geloofwaardige afleiders, geen "geen van alle" | Basisschool voldoet (0 opvallend), vo volgt |
+| Leesniveau | Bij niveau 1-3 zijn de goede antwoorden juist korter gemaakt | Voldoet |
+| Taal | Taalcheck 0 nieuwe meldingen | Voldoet |
+| Tests | controleer.js, vormmeting en alle browsertests geslaagd | Voldoet |
+
+**Volgende ronde.** De 178 vragen van niveau 7-12 op dezelfde manier herschrijven en het plafond in controleer.js verlagen naar 0.
