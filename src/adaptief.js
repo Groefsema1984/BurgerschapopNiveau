@@ -4,7 +4,7 @@
 // voor 60%: daar zit 25% gokkans in. Een goed antwoord na een hint telt als een invulsom.
 const GEWICHT = { t3zg:.30, t3zf:.30, t3gg:.20, t3gf:.25, t2g:.15, t2f:.15, t1g:.05, t1f:.08, spg:.15, spf:.25, hint:.10 };
 const MC_FACTOR = .6;
-// Taal: een goed antwoord bij meerkeuze telt voor 60% als het leerdoel ook een open vorm heeft (zelf schrijven is het doel).
+// Een goed antwoord bij meerkeuze telt voor 60% als het leerdoel ook een open vorm heeft (zelf schrijven is het doel).
 // Leesvragen zijn altijd meerkeuze (zoals in de doorstroomtoets): die tellen volledig.
 const AUTO_SEC = 5;                      // binnen 5 seconden goed (incl. tikken of typen op de iPad) = geautomatiseerd
 // Leerdoelen met een open vorm gelden pas als beheerst (80%) na minstens één goed open antwoord. Alleen voor

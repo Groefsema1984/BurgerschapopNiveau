@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '530c488fe1';
+const BOUW = '21e20066ea';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -322,7 +322,7 @@ function sociaalKnoppen() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vul); else vul();
 })();
 
-// ===== Leerdoelen, opgaven maken, tonen en nakijken (taal) =====
+// ===== Leerdoelen, opgaven maken, tonen en nakijken =====
 // Een leerdoel heeft een generator gen(r) die met een seed een opgave kiest uit een vragenbank (woordenlijst,
 // zinnen, teksten) of hem opbouwt met een regel (werkwoordspelling). Elke opgave, spiegelvraag en toetsvraag
 // wordt daaruit gemaakt; tools/controleer.js maakt elk leerdoel honderden keren en controleert het resultaat.
@@ -602,7 +602,7 @@ function spreekDictee(){ try{ if(Q&&Q.it&&Q.it.dictee) spreek(Q.it.dictee) }catc
 // voor 60%: daar zit 25% gokkans in. Een goed antwoord na een hint telt als een invulsom.
 const GEWICHT = { t3zg:.30, t3zf:.30, t3gg:.20, t3gf:.25, t2g:.15, t2f:.15, t1g:.05, t1f:.08, spg:.15, spf:.25, hint:.10 };
 const MC_FACTOR = .6;
-// Taal: een goed antwoord bij meerkeuze telt voor 60% als het leerdoel ook een open vorm heeft (zelf schrijven is het doel).
+// Een goed antwoord bij meerkeuze telt voor 60% als het leerdoel ook een open vorm heeft (zelf schrijven is het doel).
 // Leesvragen zijn altijd meerkeuze (zoals in de doorstroomtoets): die tellen volledig.
 const AUTO_SEC = 5;                      // binnen 5 seconden goed (incl. tikken of typen op de iPad) = geautomatiseerd
 // Leerdoelen met een open vorm gelden pas als beheerst (80%) na minstens één goed open antwoord. Alleen voor
@@ -2484,10 +2484,10 @@ saboteurs('verkiezingen', `
 // ===== Burgerschap op Niveau · alle leerdoelen maken (na het inlezen van alle thema's en vragen) =====
 THEMAS.forEach(themaLeerdoelen);
 
-// ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
-// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
-// strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
-// (expliciete instructie + direct toepassen). Alleen bij oefenen, niet in toetsen.
+// ===== Didactiek: uitleg terug bij een fout, geheugenkaart als hulpmiddel, extra informatie voor de docent =====
+// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij burgerschap is dat de uitleg
+// van het begrip of de vaste stappen (bron checken, dilemma afwegen): na een fout op trede 3 staat bij de volgende opgave
+// van dat leerdoel de uitleg er meteen bij (expliciete instructie + direct toepassen). Alleen bij oefenen, niet in toetsen.
 function modelSteun(it){
   try{
     if(!SES||SES.soort!=='oefen'||it.trede!==3||it.bron==='spiegel') return '';
@@ -2495,48 +2495,60 @@ function modelSteun(it){
     return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · denk aan de regel</span><p>${LD[it.ld].uitleg}</p></div>`;
   }catch(e){ return '' }
 }
-// Leerdoelen waarbij snelheid ertoe doet (automatiseren): woorden vlot lezen en veelvoorkomende werkwoordvormen.
+// Leerdoelen waarbij snelheid ertoe doet (automatiseren). Bij burgerschap geen: begrip en afwegen gaan hier vóór snelheid.
 const AUTOMATISEREN = [];
 function didactiekLabels(){ LDS.forEach(ld=>{ if(AUTOMATISEREN.includes(ld.id)||ld.auto) ld.auto=true }) }
-// ----- regelkaart (Protocol Leesproblemen en Dyslexie: spellingregels als hulpmiddel). Aan te zetten bij Account. -----
-// Alleen bij oefenen; in toetsen niet. Gebruik wordt bij de opgave bewaard.
+// ----- geheugenkaart: de kern van elk thema in een paar regels (zoals de regelkaart bij Taal). Aan te zetten bij Account. -----
+// Alleen bij oefenen; in toetsen niet. Gebruik wordt bij de opgave bewaard. Eén kaart per thema (sub = thema-id).
 const REGELKAART = {
-  klanken:['Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).','Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.','Aan het eind van een woord hoor je /t/ of /p/, maar soms schrijf je d of b: hond (honden), krab (krabben). Maak het woord langer.'],
-  regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
-  werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
-  leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
-  letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
-  afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
-  hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
-  verbanden:['Verwijswoorden (hij, die, dat, dit, daar, deze) verwijzen naar iets wat eerder genoemd is. Zoek terug.','Signaalwoorden: opsomming (ook, bovendien), tegenstelling (maar, echter), oorzaak-gevolg (daardoor, doordat), reden (want, omdat), conclusie (dus, kortom), voorbeeld (bijvoorbeeld).'],
-  kritisch:['Feit = te controleren. Mening = wat iemand vindt (vaak met: vind, denk, mooi, beter, moeten).','Standpunt = de mening die de schrijver verdedigt. Argument = de reden waarom.','Tekstdoel: informeren, overtuigen, amuseren of aanzetten tot handelen (instrueren).'],
-  fictie:['Personage, plaats en tijd: wie, waar, wanneer? Verhaalopbouw: begin, probleem, hoogtepunt, afloop.','Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.','Thema = abstract (rouw, vriendschap). Motief = terugkerend element. Stijlmiddelen: vergelijking (als), metafoor (zonder als), personificatie.'],
-  zinsbouw:['Een zin begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken.','Hoofdzin: kan alleen staan. Bijzin: begint vaak met een voegwoord (omdat, als, dat, die) en de persoonsvorm staat achteraan.'],
-  woordsoorten:['Zelfstandig naamwoord: de/het ervoor. Werkwoord: wat je doet of wat er gebeurt. Bijvoeglijk naamwoord: zegt iets over een zelfstandig naamwoord (het rode huis).','Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.'],
-  zinsdelen:['Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).','Onderwerp: wie of wat + persoonsvorm? Lijdend voorwerp: wie of wat + gezegde + onderwerp? Meewerkend voorwerp: aan/voor wie?'],
-  formuleren:['Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.','Verwijzing: "die" bij de-woorden en meervoud, "dat" bij het-woorden. "Hun" alleen als bezit of meewerkend voorwerp, nooit als onderwerp.'],
-  schrijven:['Plan: voor wie schrijf je (publiek), waarom (doel), wat (inhoud), in welke volgorde (opbouw)?','Een alinea = één deelonderwerp. Vaak begint hij met een kernzin.'],
+  inspraak:['Democratie: de mensen beslissen samen mee. Bij een stemming telt elke stem even zwaar.','De meerderheid beslist, maar de minderheid houdt haar rechten en mag haar mening blijven zeggen.','In de klas of op school: een klassenvergadering of leerlingenraad. Je kiest iemand die namens jou praat.'],
+  bestuur:['Gemeente: burgemeester en wethouders (het college) besturen, de gemeenteraad controleert en beslist. Zij regelen dingen in de buurt: afval, speeltuinen, paspoort.','Provincie: Gedeputeerde Staten besturen, Provinciale Staten controleren; de commissaris van de Koning is voorzitter. Zij regelen natuur, wegen en streekvervoer.','Waterschap: dijken, waterpeil en schoon water. Ook het waterschap heeft een gekozen bestuur.'],
+  rijk:['Regering = de koning en de ministers. Het kabinet = de ministers en staatssecretarissen, geleid door de minister-president.','Parlement = Staten-Generaal: de Tweede Kamer (150 leden, door ons gekozen) en de Eerste Kamer (75 leden, gekozen door de leden van Provinciale Staten).','De Tweede Kamer controleert de regering en mag wetten veranderen. De Eerste Kamer kan een wet alleen aannemen of verwerpen.'],
+  verkiezingen:['Actief kiesrecht: je mag stemmen (Tweede Kamer: Nederlander en 18 jaar of ouder). Passief kiesrecht: je mag gekozen worden.','Een partijprogramma zegt wat een partij wil. Coalitie = de partijen die samen de regering steunen. Oppositie = de andere partijen.','Na de verkiezingen volgt de formatie: partijen onderhandelen over een coalitie en maken een regeerakkoord.'],
+  europa:['De Europese Unie (27 landen) maakt afspraken over handel, vrij reizen, klimaat en de euro. Nederland is er vanaf het begin bij.','Europees Parlement: gekozen door de inwoners van de EU. Europese Commissie: doet voorstellen en voert uit. Raad van de EU: de ministers van de lidstaten.','Verenigde Naties (VN): bijna alle landen van de wereld, voor vrede en mensenrechten. De Raad van Europa is geen EU: daar hoort het Europees Hof voor de Rechten van de Mens bij.'],
+  invloed:['Invloed uitoefenen kan op veel manieren: stemmen, inspreken bij de gemeenteraad, een petitie, demonstreren, een politicus mailen, lid worden van een partij.','Demonstreren mag (grondrecht). Meestal meld je het vooraf bij de gemeente. Geweld hoort er niet bij.','Pressiegroepen en lobbyisten proberen politici te overtuigen van hun standpunt.'],
+  regels:['Regel = afspraak in een groep (thuis, klas, sportclub). Wet = regel van de overheid die voor iedereen in het land geldt.','Een goede regel is duidelijk, eerlijk voor iedereen en heeft een reden.','Overtreed je een wet, dan kun je een straf krijgen. Overtreed je een afspraak in de klas, dan volgt een gevolg dat de school afspreekt.'],
+  grondrechten:['De Grondwet is de belangrijkste wet van Nederland. Hoofdstuk 1 bevat de grondrechten.','Artikel 1: gelijke gevallen gelijk behandelen, discriminatie is verboden. Andere grondrechten: vrijheid van meningsuiting, godsdienst, onderwijs, vergadering en betoging, en privacy.','Klassieke grondrechten beschermen je tegen de overheid. Sociale grondrechten vragen de overheid om te zorgen (werk, onderwijs, gezondheid).'],
+  mensenrechten:['Mensenrechten gelden voor iedereen, overal. De Universele Verklaring van de Rechten van de Mens is van 1948 (VN).','Het Kinderrechtenverdrag (1989) geeft kinderen tot 18 jaar extra rechten: onderwijs, bescherming, spelen en gehoord worden.','Rechten en plichten horen bij elkaar: jij hebt rechten en je respecteert de rechten van anderen.'],
+  machten:['Trias politica (Montesquieu): drie machten. Wetgevend: regering en parlement samen. Uitvoerend: de regering. Rechtsprekend: de rechters.','De machten controleren elkaar, zodat niemand alle macht heeft.','De rechter is onafhankelijk: de regering mag niet zeggen hoe een rechter moet oordelen.'],
+  recht:['Politie: opsporen en handhaven. Officier van justitie (Openbaar Ministerie): besluit of iemand vervolgd wordt. Rechter: beslist of iemand schuldig is en welke straf hij krijgt.','Iedereen is onschuldig tot het tegendeel bewezen is. Een verdachte heeft recht op een advocaat.','Strafrecht: de overheid tegen een verdachte. Civiel recht: een ruzie tussen burgers of bedrijven. Bestuursrecht: een burger tegen de overheid.'],
+  basiswaarden:['Vrijheid: je mag zelf kiezen, zolang je een ander niet schaadt.','Gelijkwaardigheid: iedereen is evenveel waard en wordt in gelijke gevallen gelijk behandeld.','Solidariteit: je zorgt ook voor anderen, bijvoorbeeld voor wie ziek is of weinig heeft.'],
+  normen:['Waarde = wat je belangrijk vindt (eerlijkheid, respect). Norm = een regel voor gedrag die uit een waarde volgt (niet liegen).','Normen kunnen per groep, land of tijd verschillen. Vraag bij een norm: welke waarde zit erachter?'],
+  dialoog:['Luister eerst, vat samen wat de ander zei en vraag door.','Gebruik een ik-boodschap: "Ik vind het vervelend als ..." in plaats van "Jij doet altijd ...".','Bij een conflict: zoek wat jullie allebei willen en bedenk samen een oplossing. Lukt het niet, vraag dan een bemiddelaar.'],
+  dilemma:['Dilemma = een keuze tussen twee dingen die allebei belangrijk zijn. Elke keuze heeft een nadeel.','Noem de waarden die botsen (bijvoorbeeld vrijheid tegen veiligheid) en weeg de gevolgen voor iedereen.','Geef je keuze met een argument. Een ander mag met goede argumenten anders kiezen.'],
+  identiteit:['Identiteit = wie je bent: wat je belangrijk vindt, waar je bij hoort, wat je goed kunt.','Je hoort bij meerdere groepen tegelijk (gezin, klas, sport, geloof). Groepsdruk: je doet iets omdat de groep het wil, niet omdat jij het wilt.'],
+  diversiteit:['Mensen verschillen in afkomst, geloof, leeftijd, gender, beperking en meer. Nederland is een pluriforme samenleving.','Gelijkwaardig betekent niet dat iedereen hetzelfde is: verschillen zijn normaal, en iedereen telt mee.'],
+  levensbeschouwing:['Levensbeschouwing = hoe je naar het leven kijkt. Dat kan een godsdienst zijn (zoals christendom, islam, jodendom, hindoeïsme of boeddhisme) of een overtuiging zonder geloof in een god, zoals het humanisme.','Vrijheid van godsdienst: iedereen mag een geloof kiezen en uiten, en ook geen geloof hebben.','Scheiding van kerk en staat: de overheid kiest geen geloof, en een geloof maakt geen wetten.'],
+  discriminatie:['Vooroordeel = een oordeel over een groep zonder dat je de mensen kent. Stereotype = een vast beeld van een groep.','Discriminatie = iemand anders behandelen om afkomst, geloof, gender, seksuele oriëntatie, beperking of iets anders wat er niet toe doet. Dat is verboden (Grondwet artikel 1).','Zie of hoor je het? Zeg er iets van, steun degene die het overkomt, of meld het.'],
+  migratie:['Migrant = iemand die naar een ander land verhuist (voor werk, studie of liefde). Vluchteling = iemand die moet vluchten voor oorlog of vervolging.','Asielzoeker = iemand die in een ander land bescherming vraagt. Krijgt hij een verblijfsvergunning, dan heet hij statushouder.','Integratie = meedoen in de samenleving: taal, school, werk en contact met anderen.'],
+  meedoen:['Meedoen kan klein: iemand helpen, opruimen in de buurt, je mening geven op school.','Vrijwilliger = iemand die werk doet zonder er geld voor te krijgen.'],
+  duurzaam:['Duurzaam = zo leven dat mensen later ook nog goed kunnen leven: minder verspillen, minder CO₂, spullen hergebruiken.','Klimaatverandering komt vooral door broeikasgassen uit fossiele brandstoffen (olie, gas en kolen).','Zelf: minder weggooien, afval scheiden, fietsen, tweedehands kopen. Overheid en bedrijven hebben ook een taak.'],
+  geld:['Inkomen = geld dat binnenkomt. Uitgaven = geld dat je uitgeeft. Geef je minder uit dan er binnenkomt, dan kun je sparen.','Vaste lasten (huur, abonnementen) komen elke maand terug. Een begroting laat zien wat je overhoudt.','Lenen kost geld (rente). Koop je iets op afbetaling, dan betaal je meestal meer dan de prijs.'],
+  verzorgingsstaat:['Verzorgingsstaat: de overheid zorgt voor een vangnet bij ziekte, werkloosheid en ouderdom (AOW).','Dat betalen we samen met belastingen en premies. Wie meer verdient, betaalt een groter deel (progressief).','Werknemersverzekeringen (zoals de WW) gelden voor wie werkt, volksverzekeringen (zoals de AOW) voor iedereen. Bijstand is het laatste vangnet.'],
+  nieuws:['Feit = te controleren. Mening = wat iemand vindt.','Een nieuwsbericht vertelt wie, wat, waar, wanneer, waarom en hoe. Een column of opiniestuk geeft een mening.','Persvrijheid: journalisten mogen schrijven zonder dat de overheid het vooraf controleert.'],
+  online:['Denk na voor je iets plaatst: wat online staat, krijg je moeilijk weer weg.','Deel geen wachtwoord of adres, en geen foto van een ander zonder toestemming.','Een gemeen bericht of iets engs gezien? Scheld niet terug, maar maak een screenshot, blokkeer en vertel het aan een volwassene.'],
+  beinvloeding:['Reclame wil dat je iets koopt of doet. Influencers krijgen vaak betaald: let op #ad of #reclame.','Een algoritme kiest wat je te zien krijgt, op basis van wat je eerder bekeek. Zo zie je vooral meer van hetzelfde (filterbubbel).'],
+  desinfo:['Check de bron: wie maakte het, wanneer, en zeggen andere betrouwbare bronnen hetzelfde?','Nepnieuws speelt vaak in op emotie (boos of bang). Hoe sterker je reageert, hoe beter je moet checken.','Foto\'s en filmpjes kunnen bewerkt of met AI gemaakt zijn. Zoek een foto terug met een omgekeerde zoekopdracht.'],
 };
 function regelkaartKnop(it){
   if(!S.regelkaart||!SES||SES.soort!=='oefen'||!REGELKAART[it.sub]) return '';
-  return `<button class="rmknop" onclick="toonRegelkaart()" title="Regelkaart">📋 Regelkaart</button>`;
+  return `<button class="rmknop" onclick="toonRegelkaart()" title="Geheugenkaart">📋 Geheugenkaart</button>`;
 }
 function toonRegelkaart(){
   const el=$('#rekenmachine'); if(!el) return; if(!el.hidden&&el.dataset.soort==='rk'){ el.hidden=true; return }
   const it=Q&&Q.it; if(!it) return; it.rkGebruikt=true;
   el.dataset.soort='rk'; el.hidden=false;
-  el.innerHTML=`<div class="kaart tafelkaart regelkaart"><div class="mkop"><b>Regelkaart · ${esc(subVan(it.dom,it.sub).naam)}</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><ul>${REGELKAART[it.sub].map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+  el.innerHTML=`<div class="kaart tafelkaart regelkaart"><div class="mkop"><b>Geheugenkaart · ${esc(subVan(it.dom,it.sub).naam)}</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><ul>${REGELKAART[it.sub].map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
 }
-function zetRegelkaart(aan){ S.regelkaart=aan; bewaar(); melding(aan?'De regelkaart staat aan bij het oefenen.':'De regelkaart staat uit.'); if(scherm==='account') go('account') }
+function zetRegelkaart(aan){ S.regelkaart=aan; bewaar(); melding(aan?'De geheugenkaart staat aan bij het oefenen.':'De geheugenkaart staat uit.'); if(scherm==='account') go('account') }
 // ----- docent: vastgelopen, opdrachten, hulpmiddelen -----
 function docentExtraHtml(){
   const op=Object.entries(S.opdr||{}); const opd=op.length?`<p class="klein"><b>Opdrachten:</b> ${op.map(([k,v])=>`${v.g} van ${v.n} goed (${datumKort(v.u)})`).join(' · ')}</p>`:'';
   const vast=S.vast&&Object.keys(S.vast).length?`<p class="klein"><b>Vastgelopen op:</b> ${Object.entries(S.vast).map(([n,t])=>`Niveau ${n} (${datumKort(t)})`).join(', ')}</p>`:'';
-  const hulp=(S.regelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.regelkaart?'regelkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
+  const hulp=(S.regelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.regelkaart?'geheugenkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
   const zwak=LDS.filter(l=>l.niv===S.niv&&ldS(l.id).n>0&&ldS(l.id).b<50);
   const per={}; zwak.forEach(l=>{ per[l.dom]=(per[l.dom]||0)+1 });
-  const tip=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau:</b> ${Object.entries(per).map(([k,v])=>`${DOM[k].kort} ${v}`).join(' · ')}.${per.L>=2?' Tip: modelleer hardop hoe je een leesvraag aanpakt (vraag lezen, terugzoeken, aanwijzingen combineren).':''}${per.S>=2?' Tip: herhaal kort de regel of het stappenplan en laat 5 woorden direct toepassen.':''}</p>`:'';
+  const tip=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau:</b> ${Object.entries(per).map(([k,v])=>`${DOM[k].kort} ${v}`).join(' · ')}.${(per.D||0)+(per.R||0)>=2?' Tip: maak het concreet met de eigen gemeente (lokaal profiel) of een nieuwsbericht van deze week.':''}${(per.W||0)+(per.S||0)>=2?' Tip: bespreek samen één dilemma met vaste gespreksregels (luisteren, samenvatten, argument geven).':''}${(per.N||0)>=2?' Tip: check samen hardop één bericht: wie maakte het, wanneer, en wat zeggen andere bronnen?':''}</p>`:'';
   return tip+opd+vast+hulp;
 }
 didactiekLabels();
@@ -2758,7 +2770,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${installLink()}</div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Geheugenkaart uitzetten':'Geheugenkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${installLink()}</div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -2800,7 +2812,6 @@ function quizHtml(){
 }
 function naRender(){
   if(Q&&!Q.t0) Q.t0=Date.now();
-  try{ woordenMarkeren($('#qbody')) }catch(e){}
   if(Q.it.dictee&&!Q.dicteeGehad){ Q.dicteeGehad=true; setTimeout(spreekDictee,400) }
   const a=$('#antw'); if(a&&!('ontouchstart' in window)) a.focus();
   $$('#qbody input').forEach(x=>x.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); enterGedrukt() } }));
@@ -3323,7 +3334,7 @@ function ditKunJeNuHtml(){
   return `<div style="text-align:left;margin:16px 0">${regels.join('')}</div>`;
 }
 
-// ===== Instaptoets (plaatsing) en formatieve taaltoets per niveau =====
+// ===== Instaptoets (plaatsing) en formatieve niveautoets =====
 const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.opties||Math.random()<.65?'open':'mc' };
 
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Een begrip kan als kennisvraag én als begripsvraag
@@ -3405,7 +3416,7 @@ function instapKlaar(niv){
    <div class="voet" style="justify-content:center"><button class="knop groot" onclick="go('home')">Naar mijn dashboard</button></div></div></div>`});
 }
 
-// ---------- taaltoets ----------
+// ---------- niveautoets ----------
 function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
   const laatste=[...S.toetsen].reverse().find(t=>t.niveau===n&&t.soort==='Niveautoets'); if(!laatste||laatste.geslaagd) return null;
   return laatste.terug&&laatste.terug.length?laatste.terug:null;
@@ -3589,41 +3600,41 @@ function misTag(fb,tag){
 }
 const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam||ontsmet(m.naam)===naam)||{}).tip||'';
 
-// ===== Taalsteun: voorlezen, dictee en een woordenlijst met taalbegrippen =====
+// ===== Steun: voorlezen en een woordenlijst met burgerschapsbegrippen =====
 // Voorlezen (stem Roos via de server, of de Nederlandse stem van het apparaat) helpt leerlingen met dyslexie en NT2-leerlingen.
-// Bij leesopgaven op niveau 1-2 leest de app de leestekst niet voor: daar is het zelf lezen de oefening.
-// Taalbegrippen (persoonsvorm, signaalwoord, ...) zijn aan te tikken voor een korte uitleg (begrippenlijst referentiekader).
+// Begrippen (gemeenteraad, rechtsstaat, ...) zijn in de feedback aan te tikken voor een korte uitleg. Niet in de vraag zelf:
+// veel leerdoelen vragen juist naar de betekenis van een begrip, dan zou de uitleg het antwoord verraden.
 const WOORDEN = {
-  'persoonsvorm':'Het werkwoord dat verandert als je de zin in een andere tijd zet. In een vraagzin staat hij vooraan.',
-  'onderwerp':'Wie of wat iets doet (of is) in de zin. Vraag: wie of wat + persoonsvorm?',
-  'lijdend voorwerp':'Wie of wat ondergaat de handeling. Vraag: wie of wat + gezegde + onderwerp?',
-  'meewerkend voorwerp':'Aan wie of voor wie iets gedaan wordt. Vaak kun je er "aan" of "voor" voor zetten.',
-  'gezegde':'Alle werkwoorden in de zin samen (werkwoordelijk gezegde). Bij een koppelwerkwoord (zijn, worden, blijven, lijken) het naamwoordelijk gezegde.',
-  'bijwoordelijke bepaling':'Een zinsdeel dat zegt waar, wanneer, hoe of waarom iets gebeurt.',
-  'zelfstandig naamwoord':'Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.',
-  'bijvoeglijk naamwoord':'Een woord dat iets zegt over een zelfstandig naamwoord: de grote hond.',
-  'stam':'Het hele werkwoord min -en: lopen → loop, fietsen → fiets, verhuizen → verhuis.',
-  'voltooid deelwoord':'De vorm van het werkwoord na hebben of zijn: ik heb gefietst, het is gebeurd.',
-  'hoofdzin':'Een zin die alleen kan staan.',
-  'bijzin':'Een zin die niet alleen kan staan. Begint vaak met een voegwoord (omdat, als, dat) en de persoonsvorm staat achteraan.',
-  'voegwoord':'Een woord dat zinnen of zinsdelen verbindt: en, maar, want, omdat, als, dat.',
-  'verwijswoord':'Een woord dat verwijst naar iets wat al eerder genoemd is: hij, die, dat, dit, daar, deze.',
-  'signaalwoord':'Een woord dat het verband tussen zinnen aangeeft: maar (tegenstelling), want (reden), daardoor (gevolg), dus (conclusie).',
-  'hoofdgedachte':'Het belangrijkste dat de schrijver in de tekst wil zeggen, in één zin.',
-  'kernzin':'De zin in een alinea met de belangrijkste informatie. Vaak de eerste zin.',
-  'alinea':'Een stukje tekst over één deelonderwerp. Tussen alinea\'s staat een witregel of een inspringing.',
-  'standpunt':'De mening die de schrijver verdedigt.',
-  'tegenargument':'Een argument tegen het standpunt van de schrijver.',
-  'drogreden':'Een argument dat overtuigend lijkt, maar niet deugt.',
-  'synoniem':'Een woord met (bijna) dezelfde betekenis: blij en vrolijk.',
-  'figuurlijk':'Niet echt bedoeld, maar als beeld: "Hij heeft een hart van goud."',
-  'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
-  'tekstsoort':'Het soort tekst: verhaal, nieuwsbericht, betoog, uitleg, instructie, brief.',
-  'verkleinwoord':'Een woord voor iets kleins: huisje, boompje, bloemetje.',
-  'samenstelling':'Een woord dat uit twee (of meer) woorden bestaat: voetbal + veld = voetbalveld.',
-  'voorvoegsel':'Een stukje voor een woord dat de betekenis verandert: on- (oneerlijk), ver- (verkopen).',
-  'achtervoegsel':'Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).',
-  'klankgroep':'Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.',
+  'democratie':'Een bestuursvorm waarin de inwoners meebeslissen, vooral door te stemmen.',
+  'rechtsstaat':'Een land waar de overheid zich ook aan de wet moet houden en waar rechters onafhankelijk zijn.',
+  'grondwet':'De belangrijkste wet van Nederland, met onder andere de grondrechten.',
+  'grondrecht':'Een recht uit de Grondwet, zoals vrijheid van meningsuiting of gelijke behandeling.',
+  'gemeenteraad':'De gekozen vertegenwoordigers van de inwoners van een gemeente. De raad beslist en controleert het college.',
+  'wethouder':'Een bestuurder van de gemeente, met een eigen onderwerp zoals onderwijs of verkeer.',
+  'burgemeester':'De voorzitter van de gemeenteraad en van het college. Hij of zij zorgt onder meer voor de openbare orde.',
+  'provincie':'De bestuurslaag tussen gemeente en Rijk. Nederland heeft 12 provincies.',
+  'waterschap':'Het bestuur dat zorgt voor dijken, het waterpeil en schoon water.',
+  'tweede kamer':'Het deel van het parlement met 150 gekozen leden. Controleert de regering en maakt wetten mee.',
+  'eerste kamer':'Het deel van het parlement met 75 leden. Kan een wet aannemen of verwerpen.',
+  'kabinet':'De ministers en staatssecretarissen samen.',
+  'coalitie':'De partijen die samen de regering (of het college) steunen.',
+  'oppositie':'De partijen die niet in de coalitie zitten.',
+  'trias politica':'De machtenscheiding: wetgevende, uitvoerende en rechtsprekende macht.',
+  'officier van justitie':'Werkt bij het Openbaar Ministerie en beslist of een verdachte voor de rechter komt.',
+  'vooroordeel':'Een oordeel over een groep mensen zonder dat je ze kent.',
+  'discriminatie':'Iemand anders behandelen om iets wat er niet toe doet, zoals afkomst of geloof. Dat is verboden.',
+  'solidariteit':'Opkomen en zorgen voor anderen, ook als je ze niet kent.',
+  'gelijkwaardigheid':'Iedereen is evenveel waard.',
+  'dilemma':'Een keuze tussen twee dingen die allebei belangrijk zijn.',
+  'levensbeschouwing':'Hoe je naar het leven kijkt, met of zonder geloof in een god.',
+  'integratie':'Meedoen in de samenleving: taal, school, werk en contact.',
+  'asielzoeker':'Iemand die in een ander land bescherming vraagt.',
+  'verzorgingsstaat':'Een land waar de overheid een vangnet biedt bij ziekte, werkloosheid en ouderdom.',
+  'algoritme':'Een rekenregel van een app die kiest wat jij te zien krijgt.',
+  'filterbubbel':'Je ziet online vooral berichten die passen bij wat je al vindt.',
+  'desinformatie':'Onjuiste informatie die met opzet wordt verspreid.',
+  'petitie':'Een verzoek aan de overheid, ondertekend door veel mensen.',
+  'pressiegroep':'Een organisatie die politici probeert te overtuigen.',
 };
 const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
 function woordenMarkeren(root){
@@ -3791,7 +3802,8 @@ function docentLokaal(){
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
 
-const KOLOM=['Lezen %','Woordenschat %','Spelling %','Grammatica en schrijven %'];
+// Eén kolom per domein; de server (Code.gs) gebruikt dezelfde namen.
+const KOLOM=DOMEINEN.map(d=>d.naam+' %');
 SCHERMEN.docent=function(){
   if(!DOC.data) return SCHERMEN.docentLogin();
   const d=DOC.data; const ll=d.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas).sort((a,b)=>String(a.Klas).localeCompare(String(b.Klas))||String(a.Naam).localeCompare(String(b.Naam)));
@@ -3805,7 +3817,7 @@ SCHERMEN.docent=function(){
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
-   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Grammatica en schrijven','Zinnen')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
+   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th>${DOMEINEN.map(d=>`<th>${esc(d.kort)}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
    ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="13" class="zacht">Nog geen leerlingen.</td></tr>'}
    </tbody></table></div>
    ${d.topmisc&&d.topmisc.length?`<h2 class="sectie">Denkfouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><p class="zacht klein">Fouten gegroepeerd per misconceptie, over alle leerdoelen heen. Begin bij de bovenste: die komt bij de meeste leerlingen voor.</p><div class="kaart tabelwrap"><table><thead><tr><th>Denkfout</th><th>Leerlingen</th><th>Keer</th><th>Waarvan zeker</th><th>Komt voor bij</th><th>Tip voor een mini-instructie</th></tr></thead><tbody>${d.topmisc.map(t=>`<tr><td><b>${esc(t.naam)}</b></td><td>${t.leerlingen}</td><td>${t.keer}</td><td>${t.zeker}</td><td class="klein">${t.leerdoelen.map(x=>esc(LD[x]?LD[x].naam:x)).join('<br>')}</td><td class="klein">${esc(misTip(t.naam))}</td></tr>`).join('')}</tbody></table></div>`:''}
@@ -5221,57 +5233,67 @@ SCHERMEN.kerndoelen=function(p){
 
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
 // Gebruikt alleen wat al op het apparaat staat; er worden geen nieuwe persoonsgegevens verzameld.
-// Tips: samen lezen en praten over wat je leest is thuis het krachtigst (veel en gevarieerd lezen, woorden in context).
+// Tips: samen praten over nieuws, regels en keuzes thuis is het krachtigst (gesprek aan tafel, voorbeelden uit de buurt).
 const THUISTIP = {
-  woordlezen:['Lees elke dag tien minuten samen hardop: om de beurt een zin of een bladzijde. Wijs mee met je vinger.','Laat korte teksten in huis lezen: boodschappenlijst, verpakkingen, borden op straat.'],
-  letterlijk:['Stel na het voorlezen een paar vragen: wie, wat, waar, wanneer? Zoek het antwoord samen terug in de tekst.','Lees samen een nieuwsbericht (bijvoorbeeld het Jeugdjournaal of NOS) en laat vertellen wat er precies gebeurde.'],
-  afleiden:['Vraag tijdens het lezen: hoe voelt deze persoon zich? Hoe weet je dat? Het staat er niet letterlijk, maar je kunt het afleiden.','Laat voorspellen: wat gebeurt er hierna, en waarom denk je dat?'],
-  hoofdzaak:['Laat na het lezen in één zin vertellen waar de tekst over ging. Kort samenvatten is lastig en heel leerzaam.','Kijk samen naar de titel en de tussenkopjes vóór het lezen: waar gaat dit over, wat weet je er al van?'],
-  verbanden:['Let samen op woorden als omdat, daardoor, maar en toch. Vraag: wat is hier de oorzaak en wat het gevolg?','Vraag bij woorden als "hij", "dit" of "daar": naar wie of wat verwijst dat?'],
-  kritisch:['Bespreek reclames of filmpjes: wat wil de maker dat je doet of denkt? Is dit een feit of een mening?','Voer samen een kleine discussie aan tafel: wat vind je, en welk argument heb je daarvoor?'],
-  fictie:['Lees samen een boek en praat erover: wie vind je het leukste personage, en waarom? Wat had jij gedaan?','Laat je kind een boek kiezen dat het zelf leuk vindt; plezier in lezen is de beste voorspeller van leesvaardigheid.'],
-  betekenis:['Leg onbekende woorden uit tijdens het voorlezen of het journaal, met een voorbeeld erbij. Gebruik het woord later die week nog eens.','Speel woordraden: één omschrijft een woord, de ander raadt het.'],
-  context:['Vraag bij een onbekend woord in een boek: wat zou het kunnen betekenen, als je naar de rest van de zin kijkt?','Lees gevarieerd: informatieve boeken, strips, tijdschriften. Elke soort tekst heeft eigen woorden.'],
-  relaties:['Zoek samen andere woorden voor "leuk", "zeggen" of "lopen". Wie bedenkt er de meeste?','Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".'],
-  vorming:['Hak lange woorden samen in stukjes: voetbal + veld, on + eerlijk. Wat betekent elk stukje?','Maak samen woordfamilies: lezen, lezer, leesboek, voorlezen.'],
-  figuurlijk:['Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.','Zoek uitdrukkingen in strips of liedjes en praat over waar ze vandaan komen.'],
-  schooltaal:['Vraag na het huiswerk: wat betekent "vergelijk", "verklaar" of "beschrijf" precies in deze opdracht?','Laat je kind uitleggen wat het leerde, met de woorden uit het schoolboek.'],
-  klanken:['Speel "ik zie, ik zie wat jij niet ziet" met klanken: iets dat begint met de /b/.','Hak woorden in klanken: m-aa-n. Laat je kind de klanken weer aan elkaar plakken.'],
-  regels:['Laat bij twijfel het woord langer maken: hond → honden (dus met d). Of klappen: bak-ken.','Schrijf samen een boodschappenlijstje en controleer samen de lastige woorden.'],
-  werkwoorden:['Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.','Laat korte appjes of berichtjes eerst nalezen op werkwoorden.'],
-  leestekens:['Lees samen een tekst met dialogen voor: hoe hoor je een vraag of een uitroep?','Laat een kaart of brief schrijven en controleer samen: hoofdletters en punten.'],
-  leenwoorden:['Zoek samen woorden uit het Engels of Frans in een krant of op een verpakking en kijk hoe je ze spelt.','Laat lastige woorden opzoeken in het Groene Boekje of op woordenlijst.org.'],
-  zinsbouw:['Maak van twee korte zinnen samen één lange met "omdat" of "maar".','Laat een zin hardop zeggen en daarna in een andere volgorde: blijft de betekenis hetzelfde?'],
-  woordsoorten:['Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).','Zoek samen in een zin het werkwoord: wat doet iemand?'],
-  zinsdelen:['Vraag in een zin: wie of wat doet iets? Dat is het onderwerp.','Maak een zin in de vraagvorm: welk woord springt dan naar voren? Dat is de persoonsvorm.'],
-  formuleren:['Lees samen een eigen tekst hardop. Wat klinkt raar of dubbel? Hoe kan het korter?','Laat een appje herschrijven voor een opa of oma: welke woorden kies je dan?'],
-  schrijven:['Laat een kort verslag van een uitje schrijven: begin, midden en eind.','Help een tekst plannen: voor wie schrijf je, wat wil je zeggen, in welke volgorde?'],
+  inspraak:['Laat uw kind thuis eens meebeslissen: wat eten we zaterdag, waar gaan we heen? Stem erover en praat na: was het eerlijk voor iedereen?','Praat over een stemming op school of in een club: wie mocht meestemmen, en wat gebeurde er met de minderheid?'],
+  bestuur:['Wijs tijdens een wandeling aan wat de gemeente regelt: de stoep, de speeltuin, de vuilnisbak.','Zoek samen op wie de burgemeester en de wethouders van uw gemeente zijn en wat er deze maand in de gemeenteraad besproken wordt.'],
+  rijk:['Kijk samen het Jeugdjournaal als het over de regering gaat en vraag: wie beslist hierover?','Kijk samen een stukje van een debat in de Tweede Kamer en praat over wat de Kamer controleert.'],
+  verkiezingen:['Neem uw kind mee naar het stembureau en laat zien hoe stemmen werkt (zonder te zeggen wat u stemt, als u dat niet wilt).','Doe samen een stemhulp en praat over de verschillen tussen partijen, niet over wie gelijk heeft.'],
+  europa:['Zoek op een kaart de landen van de Europese Unie en kijk welke munt ze gebruiken.','Praat over een EU-regel die u merkt: roamen zonder extra kosten, de oplader die overal past, vrij reizen.'],
+  invloed:['Bedenk samen wat uw kind zou willen veranderen in de buurt en aan wie je dat kunt vragen.','Bekijk samen een petitie of een inspraakavond van de gemeente: hoe probeer je invloed te hebben?'],
+  regels:['Maak samen een huisregel en bespreek waarom die er is. Is hij eerlijk voor iedereen?','Praat over een wet uit het nieuws: waarom bestaat deze wet, en wat gebeurt er als iemand hem overtreedt?'],
+  grondrechten:['Praat over een recht dat iedereen heeft, zoals zeggen wat je vindt, en waar de grens ligt.','Lees samen artikel 1 van de Grondwet en zoek een voorbeeld uit het nieuws.'],
+  mensenrechten:['Kies samen een kinderrecht (spelen, naar school gaan) en bedenk waar dat niet vanzelfsprekend is.','Praat over een nieuwsbericht over mensenrechten in een ander land: welk recht staat onder druk?'],
+  machten:['Leg uit dat niemand alle macht mag hebben, ook de koning niet. Wie controleert wie?','Zoek samen een voorbeeld waarin een rechter de regering terugfloot, en praat over waarom dat belangrijk is.'],
+  recht:['Praat over wat de politie doet en waarom je de politie kunt vertrouwen en om hulp kunt vragen.','Volg samen een rechtszaak in het nieuws: wie is de verdachte, wie de officier van justitie, wie de rechter?'],
+  basiswaarden:['Praat aan tafel over eerlijk delen: krijgt iedereen hetzelfde, of krijgt wie meer nodig heeft meer?','Bespreek een nieuwsbericht waarin vrijheid en solidariteit botsen. Wat vindt uw kind, en waarom?'],
+  normen:['Vraag bij een huisregel: welke waarde zit erachter? (Niet liegen: eerlijkheid.)','Vergelijk normen van vroeger en nu, of van verschillende families. Wat is veranderd, en waarom?'],
+  dialoog:['Oefen bij een ruzie: eerst laten uitpraten, dan samenvatten wat de ander zei.','Voer samen een kleine discussie aan tafel en laat ieder eerst het argument van de ander herhalen.'],
+  dilemma:['Stel een dilemma: je vriend spiekt, vertel je het? Praat over wat er allemaal meespeelt.','Bespreek een dilemma uit het nieuws: welke waarden botsen, en wat zijn de gevolgen van elke keuze?'],
+  identiteit:['Maak samen een tekening of lijstje: bij welke groepen hoor jij?','Praat over groepsdruk: wanneer deed je iets omdat de groep het wilde?'],
+  diversiteit:['Lees een boek met een hoofdpersoon die anders leeft dan u. Wat is hetzelfde, wat is anders?','Praat over verschillen in de klas of op het werk: wat leer je van iemand die anders is?'],
+  levensbeschouwing:['Praat over feesten uit verschillende geloven: Kerst, Suikerfeest, Chanoeka, Divali. Wat vieren mensen?','Bezoek samen een kerk, moskee of synagoge op een open dag, of kijk een documentaire.'],
+  discriminatie:['Vraag: wat zou je doen als iemand in de klas wordt uitgelachen om hoe hij eruitziet?','Praat over een nieuwsbericht over discriminatie: wat is er gebeurd, en wat kun je ertegen doen?'],
+  migratie:['Vraag aan opa of oma of er in de familie mensen verhuisd zijn naar een ander land.','Zoek samen het verschil op tussen een migrant, een vluchteling en een asielzoeker, en praat over een nieuwsbericht.'],
+  meedoen:['Doe samen iets voor een ander: boodschappen voor een buur, zwerfafval opruimen.','Zoek samen vrijwilligerswerk dat past bij uw kind, of een maatschappelijke stage.'],
+  duurzaam:['Kijk samen in de vuilnisbak: wat had niet weg gehoeven, wat kan apart?','Reken samen uit hoeveel energie of water uw gezin gebruikt, en kies één ding om te verbeteren.'],
+  geld:['Geef zakgeld en laat uw kind zelf sparen voor iets wat het graag wil.','Maak samen een begroting voor een maand: wat komt binnen, wat gaat eruit?'],
+  verzorgingsstaat:['Praat over wie zorgt voor mensen die ziek of oud zijn, en wie dat betaalt.','Bekijk samen een loonstrook (zonder bedragen als u dat liever niet laat zien): welke belastingen en premies gaan eraf?'],
+  nieuws:['Kijk samen het Jeugdjournaal en vraag: is dit een feit of een mening?','Vergelijk samen hoe twee kranten over hetzelfde nieuws schrijven.'],
+  online:['Maak samen afspraken over schermtijd en over wat je wel en niet deelt.','Praat over wat uw kind online meemaakt, zonder meteen de telefoon af te pakken.'],
+  beinvloeding:['Kijk samen een reclame of een filmpje van een influencer: wat wil de maker dat je doet?','Vergelijk de tijdlijnen van twee gezinsleden: waarom zie je iets anders? Praat over algoritmes.'],
+  desinfo:['Zoek samen uit of een opvallend bericht echt is: wie maakte het, en zeggen anderen hetzelfde?','Doe samen een omgekeerde zoekopdracht met een foto uit het nieuws en bekijk waar hij vandaan komt.'],
 };
-// Wat ouders beter niet doen: één zin per onderdeel, in de taal die scholen ook gebruiken.
+// Wat ouders beter niet doen: één zin per thema.
 const NIET_DOEN = {
-  woordlezen:'Neem het lezen niet over als het traag gaat. Geef tijd, en lees de zin daarna samen nog eens.',
-  letterlijk:'Overhoor niet alleen met moeilijke vragen; begin met wat er letterlijk staat.',
-  afleiden:'Geef niet meteen het antwoord. Vraag: waar in de tekst zie je dat?',
-  hoofdzaak:'Laat niet de hele tekst navertellen; vraag naar het belangrijkste.',
-  verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
-  kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
-  fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
-  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden blijven hangen als ze vaak in een zin terugkomen.',
-  context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
-  relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
-  vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
-  figuurlijk:'Neem uitdrukkingen niet voor lief; vraag of je kind ze echt begrijpt.',
-  schooltaal:'Vertaal opdrachten niet meteen naar gewone taal; laat eerst zelf proberen wat er gevraagd wordt.',
-  klanken:'Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.',
-  regels:'Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.',
-  werkwoorden:'Laat niet op gevoel kiezen tussen d, t en dt; gebruik altijd de vaste stappen.',
-  leestekens:'Corrigeer niet alles tegelijk; kies één ding, bijvoorbeeld hoofdletters.',
-  leenwoorden:'Raad niet; zoek het samen op.',
-  zinsbouw:'Maak zinnen niet langer dan nodig; korte, duidelijke zinnen zijn ook goed.',
-  woordsoorten:'Leer geen definities uit het hoofd zonder voorbeelden.',
-  zinsdelen:'Laat niet gokken; gebruik de vaste vragen (wie of wat?).',
-  formuleren:'Herschrijf de tekst niet zelf; wijs één zin aan en vraag hoe het beter kan.',
-  schrijven:'Begin niet met spelfouten verbeteren; eerst de inhoud en de opbouw.',
+  inspraak:'Beslis niet alles zelf als u zegt dat er samen gekozen wordt; dan leert uw kind dat meepraten niets uitmaakt.',
+  bestuur:'Zeg niet dat "de politiek" alles regelt; benoem welke laag (gemeente, provincie, waterschap of Den Haag) erover gaat.',
+  rijk:'Haal regering en parlement niet door elkaar; de Tweede Kamer controleert juist de regering.',
+  verkiezingen:'Vertel uw kind niet wat het moet vinden; laat het eigen argumenten zoeken.',
+  europa:'Maak er geen voor- of tegenkamp van; laat eerst zien wat de EU doet en wat niet.',
+  invloed:'Zeg niet dat "je toch niets kunt veranderen"; laat zien welke wegen er zijn.',
+  regels:'Leg regels niet op zonder reden; uitleggen waarom helpt uw kind om regels te begrijpen.',
+  grondrechten:'Gebruik "dat is mijn recht" niet om een ander te kwetsen; grondrechten gelden voor iedereen.',
+  mensenrechten:'Maak het niet te eng; begin bij rechten die uw kind zelf herkent.',
+  machten:'Zeg niet dat rechters "partij kiezen"; leg uit dat ze onafhankelijk zijn en de wet volgen.',
+  recht:'Noem een verdachte niet meteen schuldig; iedereen is onschuldig tot de rechter anders beslist.',
+  basiswaarden:'Gebruik vrijheid niet als argument om een ander te schaden; vrijheid stopt waar die van een ander begint.',
+  normen:'Zeg niet dat uw normen de enige goede zijn; leg uit waarom ze voor u belangrijk zijn.',
+  dialoog:'Onderbreek niet en win de discussie niet voor uw kind; laat het zelf zoeken naar een oplossing.',
+  dilemma:'Geef niet meteen het goede antwoord; bij een dilemma telt de afweging.',
+  identiteit:'Plak uw kind geen etiket op; identiteit verandert en mag groeien.',
+  diversiteit:'Maak geen grapjes over groepen; kinderen nemen dat over.',
+  levensbeschouwing:'Zeg niet dat één geloof (of geen geloof) dom is; respect voor elkaars overtuiging is een basisregel.',
+  discriminatie:'Doe een vooroordeel niet af als "maar een grapje"; benoem het en leg uit waarom het pijn doet.',
+  migratie:'Gebruik woorden als vluchteling en migrant niet door elkaar; ze betekenen iets anders.',
+  meedoen:'Maak helpen niet tot een straf; laat zien dat het fijn is om iets te betekenen.',
+  duurzaam:'Maak uw kind niet bang met het klimaat; laat zien wat wél werkt.',
+  geld:'Los geldtekorten van uw kind niet steeds op; van een lege portemonnee leer je ook.',
+  verzorgingsstaat:'Zeg niet dat belasting "weggegooid geld" is; laat zien waar het naartoe gaat.',
+  nieuws:'Zeg niet dat "de media altijd liegen"; leer uw kind bronnen te vergelijken.',
+  online:'Straf niet meteen als uw kind iets vervelends vertelt; dan vertelt het de volgende keer niets.',
+  beinvloeding:'Verbied sociale media niet zonder uitleg; leer uw kind kijken hoe het beïnvloed wordt.',
+  desinfo:'Deel zelf geen bericht dat u niet gecheckt hebt; uw kind kijkt mee.',
 };
 // In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
 const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
@@ -5310,7 +5332,7 @@ SCHERMEN.ouders=function(){
     <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${stand(x.b)}</b></div>`).join('')}</div></div>
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
-   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen praten over het nieuws en over keuzes helpt het meest. Vraag vooral: "Waarom vind je dat?" en "Hoe weet je dat?" Uw eigen mening hoeft uw kind niet over te nemen.</p></div>`:''}
    <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };
@@ -5532,7 +5554,7 @@ if(DEV){
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
-const CONTACT_APP = 'taal';
+const CONTACT_APP = 'burgerschap';
 const CONTACT_MAIL = 'info@rekenenopniveau.nl';
 const DEMOFILM = null;   // nog geen demofilmpje voor Burgerschap op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
 let contactStart = 0;

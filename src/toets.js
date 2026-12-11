@@ -1,4 +1,4 @@
-// ===== Instaptoets (plaatsing) en formatieve taaltoets per niveau =====
+// ===== Instaptoets (plaatsing) en formatieve niveautoets =====
 const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.opties||Math.random()<.65?'open':'mc' };
 
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Een begrip kan als kennisvraag én als begripsvraag
@@ -80,7 +80,7 @@ function instapKlaar(niv){
    <div class="voet" style="justify-content:center"><button class="knop groot" onclick="go('home')">Naar mijn dashboard</button></div></div></div>`});
 }
 
-// ---------- taaltoets ----------
+// ---------- niveautoets ----------
 function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
   const laatste=[...S.toetsen].reverse().find(t=>t.niveau===n&&t.soort==='Niveautoets'); if(!laatste||laatste.geslaagd) return null;
   return laatste.terug&&laatste.terug.length?laatste.terug:null;

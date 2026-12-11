@@ -251,3 +251,11 @@ vraag dubbel voor, ook doordat de niveautoets per domein zes keer uit dezelfde p
 **Gebouwd.** `uniekItem` in toets.js: instaptoets, niveautoets (ook de extra vragen), oefentoets en start-/eindmeting trekken een nieuwe vraag
 als dezelfde vraagtekst al in de toets zat. Op niveau 1 had het domein media maar vijf verschillende vragen voor zes plekken; daar zijn drie
 vragen bijgekomen (schermtijd, kopen in een spel, gemeen bericht). Nieuwe test `tools/toetsdubbeltest.js` (in CI): 540 toetsen, 0 dubbele vragen.
+
+### Aanvulling ronde 5: restjes uit Taal en Geschiedenis opgeruimd (11-12)
+Signaal van thread Onderwijskwaliteit. Gevonden en hersteld:
+- De regelkaart had nog spellingregels van Taal; de sleutel `regels` viel samen met het thema "Regels en wetten", dus daar zag een leerling klankgroepregels. Nu een geheugenkaart per thema (28 thema's).
+- Ouderoverzicht: thuistips en "doe liever niet" waren Taal-tips (bij `regels`: "schrijf het zoals je het hoort"). Nu per thema, zonder eigen mening op te leggen.
+- Begrippenlijst: Taalbegrippen (stam, onderwerp, alinea) werden in vakvragen aangetikt. Nu 30 burgerschapsbegrippen, en alleen in de feedback, omdat veel vragen juist naar de betekenis vragen.
+- Server (Code.gs) kende de domeinen van Geschiedenis (T, P, C, B, R, V): voortgang van 5 van de 6 Burgerschap-domeinen werd niet opgeslagen. Nu D, R, W, S, M, N; docentoverzicht toont dezelfde kolommen. Contact meldt app "burgerschap".
+- controleer.js bewaakt nu dat geheugenkaart en thuistips precies de thema's dekken en dat er geen Taal- of Geschiedenisregels terugkomen.

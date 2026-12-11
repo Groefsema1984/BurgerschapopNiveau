@@ -22,7 +22,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/contact.png',fullPage:true});
   await p.waitForTimeout(3100); await p.click('#cKnop'); await p.waitForTimeout(600);
   ok(/Bedankt voor uw bericht/.test(await p.locator('#app').innerText()),'bedankt-melding na versturen');
-  const rij=bladen.Contact&&bladen.Contact.rijen[1]; ok(rij&&rij[1]==='taal'&&rij[2]==='ouder'&&rij[4]==='petra@voorbeeld.nl'&&/dochter/.test(rij[6]),'bericht staat in het tabblad Contact');
+  const rij=bladen.Contact&&bladen.Contact.rijen[1]; ok(rij&&rij[1]==='burgerschap'&&rij[2]==='ouder'&&rij[4]==='petra@voorbeeld.nl'&&/dochter/.test(rij[6]),'bericht staat in het tabblad Contact');
   // robot die alles direct invult: niets in de Sheet, wel "bedankt"
   await p.evaluate(()=>go('contact')); await p.selectOption('#cRol','anders'); await p.fill('#cNaam','Bot'); await p.fill('#cMail','bot@x.nl'); await p.fill('#cBericht','spam spam'); await p.evaluate(()=>{ document.querySelector('#cWebsite').value='http://spam' });
   await p.waitForTimeout(3100); await p.click('#cKnop'); await p.waitForTimeout(500);
