@@ -4,6 +4,7 @@ AFKO_PUNT | nr | Groep 3 nr 3
 DER | der | Begrippen invullen: scheiding der machten
 DER | der | Begrippen: scheiding der machten
 DER | der | Lees de uitleg over de scheiding der machten.
+DER | der | Montesquieu bedacht de trias politica. Waarom is er in Nederland geen strikte scheiding der machten?
 DER | der | Scheiding der machten
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
