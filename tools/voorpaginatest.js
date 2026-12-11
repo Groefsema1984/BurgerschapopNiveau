@@ -23,7 +23,26 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   await p.click('text=Inloggen met een kaartje of als leerkracht'); await p.waitForTimeout(300);
   ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'op school: herstellen en nieuw account');
   await p.click('text=Bekijk de demo'); await p.waitForTimeout(400);
-  ok(await p.evaluate(()=>S&&S.demo&&scherm==='instapIntro'),'demo zonder account werkt nog');
+  ok(await p.evaluate(()=>S&&S.demo&&scherm==='klasKiezen'),'demo begint met groep of klas kiezen');
+  await p.selectOption('#kKlas','groep 5'); await p.click('text=Opslaan'); await p.waitForTimeout(400);
+  ok(await p.evaluate(()=>scherm==='home'&&S.niv===3),'demo: daarna meteen oefenen op het niveau van de groep (geen instaptoets)');
+  { const pd=await c.newPage(); await pd.goto(URL); await pd.waitForTimeout(500);
+    ok(await pd.evaluate(()=>scherm==='welkom'),'na een demo opent de gewone link weer de uitlegpagina'); await pd.close(); }
+  { const cu=await b.newContext(); await cu.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const pu=await cu.newPage(); pu.on('pageerror',e=>errs.push(e.message));
+    await pu.goto(URL+'?test=1'); await pu.waitForTimeout(500);
+    ok(await pu.evaluate(()=>scherm==='klasKiezen'&&S.opnTest&&!S.niv),'?test=1: instaptoets begint met groep of klas kiezen');
+    ok(/Gratis instaptoets/i.test(await pu.locator('#app').innerText()),'?test=1: scherm zegt gratis instaptoets');
+    await pu.selectOption('#kKlas','groep 7'); await pu.click('text=Opslaan'); await pu.waitForTimeout(400);
+    ok(await pu.evaluate(()=>scherm==='instapIntro'),'?test=1: na de groepkeuze de instaptoets');
+    await pu.goto(URL); await pu.waitForTimeout(500);
+    ok(await pu.evaluate(()=>scherm==='welkom'),'na de instaptoets opent de gewone link de uitlegpagina');
+    await cu.close(); }
+  { const cs=await b.newContext(); await cs.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const ps=await cs.newPage(); ps.on('pageerror',e=>errs.push(e.message));
+    await ps.goto(URL+'?schil=1&test=1'); await ps.waitForTimeout(600);
+    ok(await ps.evaluate(()=>OPN_SCHIL&&scherm==='klasKiezen'&&S&&S.opnTest),'startscherm: ?test=1 begint met groep kiezen');
+    await ps.goto(URL); await ps.waitForTimeout(600);
+    ok(await ps.evaluate(()=>scherm==='welkom'&&!OPN_TEST),'startscherm: zonder ?test=1 neemt de Gast de site niet over');
+    await cs.close(); }
   // terugknop browser
   const p2=await c.newPage(); await p2.goto(URL+'#inloggen'); await p2.waitForTimeout(400);
   ok(await p2.evaluate(()=>S&&S.naam&&scherm!=='inloggen'),'met een ingelogde leerling slaat #inloggen over');
