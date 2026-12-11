@@ -295,3 +295,4 @@ Overgezet uit Engels op Niveau (live), zodat Burgerschap net zo koppelt als de g
 - **Links:** "Voor ouders" en de voorpagina wijzen naar op-niveau.nl (was taalenrekenenopniveau.nl).
 - **Test:** `tools/koppeltest.js` in CI. Taalcheck: "het deel-icoon" (icoon is een het-woord) en "op-niveau.nl een" (domeinnaam) staan na nakijken op akkoord.
 - **Nog niet gedaan (lanceerdag, na akkoord Sander):** noindex en robots eraf, 'burgerschap' in OPNIVEAU.vakken (config.js), app-tegel zichtbaar.
+- **Voorpagina (zelfde opbouw als de andere vakken):** de hoofdknop is nu "Probeer 7 dagen gratis" (naar op-niveau.nl, zonder prijzen). Slimme Start is uitgelegd. "Combineer met een andere app" toont de vijf vakken. De inlogpagina verwijst ouders naar op-niveau.nl met een koppelcode. Scholen gaan via "Inloggen met een kaartje of als leerkracht". voorpaginatest is aangepast. Taalcheck: "op-niveau.nl" (domeinnaam) staat op akkoord.
