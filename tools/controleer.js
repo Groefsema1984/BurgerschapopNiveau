@@ -100,9 +100,24 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   console.log('kerndoelenkaart gecontroleerd: '+kf+' fouten'); fouten+=kf; }
 // Afleiders: het goede antwoord mag niet opvallen doordat het veel langer is dan de foute antwoorden (testwijsheid;
 // Haladyna, Downing & Rodriguez 2002). Signaal: goed antwoord minstens 2x zo lang als het langste foute antwoord.
-// Basisschool (niveau 1-6) moet 0 zijn; voor niveau 7-12 mag het aantal alleen dalen (plafond hieronder verlagen na elke ronde).
-{ const AFL_MAX={po:0,vo:178}; const tel={po:[],vo:[]};
+// Sinds verbeterronde 3 moet dit voor alle niveaus 0 zijn.
+{ const AFL_MAX={po:0,vo:0}; const tel={po:[],vo:[]};
   ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const m=Math.max(...v.fout.map(f=>f.length)); if(v.goed.length>=2*m) tel[v.niv<=6?'po':'vo'].push(t.id+'@'+v.niv+': '+v.vraag) }));
   let af=0; for(const k of ['po','vo']){ if(tel[k].length>AFL_MAX[k]){ af++; console.log('✗ afleiders '+k+': '+tel[k].length+' vragen met een opvallend lang goed antwoord (max '+AFL_MAX[k]+')'); tel[k].slice(0,10).forEach(x=>console.log('   '+x)) } }
   console.log('afleiders gecontroleerd: po '+tel.po.length+', vo '+tel.vo.length+' met een opvallend lang goed antwoord'); fouten+=af; }
+// Bijna-dubbele keuzes: een foute keuze mag niet het begin zijn van een andere keuze (bijv. "Werk als straf" en "Werk als straf van de rechter").
+{ const bd=[]; ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const o=[v.goed].concat(v.fout).map(x=>x.toLowerCase().replace(/[.,;:!?]/g,'').trim());
+    for(let a=0;a<o.length;a++) for(let b=0;b<o.length;b++) if(a!==b&&o[b].startsWith(o[a]+' ')) bd.push(t.id+'@'+v.niv+': '+v.vraag) }));
+  if(bd.length){ fouten++; console.log('✗ bijna-dubbele keuzes: '+bd.length); bd.slice(0,10).forEach(x=>console.log('   '+x)) }
+  console.log('bijna-dubbele keuzes gecontroleerd: '+bd.length); }
+// Lengte-cue per leerdoel (vaste regel Op Niveau, thread Onderwijskwaliteit): in hoeveel meerkeuzevragen is het goede antwoord
+// duidelijk het langst (uniek langst en minstens 25% langer dan de langste foute keuze)? Grens: 40% per leerdoel.
+// BASIS = leerdoelen waar dit inherent is (begrippen als keuzes); die lijst mag alleen kleiner worden.
+{ const GRENS=0.4, BASIS=['geld.5w']; const te=[];
+  for(const ld of LDS){ let n=0,l=0; for(let i=0;i<40;i++){ let it; try{ it=maakItem(ld.id,{seed:77+i*7919,trede:3,vorm:'mc'}) }catch(e){ continue }
+      if(!it||!it.opties||it.opties.length<3) continue; const L=it.opties.map(o=>tekst(o.t).replace(/\s+/g,' ').trim().length); const m=Math.max(...L); if(m<12) continue; n++;
+      const g=it.opties.findIndex(o=>o.goed); if(L[g]===m&&L.filter(x=>x===m).length===1&&m>=1.25*Math.max(...L.filter((x,j)=>j!==g))) l++ }
+    if(n>=10&&l/n>GRENS&&!BASIS.includes(ld.id)) te.push(ld.id+' '+Math.round(100*l/n)+'%') }
+  if(te.length){ fouten++; console.log('✗ lengte-cue: bij '+te.length+' leerdoelen is het goede antwoord te vaak het langst (grens 40%): '+te.slice(0,15).join(', ')) }
+  console.log('lengte-cue per leerdoel gecontroleerd: '+te.length+' boven 40% (basislijst '+BASIS.length+')'); }
 process.exit(fouten?1:0);
