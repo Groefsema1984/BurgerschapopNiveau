@@ -402,6 +402,8 @@ function start(){
   if(location.hash==='#installeren') return go('installeren');
   // gewone browser zonder account: ?test=1 = gratis instaptoets (eerst groep kiezen); zonder ?test=1 na een demo of
   // instaptoets weer de uitlegpagina. Het startscherm van de app (OPN_SCHIL) regelt dit zelf in opnapp.js.
+  // ook in het startscherm: een Gast van de gratis instaptoets neemt zonder ?test=1 de site niet meer over (zoals N&T)
+  if(S&&S.opnTest&&!/[?&]test=1/.test(location.search)){ OPN_TEST=false; try{ sessionStorage.removeItem('opn-test') }catch(e){} S=null; return go('welkom') }
   if(!OPN_SCHIL&&!(S&&S.naam&&!S.demo)){
     if(/[?&]test=1/.test(location.search)) return OPN_VAK.test.start();
     if(S&&S.demo&&!location.hash) return go('welkom');

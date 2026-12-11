@@ -187,7 +187,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6b3e03d740';
+const BOUW = '963abf3c62';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -3467,6 +3467,8 @@ function start(){
   if(location.hash==='#installeren') return go('installeren');
   // gewone browser zonder account: ?test=1 = gratis instaptoets (eerst groep kiezen); zonder ?test=1 na een demo of
   // instaptoets weer de uitlegpagina. Het startscherm van de app (OPN_SCHIL) regelt dit zelf in opnapp.js.
+  // ook in het startscherm: een Gast van de gratis instaptoets neemt zonder ?test=1 de site niet meer over (zoals N&T)
+  if(S&&S.opnTest&&!/[?&]test=1/.test(location.search)){ OPN_TEST=false; try{ sessionStorage.removeItem('opn-test') }catch(e){} S=null; return go('welkom') }
   if(!OPN_SCHIL&&!(S&&S.naam&&!S.demo)){
     if(/[?&]test=1/.test(location.search)) return OPN_VAK.test.start();
     if(S&&S.demo&&!location.hash) return go('welkom');
