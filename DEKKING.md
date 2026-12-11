@@ -1,6 +1,6 @@
 # Dekking: thema's, kerndoelen burgerschap en eindtermen maatschappijleer
 
-Automatisch gemaakt met `node tools/dekking.js`. **659 leerdoelen**, 28 thema's, 814 meerkeuzevragen, 360 begrippen (ook als koppel- en invulvraag) en 144 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
+Automatisch gemaakt met `node tools/dekking.js`. **659 leerdoelen**, 28 thema's, 817 meerkeuzevragen, 360 begrippen (ook als koppel- en invulvraag) en 144 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
 
 ## Leerdoelen per niveau en domein
 
@@ -85,7 +85,7 @@ po = kerndoelen burgerschap primair onderwijs, vo = kerndoelen onderbouw vo (SLO
 | 💶 Omgaan met geld | Meedoen en geld | 1–9 | 37 | 16 | 3 | 2 | 2 | po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E |
 | 🏥 Werk, belasting en verzorgingsstaat | Meedoen en geld | 6–12 | 26 | 19 | 1 | 2 | 2 | vo 20B · ML D (verzorgingsstaat, havo/vwo), E3 |
 | 📰 Nieuws, feit en mening | Nieuws en media | 4–12 | 28 | 14 | 1 | 1 | 2 | po 19A, digitale geletterdheid 22B · vo 21B · ML C3, D3 |
-| 🔒 Online veilig en respectvol | Nieuws en media | 1–12 | 41 | 14 | 2 | 2 | 2 | po 19A, 24A, 24B · vo 18A, 23A, 23B |
+| 🔒 Online veilig en respectvol | Nieuws en media | 1–12 | 44 | 14 | 2 | 2 | 2 | po 19A, 24A, 24B · vo 18A, 23A, 23B |
 | 🎯 Reclame en algoritmes | Nieuws en media | 4–12 | 24 | 13 | 1 | 1 | 1 | digitale geletterdheid po 22B, 24B, 24C · vo 21B, 23C · ML C3, D3 |
 | 🔎 Nepnieuws en betrouwbaarheid | Nieuws en media | 5–12 | 23 | 12 | 1 | 2 | 1 | digitale geletterdheid po 22B · vo 21B · ML C3, D3, E2 |
 

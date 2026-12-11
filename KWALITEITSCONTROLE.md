@@ -241,3 +241,13 @@ wordt. Werkwijze: per gemeente organisaties.overheid.nl en de gemeentesite nalop
 | Feiten actueel | bronnen per gemeente, controledatum 2026-12-11 | in orde |
 | Privacy | plaats blijft alleen op het apparaat (localStorage), nooit op de server | ongewijzigd |
 | Werking | lokaaltest (nu ook De Rijp en Uitgeest via link) en alle andere tests | groen |
+
+### Aanvulling ronde 5: nooit twee keer dezelfde vraag in een toets
+
+**Signaal (thread Onderwijskwaliteit, 11-12).** Een begrip kan als kennisvraag én als begripsvraag (b-leerdoel, een niveau hoger) bestaan,
+bijvoorbeeld "Wat betekent decentralisatie?". Gemeten: in 540 gegenereerde toetsen (niveautoetsen 1-12 en oefentoetsen) kwam 526 keer een
+vraag dubbel voor, ook doordat de niveautoets per domein zes keer uit dezelfde pool trekt.
+
+**Gebouwd.** `uniekItem` in toets.js: instaptoets, niveautoets (ook de extra vragen), oefentoets en start-/eindmeting trekken een nieuwe vraag
+als dezelfde vraagtekst al in de toets zat. Op niveau 1 had het domein media maar vijf verschillende vragen voor zes plekken; daar zijn drie
+vragen bijgekomen (schermtijd, kopen in een spel, gemeen bericht). Nieuwe test `tools/toetsdubbeltest.js` (in CI): 540 toetsen, 0 dubbele vragen.
