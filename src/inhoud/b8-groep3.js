@@ -76,8 +76,8 @@ vragen('geld',`
 `);
 vragen('online',`
 1 | Deel je zomaar een foto van een ander? | Nee, ik vraag het eerst | Ja, altijd | Ja, als hij grappig is | Ja, met iedereen | Vraag het eerst. Op een foto van iemand anders mag die ander ook iets zeggen.
-1 | Een vreemde online vraagt waar je woont. Wat doe je? | Niets zeggen en het een ouder vertellen | Je adres geven | Een foto sturen | Afspreken | Je adres geef je nooit aan een vreemde. Vertel het aan je ouder.
-1 | Je ziet iets engs op de tablet. Wat doe je? | Je vertelt het meteen aan een volwassene | Je houdt het geheim | Je stuurt het door | Je kijkt verder | Zie je iets engs? Vertel het aan een volwassene. Die kan je helpen.
+1 | Een vreemde online vraagt waar je woont. Wat doe je? | Niets zeggen en het een ouder vertellen | Je adres geven | Een foto sturen | Vragen waar hij woont | Je adres geef je nooit aan een vreemde. Vertel het aan je ouder.
+1 | Je ziet iets engs op de tablet. Wat doe je? | Je vertelt het meteen aan een volwassene | Je houdt het geheim voor iedereen | Je kijkt nog even verder | Je stuurt het door naar een vriend | Zie je iets engs? Vertel het aan een volwassene. Die kan je helpen.
 1 | Wat is aardig in een appje? | Een lief berichtje | Een gemeen berichtje | Iemand uitschelden | Iemand buitensluiten | Ook online ben je aardig voor elkaar.
 1 | Je wachtwoord is geheim. Wie mag het weten? | Alleen je ouders | De hele klas | Een vreemde | Iedereen online | Je wachtwoord deel je alleen met je ouders of verzorgers.
 `);
