@@ -4,7 +4,7 @@
 //   tik       'niveau | vraag | woord ; *goed ; woord | uitleg'          tik alles aan wat erbij hoort (* = goed)
 //   saboteur  'niveau | intro | zin ; *foute zin ; zin | verbetering / ook goed | uitleg'
 //             (in één zin zit een fout: de leerling tikt die zin aan en typt het goede woord)
-// De motor (b0-themas.js) hangt ze aan het kennisleerdoel van elk thema vanaf het niveau van de opgave.
+// De motor (b0-themas.js) koppelt ze aan het kennisleerdoel van elk thema vanaf het niveau van de opgave.
 // Open invulvragen bij begrippen maakt de motor zelf uit de begrippenlijst (leerdoel ".w").
 
 volgordes('inspraak', `

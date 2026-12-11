@@ -112,7 +112,7 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   console.log('bijna-dubbele keuzes gecontroleerd: '+bd.length); }
 // Uitleg per foute keuze ('fout § uitleg § denkfout', verbeterronde 4): hooguit 20 woorden, een bekende denkfout,
 // en het aantal vragen met zo'n uitleg mag alleen stijgen (ondergrens hieronder ophogen na elke ronde).
-{ const MIN_FFB=318; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
+{ const MIN_FFB=470; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
   ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const e=Object.entries(v.ffb||{}); if(e.length) mv++;
     e.forEach(([f,[fb,tag]])=>{ if(!v.fout.includes(f)) fl.push(t.id+': uitleg hoort bij onbekende keuze '+f);
       if(fb.split(/\s+/).length>20) fl.push(t.id+': uitleg te lang ('+fb.split(/\s+/).length+' woorden): '+fb);

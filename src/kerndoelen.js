@@ -1,5 +1,5 @@
 // ===== Kerndoelenkaart: welke kerndoelen burgerschap komen aan bod, per niveau, in de app en in de klas =====
-// Voor de leerkracht, de intern begeleider en het gesprek met de inspectie (standaard OP0: doelgericht, samenhangend,
+// Voor de leerkracht, de intern begeleider en het gesprek met de inspectie (standaard OP0: doelgericht, met een logische opbouw,
 // herkenbaar). De kaart leest de kerndoelen uit de thema's (veld kd) en uit de lesbrieven (veld kd). Welke lesbrieven
 // gegeven zijn, vinkt de leerkracht zelf aan; dat staat alleen op dit apparaat (sleutel bon_gegeven), zonder namen.
 const KERNDOELEN = {
@@ -54,7 +54,7 @@ SCHERMEN.kerndoelen=function(p){
     return `<td class="kdcel">${th?'✓ app':'<span class="zacht">geen app</span>'} · ${gg.length?`<b>✓ ${gg.length} gegeven</b>`:lb.length?'<span class="zacht">nog niet gegeven</span>':'<span class="zacht">geen lesbrief</span>'}</td>` };
   return `<div class="wrap"><div class="top geenprint"><button class="terug" onclick="go('lesbrieven')">← Klassenopdrachten</button><h1>Kerndoelenkaart</h1><button class="knop zacht klein" onclick="window.print()">🖨 Printen</button></div>
    <h1 class="alleenprint">Kerndoelenkaart burgerschap · ${esc(K.naam)}</h1>
-   <p class="zacht">Per kerndoel en per niveau ziet u wat er in het aanbod zit: 📱 het aantal thema's waarmee leerlingen in de app oefenen, 📋 het aantal klassenopdrachten (gegeven/beschikbaar). Vink in een lesbrief aan dat u hem gegeven hebt; dat blijft op dit apparaat. Zo laat u zien dat het burgerschapsonderwijs doelgericht, samenhangend en herkenbaar is.</p>
+   <p class="zacht">Per kerndoel en per niveau ziet u wat er in het aanbod zit: 📱 het aantal thema's waarmee leerlingen in de app oefenen, 📋 het aantal klassenopdrachten (gegeven/beschikbaar). Vink in een lesbrief aan dat u hem gegeven hebt; dat blijft op dit apparaat. Zo laat u zien dat het burgerschapsonderwijs doelgericht, met een logische opbouw en herkenbaar is.</p>
    <div class="nivkeuze geenprint" role="group" aria-label="Schoolsoort">${Object.entries(KERNDOELEN).map(([k,x])=>`<button class="${k===sec?'aan':''}" onclick="go('kerndoelen',{sec:'${k}'})">${esc(x.naam)}</button>`).join('')}</div>
    <div class="kaart tabelwrap" style="margin-top:12px"><table class="kdtabel"><thead><tr><th>Kerndoel</th>${K.niv.map(n=>`<th title="${esc(NIVEAUS[n-1].ref)}">Niv. ${n}<br><span class="zacht klein">${esc(NIVEAUS[n-1].ref)}</span></th>`).join('')}<th>Samen</th></tr></thead>
    <tbody>${K.doelen.map(([code,naam,uit])=>`<tr><th scope="row">${sec==='ml'?'Domein':''} ${code==='dig'?'':esc(code)} ${esc(naam)}<br><span class="zacht klein">${esc(uit)}</span></th>${K.niv.map(n=>cel(code,n)).join('')}${totaal(code)}</tr>`).join('')}</tbody></table></div>
