@@ -8,7 +8,7 @@
 vragen('inspraak',`
 1 | Hoe kiest de klas samen een spel? | We stemmen allemaal | De juf kiest alleen | Wie het hardst roept | Wie het eerst is | Bij stemmen telt ieder kind mee. Zo kies je samen.
 1 | Hoeveel stemmen heb jij in de klas? | Eén | Twee | Drie | Geen | Ieder kind heeft één stem. Dat is eerlijk.
-1 | Tien kinderen willen tekenen. Vier willen zingen. Wat wint? | Tekenen | Zingen | Niets | Allebei tegelijk | Tien is meer dan vier. De meeste kinderen kozen tekenen.
+1 | Tien kinderen willen tekenen. Vier willen zingen. Wat wint? | Tekenen | Zingen | Niets | Allebei tegelijk § Tien is meer dan vier. Dus tekenen wint. § meerderheid | Tien is meer dan vier. De meeste kinderen kozen tekenen.
 1 | Jouw keuze wint niet. Wat doe je? | Je doet toch gewoon mee | Je gaat boos weg | Je gaat heel hard roepen | Je zegt dat het niet telt | Je keuze won niet. Toch doe je mee. Volgende keer mag je weer kiezen.
 1 | Hoe laat je zien dat je wilt praten? | Je steekt je vinger op | Je roept door de klas | Je loopt naar de deur | Je trekt aan een jas | Met je vinger omhoog wacht je op je beurt. Dan kan iedereen praten.
 1 | Wie mag stemmen in de klas? | Alle kinderen | Alleen de jongens | Alleen de meisjes | Alleen de grote kinderen | Alle kinderen mogen stemmen. Niemand wordt overgeslagen.
@@ -34,7 +34,7 @@ vragen('basiswaarden',`
 1 | Noor valt op het plein. Wat doe je? | Je helpt haar | Je lacht haar uit | Je loopt door | Je duwt haar | Helpen als iemand pijn heeft, is goed. Zo zorg je voor elkaar.
 1 | Yusuf is nieuw. Mag hij meedoen met tikkertje? | Ja, iedereen mag meedoen | Nee, hij is nieuw | Nee, hij is te klein | Alleen als hij snoep geeft | Iedereen mag meedoen. Niemand is minder waard.
 1 | Wat mag jij zelf kiezen? | Met welk speelgoed je speelt | Hoe laat de school begint | Wat de juf vandaag eet | Of het morgen gaat regenen | Sommige dingen kies je zelf. Dat heet vrijheid.
-1 | Is een meisje evenveel waard als een jongen? | Ja, precies evenveel | Nee, een jongen is meer waard | Nee, een meisje is meer waard | Alleen als ze heel lief is | Iedereen is evenveel waard. Jongens en meisjes ook.
+1 | Is een meisje evenveel waard als een jongen? | Ja, precies evenveel | Nee, een jongen is meer waard | Nee, een meisje is meer waard | Alleen als ze heel lief is § Iedereen is evenveel waard, of je nu lief bent of niet. § groep | Iedereen is evenveel waard. Jongens en meisjes ook.
 `);
 vragen('normen',`
 1 | Wat zeg je als je iets krijgt? | Dank je wel | Ga weg | Niets | Nog meer | Je zegt dank je wel. Dat is beleefd.
@@ -58,7 +58,7 @@ vragen('identiteit',`
 `);
 vragen('diversiteit',`
 1 | Zijn alle kinderen hetzelfde? | Nee, iedereen is anders | Ja, precies hetzelfde | Alleen jongens zijn anders | Alleen meisjes zijn anders | Iedereen is anders. Dat maakt de klas mooi.
-1 | Liam zit in een rolstoel. Mag hij meedoen? | Ja, natuurlijk | Nee, nooit | Hij mag alleen kijken | Alleen in de pauze | Liam hoort erbij. Samen zoek je een manier waarop hij kan meedoen.
+1 | Liam zit in een rolstoel. Mag hij meedoen? | Ja, natuurlijk | Nee, nooit | Hij mag alleen kijken § Kijken is niet meedoen. Pas het spel aan, dan kan Liam ook meedoen. § groep | Alleen in de pauze | Liam hoort erbij. Samen zoek je een manier waarop hij kan meedoen.
 1 | Fatima praat thuis Arabisch. Mag dat? | Ja, dat mag | Nee, dat mag niet | Alleen op zondag | Alleen in de vakantie | Veel kinderen praten thuis een andere taal. Dat mag gewoon.
 1 | Is een kind met een andere huidskleur anders waard? | Nee, iedereen is evenveel waard | Ja, dat kind is minder waard | Ja, dat kind is meer waard | Alleen als het kind lief is | Huidskleur zegt niets over wat je waard bent.
 `);
@@ -76,7 +76,7 @@ vragen('geld',`
 `);
 vragen('online',`
 1 | Deel je zomaar een foto van een ander? | Nee, ik vraag het eerst | Ja, altijd | Ja, als hij grappig is | Ja, met iedereen | Vraag het eerst. Op een foto van iemand anders mag die ander ook iets zeggen.
-1 | Een vreemde online vraagt waar je woont. Wat doe je? | Niets zeggen en het een ouder vertellen | Je adres en je huisnummer geven | Een foto van je huis en je straat sturen | Vragen waar hij zelf woont | Je adres geef je nooit aan een vreemde. Vertel het aan je ouder.
+1 | Een vreemde online vraagt waar je woont. Wat doe je? | Niets zeggen en het een ouder vertellen | Je adres en je huisnummer geven | Een foto van je huis en je straat sturen | Vragen waar hij zelf woont § Ook een vraag terug is niet veilig. Vertel het meteen aan een ouder. § online | Je adres geef je nooit aan een vreemde. Vertel het aan je ouder.
 1 | Je ziet iets engs op de tablet. Wat doe je? | Je vertelt het meteen aan een volwassene | Je houdt het geheim voor iedereen | Je kijkt nog even verder | Je stuurt het door naar een vriend | Zie je iets engs? Vertel het aan een volwassene. Die kan je helpen.
 1 | Wat is aardig in een appje? | Een lief berichtje | Een gemeen berichtje | Iemand uitschelden | Iemand buitensluiten | Ook online ben je aardig voor elkaar.
 1 | Je wachtwoord is geheim. Wie mag het weten? | Alleen je ouders | De hele klas | Een vreemde | Iedereen online | Je wachtwoord deel je alleen met je ouders of verzorgers.

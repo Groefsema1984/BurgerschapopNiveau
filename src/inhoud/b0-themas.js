@@ -12,13 +12,16 @@ function MC(def){
   const d=Object.assign({
     gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',def.tag||''])),
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const e=v.ffb&&v.ffb[f]; return [f,false,e?e[0]:(v.fb||''),e&&e[1]?e[1]:(def.tag||'')] })),
     goedUitleg:v=>v.uitleg||''
   },def);
   return L(d);
 }
 // één regel uit een vragenlijst: 'niveau | vraag | goed | fout | fout | fout | uitleg'
-function leesRegel(regel){ const d=regel.split('|').map(x=>x.trim()); const niv=+d[0]; const uitleg=d.pop(); const [vraag,goed,...fout]=d.slice(1); return {niv,vraag,goed,fout,uitleg} }
+// Een foute keuze mag een eigen uitleg en denkfout hebben, net als bij Taal: 'fout § uitleg bij deze keuze § denkfout'.
+function leesRegel(regel){ const d=regel.split('|').map(x=>x.trim()); const niv=+d[0]; const uitleg=d.pop(); const [vraag,goed,...fr]=d.slice(1);
+  const ffb={}; const fout=fr.map(x=>{ const [t,fb,tag]=x.split('§').map(y=>(y||'').trim()); if(fb) ffb[t]=[fb,tag||'']; return t });
+  return {niv,vraag,goed,fout,uitleg,ffb} }
 const leesLijst = t => String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('//')).map(leesRegel);
 
 // De thema's. kern = wat je moet weten (staat op het themascherm), begrippen = [begrip, betekenis, vanaf niveau].
@@ -50,7 +53,7 @@ function themaLeerdoelen(t){
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
-      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg};
+      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb};
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
       goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;

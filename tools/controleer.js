@@ -110,6 +110,16 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
     for(let a=0;a<o.length;a++) for(let b=0;b<o.length;b++) if(a!==b&&o[b].startsWith(o[a]+' ')) bd.push(t.id+'@'+v.niv+': '+v.vraag) }));
   if(bd.length){ fouten++; console.log('✗ bijna-dubbele keuzes: '+bd.length); bd.slice(0,10).forEach(x=>console.log('   '+x)) }
   console.log('bijna-dubbele keuzes gecontroleerd: '+bd.length); }
+// Uitleg per foute keuze ('fout § uitleg § denkfout', verbeterronde 4): hooguit 20 woorden, een bekende denkfout,
+// en het aantal vragen met zo'n uitleg mag alleen stijgen (ondergrens hieronder ophogen na elke ronde).
+{ const MIN_FFB=150; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
+  ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const e=Object.entries(v.ffb||{}); if(e.length) mv++;
+    e.forEach(([f,[fb,tag]])=>{ if(!v.fout.includes(f)) fl.push(t.id+': uitleg hoort bij onbekende keuze '+f);
+      if(fb.split(/\s+/).length>20) fl.push(t.id+': uitleg te lang ('+fb.split(/\s+/).length+' woorden): '+fb);
+      if(!ids.includes(tag)) fl.push(t.id+': onbekende denkfout "'+tag+'" bij: '+f) }) }));
+  if(mv<MIN_FFB) fl.push('maar '+mv+' vragen met uitleg per foute keuze (minimaal '+MIN_FFB+')');
+  if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ uitleg per keuze: '+x)) }
+  console.log('uitleg per foute keuze gecontroleerd: '+mv+' vragen, '+fl.length+' fouten'); }
 // Lengte-cue per leerdoel (vaste regel Op Niveau, thread Onderwijskwaliteit): in hoeveel meerkeuzevragen is het goede antwoord
 // duidelijk het langst (uniek langst en minstens 25% langer dan de langste foute keuze)? Grens: 40% per leerdoel.
 // BASIS = leerdoelen waar dit inherent is (begrippen als keuzes); die lijst mag alleen kleiner worden.
