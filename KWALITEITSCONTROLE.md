@@ -259,3 +259,12 @@ Signaal van thread Onderwijskwaliteit. Gevonden en hersteld:
 - Begrippenlijst: Taalbegrippen (stam, onderwerp, alinea) werden in vakvragen aangetikt. Nu 30 burgerschapsbegrippen, en alleen in de feedback, omdat veel vragen juist naar de betekenis vragen.
 - Server (Code.gs) kende de domeinen van Geschiedenis (T, P, C, B, R, V): voortgang van 5 van de 6 Burgerschap-domeinen werd niet opgeslagen. Nu D, R, W, S, M, N; docentoverzicht toont dezelfde kolommen. Contact meldt app "burgerschap".
 - controleer.js bewaakt nu dat geheugenkaart en thuistips precies de thema's dekken en dat er geen Taal- of Geschiedenisregels terugkomen.
+
+## Verbeterronde 6 (11-12): begrippen toepassen
+Rapport: https://claude.ai/artifact/MBkPhRogDQeqSasPfAzNLw. Sander koos "V1 en V2, in volgorde".
+- Meting vooraf: 63% van de leerdoelen is een begrippen-leerdoel, 27% van de themavragen is "Wat is/betekent ...?". Bronnen: ICCS 2022 (NL laag op burgerschapskennis), Peil.Burgerschap 2023 (kennen gaat beter dan toepassen).
+- V1: src/inhoud/b8c-situaties.js, 168 situatievragen (6 per thema, binnen de niveaus van het thema). Elke foute keuze heeft een eigen uitleg en denkfout. controleer.js: minstens 6 per thema, totaal ≥168, ondergrens uitleg per keuze naar 318 vragen.
+- Nakijklijst: één goed antwoord per vraag (feiten: Grondwet art. 1, 7, 23; AVG; Vluchtelingenverdrag; WW/AOW/bijstand; Akkoord van Parijs; jeugdstrafrecht vanaf 12 jaar; burgerinitiatief 40.000 handtekeningen). Lengte-cue: 4 vo-vragen herschreven tot 0 opvallend lang goed antwoord. Taalcheck: 0 nieuw (scheiding der machten = staande uitdrukking).
+- Voorlezen (signaal thread Onderwijskwaliteit): voorleesTekst volgt de standaard (pauze na .kp, knoppen, li, td, th en br; zinnummer los; [hidden] eruit; geen plaatjes). Voorleescheck: geplakt 595 LD → 0, verborgen 4 → 0. Nieuw: tools/voorleestest.js in CI.
+- V2: uitleg per foute keuze bij 152 begripsvragen ("Wat is/betekent ...?"), elk met denkfout uit misconcepties.js. Totaal 470 vragen met uitleg per keuze (was 150); controleer.js-ondergrens naar 470. Nakijk: korte uitleg (≤20 woorden) die zegt wat de foute keuze wél is (bijv. "Dat is een amendement"), feiten gecontroleerd (burgemeester door de Kroon benoemd, raadgevend referendum ingetrokken 2018, Raad van State hoogste bestuursrechter).
+- Vaste regel Sander: het woord "hangen" (ook afhangen, samenhangen, ophangen) uit 13 teksten gehaald (vragen, lesbrieven, kerndoelenkaart, DIDACTIEK.md). Alleen in de citaten van inspectietermen hierboven staat het nog.

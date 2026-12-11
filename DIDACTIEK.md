@@ -14,14 +14,14 @@ afwegen en beoordelen*.
 
 ## 2. De cyclus van elke klassenopdracht
 
-Kennis alleen maakt geen burger, en een klassengesprek zonder kennis blijft hangen in meningen. Daarom koppelt elke lesbrief de
+Kennis alleen maakt geen burger, en een klassengesprek zonder kennis komt niet verder dan meningen. Daarom koppelt elke lesbrief de
 app aan de klas in vier stappen.
 
 | Stap | Wat | Waarom (onderzoek) |
 |---|---|---|
-| 1. Oefenen in de app | 10 opgaven over het thema, op het niveau van de lesbrief | Oefenen door jezelf te overhoren werkt beter dan herlezen; gemengde vraagvormen werken het best (Adesope e.a., 2017). Kennis over de democratie hangt samen met het voornemen om mee te doen (ICCS 2022). |
+| 1. Oefenen in de app | 10 opgaven over het thema, op het niveau van de lesbrief | Oefenen door jezelf te overhoren werkt beter dan herlezen; gemengde vraagvormen werken het best (Adesope e.a., 2017). Kennis over de democratie gaat samen met het voornemen om mee te doen (ICCS 2022). |
 | 2. Doen in de klas | Stemmen, debatteren, een rollenspel, een onderzoek of een actie | Coöperatieve werkvormen met positieve wederzijdse afhankelijkheid en een eigen taak voor iedereen zijn effectief (Johnson en Johnson, 2009). Maatschappelijk leren door te doen heeft positieve effecten op burgerschap, sociale vaardigheden en schoolprestaties (Celio, Durlak en Dymnicki, 2011: gemiddeld ES 0,28; burgerschap 0,27). |
-| 3. Bespreken | Gespreksregels, doorvraagvragen, meerdere standpunten | Een open klasklimaat, waarin leerlingen veilig hun mening geven en verschillende standpunten horen, hangt samen met meer kennis en betrokkenheid, en compenseert deels voor leerlingen met minder kansen (Campbell, 2008). Bij open vragen blijft de leerkracht neutraal, bij de basiswaarden van de rechtsstaat niet (Hess en McAvoy, 2015). |
+| 3. Bespreken | Gespreksregels, doorvraagvragen, meerdere standpunten | Een open klasklimaat, waarin leerlingen veilig hun mening geven en verschillende standpunten horen, gaat samen met meer kennis en betrokkenheid, en compenseert deels voor leerlingen met minder kansen (Campbell, 2008). Bij open vragen blijft de leerkracht neutraal, bij de basiswaarden van de rechtsstaat niet (Hess en McAvoy, 2015). |
 | 4. Terugblikken in de app | Drie keuzevragen: doel, gesprek, wat neem je mee | Reflectie is de meest gebruikte werkzame component van maatschappelijk leren (Celio e.a., 2011). Terugkijken op het doel helpt leerlingen hun eigen leren te sturen (formatief evalueren). |
 
 ## 3. Vijf lesbrieven per niveau: één per burgerschapstaak

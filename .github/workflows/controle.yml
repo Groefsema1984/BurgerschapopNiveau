@@ -61,3 +61,4 @@ jobs:
           node tools/lokaaltest.js
           node tools/metingtest.js
           node tools/toetsdubbeltest.js
+          node tools/voorleestest.js

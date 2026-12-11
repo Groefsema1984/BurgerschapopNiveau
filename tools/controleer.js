@@ -112,7 +112,7 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   console.log('bijna-dubbele keuzes gecontroleerd: '+bd.length); }
 // Uitleg per foute keuze ('fout § uitleg § denkfout', verbeterronde 4): hooguit 20 woorden, een bekende denkfout,
 // en het aantal vragen met zo'n uitleg mag alleen stijgen (ondergrens hieronder ophogen na elke ronde).
-{ const MIN_FFB=150; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
+{ const MIN_FFB=470; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
   ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const e=Object.entries(v.ffb||{}); if(e.length) mv++;
     e.forEach(([f,[fb,tag]])=>{ if(!v.fout.includes(f)) fl.push(t.id+': uitleg hoort bij onbekende keuze '+f);
       if(fb.split(/\s+/).length>20) fl.push(t.id+': uitleg te lang ('+fb.split(/\s+/).length+' woorden): '+fb);
@@ -130,6 +130,13 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
     if(n>=10&&l/n>GRENS&&!BASIS.includes(ld.id)) te.push(ld.id+' '+Math.round(100*l/n)+'%') }
   if(te.length){ fouten++; console.log('✗ lengte-cue: bij '+te.length+' leerdoelen is het goede antwoord te vaak het langst (grens 40%): '+te.slice(0,15).join(', ')) }
   console.log('lengte-cue per leerdoel gecontroleerd: '+te.length+' boven 40% (basislijst '+BASIS.length+')'); }
+// Situatievragen (verbeterronde 6): begrippen toepassen in een echte situatie. Per thema minstens 6, totaal mag alleen stijgen.
+{ const MIN_SIT=168; const fl=[]; let tot=0; ctx.THEMAS.forEach(t=>{ const s=(t.vragen||[]).filter(v=>v.sit); tot+=s.length;
+    if(s.length<6) fl.push(t.id+': maar '+s.length+' situatievragen');
+    s.forEach(v=>{ if(v.niv<t.van||v.niv>t.tot) fl.push(t.id+': niveau '+v.niv+' valt buiten het thema'); if(Object.keys(v.ffb||{}).length<v.fout.length) fl.push(t.id+'@'+v.niv+': niet elke foute keuze heeft uitleg') }) });
+  if(tot<MIN_SIT) fl.push('maar '+tot+' situatievragen (minimaal '+MIN_SIT+')');
+  if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ situatievragen: '+x)) }
+  console.log('situatievragen gecontroleerd: '+tot+', '+fl.length+' fouten'); }
 // Restjes uit Taal of Geschiedenis (thread Onderwijskwaliteit, 11-12): geheugenkaart, thuistips en 'doe liever niet' horen bij
 // precies de thema's van Burgerschap, en in de app-teksten staan geen spelling- of grammaticaregels meer.
 { const subs=Object.values(SUBDOMEINEN).flat().map(x=>x.id); const fl=[];

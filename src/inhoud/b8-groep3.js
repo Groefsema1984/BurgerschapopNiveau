@@ -39,7 +39,7 @@ vragen('basiswaarden',`
 vragen('normen',`
 1 | Wat zeg je als je iets krijgt? | Dank je wel | Ga weg | Niets | Nog meer | Je zegt dank je wel. Dat is beleefd.
 1 | Je duwt iemand per ongeluk. Wat zeg je? | Sorry | Jammer dan | Ha ha | Niets | Sorry zeggen laat zien dat je het niet expres deed.
-1 | Wat is eerlijk bij een spelletje? | Je speelt niet vals | Je kijkt stiekem | Je pakt extra kaarten | Je verandert de regels | Eerlijk spelen is niet valsspelen. Dan is het leuk voor iedereen.
+1 | Wat is eerlijk bij een spelletje? | Je speelt niet vals | Je kijkt stiekem § Stiekem kijken is valsspelen. § begrip | Je pakt extra kaarten § Extra kaarten pakken is valsspelen. § begrip | Je verandert de regels § De regels veranderen doe je samen, niet stiekem. § begrip | Eerlijk spelen is niet valsspelen. Dan is het leuk voor iedereen.
 1 | Daan zegt iets wat niet waar is. Hoe heet dat? | Liegen | Lachen | Lezen | Luisteren | Iets zeggen wat niet waar is, heet liegen. Eerlijk zijn is beter.
 1 | Iemand is aan het praten. Wat doe jij? | Je luistert en wacht | Je praat er doorheen | Je loopt weg | Je gaat zingen | Laat iemand uitpraten. Daarna ben jij aan de beurt.
 `);
@@ -111,7 +111,7 @@ volgordes('geld', `
 1 | Zo koop je een bal. Zet de stappen in de goede volgorde. | Je spaart geld > Je gaat naar de winkel > Je betaalt bij de kassa > Je neemt de bal mee | Eerst sparen, dan naar de winkel. Na het betalen is de bal van jou.
 `);
 volgordes('regels', `
-1 | Zo maakt de klas een regel. Zet de stappen in de goede volgorde. | Iedereen noemt een idee > De juf schrijft de ideeën op > De klas stemt > De regel hangt aan de muur | Eerst ideeën, dan stemmen. De regel komt aan de muur, zodat iedereen hem kent.
+1 | Zo maakt de klas een regel. Zet de stappen in de goede volgorde. | Iedereen noemt een idee > De juf schrijft de ideeën op > De klas stemt > De regel komt op de muur | Eerst ideeën, dan stemmen. De regel komt aan de muur, zodat iedereen hem kent.
 `);
 volgordes('basiswaarden', `
 1 | Er is één bal voor de hele klas. Zet de stappen in de goede volgorde. | Iedereen wil de bal > Jullie maken een beurtenlijst > Iedereen speelt om de beurt | Met een beurtenlijst komt iedereen aan de beurt. Zo deel je eerlijk.
