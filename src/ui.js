@@ -174,7 +174,7 @@ fouten(){
 },
 klasKiezen(){
   return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Burgerschap op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>Burgerschap op Niveau loopt van groep 5 tot en met de bovenbouw. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
+   <p>Burgerschap op Niveau loopt van groep 3 tot en met 6 vwo. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
    <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
 },
 account(){
