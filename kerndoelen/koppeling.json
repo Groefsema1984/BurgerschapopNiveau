@@ -1,0 +1,4351 @@
+{
+ "versie": "2026-12-12",
+ "vak": "burgerschap",
+ "status": "concept",
+ "bron": [
+  "https://slo-kerndoelen.files.svdcdn.com/production/uploads/Definitieve_conceptkerndoelen_burgerschap_en_digitale_geletterdheid.pdf",
+  "https://www.eerstekamer.nl/nonav/overig/20251121/kerndoelen_en_toelichting_mens_en_2/document",
+  "Stb. 2026, 146 (inwerkingtreding)"
+ ],
+ "toelichting": "Definitieve conceptkerndoelen burgerschap (BU) en digitale geletterdheid (DG), juli 2025, en conceptkerndoelen mens en maatschappij (MM), 2025. Wettelijk vanaf 1-8-2027 via een aparte AMvB (Stb. 2026, 146); nummers kunnen bij vaststelling nog wijzigen. Niveau 1-6 = po-codes, niveau 7-12 = onderbouw-vo-codes (kerndoelen gelden alleen in de onderbouw; voor 10-12 dichtstbijzijnde). Kerndoel BU-PO-19A/BU-VO-18A (democratische oefenplaats) is een taak van de school en wordt niet gekoppeld.",
+ "codes": {
+  "BU-PO-20A": "Burgerschap po 20A: redeneert over het belang van basiswaarden van de democratische rechtsstaat",
+  "BU-PO-20B": "Burgerschap po 20B: verkent hoe die kan omgaan met diversiteit in de samenleving",
+  "BU-PO-21A": "Burgerschap po 21A: verkent mogelijkheden om democratisch te handelen",
+  "BU-PO-21B": "Burgerschap po 21B: verkent mogelijkheden om bij te dragen aan de samenleving",
+  "BU-VO-19A": "Burgerschap onderbouw vo 19A: toont inzicht in het belang van basiswaarden van de democratische rechtsstaat",
+  "BU-VO-19B": "Burgerschap onderbouw vo 19B: verkent en reflecteert op omgaan met diversiteit",
+  "BU-VO-20A": "Burgerschap onderbouw vo 20A: verkent en reflecteert op mogelijkheden om democratisch te handelen",
+  "BU-VO-20B": "Burgerschap onderbouw vo 20B: verkent en reflecteert op mogelijkheden om bij te dragen aan de samenleving",
+  "MM-PO-28A": "Mens en maatschappij po 28A: economische keuzes van mensen en hun gevolgen",
+  "MM-PO-28B": "Mens en maatschappij po 28B: invloed en macht, overheden, justitie en politie",
+  "MM-PO-28C": "Mens en maatschappij po 28C: omgaan met diversiteit, stereotypering, discriminatie, inclusie",
+  "MM-VO-28A": "Mens en maatschappij onderbouw vo 28A: de samenleving als sociaal systeem",
+  "MM-VO-28B": "Mens en maatschappij onderbouw vo 28B: invloed en macht, overheden in Koninkrijk en EU",
+  "MM-VO-28C": "Mens en maatschappij onderbouw vo 28C: omgaan met diversiteit, tolerantie en inclusie",
+  "DG-PO-22B": "Digitale geletterdheid po 22B: doelgericht navigeren, betrouwbaarheid van bronnen, hoe makers aandacht trekken",
+  "DG-PO-24A": "Digitale geletterdheid po 24A: veilig omgaan met systemen, data en privacy; ongepaste content",
+  "DG-PO-24B": "Digitale geletterdheid po 24B: weloverwogen keuzes, respectvol online, invloed op denken en gedrag",
+  "DG-VO-21B": "Digitale geletterdheid onderbouw vo 21B: informatie beoordelen, hoe sociale media aandacht sturen",
+  "DG-VO-21D": "Digitale geletterdheid onderbouw vo 21D: AI en algoritmes kritisch gebruiken",
+  "DG-VO-23A": "Digitale geletterdheid onderbouw vo 23A: veilig omgaan met data en privacy",
+  "DG-VO-23B": "Digitale geletterdheid onderbouw vo 23B: weloverwogen keuzes, online identiteit, gezondheid"
+ },
+ "leerdoelen": {
+  "inspraak.1": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.2": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.2b": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.3": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.3b": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.4": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.4b": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.4w": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.5": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.5b": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.5w": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.6": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.6b": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "inspraak.6w": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "bestuur.4": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.4b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.4w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.5": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.5b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.5w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.6": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.6b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.6w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.7": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.7b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.7w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.8": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.8b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.8w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.9": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.9b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.9w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.10": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.10b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.10w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.11": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.11b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.11w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.12": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.12b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.12w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.5": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.5b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.5w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.6": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.6b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.6w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.7": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.7b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.7w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.8": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.8b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.8w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.9": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.9b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.9w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.10": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.10b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.10w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.11": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.11b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.11w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.12": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.12b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "rijk.12w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.5": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.5b": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.5w": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.6": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.6b": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.6w": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.7": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.7b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.7w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.8": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.8b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.8w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.9": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.9b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.9w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.10": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.10b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.10w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.11": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.11b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.11w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.12": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.12b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.12w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.6": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.6b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.6w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.7": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.7b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.7w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.8": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.8b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.8w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.9": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.9b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.9w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.10": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.10b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.10w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.11": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.11b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.11w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.12": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.12b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "europa.12w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.6": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.7": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.7b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.7w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.8": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.8b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.8w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.9": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.9b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.9w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.10": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.10b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.10w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.11": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.11b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.11w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.12": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.12b": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "invloed.12w": {
+   "kd": [
+    "BU-VO-20A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "regels.1": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.2": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.2b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.3": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.3b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.4": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.4b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.4w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.5": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.5b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.5w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.6": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.6b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "regels.6w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.4": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.4b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.4w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.5": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.5b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.5w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.6": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.6b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.6w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.7": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.7b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.7w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.8": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.8b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.8w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.9": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.9b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.9w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.10": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.10b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.10w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.11": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.11b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.11w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.12": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.12b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.12w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.1": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.2": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.3": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.4": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.5": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.5b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.5w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.6": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.6b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.6w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.7": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.7b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.7w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.8": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.8b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.8w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.9": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.9b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.9w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.10": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.10b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.10w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.11": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.11b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.11w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.12": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.12b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.12w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "machten.6": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.6b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.6w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.7": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.7b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.7w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.8": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.8b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.8w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.9": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.9b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.9w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.10": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.10b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.10w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.11": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.11b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.11w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.12": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.12b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "machten.12w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.5": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.5b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.5w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.6": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.6b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.6w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.7": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.7b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.7w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.8": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.8b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.8w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.9": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.9b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.9w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.10": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.10b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.10w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.11": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.11b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.11w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.12": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.12b": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.12w": {
+   "kd": [
+    "BU-VO-19A",
+    "MM-VO-28B"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.1": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.2": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.3": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.3b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.4": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.4b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.4w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.5": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.5b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.5w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.6": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.6b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.6w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.7": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.7b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.7w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.8": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.8b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.8w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.9": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.9b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.9w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.10": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.10b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.10w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.11": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.11b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.11w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.12": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.12b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.12w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.1": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.2": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.3": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.3b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.4": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.4b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.4w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.5": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.5b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.5w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.6": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.6b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.6w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.7": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.7b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.7w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.8": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.8b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.8w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.9": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.9b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "normen.9w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dialoog.1": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.2": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.3": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.4": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.4b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.4w": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.5": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.5b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.5w": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.6": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.6b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.6w": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.7": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "dialoog.7b": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "dialoog.7w": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "dialoog.8": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "dialoog.8b": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "dialoog.8w": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "dilemma.5": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "dilemma.6": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "dilemma.6b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "dilemma.6w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "dilemma.7": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.7b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.7w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.8": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.8b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.8w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.9": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.9b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.9w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.10": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.10b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.10w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.11": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.11b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.11w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.12": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.12b": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "dilemma.12w": {
+   "kd": [
+    "BU-VO-19A"
+   ],
+   "ref": ""
+  },
+  "identiteit.1": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.2": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.3": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.4": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.4b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.4w": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.5": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.5b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.5w": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.6": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.6b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.6w": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.7": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.7b": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.7w": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.8": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.8b": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.8w": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.9": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.9b": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "identiteit.9w": {
+   "kd": [
+    "BU-VO-19B"
+   ],
+   "ref": ""
+  },
+  "diversiteit.1": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.2": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.3": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.4": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.4b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.4w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.5": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.5b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.5w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.6": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.6b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.6w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.7": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.7b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.7w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.8": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.8b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.8w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.9": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.9b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.9w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.10": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.10b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.10w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.11": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.11b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.11w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.12": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.12b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.12w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.4": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.4b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.4w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.5": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.5b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.5w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.6": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.6b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.6w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.7": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.7b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.7w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.8": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.8b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.8w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.9": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.9b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.9w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.10": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.10b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.10w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.11": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.11b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.11w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.12": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.12b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.12w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.4": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.4b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.4w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.5": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.5b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.5w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.6": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.6b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.6w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.7": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.7b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.7w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.8": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.8b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.8w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.9": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.9b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.9w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.10": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.10b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.10w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.11": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.11b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.11w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.12": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.12b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.12w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.6": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.6b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.6w": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.7": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.7b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.7w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.8": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.8b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.8w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.9": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.9b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.9w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.10": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.10b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.10w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.11": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.11b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.11w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.12": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.12b": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "migratie.12w": {
+   "kd": [
+    "BU-VO-19B",
+    "MM-VO-28C"
+   ],
+   "ref": ""
+  },
+  "meedoen.1": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.2": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.2b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.3": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.3b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.4": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.4b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.4w": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.5": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.5b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.5w": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.6": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.6b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.6w": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "meedoen.7": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.7b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.7w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.8": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.8b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.8w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.9": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.9b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "meedoen.9w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.4": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.5": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.5b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.5w": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.6": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.6b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.6w": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.7": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.7b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.7w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.8": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.8b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.8w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.9": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.9b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.9w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.10": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.10b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.10w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.11": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.11b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.11w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.12": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.12b": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.12w": {
+   "kd": [
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "geld.1": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.2": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.3": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.3b": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.4": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.4b": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.4w": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.5": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.5b": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.5w": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.6": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.6b": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.6w": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.7": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.7b": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.7w": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.8": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.8b": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.8w": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.9": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.9b": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.9w": {
+   "kd": [
+    "MM-VO-28A"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.6": {
+   "kd": [
+    "MM-PO-28A",
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.6b": {
+   "kd": [
+    "MM-PO-28A",
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.6w": {
+   "kd": [
+    "MM-PO-28A",
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.7": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.7b": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.7w": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.8": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.8b": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.8w": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.9": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.9b": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.9w": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.10": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.10b": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.10w": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.11": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.11b": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.11w": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.12": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.12b": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "verzorgingsstaat.12w": {
+   "kd": [
+    "MM-VO-28A",
+    "BU-VO-20B"
+   ],
+   "ref": ""
+  },
+  "nieuws.4": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.4b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.4w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.5": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.5b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.5w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.6": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.6b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.6w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.7": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.7b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.7w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.8": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.8b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.8w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.9": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.9b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.9w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.10": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.10b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.10w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.11": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.11b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.11w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.12": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.12b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "nieuws.12w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "online.1": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.2": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.2b": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.3": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.3b": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.4": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.4b": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.4w": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.5": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.5b": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.5w": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.6": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.6b": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.6w": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "online.7": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.7b": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.7w": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.8": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.8b": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.8w": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.9": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.9b": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.9w": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.10": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.10b": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.10w": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.11": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.11b": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.11w": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.12": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.12b": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "online.12w": {
+   "kd": [
+    "DG-VO-23A",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.4": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.5": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.5b": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.5w": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.6": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.6b": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.6w": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.7": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.7b": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.7w": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.8": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.8b": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.8w": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.9": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.9b": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.9w": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.10": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.10b": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.10w": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.11": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.11b": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.11w": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.12": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.12b": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.12w": {
+   "kd": [
+    "DG-VO-21B",
+    "DG-VO-21D",
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "desinfo.5": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.6": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.6b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.6w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.7": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.7b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.7w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.8": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.8b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.8w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.9": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.9b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.9w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.10": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.10b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.10w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.11": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.11b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.11w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.12": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.12b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "desinfo.12w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  }
+ }
+}
