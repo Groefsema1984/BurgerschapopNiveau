@@ -2,9 +2,9 @@
 const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.opties||Math.random()<.65?'open':'mc' };
 
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Een begrip kan als kennisvraag én als begripsvraag
-// (b-leerdoel, een niveau hoger) bestaan; dan trekt de toets bij een herhaling een andere vraag (hooguit 15 pogingen).
+// (b-leerdoel, een niveau hoger) bestaan; dan trekt de toets bij een herhaling een andere vraag (hooguit 60 pogingen).
 const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
-function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!gezien.has(itemSleutel(it))) break } gezien.add(itemSleutel(it)); return it }
+function uniekItem(maak,gezien){ let it; for(let i=0;i<60;i++){ it=maak(); if(!gezien.has(itemSleutel(it))) break } gezien.add(itemSleutel(it)); return it }
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
