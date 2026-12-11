@@ -387,7 +387,7 @@ function start(){
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
   if(location.hash==='#lokaal') return go('lokaal');
   if(location.hash==='#kalender') return go('kalender');
-  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z]+))?$/);
+  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z-]+))?$/);
     if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
       if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
       if(S&&S.naam&&S.niv&&KLASSEN.includes(S.klas)) return lesStart(id);

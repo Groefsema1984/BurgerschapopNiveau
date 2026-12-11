@@ -13,6 +13,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>/Lokale versie: Limmen \(gemeente Castricum\)/.test(document.body.innerText)&&/25 leden/.test(document.body.innerText)&&!/[{}]/.test(document.querySelector('.kaart.lokaal').innerText)),'lokale versie ingevuld met Limmen en de raad van Castricum');
   ok(await p.evaluate(()=>/#les=5a&g=castricum\.limmen/.test(document.body.innerText)),'oefenlink geeft de plaats mee');
   ok(await p.evaluate(()=>!/naam|leerling/i.test(localStorage.getItem('bon_gemeente'))&&localStorage.getItem('bon_gemeente')==='castricum.limmen'),'alleen de plaats staat op het apparaat');
+  // plaats met een spatie (De Rijp, gemeente Alkmaar) werkt ook in de link
+  await p.goto(URL+'#lesbrief=5a&g=alkmaar.de-rijp'); await p.reload(); await p.waitForTimeout(600);
+  ok(await p.evaluate(()=>/Lokale versie: De Rijp \(gemeente Alkmaar\)/.test(document.body.innerText)&&/#les=5a&g=alkmaar\.de-rijp/.test(document.body.innerText)),'De Rijp (Alkmaar) werkt, ook in de oefenlink');
+  await p.goto(URL+'#lesbrief=5a&g=uitgeest.uitgeest'); await p.reload(); await p.waitForTimeout(600);
+  ok(await p.evaluate(()=>/Lokale versie: Uitgeest \(gemeente Uitgeest\)/.test(document.body.innerText)),'link met plaats Uitgeest zet de plaats');
+  await p.goto(URL+'#lesbrief=5a&g=castricum.limmen'); await p.reload(); await p.waitForTimeout(600);
   // leerling: link met plaats, daarna Mijn gemeente
   const c2=await b.newContext({viewport:{width:900,height:900}});
   await c2.addInitScript(()=>{ window.TON_ENDPOINT=''; if(!localStorage.getItem('burgniveau-v1')) localStorage.setItem('burgniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:3,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });

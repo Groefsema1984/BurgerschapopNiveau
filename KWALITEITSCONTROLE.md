@@ -218,3 +218,26 @@ aantal vragen met uitleg (nu 150) mag alleen stijgen.
 | Spelling en grammatica | taalcheck (LanguageTool) | 0 nieuwe meldingen (evenveel, jouw eigen opgelost) |
 | Privacy | uitleg en denkfout blijven op het apparaat; alleen het label gaat mee in het anonieme klasoverzicht, zoals bij de andere vakken | in orde |
 | Werking app | alle browsertests en servertests | groen |
+
+## Verbeterronde 5 (11 december 2026) · Lokaal profiel Heiloo, Uitgeest en Alkmaar
+
+**Gebouwd.** Naast Castricum (met Limmen, Akersloot en Bakkum) kunnen scholen nu ook Heiloo, Uitgeest en Alkmaar (met onder meer Oudorp,
+Koedijk, De Rijp, Graft, Stompetoren en Schermerhorn) kiezen. De vragen en klassenopdrachten gebruiken dan de eigen burgemeester,
+wethouders, raad (19, 15 en 39 zetels), coalitie 2026-2030 en buurgemeenten. Plaatsen met een spatie (De Rijp) werken ook in een lesbrieflink
+(`&g=alkmaar.de-rijp`). Bij een gelijke stand van de grootste partijen (Uitgeest: drie partijen met 3 zetels) vervalt de vraag "Welke partij
+heeft de meeste zetels?", zodat er altijd één goed antwoord is.
+
+**Feiten gecontroleerd op 11-12-2026** met organisaties.overheid.nl (burgemeester, wethouders, aantal zetels), de uitslagen van de
+gemeenteraadsverkiezingen van 18 maart 2026 en de berichten over de nieuwe colleges (bronnen per gemeente in src/lokaal-inhoud.js).
+Het adres van het gemeentehuis is alleen opgenomen waar het in een officiële bron staat (Uitgeest); bij Heiloo en Alkmaar staat alleen de plaats.
+
+**Halfjaarlijkse bijwerkronde.** Feiten vervallen na 183 dagen (vóór 12 juni 2027 bijwerken). De automatische controle draait nu ook elke
+maand op de 1e; 30 dagen voor het verlopen geeft controleer.js een waarschuwing en daarna faalt de controle, zodat bijwerken niet vergeten
+wordt. Werkwijze: per gemeente organisaties.overheid.nl en de gemeentesite nalopen, veld `gecontroleerd` aanpassen, lokaaltest draaien.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Eén goed antwoord | controleer.js lokaal profiel (alle 4 gemeenten, alle niveaus) | 0 fouten |
+| Feiten actueel | bronnen per gemeente, controledatum 2026-12-11 | in orde |
+| Privacy | plaats blijft alleen op het apparaat (localStorage), nooit op de server | ongewijzigd |
+| Werking | lokaaltest (nu ook De Rijp en Uitgeest via link) en alle andere tests | groen |

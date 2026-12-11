@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a6242ac34e';
+const BOUW = 'dba40d2634';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2958,7 +2958,7 @@ function start(){
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
   if(location.hash==='#lokaal') return go('lokaal');
   if(location.hash==='#kalender') return go('kalender');
-  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z]+))?$/);
+  { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z-]+))?$/);
     if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');
       if(h[1]==='lesbrief') return go('lesbrief',{id}); if(h[1]==='terugblik') return go('terugblik',{id});
       if(S&&S.naam&&S.niv&&KLASSEN.includes(S.klas)) return lesStart(id);
@@ -3947,13 +3947,37 @@ function bordOpgave(ldId,i){
 const LOKAAL_GELDIG = 183;
 const GEMEENTEN = {
   castricum:{naam:'Castricum',kernen:['Castricum','Limmen','Akersloot','Bakkum'],provincie:'Noord-Holland',
-    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'Raadhuisplein 1 in Castricum',
+    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'aan het Raadhuisplein 1 in Castricum',
     burgemeester:'Ben Tap',wethouders:['Roel Beems','Judith Schram','Andries de Rooij','Ivor Balke'],
     raad:25,zetels:[['Lokaal Vitaal',7],['PRO',4],['VVD',4],['D66',3],['Forza! Castricum',3],['CDA',2],['Partij voor de Dieren',1],['De VrijeLijst',1]],
     coalitie:['Lokaal Vitaal','VVD','D66'],periode:'2026-2030',
     buren:['Heiloo','Uitgeest','Bergen','Heemskerk','Alkmaar'],nietInRaad:['PVV','SP','BBB'],
     gecontroleerd:'2026-12-10',
-    bron:['https://organisaties.overheid.nl/35518/Gemeente_Castricum','https://www.rodi.nl/castricum/gemeentenieuws/499346/nieuwe-college-castricum-bekend-dit-zijn-de-wethouders-en-hun-taken']}
+    bron:['https://organisaties.overheid.nl/35518/Gemeente_Castricum','https://www.rodi.nl/castricum/gemeentenieuws/499346/nieuwe-college-castricum-bekend-dit-zijn-de-wethouders-en-hun-taken']},
+  heiloo:{naam:'Heiloo',kernen:['Heiloo'],provincie:'Noord-Holland',
+    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'in Heiloo',
+    burgemeester:'Mascha ten Bruggencate',wethouders:['Linda Veerbeek','Greet Burkels','Peter van Dorsten'],
+    raad:19,zetels:[['Heiloo-2000',5],['PRO Heiloo',4],['VVD',3],['D66',3],['CDA',2],['Gemeentebelangen Heiloo',2]],
+    coalitie:['Heiloo-2000','PRO Heiloo','CDA'],periode:'2026-2030',
+    buren:['Alkmaar','Castricum','Bergen'],nietInRaad:['PVV','SP','BBB'],
+    gecontroleerd:'2026-12-11',
+    bron:['https://organisaties.overheid.nl/27630/Gemeente_Heiloo','https://www.rodi.nl/heiloo/politiek/487524/uitslag-gemeenteraadsverkiezingen-heiloo-2026','https://www.rodi.nl/heiloo/gemeentenieuws/495287/nieuw-college-in-heiloo-officieel-van-start-met-drie-nieuwe-wethouders','https://www.heiloo.nl/fileadmin/Heiloo/nieuws/Collegeakkoord-Samen-Werken-voor-Heiloo-2026-2030.pdf']},
+  uitgeest:{naam:'Uitgeest',kernen:['Uitgeest'],provincie:'Noord-Holland',
+    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'aan de Middelweg 28 in Uitgeest',
+    burgemeester:'Sebastiaan Nieuwland',wethouders:['Simon Twaalfhoven Bakkum','René Oud','Judie Kloosterman'],
+    raad:15,zetels:[['Onafhankelijk Uitgeest',3],['Progressief Uitgeest',3],['D66',3],['CDA',2],['VVD',2],['Uitgeest Lokaal',1],['GroenLinks-PvdA',1]],
+    coalitie:['Progressief Uitgeest','D66','CDA'],periode:'2026-2030',
+    buren:['Castricum','Heemskerk','Zaanstad'],nietInRaad:['PVV','SP','BBB'],
+    gecontroleerd:'2026-12-11',
+    bron:['https://organisaties.overheid.nl/26536/Gemeente_Uitgeest','https://www.uitgeester.nl/nieuws/nieuws/58420/definitieve-uitslag-en-vervolg-gemeenteraadsverkiezingen-geme','https://www.uitgeest.nl/raad-en-college/burgemeester-en-wethouders']},
+  alkmaar:{naam:'Alkmaar',kernen:['Alkmaar','Oudorp','Koedijk','De Rijp','Graft','Stompetoren','Schermerhorn'],provincie:'Noord-Holland',
+    waterschap:'Hoogheemraadschap Hollands Noorderkwartier',gemeentehuis:'in Alkmaar',
+    burgemeester:'Anja Schouten',wethouders:['Robert te Beest','Odile Rasch','Marius Wiegman','Tineke Bouchier','Gijsbert van Iterson Scholten','Marco Wiesehahn-Vrijman'],
+    raad:39,zetels:[['PRO (GroenLinks-PvdA)',9],['D66',5],['Belangen Alkmaarse Samenleving',5],['Onafhankelijke Partij Alkmaar',4],['VVD',4],['CDA',3],['Forum voor Democratie',3],['Leefbaar Alkmaar',2],['Partij voor de Dieren',1],['SeniorenPartij Alkmaar',1],['SP',1],['Status Quo',1]],
+    coalitie:['PRO (GroenLinks-PvdA)','D66','VVD','CDA'],periode:'2026-2030',
+    buren:['Heiloo','Bergen','Dijk en Waard','Castricum'],nietInRaad:['PVV','BBB','JA21'],
+    gecontroleerd:'2026-12-11',
+    bron:['https://organisaties.overheid.nl/38624/Gemeente_Alkmaar/','https://www.rodi.nl/alkmaar/politiek/487489/uitslag-gemeenteraadsverkiezingen-alkmaar-2026','https://hetwaagstukalkmaar.nl/alkmaar-heeft-een-nieuw-akkoord-dit-zijn-de-wethouders/']}
 };
 // Ter vergelijking (afleiders): bestaande provincies en waterschappen.
 const PROVINCIES = ['Noord-Holland','Zuid-Holland','Utrecht','Flevoland','Friesland','Gelderland'];
@@ -4015,11 +4039,11 @@ function lokaleVragen(g,kern,niv){
     {niv:4,vorm:'tik',act:true,vraag:`Tik de partijen die in de gemeenteraad van ${g.naam} zitten.`,woorden:shuffle(g.zetels.slice(0,3).map(z=>z[0]).concat(g.nietInRaad)),goed:g.zetels.slice(0,3).map(z=>z[0]),uitleg:`In de raad van ${g.naam} zitten onder meer ${g.zetels.slice(0,3).map(z=>z[0]).join(', ')}. ${g.nietInRaad.join(', ')} hebben daar geen zetels.`},
     {niv:3,vorm:'tik',vraag:`Tik alle plaatsen die bij de gemeente ${g.naam} horen.`,woorden:shuffle(g.kernen.concat(g.buren.slice(0,3))),goed:g.kernen,uitleg:`De gemeente ${g.naam} bestaat uit ${g.kernen.join(', ')}.`},
     {niv:3,vorm:'mc',vraag:`In welke provincie ligt ${k}?`,goed:g.provincie,fout:PROVINCIES.filter(p=>p!==g.provincie).slice(0,3),uitleg:`${k} ligt in de provincie ${g.provincie}.`},
-    {niv:4,vorm:'mc',vraag:`Waar vergadert de gemeenteraad van ${g.naam}?`,goed:'In het gemeentehuis',fout:['In het provinciehuis','In de Tweede Kamer','In de rechtbank'],uitleg:`De gemeenteraad vergadert in het gemeentehuis, aan het ${g.gemeentehuis}.`},
+    {niv:4,vorm:'mc',vraag:`Waar vergadert de gemeenteraad van ${g.naam}?`,goed:'In het gemeentehuis',fout:['In het provinciehuis','In de Tweede Kamer','In de rechtbank'],uitleg:`De gemeenteraad vergadert in het gemeentehuis ${g.gemeentehuis}.`},
     {niv:4,vorm:'mc',act:true,vraag:`Hoeveel leden heeft de gemeenteraad van ${g.naam}?`,goed:String(g.raad),fout:[String(g.raad-10),String(g.raad+14),'150'],uitleg:`De gemeenteraad van ${g.naam} heeft ${g.raad} leden. Hoe meer inwoners een gemeente heeft, hoe groter de raad. De Tweede Kamer heeft 150 leden.`},
     {niv:5,vorm:'mc',vraag:`Welk waterschap zorgt in ${k} voor de dijken en schoon water?`,goed:g.waterschap,fout:WATERSCHAPPEN.filter(w=>w!==g.waterschap).slice(0,3),uitleg:`In ${k} is dat het ${g.waterschap}. Ook voor het waterschap zijn er verkiezingen.`},
     {niv:5,vorm:'mc',act:true,vraag:`${g.wethouders[0]} is in ${g.naam}...`,goed:'wethouder',fout:['burgemeester','Tweede Kamerlid','commissaris van de Koning'],uitleg:`${g.wethouders[0]} is wethouder. Burgemeester en wethouders vormen samen het college; zij voeren uit wat de raad besluit.`},
-    {niv:6,vorm:'mc',act:true,vraag:`Welke partij heeft de meeste zetels in de gemeenteraad van ${g.naam}?`,goed:grootste[0],fout:g.zetels.slice(1,4).map(z=>z[0]),uitleg:`${grootste[0]} heeft ${grootste[1]} van de ${g.raad} zetels.`},
+    (g.zetels[1][1]<grootste[1])&&{niv:6,vorm:'mc',act:true,vraag:`Welke partij heeft de meeste zetels in de gemeenteraad van ${g.naam}?`,goed:grootste[0],fout:g.zetels.slice(1,4).map(z=>z[0]),uitleg:`${grootste[0]} heeft ${grootste[1]} van de ${g.raad} zetels.`},
     {niv:6,vorm:'mc',vraag:`Hoeveel zetels heb je in de gemeenteraad van ${g.naam} nodig voor een meerderheid?`,goed:String(meer),fout:[String(meer-1),String(g.raad),String(Math.ceil(g.raad/3))],uitleg:`De raad heeft ${g.raad} zetels. Meer dan de helft is ${meer}.`},
     {niv:7,vorm:'tik',act:true,vraag:`Tik de partijen die samen de coalitie vormen in ${g.naam} (${g.periode}).`,woorden:shuffle(g.zetels.slice(0,6).map(z=>z[0])),goed:g.coalitie,uitleg:`De coalitie bestaat uit ${g.coalitie.join(', ')}. Samen hebben ze ${coal} van de ${g.raad} zetels.`},
     {niv:8,vorm:'mc',act:true,vraag:`De coalitie in ${g.naam} heeft ${coal} van de ${g.raad} zetels. Wat betekent dat?`,goed:coal>=meer?'Ze hebben een meerderheid in de raad':'Ze hebben geen meerderheid en hebben steun van andere partijen nodig',fout:coal>=meer?['Ze hebben geen meerderheid','Ze mogen zonder de raad besluiten','De burgemeester beslist als het gelijk staat']:['Ze hebben een meerderheid','Ze mogen zonder de raad besluiten','De burgemeester beslist als het gelijk staat'],uitleg:`Voor een meerderheid zijn ${meer} zetels nodig.`},
@@ -4028,7 +4052,7 @@ function lokaleVragen(g,kern,niv){
     {niv:11,vorm:'mc',vraag:`Wie controleert het college van burgemeester en wethouders in ${g.naam}?`,goed:'De gemeenteraad',fout:['De provincie '+g.provincie,'De Tweede Kamer','Het waterschap'],uitleg:'De gemeenteraad is het hoogste orgaan van de gemeente en controleert het college. Dat is het dualisme op lokaal niveau.'}
   ];
   const ok=lokaalActueel(g);
-  return v.filter(q=>q.niv<=niv&&(ok||!q.act));
+  return v.filter(q=>q&&q.niv<=niv&&(ok||!q.act));
 }
 
 // ===== Lokaal profiel: plaats kiezen, oefenen met vragen over de eigen gemeente en lokale klassenopdrachten =====
@@ -4036,12 +4060,13 @@ function lokaleVragen(g,kern,niv){
 // server. Een leerkracht kan de plaats meegeven in de link van een lesbrief (&g=castricum.limmen); het apparaat van de
 // leerling onthoudt hem dan.
 const LOK_SLEUTEL='bon_gemeente';
-function lokaalKeuze(){ try{ const [g,k]=String(localStorage.getItem(LOK_SLEUTEL)||'').split('.'); if(GEMEENTEN[g]) return {id:g,g:GEMEENTEN[g],kern:GEMEENTEN[g].kernen.find(x=>x.toLowerCase()===k)||GEMEENTEN[g].kernen[0]} }catch(e){} return null }
+const kernCode = k => String(k).toLowerCase().replace(/[^a-z]+/g,'-');   // 'De Rijp' -> 'de-rijp' (ook bruikbaar in een link)
+function lokaalKeuze(){ try{ const [g,k]=String(localStorage.getItem(LOK_SLEUTEL)||'').split('.'); if(GEMEENTEN[g]) return {id:g,g:GEMEENTEN[g],kern:GEMEENTEN[g].kernen.find(x=>kernCode(x)===k)||GEMEENTEN[g].kernen[0]} }catch(e){} return null }
 function lokaalZet(waarde){ try{ if(waarde) localStorage.setItem(LOK_SLEUTEL,waarde); else localStorage.removeItem(LOK_SLEUTEL) }catch(e){} }
-const lokaalCode = k => k?k.id+'.'+k.kern.toLowerCase():'';
+const lokaalCode = k => k?k.id+'.'+kernCode(k.kern):'';
 function lokaalKiesHtml(na){
   const k=lokaalKeuze();
-  const opties=Object.entries(GEMEENTEN).flatMap(([id,g])=>g.kernen.map(kern=>[id+'.'+kern.toLowerCase(),`${kern} (gemeente ${g.naam})`]));
+  const opties=Object.entries(GEMEENTEN).flatMap(([id,g])=>g.kernen.map(kern=>[id+'.'+kernCode(kern),`${kern} (gemeente ${g.naam})`]));
   return `<label class="lokkies"><span>📍 Plaats van de school</span><select aria-label="Plaats van de school" onchange="lokaalZet(this.value);${na}">
     <option value="">Geen plaats gekozen</option>${opties.map(([v,t])=>`<option value="${v}" ${lokaalCode(k)===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
     <p class="zacht klein" style="margin:4px 0 0">Staat uw plaats er niet bij? Laat het weten via <a href="#" onclick="go('contact');return false">Contact</a>, dan voegen we hem toe. De keuze blijft op dit apparaat.</p>`;

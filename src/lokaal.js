@@ -3,12 +3,13 @@
 // server. Een leerkracht kan de plaats meegeven in de link van een lesbrief (&g=castricum.limmen); het apparaat van de
 // leerling onthoudt hem dan.
 const LOK_SLEUTEL='bon_gemeente';
-function lokaalKeuze(){ try{ const [g,k]=String(localStorage.getItem(LOK_SLEUTEL)||'').split('.'); if(GEMEENTEN[g]) return {id:g,g:GEMEENTEN[g],kern:GEMEENTEN[g].kernen.find(x=>x.toLowerCase()===k)||GEMEENTEN[g].kernen[0]} }catch(e){} return null }
+const kernCode = k => String(k).toLowerCase().replace(/[^a-z]+/g,'-');   // 'De Rijp' -> 'de-rijp' (ook bruikbaar in een link)
+function lokaalKeuze(){ try{ const [g,k]=String(localStorage.getItem(LOK_SLEUTEL)||'').split('.'); if(GEMEENTEN[g]) return {id:g,g:GEMEENTEN[g],kern:GEMEENTEN[g].kernen.find(x=>kernCode(x)===k)||GEMEENTEN[g].kernen[0]} }catch(e){} return null }
 function lokaalZet(waarde){ try{ if(waarde) localStorage.setItem(LOK_SLEUTEL,waarde); else localStorage.removeItem(LOK_SLEUTEL) }catch(e){} }
-const lokaalCode = k => k?k.id+'.'+k.kern.toLowerCase():'';
+const lokaalCode = k => k?k.id+'.'+kernCode(k.kern):'';
 function lokaalKiesHtml(na){
   const k=lokaalKeuze();
-  const opties=Object.entries(GEMEENTEN).flatMap(([id,g])=>g.kernen.map(kern=>[id+'.'+kern.toLowerCase(),`${kern} (gemeente ${g.naam})`]));
+  const opties=Object.entries(GEMEENTEN).flatMap(([id,g])=>g.kernen.map(kern=>[id+'.'+kernCode(kern),`${kern} (gemeente ${g.naam})`]));
   return `<label class="lokkies"><span>📍 Plaats van de school</span><select aria-label="Plaats van de school" onchange="lokaalZet(this.value);${na}">
     <option value="">Geen plaats gekozen</option>${opties.map(([v,t])=>`<option value="${v}" ${lokaalCode(k)===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
     <p class="zacht klein" style="margin:4px 0 0">Staat uw plaats er niet bij? Laat het weten via <a href="#" onclick="go('contact');return false">Contact</a>, dan voegen we hem toe. De keuze blijft op dit apparaat.</p>`;
