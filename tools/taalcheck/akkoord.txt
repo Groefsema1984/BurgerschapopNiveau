@@ -16,6 +16,7 @@ EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Kijken wie de maker is, wat de bron is en of betrouwbare sites het ook melden
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 JOU_JOUW | jou reclame | Adverteerders betalen om jou reclame te tonen
@@ -124,6 +125,7 @@ NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Wat is eerlijke handel (fairtrade)?
 NL_SIMPLE_REPLACE_MEDIA_INVLOED | media invloed | Waarom hebben media invloed op de politiek?
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Begrippen bij dit thema: privacy, wachtwoord, account, delen, persoonsgegevens, cyberpesten, online identiteit, digitale voetafdruk, schermtijd.
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Begrippen bij dit thema: privacy, wachtwoord, account, delen, persoonsgegevens, cyberpesten, online identiteit, digitale voetafdruk, tweestapsverificatie, AVG, 
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Wat is je online identiteit?

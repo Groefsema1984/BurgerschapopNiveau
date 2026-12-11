@@ -284,3 +284,14 @@ Advies: https://claude.ai/artifact/7VbbD68NB37hsk78VpfRwL
 - **Na de bouw:** 1.190 van 1.706 (70%).
 - **Controle:** controleer.js "uitleg bij foute begripskeuzes" maakt 20 vragen per begrippenleerdoel (8.340 vragen). Hij faalt als een foute keuze geen uitleg heeft, als de betekenis langer is dan 20 woorden of als de denkfout geen "begrip" is.
 - **Taal:** "online identiteit" is gewijzigd in "online-identiteit" (klinkerbotsing, Woordenlijst). Na nakijken staan op akkoord: socialisator (vakterm maatschappijleer), "zonder god" (algemeen bedoeld), CO2 en "naar een tv kijkt" (correct los).
+
+## Lanceerklaar maken (11-12-2026, opdracht Sander)
+
+Overgezet uit Engels op Niveau (live), zodat Burgerschap net zo koppelt als de gelanceerde vakken:
+- **Koppelen:** `src/gezin.js` met de nieuwe koppelflow. Een koppellink `?koppel=CODE` koppelt vanzelf. Op de iPad in Safari eerst naar het beginscherm, de code wordt 7 dagen als cookie bewaard. Kent de server het apparaat niet meer (401), dan verschijnt "niet meer gekoppeld". Portaal: op-niveau.nl. App-id `burgerschap`; de server is klaar (thread Betalen).
+- **Op Niveau-app:** `src/opnapp.js` (gelijk aan de andere vakken) en `src/opnvak.js` (id burgerschap, zes domeinen D R W S M N). Knop "← Alle vakken" met `?vg=burgerschap~n~p~d1..d6`, gratis instaptoets met `?test=1`, geen kooplinks in de winkel-app, Slimme Start.
+- **Leerlingdossier:** bij opslaan gaat `vak` mee (alleen getallen: n, p, d, h, od).
+- **Voorleesstem:** `src/aoede.js` (zelfde bestand als alle vakken) en meeloopbalk. Voorheen was de stem Roos via Google Apps Script.
+- **Links:** "Voor ouders" en de voorpagina wijzen naar op-niveau.nl (was taalenrekenenopniveau.nl).
+- **Test:** `tools/koppeltest.js` in CI. Taalcheck: "het deel-icoon" (icoon is een het-woord) en "op-niveau.nl een" (domeinnaam) staan na nakijken op akkoord.
+- **Nog niet gedaan (lanceerdag, na akkoord Sander):** noindex en robots eraf, 'burgerschap' in OPNIVEAU.vakken (config.js), app-tegel zichtbaar.

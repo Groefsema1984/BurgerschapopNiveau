@@ -5,7 +5,7 @@
 const VP = {
   app: 'Burgerschap op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
+  basis: 'https://op-niveau.nl/',
   kop: 'Leren meedoen in een democratie',
   intro: 'Burgerschap op Niveau is een online oefenprogramma van groep 3 tot en met 6 vwo. Leerlingen leren over democratie, de rechtsstaat, grondrechten, samenleven, geld en media, precies op hun eigen niveau en met uitleg bij elke fout. Hun burgerschapskaart loopt zichtbaar vol.',
   usp: ['Op jouw niveau', 'Gebouwd op de kerndoelen burgerschap', 'Een kaart die volloopt'],
