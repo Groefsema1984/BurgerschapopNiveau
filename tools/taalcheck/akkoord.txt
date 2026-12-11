@@ -19,6 +19,7 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 JOU_JOUW | jou reclame | Adverteerders betalen om jou reclame te tonen
+KERSTMAN | god | Humanisme: levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Levensbeschouwing is breder: het omvat ook overtuigingen zonder god, zoals het humanisme
 KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Wat iemand gelooft of vindt over het leven, met of zonder god
@@ -56,6 +57,7 @@ MORFOLOGIK_RULE_NL_NL | Rolkaarten | Rolkaarten: burgemeester (voorzitter), weth
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Socialisator | Socialisator: persoon of groep van wie je normen en waarden leert, zoals ouders of vrienden.
 MORFOLOGIK_RULE_NL_NL | Stellingenlijn | Stellingenlijn met argumenten
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Vraagstukanalyse | Vraagstukanalyse met benaderingswijzen
@@ -96,6 +98,7 @@ MORFOLOGIK_RULE_NL_NL | rolkaart | Voorbereiden: groepjes lezen hun rolkaart en 
 MORFOLOGIK_RULE_NL_NL | rolkaarten | Een eenvoudige zaak (een fiets is gestolen van het schoolplein, een verdachte zegt dat hij hem leende), rolkaarten, bewijskaarten.
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie.
+MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt waarde.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Doen: vul de cirkels in: wat leerde je van wie (socialisatoren)? Je hoeft niets in te vullen wat je niet wilt delen.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Leerlingen noemen socialisatoren en hun invloed.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Wie zijn socialisatoren?
@@ -116,6 +119,7 @@ MORFOLOGIK_RULE_NL_NL | zakgeldplan | Mijn zakgeldplan
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
+NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Wat is eerlijke handel (fairtrade)?
@@ -126,6 +130,7 @@ NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Wat is je online ident
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
+NL_SIMPLE_REPLACE_TV_KIJKT | tv kijkt | Schermtijd: hoeveel uur je per dag naar een telefoon, tablet of tv kijkt.
 NL_SIMPLE_REPLACE_VMBO_KLAS | vmbo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
 NL_SIMPLE_REPLACE_VWO_KLAS | vwo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
 RECHTERLIJK | rechterlijk | Drie groepskaarten (wetgevend: regering en parlement, uitvoerend: regering en ministeries, rechterlijk: rechters), een wetsvoorstel (bijvoorbeeld: telefoonverbo

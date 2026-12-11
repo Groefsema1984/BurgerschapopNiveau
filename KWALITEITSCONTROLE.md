@@ -274,3 +274,13 @@ Rapport: https://claude.ai/artifact/6GWrzYvrdti9wnaZy91uKb. Signaal thread Onder
 - Meting: bij 48 van 346 begrippen (14%) stond het begrip zelf in de uitleg ("Tweede Kamer: de gekozen kamer ..."). Bij koppel-, meerkeuze- en invulvragen kon een kind daardoor op het woord raden. Richtlijn: Haladyna, Downing & Rodriguez (2002), geen clang associations.
 - V1: 51 uitleggen herschreven (48 + 3 die de nieuwe controle vond in b8b), plus "regel" zonder het woord "afspraak" (dat is ook een begrip in hetzelfde thema). controleer.js 'woord-hint': geen woord van 4+ letters uit het begrip in de uitleg, en ook niet de eerste 6 letters van een lang woord.
 - Nakijk: betekenis gelijk gebleven, feiten ongewijzigd, taalcheck 0 nieuw, lengte-cue 0 boven 40%.
+
+## Verbeterronde 8 (11-12-2026): uitleg bij elke foute begripskeuze
+
+Advies: https://claude.ai/artifact/7VbbD68NB37hsk78VpfRwL
+
+- **Meting vooraf:** 470 van 1.706 verschillende meerkeuzevragen (28%) gaven uitleg bij een foute keuze. Bij begripsvragen zag de leerling alleen het goede antwoord.
+- **V1 gebouwd:** bij "Wat betekent …?" staat bij een foute keuze bij welk begrip die uitleg wél hoort. Bij "Welk begrip past?" en bij de invulvraag (als meerkeuze) staat de betekenis van het gekozen begrip. Denkfout: "begrip". Er komt geen nieuwe tekst bij: de betekenissen zijn in ronde 7 nagekeken.
+- **Na de bouw:** 1.190 van 1.706 (70%).
+- **Controle:** controleer.js "uitleg bij foute begripskeuzes" maakt 20 vragen per begrippenleerdoel (8.340 vragen). Hij faalt als een foute keuze geen uitleg heeft, als de betekenis langer is dan 20 woorden of als de denkfout geen "begrip" is.
+- **Taal:** "online identiteit" is gewijzigd in "online-identiteit" (klinkerbotsing, Woordenlijst). Na nakijken staan op akkoord: socialisator (vakterm maatschappijleer), "zonder god" (algemeen bedoeld), CO2 en "naar een tv kijkt" (correct los).
