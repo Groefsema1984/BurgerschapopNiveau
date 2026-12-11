@@ -137,6 +137,12 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   if(tot<MIN_SIT) fl.push('maar '+tot+' situatievragen (minimaal '+MIN_SIT+')');
   if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ situatievragen: '+x)) }
   console.log('situatievragen gecontroleerd: '+tot+', '+fl.length+' fouten'); }
+// Begripsvragen (verbeterronde 8): bij elke foute keuze ziet de leerling wat het gekozen begrip wél betekent.
+// Geldt voor de leerdoelen '.Nb' (kiezen) en '.Nw' (invullen, als meerkeuze bij jonge leerlingen). Hooguit 20 woorden per betekenis (zonder het begrip ervoor).
+{ const fl=[]; let n=0; for(const ld of LDS.filter(l=>/\.\d+[bw]$/.test(l.id))){ for(let i=0;i<20;i++){ let it; try{ it=maakItem(ld.id,{seed:311+i*7919,trede:3,vorm:'mc'}) }catch(e){ continue }
+      if(!it||!it.opties) continue; n++; it.opties.filter(o=>!o.goed).forEach(o=>{ if(!o.fb) fl.push(ld.id+': geen uitleg bij keuze '+tekst(o.t)); else if(o.fb.replace(/^[^:]*:\s*/,'').split(/\s+/).length>20) fl.push(ld.id+': uitleg te lang: '+o.fb); if(o.tag!=='begrip') fl.push(ld.id+': denkfout is niet "begrip" bij '+tekst(o.t)) }) } }
+  const u=[...new Set(fl)]; if(u.length){ fouten++; u.slice(0,10).forEach(x=>console.log('✗ begripsvragen: '+x)) }
+  console.log('uitleg bij foute begripskeuzes gecontroleerd: '+n+' vragen, '+u.length+' fouten'); }
 // Woord-hint (verbeterronde 7, clang association): het begrip mag niet zelf in de uitleg staan, anders koppelt of raadt
 // een kind op het woord in plaats van op de betekenis. Geen woord van 4+ letters uit het begrip, en geen begin (6 letters) van een lang woord.
 { const fl=[]; ctx.THEMAS.forEach(t=>(t.begrippen||[]).forEach(([b,d])=>{ const dl=d.toLowerCase();

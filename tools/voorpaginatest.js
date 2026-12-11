@@ -14,12 +14,14 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });
   ok(imgs.length===4&&imgs.every(Boolean),'vier schermafbeeldingen aanwezig');
-  ok(await p.locator('.vp a[href*="taalenrekenenopniveau.nl"]').count()>=2,'ouders gaan voor prijzen en aanmelden naar taalenrekenenopniveau.nl');
+  ok(await p.locator('.vp a[href*="op-niveau.nl/"]').count()>=2&&await p.locator('.vpzuskaart').count()===5&&await p.locator('.vpslim').count()===1,'ouders gaan voor prijzen en aanmelden naar op-niveau.nl');
   ok(!/€/.test(t),'geen prijzen op de voorpagina');
   ok(await p.locator('.topnav .vpinlogknop').isVisible(),'knop Inloggen rechtsboven');
   await p.click('.topnav .vpinlogknop'); await p.waitForTimeout(300);
   ok(await p.evaluate(()=>location.hash==='#inloggen'&&scherm==='inloggen'),'Inloggen opent de inlogpagina (#inloggen)');
-  ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'inlogpagina: herstellen en nieuw account');
+  ok(await p.locator('.vpinlog a[href="https://op-niveau.nl/account.html"]').count()===1&&await p.locator('text=Typ hem hier in').count()===1,'inlogpagina: ouderaccount via op-niveau.nl en koppelcode intypen');
+  await p.click('text=Inloggen met een kaartje of als leerkracht'); await p.waitForTimeout(300);
+  ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'op school: herstellen en nieuw account');
   await p.click('text=Bekijk de demo'); await p.waitForTimeout(400);
   ok(await p.evaluate(()=>S&&S.demo&&scherm==='instapIntro'),'demo zonder account werkt nog');
   // terugknop browser

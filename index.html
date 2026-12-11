@@ -7,7 +7,7 @@
 <meta name="copyright" content="© 2026 Op Niveau. Alle rechten voorbehouden.">
 <meta charset="utf-8">
 <!-- Beveiligingsregel: scripts alleen van de eigen site (inline nodig voor de knoppen), verbinding alleen met de eigen servers -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://pgdnappzbdlukhtjpkhk.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -748,6 +748,37 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .kkrij span{flex:1 1 260px}
 .kkknop{display:flex;gap:6px;flex-wrap:wrap}
 .kkadvies{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 8%,var(--kaart))}
+/* meeloopbalk bij voorlezen (Aoede): loopt mee met de stem */
+.luisterbalk{height:8px;max-width:420px;margin:-4px 0 14px;border-radius:99px;background:var(--lijn);overflow:hidden;opacity:.55;transition:opacity .3s}
+.luisterbalk.aan{opacity:1}
+.luisterbalk>span{display:block;height:100%;width:0;border-radius:inherit;background:var(--acc)}
+.luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
+.luisterbalk.vast.aan{opacity:1}
+@media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
+.vpactie{background:var(--oranje,#F28C28);color:#1B1206;text-decoration:none}
+.vponderdelen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.vponderdeel{border-top:4px solid var(--acc,var(--knop))}
+.vponderdeel p{margin:0;color:var(--zacht);font-size:16px}
+.vpicoon svg{color:var(--knop)}
+.vpstartblok{display:flex;gap:22px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.vpstartblok>div:first-child{flex:1 1 420px;min-width:0}
+.vpstartblok h2{margin-top:6px}
+.vpstartblok p{color:var(--zacht);margin:0;max-width:680px}
+.vpstartblok .vprij{margin-top:0}
+.vpzussen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vpzuskaart{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--lijn)}
+.vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}.vpzuskaart[data-vak="typen"]{border-top-color:#B23A6E}
+.vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
+.vpzuskaart:hover{border-color:var(--knop)}
+.vpslim{margin-top:22px;border-left:6px solid #F28C28}
+.vpslimkop{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.vpslimkop h3{margin:2px 0 0}
+.vpslimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:#FDEBD8;color:#C8651A}
+.vpslim ul{margin:10px 0;padding-left:1.2rem}
+.vpslim li{margin:6px 0}
+.vpslim p{margin:8px 0}
+.vpslimey{color:#C8651A}
+.vpzuskaart[data-vak="engels"]{border-top-color:#6544B8}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Burgerschap op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -835,7 +866,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.a6b3f246f9.js"></script>
+<script src="app.42561b9a14.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
