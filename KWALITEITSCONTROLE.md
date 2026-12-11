@@ -274,3 +274,25 @@ Rapport: https://claude.ai/artifact/6GWrzYvrdti9wnaZy91uKb. Signaal thread Onder
 - Meting: bij 48 van 346 begrippen (14%) stond het begrip zelf in de uitleg ("Tweede Kamer: de gekozen kamer ..."). Bij koppel-, meerkeuze- en invulvragen kon een kind daardoor op het woord raden. Richtlijn: Haladyna, Downing & Rodriguez (2002), geen clang associations.
 - V1: 51 uitleggen herschreven (48 + 3 die de nieuwe controle vond in b8b), plus "regel" zonder het woord "afspraak" (dat is ook een begrip in hetzelfde thema). controleer.js 'woord-hint': geen woord van 4+ letters uit het begrip in de uitleg, en ook niet de eerste 6 letters van een lang woord.
 - Nakijk: betekenis gelijk gebleven, feiten ongewijzigd, taalcheck 0 nieuw, lengte-cue 0 boven 40%.
+
+## Verbeterronde 8 (11-12-2026): uitleg bij elke foute begripskeuze
+
+Advies: https://claude.ai/artifact/7VbbD68NB37hsk78VpfRwL
+
+- **Meting vooraf:** 470 van 1.706 verschillende meerkeuzevragen (28%) gaven uitleg bij een foute keuze. Bij begripsvragen zag de leerling alleen het goede antwoord.
+- **V1 gebouwd:** bij "Wat betekent …?" staat bij een foute keuze bij welk begrip die uitleg wél hoort. Bij "Welk begrip past?" en bij de invulvraag (als meerkeuze) staat de betekenis van het gekozen begrip. Denkfout: "begrip". Er komt geen nieuwe tekst bij: de betekenissen zijn in ronde 7 nagekeken.
+- **Na de bouw:** 1.190 van 1.706 (70%).
+- **Controle:** controleer.js "uitleg bij foute begripskeuzes" maakt 20 vragen per begrippenleerdoel (8.340 vragen). Hij faalt als een foute keuze geen uitleg heeft, als de betekenis langer is dan 20 woorden of als de denkfout geen "begrip" is.
+- **Taal:** "online identiteit" is gewijzigd in "online-identiteit" (klinkerbotsing, Woordenlijst). Na nakijken staan op akkoord: socialisator (vakterm maatschappijleer), "zonder god" (algemeen bedoeld), CO2 en "naar een tv kijkt" (correct los).
+
+## Lanceerklaar maken (11-12-2026, opdracht Sander)
+
+Overgezet uit Engels op Niveau (live), zodat Burgerschap net zo koppelt als de gelanceerde vakken:
+- **Koppelen:** `src/gezin.js` met de nieuwe koppelflow. Een koppellink `?koppel=CODE` koppelt vanzelf. Op de iPad in Safari eerst naar het beginscherm, de code wordt 7 dagen als cookie bewaard. Kent de server het apparaat niet meer (401), dan verschijnt "niet meer gekoppeld". Portaal: op-niveau.nl. App-id `burgerschap`; de server is klaar (thread Betalen).
+- **Op Niveau-app:** `src/opnapp.js` (gelijk aan de andere vakken) en `src/opnvak.js` (id burgerschap, zes domeinen D R W S M N). Knop "← Alle vakken" met `?vg=burgerschap~n~p~d1..d6`, gratis instaptoets met `?test=1`, geen kooplinks in de winkel-app, Slimme Start.
+- **Leerlingdossier:** bij opslaan gaat `vak` mee (alleen getallen: n, p, d, h, od).
+- **Voorleesstem:** `src/aoede.js` (zelfde bestand als alle vakken) en meeloopbalk. Voorheen was de stem Roos via Google Apps Script.
+- **Links:** "Voor ouders" en de voorpagina wijzen naar op-niveau.nl (was taalenrekenenopniveau.nl).
+- **Test:** `tools/koppeltest.js` in CI. Taalcheck: "het deel-icoon" (icoon is een het-woord) en "op-niveau.nl een" (domeinnaam) staan na nakijken op akkoord.
+- **Nog niet gedaan (lanceerdag, na akkoord Sander):** noindex en robots eraf, 'burgerschap' in OPNIVEAU.vakken (config.js), app-tegel zichtbaar.
+- **Voorpagina (zelfde opbouw als de andere vakken):** de hoofdknop is nu "Probeer 7 dagen gratis" (naar op-niveau.nl, zonder prijzen). Slimme Start is uitgelegd. "Combineer met een andere app" toont de vijf vakken. De inlogpagina verwijst ouders naar op-niveau.nl met een koppelcode. Scholen gaan via "Inloggen met een kaartje of als leerkracht". voorpaginatest is aangepast. Taalcheck: "op-niveau.nl" (domeinnaam) staat op akkoord.
