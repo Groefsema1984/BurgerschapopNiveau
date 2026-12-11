@@ -195,3 +195,26 @@ keuzes, waarbij een foute keuze het begin is van een andere keuze.
 | Geen testwijsheid door lengte | lengte-cue per leerdoel, afleiders po en vo | 0 leerdoelen boven 40%, 0 opvallende vragen |
 | Spelling en grammatica | taalcheck (LanguageTool) | 0 nieuwe meldingen; non-refoulement nagekeken en goedgekeurd |
 | Werking app | alle browsertests en servertests | groen |
+
+## Verbeterronde 4 (11 december 2026) · Uitleg per foute keuze
+
+**Screening.** Geen enkele foute keuze had een eigen uitleg: na een fout zag de leerling alleen de algemene uitleg van de vraag. Ook bleek
+de lijst met denkfouten (src/misconcepties.js) nog die van Taal te zijn (werkwoordspelling, zinsdelen), waardoor de docent geen bruikbaar
+overzicht van burgerschapsdenkfouten kreeg. Rapport: https://claude.ai/artifact/4AMRSCyMk1Uw1yXXyhz7GG
+
+**Gebouwd.** 150 vragen hebben nu een eigen uitleg bij de meest voor de hand liggende foute keuze (160 keuzes), in dezelfde schrijfwijze als
+Taal: `fout § uitleg § denkfout`. De uitleg benoemt de denkfout ("De koning is staatshoofd, maar de minister-president leidt het kabinet").
+De lijst met denkfouten is vervangen door negen burgerschapsdenkfouten (machten verwisseld, bestuurslagen verwisseld, meerderheid beslist
+alles, vrijheid zonder grenzen, feit en mening, online risico, geld en schulden, wij-zij-denken, begrippen verwisseld), elk met een tip voor
+een korte instructie.
+
+**Bewaakt in controleer.js.** Elke uitleg is hooguit 20 woorden, hoort bij een bestaande foute keuze en heeft een bekende denkfout; het
+aantal vragen met uitleg (nu 150) mag alleen stijgen.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Eén goed antwoord per vraag | controleer.js | 0 fouten |
+| Uitleg klopt inhoudelijk | elke uitleg nagelopen tegen de vraag en de bronnen (o.a. art. 120 Grondwet, art. 7 VEU, Kieswet) | in orde |
+| Spelling en grammatica | taalcheck (LanguageTool) | 0 nieuwe meldingen (evenveel, jouw eigen opgelost) |
+| Privacy | uitleg en denkfout blijven op het apparaat; alleen het label gaat mee in het anonieme klasoverzicht, zoals bij de andere vakken | in orde |
+| Werking app | alle browsertests en servertests | groen |
