@@ -184,7 +184,7 @@ async function api(actie,data,url){
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
-  serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout');
+  serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
 }
@@ -212,7 +212,7 @@ async function sync(){
     // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
     // school: de voornaam die de leerling zelf koos blijft op dit apparaat (de server kent alleen het nummer)
     const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S.school?Object.assign({},S,{naam:'',eigenNaam:undefined}):S;
-    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{},typeof opnDossierVak==='function'&&opnDossierVak()?{vak:opnDossierVak()}:{}));
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
     if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}, sch=S.school?{naam:S.naam,eigenNaam:S.eigenNaam,school:S.school,srv:S.srv}:null; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew); if(sch) Object.assign(S,sch) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
@@ -224,6 +224,7 @@ async function sync(){
     syncStatus='ok'; syncTijd=Date.now(); syncFout=''; syncMislukt=0; syncNietVoor=0;
     if(evs.length>=300&&outbox().length) setTimeout(()=>planSync(2000,true),0);   // er staat nog meer klaar
   }catch(e){
+    if(e.status===401&&S&&S.gezin&&typeof gezinOntkoppeld==='function'){ bezig=false; gezinOntkoppeld(); toonSync(); return }
     syncStatus=navigator.onLine===false?'offline':'fout'; syncFout=String(e.message||e); syncMislukt++;
     const terug=Math.min(300000,30000*Math.pow(2,Math.min(4,syncMislukt-1)));   // 30 s, 1, 2, 4, 5 minuten
     syncNietVoor=Date.now()+terug; setTimeout(()=>planSync(terug,true),0);

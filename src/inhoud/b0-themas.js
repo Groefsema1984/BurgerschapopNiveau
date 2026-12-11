@@ -7,6 +7,8 @@
 const TEKSTEN = [];   // (taal-app: leesteksten) hier niet gebruikt, wel verwacht door de controlescripts
 const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase())); const o=[]; for(const x of r.shuffle(a)){ const k=String(x).toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x) } if(o.length>=n) break } return o };
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+// uitleg bij een foute begripskeuze: wat het gekozen begrip wél betekent (hooguit 20 woorden, zie controleer.js)
+const begripBetekent = x => `${Cap(x[0])}: ${x[1]}.`;
 // meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg}
 function MC(def){
   const d=Object.assign({
@@ -67,8 +69,11 @@ function themaLeerdoelen(t){
     if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       uitleg:'Begrippen bij dit thema: '+bg.map(b=>b[0]).join(', ')+'.',
       maak:r=>{ const b=r.pick(bg), ander=bg.filter(x=>x!==b);
-        return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${b[1]}.`}
-          : {vraag:`Welk begrip past bij deze uitleg?<br><i>${Cap(b[1])}.</i>`,goed:b[0],fout:ander.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${b[1]}.`} },
+        // uitleg per foute keuze (verbeterronde 8): laat zien wat het verkeerd gekozen begrip wél betekent
+        return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${b[1]}.`,
+              ffb:Object.fromEntries(ander.map(x=>[Cap(x[1]),[`Dat is de uitleg bij ${x[0]}. Je zoekt ${b[0]}.`,'begrip']]))}
+          : {vraag:`Welk begrip past bij deze uitleg?<br><i>${Cap(b[1])}.</i>`,goed:b[0],fout:ander.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${b[1]}.`,
+              ffb:Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']]))} },
       koppel:(v,r)=>{ const ks=r.shuffle(bg).slice(0,4); return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     const tb=bg.filter(typbaar);
@@ -77,7 +82,7 @@ function themaLeerdoelen(t){
       gen:r=>{ const b=r.pick(tb); return {b,fout:ODD(bg.filter(x=>x!==b).map(x=>x[0]),3,r,[b[0]])} },
       vraag:v=>`Welk begrip past bij deze uitleg?<br><i>${Cap(v.b[1])}.</i><br><span class="zacht klein">Het begint met de letter <b>${v.b[0].charAt(0).toUpperCase()}</b>.</span>`,
       antw:v=>v.b[0],
-      opties:v=>[[v.b[0],true]].concat(v.fout.map(f=>[f,false,'',''])),
+      opties:v=>[[v.b[0],true]].concat(v.fout.map(f=>{ const x=bg.find(y=>y[0]===f); return [f,false,x?begripBetekent(x):'',x?'begrip':''] })),
       goedUitleg:v=>`${Cap(v.b[0])}: ${v.b[1]}.`});
   }
 }
@@ -170,7 +175,7 @@ thema({id:'nieuws',dom:'N',naam:'Nieuws, feit en mening',ic:'📰',van:4,tot:12,
   begrippen:[['feit','iets wat waar is en wat je kunt controleren',4],['mening','wat iemand vindt',4],['bron','waar informatie vandaan komt',4],['journalist','iemand die nieuws verzamelt, checkt en brengt',4],['persvrijheid','journalisten mogen vrij berichten zonder censuur',5],['censuur','controle of verbod op wat er gepubliceerd mag worden',6],['objectief','zonder eigen mening, alle kanten laten zien',6],['subjectief','gekleurd door een eigen mening',6],['framing','een onderwerp in een bepaalde richting brengen door woordkeuze of beeld',8],['nieuwswaarde','hoe belangrijk of interessant een gebeurtenis is voor de krant of het journaal',7],['publieke omroep','zender die met belastinggeld programma\'s maakt voor iedereen',7],['hoor en wederhoor','een journalist laat beide partijen aan het woord',7],['medialogica','media kiezen wat spannend, nieuw en goed in beeld te brengen is',10]]});
 thema({id:'online',dom:'N',naam:'Online veilig en respectvol',ic:'🔒',van:1,tot:12,kd:'po 19A, 24A, 24B · vo 18A, 23A, 23B',
   kern:['Wat je online zet, blijft vaak bestaan. Denk na voordat je iets deelt, ook over anderen.','Persoonsgegevens zijn gegevens over jou, zoals je adres. Deel ze niet zomaar.','Gebruik sterke wachtwoorden en deel ze met niemand.','Online pesten is ook pesten. Vertel het aan een volwassene als je iets naars ziet of meemaakt.'],
-  begrippen:[['privacy','het recht dat je persoonlijke dingen van jou blijven',2],['wachtwoord','geheim woord waarmee je je account beschermt',2],['account','eigen plek op een website of app waarmee je inlogt',2],['delen','iets online zetten of doorsturen zodat anderen het zien',2],['persoonsgegevens','gegevens die over jou gaan, zoals naam, adres en foto',4],['cyberpesten','pesten via internet, apps of sociale media',4],['online identiteit','het beeld dat anderen van jou krijgen op internet',6],['digitale voetafdruk','alle sporen die je online achterlaat',6],['tweestapsverificatie','extra controle bij inloggen, bijvoorbeeld met een code op je telefoon',7],['AVG','Europese privacywet die je persoonsgegevens beschermt',7],['sexting','het versturen van seksueel getinte berichten of beelden',7],['sextortion','afpersing met naaktbeelden; dat is strafbaar',9],['malware','schadelijke software, zoals een virus',7],['schermtijd','hoeveel uur je per dag naar een telefoon, tablet of tv kijkt',4]]});
+  begrippen:[['privacy','het recht dat je persoonlijke dingen van jou blijven',2],['wachtwoord','geheim woord waarmee je je account beschermt',2],['account','eigen plek op een website of app waarmee je inlogt',2],['delen','iets online zetten of doorsturen zodat anderen het zien',2],['persoonsgegevens','gegevens die over jou gaan, zoals naam, adres en foto',4],['cyberpesten','pesten via internet, apps of sociale media',4],['online-identiteit','het beeld dat anderen van jou krijgen op internet',6],['digitale voetafdruk','alle sporen die je online achterlaat',6],['tweestapsverificatie','extra controle bij inloggen, bijvoorbeeld met een code op je telefoon',7],['AVG','Europese privacywet die je persoonsgegevens beschermt',7],['sexting','het versturen van seksueel getinte berichten of beelden',7],['sextortion','afpersing met naaktbeelden; dat is strafbaar',9],['malware','schadelijke software, zoals een virus',7],['schermtijd','hoeveel uur je per dag naar een telefoon, tablet of tv kijkt',4]]});
 thema({id:'beinvloeding',dom:'N',naam:'Reclame en algoritmes',ic:'🎯',van:4,tot:12,kd:'digitale geletterdheid po 22B, 24B, 24C · vo 21B, 23C · ML C3, D3',
   kern:['Reclame wil je iets laten kopen. Influencers moeten laten zien wanneer ze betaald worden (#ad, #reclame).','Sociale media verdienen geld aan jouw aandacht en je gegevens.','Een algoritme kiest welke berichten je te zien krijgt, op basis van wat je eerder bekeek.','Daardoor kun je in een filterbubbel komen: je ziet vooral wat je al vindt.'],
   begrippen:[['reclame','boodschap die je wil overhalen iets te kopen of te doen',4],['influencer','iemand met veel volgers die anderen beïnvloedt',4],['sponsoring','geld of spullen geven in ruil voor reclame',5],['algoritme','reeks stappen waarmee een computer iets beslist, zoals welke video je ziet',5],['filterbubbel','je ziet online vooral informatie die past bij wat je al denkt',6],['echokamer','groep online waarin iedereen hetzelfde denkt en elkaar gelijk geeft',7],['verdienmodel','de manier waarop een bedrijf aan zijn inkomsten komt',7],['cookies','bestandjes waarmee websites bijhouden wat je doet',6],['doelgroep','de groep mensen voor wie een boodschap bedoeld is',5],['kunstmatige intelligentie','computers die taken doen waarvoor normaal menselijk denken nodig is',6],['propaganda','eenzijdige informatie om mensen een bepaalde mening op te dringen',7],['techbedrijf','groot bedrijf dat digitale diensten maakt, zoals sociale media en zoekmachines',8]]});
