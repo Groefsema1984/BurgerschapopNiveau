@@ -268,3 +268,9 @@ Rapport: https://claude.ai/artifact/MBkPhRogDQeqSasPfAzNLw. Sander koos "V1 en V
 - Voorlezen (signaal thread Onderwijskwaliteit): voorleesTekst volgt de standaard (pauze na .kp, knoppen, li, td, th en br; zinnummer los; [hidden] eruit; geen plaatjes). Voorleescheck: geplakt 595 LD → 0, verborgen 4 → 0. Nieuw: tools/voorleestest.js in CI.
 - V2: uitleg per foute keuze bij 152 begripsvragen ("Wat is/betekent ...?"), elk met denkfout uit misconcepties.js. Totaal 470 vragen met uitleg per keuze (was 150); controleer.js-ondergrens naar 470. Nakijk: korte uitleg (≤20 woorden) die zegt wat de foute keuze wél is (bijv. "Dat is een amendement"), feiten gecontroleerd (burgemeester door de Kroon benoemd, raadgevend referendum ingetrokken 2018, Raad van State hoogste bestuursrechter).
 - Vaste regel Sander: het woord "hangen" (ook afhangen, samenhangen, ophangen) uit 13 teksten gehaald (vragen, lesbrieven, kerndoelenkaart, DIDACTIEK.md). Alleen in de citaten van inspectietermen hierboven staat het nog.
+
+## Verbeterronde 7 (11-12): uitleg zonder het begrip zelf
+Rapport: https://claude.ai/artifact/6GWrzYvrdti9wnaZy91uKb. Signaal thread Onderwijskwaliteit (koppelvragen met hetzelfde woord links en rechts).
+- Meting: bij 48 van 346 begrippen (14%) stond het begrip zelf in de uitleg ("Tweede Kamer: de gekozen kamer ..."). Bij koppel-, meerkeuze- en invulvragen kon een kind daardoor op het woord raden. Richtlijn: Haladyna, Downing & Rodriguez (2002), geen clang associations.
+- V1: 51 uitleggen herschreven (48 + 3 die de nieuwe controle vond in b8b), plus "regel" zonder het woord "afspraak" (dat is ook een begrip in hetzelfde thema). controleer.js 'woord-hint': geen woord van 4+ letters uit het begrip in de uitleg, en ook niet de eerste 6 letters van een lang woord.
+- Nakijk: betekenis gelijk gebleven, feiten ongewijzigd, taalcheck 0 nieuw, lengte-cue 0 boven 40%.

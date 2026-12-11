@@ -172,10 +172,10 @@ saboteurs('verkiezingen', `
 
 // ---------------- begrippen voor niveau 11 en 12 ----------------
 [['bestuur','decentralisatie','het overdragen van taken van het Rijk naar gemeenten of provincies',11],['bestuur','medebewind','het uitvoeren van wetten van het Rijk door een gemeente of provincie',12],
- ['rijk','vertrouwensregel','de ongeschreven regel dat een minister opstapt als de Kamer het vertrouwen opzegt',11],['rijk','recht van enquête','het recht van de Kamer om zelf onderzoek te doen en getuigen onder ede te horen',11],
+ ['rijk','vertrouwensregel','de ongeschreven afspraak dat een minister opstapt als de Kamer hem niet meer steunt',11],['rijk','recht van enquête','het recht van de Kamer om zelf onderzoek te doen en getuigen onder ede te horen',11],
  ['verkiezingen','kiesdeler','het aantal stemmen dat nodig is voor één zetel',11],['verkiezingen','volatiliteit','de mate waarin kiezers van partij wisselen',12],
  ['invloed','lobby','proberen beleidsmakers te beïnvloeden namens een groep',11],['invloed','pluralisme','de opvatting dat macht verdeeld is over veel concurrerende groepen',12],
- ['grondrechten','horizontale werking','de werking van grondrechten tussen burgers onderling',12],['recht','opportuniteitsbeginsel','het recht van het OM om zelf te beslissen of het vervolgt',11],
+ ['grondrechten','horizontale werking','grondrechten spelen ook een rol tussen burgers en bedrijven onderling',12],['recht','opportuniteitsbeginsel','het recht van het OM om zelf te beslissen of het vervolgt',11],
  ['diversiteit','sociale cohesie','de mate waarin mensen zich met elkaar verbonden voelen',11],['diversiteit','intersectionaliteit','het samengaan van kenmerken als gender, afkomst en klasse',11],
  ['levensbeschouwing','secularisering','het proces waarin godsdienst minder invloed heeft in de samenleving',12],['discriminatie','indirecte discriminatie','benadeling door een regel die neutraal lijkt',12],
  ['verzorgingsstaat','omslagstelsel','werkenden betalen met hun premie de uitkeringen van nu',11],['nieuws','agendasetting','media bepalen waarover we nadenken door aandacht te geven',11],

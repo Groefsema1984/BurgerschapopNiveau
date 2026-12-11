@@ -137,6 +137,14 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   if(tot<MIN_SIT) fl.push('maar '+tot+' situatievragen (minimaal '+MIN_SIT+')');
   if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ situatievragen: '+x)) }
   console.log('situatievragen gecontroleerd: '+tot+', '+fl.length+' fouten'); }
+// Woord-hint (verbeterronde 7, clang association): het begrip mag niet zelf in de uitleg staan, anders koppelt of raadt
+// een kind op het woord in plaats van op de betekenis. Geen woord van 4+ letters uit het begrip, en geen begin (6 letters) van een lang woord.
+{ const fl=[]; ctx.THEMAS.forEach(t=>(t.begrippen||[]).forEach(([b,d])=>{ const dl=d.toLowerCase();
+    const ws=(b.toLowerCase().match(/[a-zà-ÿ]+/g)||[]).filter(w=>w.length>=4);
+    const hit=ws.filter(w=>dl.includes(w)||(w.length>=7&&new RegExp('\\b'+w.slice(0,6)).test(dl)));
+    if(hit.length) fl.push(t.id+': "'+b+'" staat zelf in de uitleg ('+hit.join(', ')+')') }));
+  if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ woord-hint: '+x)) }
+  console.log('woord-hint in begrippen gecontroleerd: '+fl.length+' fouten'); }
 // Restjes uit Taal of Geschiedenis (thread Onderwijskwaliteit, 11-12): geheugenkaart, thuistips en 'doe liever niet' horen bij
 // precies de thema's van Burgerschap, en in de app-teksten staan geen spelling- of grammaticaregels meer.
 { const subs=Object.values(SUBDOMEINEN).flat().map(x=>x.id); const fl=[];
