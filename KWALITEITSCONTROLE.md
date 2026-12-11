@@ -173,3 +173,25 @@ vraag een opvallend lang goed antwoord hebben; voor niveau 7-12 mag het aantal (
 | Tests | controleer.js, vormmeting en alle browsertests geslaagd | Voldoet |
 
 **Volgende ronde.** De 178 vragen van niveau 7-12 op dezelfde manier herschrijven en het plafond in controleer.js verlagen naar 0.
+
+## Verbeterronde 3 (11 december 2026) · Geen lengte-cue meer, ook in het voortgezet onderwijs
+
+**Screening.** Na ronde 2 was het goede antwoord nog in 27% van alle gegenereerde meerkeuzevragen duidelijk het langst (meetscript van
+Onderwijskwaliteit, `ronde/lang.js`). Bij 168 leerdoelen lag dat boven de vaste grens van 40% per leerdoel. In niveau 7-12 hadden
+178 vragen een goed antwoord dat minstens twee keer zo lang was als elk fout antwoord.
+
+**Gebouwd.** Alle 178 opvallende vragen van niveau 7-12 en daarna nog 502 vragen waarvan het goede antwoord minstens een kwart langer was,
+zijn herschreven: de foute antwoorden zijn even lang en geloofwaardig gemaakt, met een echte denkfout waar dat kan. Uitkomst: het goede
+antwoord is nog maar in 6% van de vragen duidelijk het langst (toeval is ongeveer 25% voor "het langst"), en geen enkel leerdoel zit
+boven 40%. Alleen geld.5w (begrippen als keuzes, 41%) staat op de basislijst, omdat de lengte van een begrip vastligt.
+
+**Bewaakt in controleer.js.** (1) Geen vraag op welk niveau dan ook met een goed antwoord dat twee keer zo lang is als de foute.
+(2) Per leerdoel maximaal 40% vragen waarin het goede antwoord duidelijk het langst is (vaste regel Op Niveau). (3) Nieuw: geen bijna-dubbele
+keuzes, waarbij een foute keuze het begin is van een andere keuze.
+
+| Eis | Toets | Uitkomst |
+| --- | --- | --- |
+| Eén goed antwoord per vraag | controleer.js (300 opgaven per leerdoel en vorm), handmatig nagelopen bij alle herschreven vragen | 0 fouten |
+| Geen testwijsheid door lengte | lengte-cue per leerdoel, afleiders po en vo | 0 leerdoelen boven 40%, 0 opvallende vragen |
+| Spelling en grammatica | taalcheck (LanguageTool) | 0 nieuwe meldingen; non-refoulement nagekeken en goedgekeurd |
+| Werking app | alle browsertests en servertests | groen |
