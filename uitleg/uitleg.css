@@ -1,0 +1,25 @@
+/* Uitlegpagina Burgerschap op Niveau: zelfde opbouw als op-niveau.nl/begrijpend-lezen/uitleg/, altijd licht */
+body{margin:0;background:var(--on-bg);color:var(--on-ink);font-family:var(--on-tekst, 'Lexend', system-ui, sans-serif);line-height:1.6}
+.on-banner{background:var(--on-navy)}
+.on-woordmerk{height:44px;width:auto;display:block}
+.held{padding:1.5rem max(16px,1.5rem) 2.6rem;max-width:900px;margin:0 auto;color:#fff;position:relative;z-index:1}
+.held h1{font-family:var(--on-kop);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin:.3rem 0 0}
+.held .on-label{color:var(--on-burgerschap-banner)}
+main{max-width:900px;margin:0 auto;padding:2rem max(16px,1.5rem) 3rem}
+.intro{font-size:1.15rem}
+h2{font-family:var(--on-kop);font-size:1.5rem;line-height:1.25;margin:2.4rem 0 .4rem;color:var(--on-ink)}
+h3{font-family:var(--on-kop);font-size:1.12rem;margin:1.6rem 0 .2rem;color:var(--on-burgerschap)}
+figure{margin:1rem 0 1.4rem}
+figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--on-lijn);box-shadow:0 6px 22px rgba(12,29,72,.08);background:#fff}
+figcaption{font-size:.92rem;color:var(--on-zacht);margin-top:.4rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:700px){.duo{grid-template-columns:1fr}}
+.niveaus{list-style:none;padding:0;margin:.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.6rem}
+.niveaus li{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:10px;padding:.7rem .9rem}
+.niveaus b{display:block;font-family:var(--on-kop);color:var(--on-burgerschap)}
+.knoppen{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 0}
+.knoppen a{font-size:1.05rem;padding:.85rem 1.4rem}
+.knop-vak{background:var(--on-burgerschap);color:#fff;border-color:var(--on-burgerschap)}
+footer{background:var(--on-navy);color:var(--on-banner-tekst);padding:1.4rem max(16px,1.5rem);font-size:.92rem}
+footer .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
+footer a{color:#DCE3F5}
