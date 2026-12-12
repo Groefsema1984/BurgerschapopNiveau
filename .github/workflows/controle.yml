@@ -64,6 +64,8 @@ jobs:
           node tools/uitlegtest.js
           node tools/introtest.js
           node tools/zelfchecktest.js
+          node tools/begrippen.js --check
+          node tools/dubbel.js http://127.0.0.1:8765/index.html 40 10 --max 55
           node tools/lesbrieventest.js
           node tools/lokaaltest.js
           node tools/metingtest.js
