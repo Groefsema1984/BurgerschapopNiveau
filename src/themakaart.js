@@ -21,7 +21,7 @@ function themaKaart(){
 }
 SCHERMEN.thema=function(p){
   const t=THEMAS[(+p.th||1)-1]||THEMAS[0], n=S.niv, later=t.van>n, b=later?0:thB(t.nr), d=DOM[t.dom];
-  const bg=t.begrippen.filter(x=>x[2]<=Math.max(n,t.van)).sort((a,c)=>a[0].localeCompare(c[0],'nl'));
+  const bg=t.begrippen.filter(x=>x[2]<=Math.max(n,t.van)&&!(x[3]<Math.max(n,t.van))).sort((a,c)=>a[0].localeCompare(c[0],'nl'));
   const buren=THEMAS.filter(x=>x.dom===t.dom), i=buren.indexOf(t);
   return `<section class="foto paginakop tvkop" style="border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button>
      <span class="eyebrow" style="display:block;margin-top:10px">${esc(d.naam)} · ${esc(thRef(t.van))} t/m ${esc(thRef(t.tot).toLowerCase())}${later?'':' · '+b+'%'}</span><h1>${t.ic||''} ${esc(t.naam)}</h1></div></section>

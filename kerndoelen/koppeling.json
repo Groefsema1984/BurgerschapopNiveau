@@ -4346,6 +4346,455 @@
     "DG-VO-21B"
    ],
    "ref": ""
+  },
+  "inspraak.1b": {
+   "kd": [
+    "BU-PO-21A"
+   ],
+   "ref": ""
+  },
+  "bestuur.2": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.2b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.3": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "bestuur.3b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.3": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.3b": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.4": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.4b": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "verkiezingen.4w": {
+   "kd": [
+    "BU-PO-21A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "regels.1b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.3": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "grondrechten.3b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.1b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.2b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.3b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.4b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "mensenrechten.4w": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "recht.3": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.3b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.4": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.4b": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "recht.4w": {
+   "kd": [
+    "BU-PO-20A",
+    "MM-PO-28B"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.1b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "basiswaarden.2b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.1b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "normen.2b": {
+   "kd": [
+    "BU-PO-20A"
+   ],
+   "ref": ""
+  },
+  "dialoog.1b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.2b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "dialoog.3b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.1b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.2b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "identiteit.3b": {
+   "kd": [
+    "BU-PO-20B"
+   ],
+   "ref": ""
+  },
+  "diversiteit.1b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.2b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "diversiteit.3b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.3": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "levensbeschouwing.3b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.3": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "discriminatie.3b": {
+   "kd": [
+    "BU-PO-20B",
+    "MM-PO-28C"
+   ],
+   "ref": ""
+  },
+  "meedoen.1b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.1": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.2": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.2b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.3": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.3b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.4b": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "duurzaam.4w": {
+   "kd": [
+    "BU-PO-21B"
+   ],
+   "ref": ""
+  },
+  "geld.1b": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "geld.2b": {
+   "kd": [
+    "MM-PO-28A"
+   ],
+   "ref": ""
+  },
+  "nieuws.1": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.2": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.2b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.3": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "nieuws.3b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "online.1b": {
+   "kd": [
+    "DG-PO-24A",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.1": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.2": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.2b": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.3": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.3b": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.4b": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "beinvloeding.4w": {
+   "kd": [
+    "DG-PO-22B",
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "desinfo.3": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.3b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.4": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.4b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.4w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.5b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "desinfo.5w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
   }
  }
 }
