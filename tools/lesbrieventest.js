@@ -30,7 +30,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   for(const i of [0,1,2]){ await q.click(`.terugknoppen >> nth=${i} >> button >> nth=1`); await q.waitForTimeout(100) }
   await q.click('.voet .knop.vol'); await q.waitForTimeout(200);
   ok(await q.evaluate(()=>S.terug&&S.terug['5a']&&S.terug['5a'].a.join()==='1,1,1'&&!JSON.stringify(S.terug).match(/[a-z]{12}/i)),'terugblik bewaard als keuzes, zonder tekst');
-  ok(await q.evaluate(()=>/Thuisvraag:/.test(document.body.innerText)),'na de terugblik: thuisvraag voor de leerling');
+  ok(await q.evaluate(()=>/Thuisvraag/i.test(document.body.innerText)&&!!document.querySelector('.lesthuis .zelfcheck')),'na de terugblik: thuisvraag voor de leerling');
   // 3. kerndoelenkaart: lesbrief aanvinken telt mee
   await p.goto(URL+'#lesbrief=3a'); await p.reload(); await p.waitForTimeout(500);
   await p.check('.lesgegeven input'); await p.waitForTimeout(100);

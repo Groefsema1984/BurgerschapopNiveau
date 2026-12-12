@@ -203,7 +203,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '459e6150c4';
+const BOUW = '58143feee6';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -6076,7 +6076,8 @@ function lesStart(id){
 }
 function lesNaOefenHtml(id){ const l=LB[id]; if(!l) return '';
   return `<div class="kaart melden" style="text-align:left"><b>Straks in de klas: ${esc(l.titel)}.</b><br>${esc(l.doel)}</div>` }
-function lesThuisHtml(id){ const l=LB[id]; return l&&l.thuis?`<div class="kaart lesthuis" style="text-align:left">🏠 <b>Thuisvraag:</b> ${esc(l.thuis)}</div>`:'' }
+// Thuisvraag met de gedeelde zelfcheck in spreekmodus (intro.js gesprekZc): geen tekstvak, het antwoord wordt nergens bewaard
+function lesThuisHtml(id){ const l=LB[id]; return l&&l.thuis?`<div class="lesthuis" style="text-align:left;margin-top:14px"><span class="eyebrow">🏠 Thuisvraag</span>${gesprekZc('thuis-'+id,l.thuis,l.niv)}</div>`:'' }
 const TERUGVRAGEN = [
   {v:'Hoe goed lukte het doel van de les?',o:['Nog niet','Een beetje','Goed','Heel goed']},
   {v:'Wat deed jij in het gesprek?',o:['Ik zei wat ik vond','Ik luisterde vooral','Ik vond het lastig om mee te doen']},
@@ -6661,12 +6662,278 @@ SCHERMEN.thema=function(p){
      <p class="klein zacht" style="margin:10px 0 14px">${later?`Dit thema komt vanaf Niveau ${t.van} (${esc(thRef(t.van).toLowerCase())}). Je kunt de uitleg al lezen.`:b>=DREMPEL?'Dit thema heb je beheerst. Herhaal af en toe, dan blijft het zitten.':'Bij 80% heb je dit thema beheerst.'}</p>
      ${later?'':`<button class="knop vol" onclick="startOefen({modus:'tijdvak',tv:${t.nr}})">Oefen dit thema</button>`}</div>
     <h2 class="sectie">Wat je moet weten</h2>
-    <div class="kaart"><ul class="tlkenmerk">${t.kern.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="kaart"><ul class="tlkenmerk">${themaKern(t,Math.max(n,t.van)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     ${bg.length?`<h2 class="sectie">Begrippen (${bg.length})</h2><div class="kaart"><dl class="begrippen">${bg.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(Cap(x[1]))}.</dd>`).join('')}</dl></div>`:''}
     <p class="zacht klein" style="margin-top:14px">Hoort bij: kerndoelen burgerschap en maatschappijleer (${esc(t.kd||'')}).</p>
     <div class="voet" style="justify-content:center;margin-top:24px">${i>0?`<button class="knop rand" onclick="go('thema',{th:${buren[i-1].nr}})">← ${esc(buren[i-1].naam)}</button>`:''}${i<buren.length-1?`<button class="knop rand" onclick="go('thema',{th:${buren[i+1].nr}})">${esc(buren[i+1].naam)} →</button>`:''}</div>
    </div>${VOET()}`;
 };
+
+// ===== Zelfcheck: open opdracht zelf nakijken (gedeeld bestand, in elk vak gelijk) =====
+// Regel (Sander 12-12): open schrijf-, spreek- en uitlegopdrachten blijven. De app geeft een gratis check
+// (kernwoorden, lengte, checklist) en een kort advies. Het telt NOOIT mee voor het niveau.
+// De tekst van het kind wordt NOOIT opgeslagen of verstuurd: geen S-veld, geen localStorage, geen server, geen AI.
+//
+// Gebruik:
+//   html = zcHtml('uniek-id', {
+//     vraag: 'Leg uit hoe een plant voedsel maakt.',
+//     kern: ['fotosynthese', 'zonlicht|licht', 'bladgroen|chlorofyl'],   // | = één van deze woorden is goed
+//     begrippen: ['fotosynthese'],          // optioneel: uitleg uit begrippen.json bij een gemist woord
+//     min: 30, max: 120,                    // aantal woorden (optioneel)
+//     checklist: ['Ik begin met een duidelijke zin.', 'Ik noem een voorbeeld.'],
+//     voorbeeld: 'Een plant maakt voedsel met ...',  // optioneel, pas zichtbaar na de check
+//     spreken: false,                       // true: kind spreekt het uit en vinkt alleen de checklist af (geen tekstvak)
+//     klaar: r => {}                        // optioneel: krijgt alleen getallen {woorden, kern, kernGoed, vinkjes, vinkjesTotaal}
+//   });
+//   Zet html in de pagina; de knop roept zcNakijken('uniek-id') aan.
+//   Begrippen laden (eenmalig, optioneel): zcLaadBegrippen('begrippen/begrippen.json').
+
+const ZC = { opdr: {}, begrip: {} };
+
+function zcLaadBegrippen(url) {
+  return fetch(url).then(r => r.ok ? r.json() : null).then(j => { if (j && j.begrippen) Object.assign(ZC.begrip, j.begrippen); }).catch(() => {});
+}
+
+// kleine letters, zonder accenten en leestekens
+function zcNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, ' '); }
+function zcWoorden(t) { return zcNorm(t).split(/\s+/).filter(Boolean); }
+
+// Komt een kernwoord voor? Ook verbogen vormen tellen (planten, plantje, verdampt): de stam moet aan het begin van een woord staan.
+function zcBevat(woorden, kern) {
+  return String(kern).split('|').some(k => {
+    const delen = zcWoorden(k); if (!delen.length) return false;
+    const stam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
+    if (delen.length === 1) { const s = stam(delen[0]); return woorden.some(w => w === delen[0] || (s.length >= 4 && w.startsWith(s))); }
+    const zin = ' ' + woorden.join(' ') + ' ';
+    return zin.includes(' ' + delen.join(' ') + ' ');   // woordgroep: precies zo
+  });
+}
+
+// De check zelf: alleen getallen en lijsten met kernwoorden, nooit de tekst
+function zcBeoordeel(tekst, o) {
+  const w = zcWoorden(tekst), n = w.length;
+  const kern = o.kern || [], mist = kern.filter(k => !zcBevat(w, k));
+  const r = { woorden: n, kern: kern.length, kernGoed: kern.length - mist.length, mist: mist.map(k => String(k).split('|')[0]) };
+  r.teKort = !o.spreken && o.min ? n < o.min : false;
+  r.teLang = !o.spreken && o.max ? n > o.max : false;
+  return r;
+}
+
+// Kort advies, hoogstens drie zinnen, het belangrijkste eerst
+function zcAdvies(r, o, open) {
+  const zinnen = [];
+  if (!o.spreken && r.woorden === 0) return ['Schrijf eerst je antwoord in het vak.'];
+  if (r.teKort) zinnen.push(`Schrijf nog wat meer: minstens ${o.min} woorden. Nu zijn het er ${r.woorden}.`);
+  if (r.mist.length) {
+    const m = r.mist.slice(0, 2), b = m.map(k => ZC.begrip[k] && ZC.begrip[k].uitleg).find(Boolean);
+    zinnen.push(`Je noemde ${m.map(k => '"' + k + '"').join(' en ')} nog niet.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
+  }
+  if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
+  if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
+  if (!zinnen.length) zinnen.push(o.spreken ? 'Goed gedaan! Je hebt alles van de lijst gedaan.' : 'Sterk! Je gebruikte de belangrijke woorden en je antwoord is goed van lengte.');
+  return zinnen.slice(0, 3);
+}
+
+const zcEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function zcHtml(id, o) {
+  ZC.opdr[id] = o;
+  const lijst = (o.checklist || []).map((c, i) => `<label class="zcvink"><input type="checkbox" id="zc-${zcEsc(id)}-v${i}"> ${zcEsc(c)}</label>`).join('');
+  const lengte = !o.spreken && (o.min || o.max) ? `<p class="klein zacht">${o.min && o.max ? `${o.min} tot ${o.max} woorden` : o.min ? `minstens ${o.min} woorden` : `hoogstens ${o.max} woorden`} · <span id="zc-${zcEsc(id)}-n">0 woorden</span></p>` : '';
+  return `<div class="zelfcheck kaart" id="zc-${zcEsc(id)}">
+    ${o.vraag ? `<p><b>${zcEsc(o.vraag)}</b></p>` : ''}
+    ${o.spreken ? '<p class="klein zacht">Zeg je antwoord hardop, tegen iemand thuis of tegen jezelf. Vink daarna af wat je gedaan hebt.</p>'
+      : `<textarea id="zc-${zcEsc(id)}-t" rows="6" autocomplete="off" aria-label="Jouw antwoord" data-zc-tel="${zcEsc(id)}"></textarea>${lengte}`}
+    ${lijst ? `<div class="zclijst"><p class="klein"><b>Controleer zelf:</b></p>${lijst}</div>` : ''}
+    <button class="knop" type="button" data-zc-na="${zcEsc(id)}">Kijk mijn antwoord na</button>
+    <div class="zcadvies" id="zc-${zcEsc(id)}-a" aria-live="polite"></div>
+    <p class="klein zacht">Je antwoord blijft op dit scherm. We bewaren het niet en sturen het nergens heen. Dit telt niet mee voor je niveau.</p>
+  </div>`;
+}
+
+function zcTel(id) {
+  const t = document.getElementById('zc-' + id + '-t'), n = document.getElementById('zc-' + id + '-n');
+  if (t && n) { const k = zcWoorden(t.value).length; n.textContent = k + (k === 1 ? ' woord' : ' woorden'); }
+}
+
+function zcNakijken(id) {
+  const o = ZC.opdr[id]; if (!o) return;
+  const t = document.getElementById('zc-' + id + '-t'), tekst = t ? t.value : '';
+  const r = zcBeoordeel(tekst, o);
+  const vinkjes = (o.checklist || []).map((c, i) => { const v = document.getElementById('zc-' + id + '-v' + i); return v && v.checked; });
+  const open = (o.checklist || []).filter((c, i) => !vinkjes[i]);
+  const zinnen = zcAdvies(r, o, open);
+  const a = document.getElementById('zc-' + id + '-a');
+  if (a) a.innerHTML = `<div class="zcuitkomst">${zinnen.map(z => `<p>${zcEsc(z)}</p>`).join('')}</div>`
+    + (o.voorbeeld && (o.spreken || r.woorden) ? `<details class="zcvoorbeeld"><summary>Bekijk een voorbeeldantwoord</summary><p>${zcEsc(o.voorbeeld)}</p></details>` : '');
+  if (typeof o.klaar === 'function') o.klaar({ woorden: r.woorden, kern: r.kern, kernGoed: r.kernGoed, vinkjes: vinkjes.filter(Boolean).length, vinkjesTotaal: vinkjes.length });
+}
+
+// Geen onclick/oninput in de HTML (strenge CSP met alleen gehashte scripts): één luisteraar voor alle zelfchecks
+if (typeof document !== 'undefined' && !ZC.luistert) {
+  ZC.luistert = true;
+  document.addEventListener('input', e => { const id = e.target && e.target.dataset && e.target.dataset.zcTel; if (id) zcTel(id); });
+  document.addEventListener('click', e => { const k = e.target && e.target.closest && e.target.closest('[data-zc-na]'); if (k) zcNakijken(k.dataset.zcNa); });
+}
+
+if (typeof module !== 'undefined') module.exports = { zcNorm, zcWoorden, zcBevat, zcBeoordeel, zcAdvies, zcHtml, ZC };
+
+// ===== Uitleg vooraf per thema en een gespreksvraag na een thema (verbetering B, 12-12) =====
+// Uitleg vooraf: begint een leerling aan een thema op een nieuw niveau (groep 3-4, groep 5-6 of vanaf groep 7), dan ziet hij
+// eerst kort waar het over gaat en de belangrijkste begrippen. Hoogstens één uitleg per oefenronde (zoals N&T, src/intro.js).
+// Voor groep 3-6 staan hieronder eenvoudige teksten; vanaf groep 7 is het de kern van het thema (b0-themas.js).
+// Gespreksvraag: na een oefenronde over een thema (of als een thema net beheerst is) een vraag om thuis of in de klas te
+// bespreken, met een korte checklist (gedeelde zelfcheck.js, spreekmodus). Er is geen tekstvak: wat het kind vindt,
+// wordt nergens getypt, bewaard of verstuurd. Alleen "deze vraag is al getoond" staat op het apparaat (localStorage).
+// Raakt de gedeelde motor niet: haakt in via wrappers om toonItem, startOefen en ditKunJeNuHtml.
+
+const INTRO_JONG = {
+  inspraak:{1:['In de klas kies je soms samen. Dat doe je door te stemmen.','Wat de meeste kinderen kiezen, dat gebeurt dan.','Ook als je keuze niet wint, hoor je erbij. De volgende keer kies je weer mee.'],
+    3:['In een democratie beslissen mensen samen.','Bij stemmen beslist meestal de meerderheid: meer dan de helft.','Bij een compromis geeft iedereen een beetje toe.','In de leerlingenraad praten kinderen mee over de school.']},
+  bestuur:{1:['De gemeente zorgt voor dingen dicht bij huis.','Bijvoorbeeld voor speeltuinen, straten en het ophalen van afval.','De burgemeester en de wethouders zorgen dat dat werk gebeurt.'],
+    3:['De gemeente regelt zaken dichtbij: straten, speeltuinen en afval.','De inwoners kiezen de gemeenteraad. De gemeenteraad beslist.','De burgemeester is de voorzitter van de gemeenteraad.','Boven de gemeente staan de provincie en het land.']},
+  regels:{1:['Regels zijn afspraken. Ze zorgen dat het fijn en veilig is.','Thuis en in de klas zijn er regels.','Als iedereen zich aan de regels houdt, is het eerlijk.'],
+    3:['Regels zorgen dat mensen fijn en veilig samen kunnen leven.','Thuis en op school maak je afspraken. In het land zijn er wetten.','Een wet geldt voor iedereen. Wie een wet overtreedt, kan een straf krijgen.','De politie let erop dat mensen zich aan de wet houden.']},
+  mensenrechten:{1:['Alle kinderen hebben rechten. Dat zijn dingen waar elk kind recht op heeft.','Je hebt recht op eten, een huis, school en spelen.','Volwassenen moeten ervoor zorgen dat je veilig bent.'],
+    3:['Kinderrechten staan in het Kinderrechtenverdrag. Bijna alle landen doen mee.','Elk kind heeft recht op onderwijs, zorg, bescherming en spelen.','Je mag ook je mening geven over dingen die over jou gaan.']},
+  basiswaarden:{1:['Iedereen is evenveel waard. Niemand is meer of minder.','Je mag zelf dingen kiezen, als je een ander geen pijn doet.','We helpen elkaar, ook als iemand het moeilijk heeft.'],
+    3:['Drie belangrijke waarden zijn vrijheid, gelijkwaardigheid en solidariteit.','Vrijheid: je mag zelf kiezen, zolang je anderen geen kwaad doet.','Gelijkwaardigheid: iedereen is evenveel waard.','Solidariteit: we zorgen voor elkaar.']},
+  normen:{1:['Een waarde is iets wat je belangrijk vindt, zoals eerlijk zijn.','Een norm is hoe je je dan gedraagt, zoals de waarheid zeggen.','Thuis en op school leer je hoe je met elkaar omgaat.'],
+    3:['Waarden zijn dingen die je belangrijk vindt, zoals eerlijkheid of vriendschap.','Normen zijn regels voor gedrag die bij die waarden passen.','Normen kunnen verschillen per gezin, groep of land.']},
+  dialoog:{1:['Bij een goed gesprek luister je naar elkaar.','Je laat de ander uitpraten.','Bij ruzie word je eerst rustig. Daarna zoek je samen een oplossing.'],
+    3:['Bij een goed gesprek luister je echt en laat je de ander uitpraten.','Je mag het oneens zijn, maar je blijft vriendelijk.','Bij ruzie zoek je samen een oplossing. Soms helpt iemand anders daarbij.']},
+  identiteit:{1:['Iedereen is anders. Je houdt van andere dingen en je ziet er anders uit.','Je hoort bij groepen: je gezin, je klas en misschien een club.','Dat maakt jou tot wie je bent.'],
+    3:['Je identiteit is wie je bent: wat je leuk vindt en wat je belangrijk vindt.','Je hoort bij meerdere groepen tegelijk, zoals je gezin, je klas en een club.','Groepsdruk is als de groep wil dat je iets doet wat je zelf niet wilt.']},
+  diversiteit:{1:['Mensen zijn verschillend. Ze zien er anders uit, spreken een andere taal of hebben een ander geloof.','Iedereen hoort erbij.','Van elkaar kun je veel leren.'],
+    3:['In Nederland wonen mensen met verschillende achtergronden, talen en geloven.','Verschillen maken het leven rijker, maar soms botsen ze ook.','Iedereen heeft recht op gelijke behandeling.']},
+  meedoen:{1:['Iedereen kan helpen: thuis, in de klas en in de buurt.','Je kunt bijvoorbeeld de tafel dekken of een klasgenoot helpen.','Samen zorgen we voor een fijne plek.'],
+    3:['Iedereen heeft taken: als kind, leerling, vriend of buurtbewoner.','Bij rechten horen plichten. Je hebt recht op onderwijs, maar je hebt ook leerplicht.','Vrijwilligers helpen anderen zonder dat ze ervoor betaald krijgen.']},
+  duurzaam:{1:['De aarde is ons huis. We willen dat het later ook een fijne plek is.','Daarom gooien we afval in de goede bak.','En we doen het licht uit als we het niet nodig hebben.'],
+    3:['Duurzaam leven is zo leven dat mensen later ook nog goed kunnen leven.','Het gaat over afval, energie, water en de natuur.','Je kunt zelf helpen: afval scheiden, minder weggooien en zuinig zijn met energie.']},
+  geld:{1:['Met geld kun je dingen kopen.','Je kunt geld maar één keer uitgeven.','Sparen is geld bewaren voor later.'],
+    3:['Je kunt geld maar één keer uitgeven. Daarom is het slim om een plan te maken.','Sparen is geld bewaren voor later.','Reclame probeert je iets te laten kopen wat je misschien niet nodig hebt.']},
+  nieuws:{1:['Nieuws vertelt wat er in de wereld gebeurt.','Een feit is waar. Dat kun je nakijken.','Een mening is wat iemand vindt.'],
+    3:['Een feit kun je controleren. Een mening is wat iemand vindt.','Goed nieuws klopt: de journalist kijkt na of het waar is.','Er is ook nieuws speciaal voor kinderen, zoals het Jeugdjournaal.']},
+  online:{1:['Online ben je op de computer, de tablet of de telefoon.','Vertel nooit zomaar je naam, adres of school aan iemand die je niet kent.','Zie je iets naars? Vertel het aan een volwassene.'],
+    3:['Wat je online zet, blijft vaak bestaan. Denk na voordat je iets deelt.','Deel je adres en je wachtwoord met niemand.','Online pesten is ook pesten. Vertel het aan een volwassene als je iets naars ziet.']},
+  beinvloeding:{1:['Reclame wil dat je iets koopt.','Reclame laat alles mooier lijken dan het is.','Je mag zelf kiezen of je iets wilt.'],
+    3:['Reclame wil je iets laten kopen. Soms zie je niet meteen dat het reclame is.','Influencers krijgen soms geld om iets aan te prijzen. Dan moeten ze dat laten zien.','Apps kiezen wat je te zien krijgt, op basis van wat je eerder bekeek.']},
+  verkiezingen:{3:['Bij verkiezingen kiezen volwassenen wie er voor hen beslist.','Vanaf 18 jaar mag je stemmen. Stemmen is geheim.','Een politieke partij is een groep mensen met dezelfde ideeën.']},
+  grondrechten:{3:['De Grondwet is de belangrijkste wet van Nederland.','Grondrechten beschermen iedereen, bijvoorbeeld de vrijheid om je mening te zeggen.','Artikel 1 zegt: iedereen wordt in gelijke gevallen gelijk behandeld.']},
+  recht:{3:['De politie zoekt uit wat er gebeurd is.','Een rechter beslist of iemand schuldig is en welke straf er komt.','Zolang de rechter niets heeft beslist, is iemand onschuldig.']},
+  levensbeschouwing:{3:['Mensen geloven verschillende dingen. Sommigen hebben een geloof, anderen niet.','Bekende geloven zijn het christendom, de islam, het jodendom, het hindoeïsme en het boeddhisme.','In Nederland mag iedereen zelf kiezen wat hij gelooft.']},
+  discriminatie:{3:['Een vooroordeel is een mening over iemand voordat je die persoon kent.','Discriminatie is iemand oneerlijk behandelen om wie hij is, bijvoorbeeld om zijn huidskleur of geloof.','Discriminatie is in Nederland verboden.']},
+  desinfo:{3:['Nepnieuws is nieuws dat niet klopt, maar wel echt lijkt.','Kijk daarom altijd: wie heeft het gemaakt, en staat het ook op een betrouwbare site?','Ook foto\'s kunnen nep zijn.']}
+};
+
+// Gespreksvragen: [groep 3-6, vanaf groep 7]. Altijd vrijwillig; het antwoord wordt nergens bewaard.
+const GESPREK = {
+  inspraak:['Waarover zou jij thuis samen willen stemmen? Hoe zou je het eerlijk doen?','Wanneer is het eerlijk dat de meerderheid beslist, en wanneer niet?'],
+  bestuur:['Wat zou jij veranderen in jouw straat of buurt? Aan wie zou je dat vragen?','Welk besluit van de gemeente merk jij in je eigen buurt? Wat vind je ervan?'],
+  rijk:[null,'Wat zou jij als eerste regelen als je minister was? Waarom?'],
+  verkiezingen:['Waarom is het belangrijk dat stemmen geheim is?','Vind jij dat jongeren vanaf 16 jaar zouden moeten mogen stemmen? Waarom wel of niet?'],
+  europa:[null,'Wat merk jij in je eigen leven van de Europese Unie?'],
+  invloed:[null,'Stel dat je iets wilt veranderen in je gemeente. Hoe zou je dat aanpakken?'],
+  regels:['Welke regel hebben jullie thuis? Waarom is die regel er?','Welke regel of wet vind jij niet eerlijk? Hoe zou je hem veranderen?'],
+  grondrechten:['Welk grondrecht vind jij het belangrijkst? Waarom?','Mag je met vrijheid van meningsuiting alles zeggen? Waar ligt voor jou de grens?'],
+  mensenrechten:['Welk kinderrecht merk jij elke dag?','Welk mensenrecht wordt volgens jou nu nog te weinig beschermd?'],
+  machten:[null,'Waarom is het gevaarlijk als één persoon alle macht heeft?'],
+  recht:['Waarom mag je niet zelf iemand straffen, maar beslist een rechter?','Wat vind jij belangrijker bij een straf: dat iemand ervan leert, of dat de dader krijgt wat hij verdient?'],
+  basiswaarden:['Wanneer heb jij iemand geholpen die het moeilijk had?','Kun je een voorbeeld bedenken waarbij vrijheid en gelijkwaardigheid botsen?'],
+  normen:['Wat vinden jullie thuis heel belangrijk? Hoe merk je dat?','Welke norm is bij jou thuis anders dan bij een vriend of vriendin?'],
+  dialoog:['Wat doen jullie thuis als er ruzie is?','Hoe praat je goed met iemand die het helemaal niet met je eens is?'],
+  dilemma:[null,'Bedenk een moeilijke keuze waarbij twee dingen allebei belangrijk zijn. Wat zou jij kiezen, en waarom?'],
+  identiteit:['Bij welke groepen hoor jij? In welke groep voel je je het fijnst?','Wanneer voelde jij groepsdruk? Wat deed je toen?'],
+  diversiteit:['Waarin lijk jij op iemand bij jou thuis, en waarin ben je anders?','Wat heb jij geleerd van iemand die heel anders is dan jij?'],
+  levensbeschouwing:['Welke feesten vieren jullie thuis? Wat weet je erover?','Hoe kun je goed samenleven met mensen die iets anders geloven dan jij?'],
+  discriminatie:['Wat kun je doen als je ziet dat iemand buitengesloten wordt?','Wanneer wordt een grap kwetsend? Wie bepaalt dat?'],
+  migratie:[null,'Waarom verhuizen mensen naar een ander land? Wat zou jij het moeilijkst vinden?'],
+  meedoen:['Welke taak doe jij thuis die het hele gezin helpt?','Welk vrijwilligerswerk zou jij willen doen, en waarom?'],
+  duurzaam:['Wat doen jullie thuis al voor de aarde? Wat kan er nog bij?','Wat zou jij willen veranderen om duurzamer te leven? Wat maakt dat moeilijk?'],
+  geld:['Waarvoor zou jij willen sparen? Hoe lang duurt dat?','Waarom vinden mensen het lastig om niet te veel uit te geven?'],
+  verzorgingsstaat:[null,'Waarom betalen we samen belasting? Waar gaat dat geld naartoe?'],
+  nieuws:['Welk nieuws heb jij deze week gehoord? Was het een feit of een mening?','Waar haal jij je nieuws vandaan? Hoe weet je of het klopt?'],
+  online:['Wat mag je wel en niet delen als je online bent?','Wat zou je doen als iemand een nare foto van een klasgenoot deelt?'],
+  beinvloeding:['Kijk samen naar een reclame. Wat wil de reclame dat je doet?','Waarom zie jij online andere berichten dan je ouders?'],
+  desinfo:['Hoe kun je zien of een bericht echt of nep is?','Heb jij weleens nepnieuws gezien? Hoe kwam je erachter?']
+};
+
+// ---------- uitleg vooraf ----------
+const introBand = n => n<=2?1:n<=4?3:5;
+// de tekst voor dit niveau: eenvoudige tekst voor groep 3-6 (of die van groep 3-4 als er geen groep 5-6 is), anders de kern
+function themaKern(t,n){
+  const j=INTRO_JONG[t.id]||{}, b=introBand(n);
+  if(b===1) return j[1]||j[3]||t.kern;
+  if(b===3) return j[3]||j[1]||t.kern;
+  return t.kern;
+}
+function introBegrippen(t,n){
+  return t.begrippen.filter(x=>x[2]<=n&&!(x[3]<n)).sort((a,c)=>c[2]-a[2]).slice(0,4);
+}
+const introSleutel = (t,n) => t.id+'.'+introBand(n);
+function introThema(it){ const ld=it&&LD[it.ld]; return ld&&THEMAS[ld.tv-1] }
+function introNodig(it){
+  if(!it||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||['herhaal','spiegel','onderhoud','succes'].includes(it.bron)) return false;
+  if(SES.introGehad||SES.ctx&&(SES.ctx.opdracht||SES.ctx.les||['fouten','herhaal'].includes(SES.ctx.modus))) return false;   // na een lesbrief is de uitleg al geweest
+  const t=introThema(it); if(!t) return false;
+  return !((S.intro||{})[introSleutel(t,it.niv)]);
+}
+let INTRO_IT=null;
+const _toonItemIntro=toonItem;
+toonItem=function(it){
+  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:it.niv}); introVoorlezen(it.niv); return }
+  return _toonItemIntro(it);
+};
+function introVoorlezen(niv){ if(niv<=2&&typeof autoLezen==='function'&&autoLezen()) setTimeout(()=>{ try{ if(!bezigMetVoorlezen()) voorlezen() }catch(e){} },450) }
+function introKlaar(){
+  const p=param||{}, t=THEMAS[(+p.th||1)-1]; S.intro=S.intro||{}; if(t) S.intro[introSleutel(t,+p.niv||S.niv)]=Date.now(); bewaar(false);
+  try{ stopVoorlezen() }catch(e){}
+  const it=INTRO_IT; INTRO_IT=null; if(it) _toonItemIntro(it); else go('thema',{th:p.th});
+}
+function introStop(){ try{ stopVoorlezen() }catch(e){} if(INTRO_IT){ INTRO_IT=null; stopSessie() } else go('thema',{th:(param||{}).th}) }
+SCHERMEN.intro=function(p){
+  const t=THEMAS[(+p.th||1)-1]; if(!t) return SCHERMEN.home();
+  const n=+p.niv||S.niv, d=DOM[t.dom], bg=introBegrippen(t,n), oefenen=!!INTRO_IT;
+  return `<div class="wrap smal" id="introScherm"><div class="top"><button class="terug" onclick="introStop()">← ${oefenen?'Stoppen':'Terug'}</button><h1>${esc(t.naam)}</h1></div>
+   <div class="kaart introkaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · uitleg vooraf</span><button class="rmknop" onclick="voorlezen()" title="Lees de uitleg voor">🔊 Lees voor</button></div>
+   <div id="qbody"><h2>Waar gaat het over?</h2>${themaKern(t,n).map(x=>`<p>${esc(x)}</p>`).join('')}
+   ${bg.length?`<h3>Belangrijke woorden</h3><ul class="introwoorden">${bg.map(x=>`<li><b>${esc(x[0])}</b>: ${esc(x[1])}.</li>`).join('')}</ul>`:''}</div>
+   <div class="voet"><button class="knop vol" onclick="introKlaar()">${oefenen?'Begin met oefenen':'Klaar'}</button></div></div></div>`;
+};
+
+// ---------- gespreksvraag na een thema ----------
+const GESPREK_SLEUTEL='bon-gesprek';   // alleen welke vragen al getoond zijn (thema.band), nooit een antwoord
+function gesprekGehad(){ try{ return JSON.parse(localStorage.getItem(GESPREK_SLEUTEL)||'{}')||{} }catch(e){ return {} } }
+function gesprekNoteer(k){ try{ const g=gesprekGehad(); g[k]=1; localStorage.setItem(GESPREK_SLEUTEL,JSON.stringify(g)) }catch(e){} }
+function gesprekVraag(t,n){ const v=GESPREK[t.id]; if(!v) return null; return n<=4?(v[0]||null):(v[1]||null) }
+const _startOefenGesprek=startOefen;
+startOefen=function(ctx){ const r=_startOefenGesprek(ctx); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
+// Welk thema hoort bij deze ronde? Een thema-ronde, of een thema dat in deze ronde de 80% haalde.
+function gesprekThema(){
+  if(!SES||SES.soort!=='oefen'||!SES.ctx||SES.ctx.opdracht) return null;
+  const n=SES.ctx.niv||S.niv;
+  if(SES.ctx.modus==='tijdvak') return THEMAS[SES.ctx.tv-1]||null;
+  if(SES.ctx.modus==='ld'&&LD[SES.ctx.ld]) return THEMAS[LD[SES.ctx.ld].tv-1]||null;
+  if(SES.thStart) return THEMAS.find((t,i)=>t.van<=n&&SES.thStart[i]<DREMPEL&&thB(t.nr,n)>=DREMPEL)||null;
+  return null;
+}
+function gesprekHtml(){
+  if(!SES||!SES.res||SES.res.length<5) return '';
+  const t=gesprekThema(); if(!t) return '';
+  const n=SES.ctx.niv||S.niv, v=gesprekVraag(t,n), k=t.id+'.'+(n<=4?'j':'o'); if(!v||gesprekGehad()[k]) return '';
+  gesprekNoteer(k);
+  const zc=gesprekZc('gesprek-'+t.id,v,n);
+  return `<div class="gesprek" style="text-align:left;margin:16px 0"><span class="eyebrow">💬 Praat erover · ${esc(t.naam)}</span>
+    <p class="klein zacht" style="margin:6px 0 8px">Bespreek deze vraag thuis of in de klas. Er is geen goed of fout antwoord.</p>${zc}</div>`;
+}
+// gespreksvraag of thuisvraag met de gedeelde zelfcheck (spreekmodus: geen tekstvak, alleen een checklist)
+function gesprekZc(id,vraag,n){
+  const lijst=n<=4?['Ik heb verteld wat ik vind.','Ik heb gezegd waarom.','Ik heb naar de ander geluisterd.']
+    :['Ik heb mijn mening gegeven.','Ik heb een argument genoemd.','Ik heb gevraagd wat de ander vindt, en waarom.'];
+  return typeof zcHtml==='function'?zcHtml(id,{vraag,spreken:true,checklist:lijst}):`<p><b>${esc(vraag)}</b></p>`;
+}
+const _ditKunJeNuGesprek=ditKunJeNuHtml;
+ditKunJeNuHtml=function(){ let h=_ditKunJeNuGesprek(); try{ h+=gesprekHtml() }catch(e){} return h };
 
 // ===== Voorpagina en inlogpagina =====
 // Burgerschap op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
