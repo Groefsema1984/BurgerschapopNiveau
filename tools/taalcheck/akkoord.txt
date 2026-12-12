@@ -38,6 +38,7 @@ MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: a
 MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische rechtsstaat is een voorwaarde om mee te kunnen praten. Oefenen door jezelf te overhoren werkt beter dan herlezen 
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
+MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.
 MORFOLOGIK_RULE_NL_NL | Celio | Terugblikken. Reflectie maakt maatschappelijke projecten effectiever (Celio, Durlak en Dymnicki, 2011).
 MORFOLOGIK_RULE_NL_NL | Contact© | Burgerschap op NiveauDemocratie, rechtsstaat en samenleven, adaptief geoefend van groep 3 tot en met 6 vwo.Contact© 2026 Op Niveau · Alle rechten voorbehouden 3
 MORFOLOGIK_RULE_NL_NL | Contact© | Burgerschap op NiveauDemocratie, rechtsstaat en samenleven, adaptief geoefend van groep 5 tot en met de bovenbouw.Contact© 2026 Op Niveau · Alle rechten voorbeh
@@ -57,6 +58,7 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Platenspeurtocht | Platenspeurtocht in tweetallen
 MORFOLOGIK_RULE_NL_NL | Rawls | Korte uitleg van Rawls, Nozick en het utilisme, rollenkaarten met onbekende posities in de samenleving.
+MORFOLOGIK_RULE_NL_NL | Refoulement | Refoulement: iemand terugsturen naar een land waar hij gevaar loopt.
 MORFOLOGIK_RULE_NL_NL | Rolkaarten | Rolkaarten: burgemeester (voorzitter), wethouder, raadsleden van drie partijen, insprekers (buurtbewoners, ondernemer, kinderen).
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
@@ -70,8 +72,11 @@ MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer 
 MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
 MORFOLOGIK_RULE_NL_NL | beheerstmee | niveau beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | bezignog | niveau beheerstmee bezignog niet geoefendkomt op een hoger niveau
+MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: kiesrecht, politieke partij, verkiezingsprogramma, lijsttrekker, stembureau, coalitie, oppositie, formatie, zetel, evenredige vertegenw
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
+MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
+MORFOLOGIK_RULE_NL_NL | chambre | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | dilemmakaarten | Een lijn op de vloer met eens en oneens aan de uiteinden, drie dilemmakaarten.
 MORFOLOGIK_RULE_NL_NL | dilemmalijntje | Het dilemmalijntje
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
@@ -99,8 +104,14 @@ MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bi
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
 MORFOLOGIK_RULE_NL_NL | planet | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
 MORFOLOGIK_RULE_NL_NL | prosperity | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, Europees Hof voor de Rechten van de Mens, verdrag, Amnesty
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, verdrag, Amnesty International, universeel, foltering, men
+MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt UVRM.
+MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt foltering.
 MORFOLOGIK_RULE_NL_NL | rolkaart | Voorbereiden: groepjes lezen hun rolkaart en bedenken twee argumenten.
 MORFOLOGIK_RULE_NL_NL | rolkaarten | Een eenvoudige zaak (een fiets is gestolen van het schoolplein, een verdachte zegt dat hij hem leende), rolkaarten, bewijskaarten.
+MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
+MORFOLOGIK_RULE_NL_NL | réflexion | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt waarde.
@@ -140,6 +151,10 @@ NL_SIMPLE_REPLACE_TV_KIJKT | tv kijkt | Hoeveel uur je per dag naar een telefoon
 NL_SIMPLE_REPLACE_TV_KIJKT | tv kijkt | Schermtijd: hoeveel uur je per dag naar een telefoon, tablet of tv kijkt.
 NL_SIMPLE_REPLACE_VMBO_KLAS | vmbo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
 NL_SIMPLE_REPLACE_VWO_KLAS | vwo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
+RECHTERLIJK | Rechterlijk | Rechterlijk activisme: uitspraken waarmee de rechtspraak volgens critici veel invloed op beleid krijgt.
+RECHTERLIJK | rechterlijk | Begrippen bij dit thema: trias politica, wetgevende macht, uitvoerende macht, rechterlijke macht, Montesquieu, rechtsstaat, legaliteitsbeginsel, willekeur, dict
+RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt constitutioneel hof.
+RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt uitvoerende macht.
 RECHTERLIJK | rechterlijk | Drie groepskaarten (wetgevend: regering en parlement, uitvoerend: regering en ministeries, rechterlijk: rechters), een wetsvoorstel (bijvoorbeeld: telefoonverbo
 STAP-VOOR-STAP-PLAN | stap voor stap achteruit | Verklaren: hoe gaat een democratie stap voor stap achteruit? Zet de stappen in een schema.
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
