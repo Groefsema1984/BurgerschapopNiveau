@@ -1,16 +1,16 @@
 # Dekking: thema's, kerndoelen burgerschap en eindtermen maatschappijleer
 
-Automatisch gemaakt met `node tools/dekking.js`. **659 leerdoelen**, 28 thema's, 985 meerkeuzevragen, 360 begrippen (ook als koppel- en invulvraag) en 144 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
+Automatisch gemaakt met `node tools/dekking.js`. **729 leerdoelen**, 28 thema's, 1176 meerkeuzevragen, 447 begrippen (ook als koppel- en invulvraag) en 144 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
 
 ## Leerdoelen per niveau en domein
 
 | Niveau | Doelgroep | Democratie | Rechtsstaat | Waarden en dilemma's | Samenleven en diversiteit | Meedoen en geld | Nieuws en media | Totaal |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Groep 3 | 1 | 2 | 3 | 2 | 2 | 1 | 11 |
-| 2 | Groep 4 | 2 | 3 | 3 | 2 | 3 | 2 | 15 |
-| 3 | Groep 5 | 2 | 3 | 5 | 2 | 4 | 2 | 18 |
-| 4 | Groep 6 | 6 | 7 | 9 | 12 | 7 | 7 | 48 |
-| 5 | Groep 7 | 12 | 12 | 10 | 12 | 9 | 10 | 65 |
+| 1 | Groep 3 | 2 | 4 | 6 | 4 | 5 | 4 | 25 |
+| 2 | Groep 4 | 4 | 4 | 6 | 4 | 6 | 6 | 30 |
+| 3 | Groep 5 | 6 | 8 | 6 | 8 | 6 | 8 | 42 |
+| 4 | Groep 6 | 9 | 12 | 9 | 12 | 9 | 12 | 63 |
+| 5 | Groep 7 | 12 | 12 | 10 | 12 | 9 | 12 | 67 |
 | 6 | Groep 8 | 16 | 15 | 12 | 15 | 12 | 12 | 82 |
 | 7 | Klas 1 | 15 | 12 | 12 | 15 | 12 | 12 | 78 |
 | 8 | Klas 2 | 15 | 12 | 12 | 15 | 12 | 12 | 78 |
@@ -25,34 +25,34 @@ Aantal leerdoelen per thema en niveau.
 
 | Thema | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Totaal |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ✋ Meebeslissen en stemmen | 1 | 2 | 2 | 3 | 3 | 3 |  |  |  |  |  |  | 14 |
-| 🏛️ Gemeente, provincie en waterschap |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 27 |
+| ✋ Meebeslissen en stemmen | 2 | 2 | 2 | 3 | 3 | 3 |  |  |  |  |  |  | 15 |
+| 🏛️ Gemeente, provincie en waterschap |  | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 31 |
 | 👑 Regering en parlement |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 24 |
-| 🗳️ Verkiezingen en partijen |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 24 |
+| 🗳️ Verkiezingen en partijen |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
 | 🇪🇺 Europa en de wereld |  |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
 | 📣 Invloed uitoefenen |  |  |  |  |  | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 19 |
-| 📏 Regels en wetten | 1 | 2 | 2 | 3 | 3 | 3 |  |  |  |  |  |  | 14 |
-| 📜 Grondwet en grondrechten |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 27 |
-| 🧒 Kinder- en mensenrechten | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 28 |
+| 📏 Regels en wetten | 2 | 2 | 2 | 3 | 3 | 3 |  |  |  |  |  |  | 15 |
+| 📜 Grondwet en grondrechten |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
+| 🧒 Kinder- en mensenrechten | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 33 |
 | ⚖️ Scheiding der machten |  |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
-| 👩‍⚖️ Politie en rechtspraak |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 24 |
-| 🤝 Vrijheid, gelijkwaardigheid en solidariteit | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 31 |
-| 🧭 Normen en waarden | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 22 |
-| 💬 Praten, luisteren en conflicten | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 |  |  |  |  | 18 |
+| 👩‍⚖️ Politie en rechtspraak |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
+| 🤝 Vrijheid, gelijkwaardigheid en solidariteit | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 33 |
+| 🧭 Normen en waarden | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
+| 💬 Praten, luisteren en conflicten | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 |  |  |  |  | 21 |
 | 🔀 Dilemma's en botsende waarden |  |  |  |  | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 22 |
-| 🪞 Identiteit en groepen | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 21 |
-| 🌈 Verschillen tussen mensen | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 30 |
-| 🕊️ Geloof en levensbeschouwing |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 27 |
-| 🚫 Vooroordelen en discriminatie |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 27 |
+| 🪞 Identiteit en groepen | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
+| 🌈 Verschillen tussen mensen | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 33 |
+| 🕊️ Geloof en levensbeschouwing |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
+| 🚫 Vooroordelen en discriminatie |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
 | 🧳 Migratie en samenleven |  |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
-| 🙋 Bijdragen aan de samenleving | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 23 |
-| 🌱 Duurzaamheid en de wereld |  |  |  | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 25 |
-| 💶 Omgaan met geld | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 22 |
+| 🙋 Bijdragen aan de samenleving | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
+| 🌱 Duurzaamheid en de wereld | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
+| 💶 Omgaan met geld | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
 | 🏥 Werk, belasting en verzorgingsstaat |  |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
-| 📰 Nieuws, feit en mening |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 27 |
-| 🔒 Online veilig en respectvol | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
-| 🎯 Reclame en algoritmes |  |  |  | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 25 |
-| 🔎 Nepnieuws en betrouwbaarheid |  |  |  |  | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 22 |
+| 📰 Nieuws, feit en mening | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
+| 🔒 Online veilig en respectvol | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 33 |
+| 🎯 Reclame en algoritmes | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
+| 🔎 Nepnieuws en betrouwbaarheid |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
 
 ## Koppeling met kerndoelen en eindtermen
 
@@ -60,34 +60,34 @@ po = kerndoelen burgerschap primair onderwijs, vo = kerndoelen onderbouw vo (SLO
 
 | Thema | Domein | Niveaus | Vragen | Begrippen | Volgorde | Aantikken | Saboteur | Kerndoelen en eindtermen |
 |---|---|---|---|---|---|---|---|---|
-| ✋ Meebeslissen en stemmen | Democratie | 1–6 | 39 | 10 | 3 | 2 | 2 | po 21A |
-| 🏛️ Gemeente, provincie en waterschap | Democratie | 4–12 | 37 | 15 | 3 | 2 | 3 | po 21A · vo 20A · ML D3 |
+| ✋ Meebeslissen en stemmen | Democratie | 1–6 | 44 | 14 | 3 | 2 | 2 | po 21A |
+| 🏛️ Gemeente, provincie en waterschap | Democratie | 2–12 | 49 | 19 | 3 | 2 | 3 | po 21A · vo 20A · ML D3 |
 | 👑 Regering en parlement | Democratie | 5–12 | 39 | 17 | 4 | 2 | 3 | po 21A · vo 20A · ML C (havo/vwo), D3 |
-| 🗳️ Verkiezingen en partijen | Democratie | 5–12 | 39 | 17 | 4 | 2 | 4 | po 21A · vo 20A · ML D2, D3 |
+| 🗳️ Verkiezingen en partijen | Democratie | 3–12 | 51 | 21 | 4 | 2 | 4 | po 21A · vo 20A · ML D2, D3 |
 | 🇪🇺 Europa en de wereld | Democratie | 6–12 | 27 | 10 | 2 | 1 | 2 | vo 19A · ML C3, E3 |
 | 📣 Invloed uitoefenen | Democratie | 6–12 | 27 | 13 | 1 | 1 | 1 | po 21A · vo 20A · ML D2, D4 |
-| 📏 Regels en wetten | Rechtsstaat | 1–6 | 37 | 10 | 3 | 2 | 2 | po 20A, 21B |
-| 📜 Grondwet en grondrechten | Rechtsstaat | 4–12 | 34 | 15 | 1 | 3 | 2 | po 20A · vo 19A · ML B1 |
-| 🧒 Kinder- en mensenrechten | Rechtsstaat | 1–12 | 44 | 10 | 0 | 2 | 3 | po 20A · vo 19A · ML B1, B3 |
+| 📏 Regels en wetten | Rechtsstaat | 1–6 | 42 | 14 | 3 | 2 | 2 | po 20A, 21B |
+| 📜 Grondwet en grondrechten | Rechtsstaat | 3–12 | 46 | 19 | 1 | 3 | 2 | po 20A · vo 19A · ML B1 |
+| 🧒 Kinder- en mensenrechten | Rechtsstaat | 1–12 | 51 | 14 | 0 | 2 | 3 | po 20A · vo 19A · ML B1, B3 |
 | ⚖️ Scheiding der machten | Rechtsstaat | 6–12 | 30 | 11 | 1 | 2 | 2 | vo 20A · ML B1, D2 |
-| 👩‍⚖️ Politie en rechtspraak | Rechtsstaat | 5–12 | 35 | 19 | 4 | 1 | 2 | vo 20A · ML B2, E2 |
-| 🤝 Vrijheid, gelijkwaardigheid en solidariteit | Waarden en dilemma's | 1–12 | 45 | 9 | 1 | 2 | 2 | po 20A · vo 19A · ML B1 (eindterm 6–7) |
-| 🧭 Normen en waarden | Waarden en dilemma's | 1–9 | 34 | 10 | 0 | 2 | 1 | po 19A, 20A · ML C2 |
-| 💬 Praten, luisteren en conflicten | Waarden en dilemma's | 1–8 | 35 | 10 | 3 | 1 | 1 | po 19A, 20A, 21A · vo 18A, 19A |
+| 👩‍⚖️ Politie en rechtspraak | Rechtsstaat | 3–12 | 47 | 23 | 4 | 1 | 2 | vo 20A · ML B2, E2 |
+| 🤝 Vrijheid, gelijkwaardigheid en solidariteit | Waarden en dilemma's | 1–12 | 52 | 13 | 1 | 2 | 2 | po 20A · vo 19A · ML B1 (eindterm 6–7) |
+| 🧭 Normen en waarden | Waarden en dilemma's | 1–9 | 40 | 14 | 0 | 2 | 1 | po 19A, 20A · ML C2 |
+| 💬 Praten, luisteren en conflicten | Waarden en dilemma's | 1–8 | 41 | 14 | 3 | 1 | 1 | po 19A, 20A, 21A · vo 18A, 19A |
 | 🔀 Dilemma's en botsende waarden | Waarden en dilemma's | 5–12 | 29 | 11 | 1 | 2 | 1 | po 20A · vo 19A · ML B1, E (rechtvaardigheid) |
-| 🪞 Identiteit en groepen | Samenleven en diversiteit | 1–9 | 34 | 10 | 0 | 2 | 1 | po 20B · vo 19B · ML C2 |
-| 🌈 Verschillen tussen mensen | Samenleven en diversiteit | 1–12 | 42 | 13 | 0 | 2 | 2 | po 20B · vo 19B · ML E (pluriforme samenleving), C3 |
-| 🕊️ Geloof en levensbeschouwing | Samenleven en diversiteit | 4–12 | 32 | 14 | 1 | 1 | 2 | po 20B · vo 19B (godsdienst en levensovertuiging) |
-| 🚫 Vooroordelen en discriminatie | Samenleven en diversiteit | 4–12 | 32 | 13 | 1 | 1 | 1 | po 20B · vo 19B · ML E2, C2 |
+| 🪞 Identiteit en groepen | Samenleven en diversiteit | 1–9 | 42 | 14 | 0 | 2 | 1 | po 20B · vo 19B · ML C2 |
+| 🌈 Verschillen tussen mensen | Samenleven en diversiteit | 1–12 | 50 | 17 | 0 | 2 | 2 | po 20B · vo 19B · ML E (pluriforme samenleving), C3 |
+| 🕊️ Geloof en levensbeschouwing | Samenleven en diversiteit | 3–12 | 44 | 18 | 1 | 1 | 2 | po 20B · vo 19B (godsdienst en levensovertuiging) |
+| 🚫 Vooroordelen en discriminatie | Samenleven en diversiteit | 3–12 | 44 | 17 | 1 | 1 | 1 | po 20B · vo 19B · ML E2, C2 |
 | 🧳 Migratie en samenleven | Samenleven en diversiteit | 6–12 | 28 | 12 | 1 | 1 | 1 | vo 19B · ML E1, E3 (pluriforme samenleving) |
-| 🙋 Bijdragen aan de samenleving | Meedoen en geld | 1–9 | 36 | 11 | 0 | 2 | 2 | po 21B · vo 20B |
-| 🌱 Duurzaamheid en de wereld | Meedoen en geld | 4–12 | 32 | 12 | 2 | 1 | 2 | po 21B · vo 20B (duurzaamheidsvraagstukken) |
-| 💶 Omgaan met geld | Meedoen en geld | 1–9 | 43 | 16 | 3 | 2 | 2 | po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E |
+| 🙋 Bijdragen aan de samenleving | Meedoen en geld | 1–9 | 43 | 15 | 0 | 2 | 2 | po 21B · vo 20B |
+| 🌱 Duurzaamheid en de wereld | Meedoen en geld | 1–12 | 44 | 17 | 2 | 1 | 2 | po 21B · vo 20B (duurzaamheidsvraagstukken) |
+| 💶 Omgaan met geld | Meedoen en geld | 1–9 | 50 | 20 | 3 | 2 | 2 | po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E |
 | 🏥 Werk, belasting en verzorgingsstaat | Meedoen en geld | 6–12 | 32 | 19 | 1 | 2 | 2 | vo 20B · ML D (verzorgingsstaat, havo/vwo), E3 |
-| 📰 Nieuws, feit en mening | Nieuws en media | 4–12 | 34 | 14 | 1 | 1 | 2 | po 19A, digitale geletterdheid 22B · vo 21B · ML C3, D3 |
-| 🔒 Online veilig en respectvol | Nieuws en media | 1–12 | 50 | 14 | 2 | 2 | 2 | po 19A, 24A, 24B · vo 18A, 23A, 23B |
-| 🎯 Reclame en algoritmes | Nieuws en media | 4–12 | 30 | 13 | 1 | 1 | 1 | digitale geletterdheid po 22B, 24B, 24C · vo 21B, 23C · ML C3, D3 |
-| 🔎 Nepnieuws en betrouwbaarheid | Nieuws en media | 5–12 | 29 | 12 | 1 | 2 | 1 | digitale geletterdheid po 22B · vo 21B · ML C3, D3, E2 |
+| 📰 Nieuws, feit en mening | Nieuws en media | 1–12 | 46 | 19 | 1 | 1 | 2 | po 19A, digitale geletterdheid 22B · vo 21B · ML C3, D3 |
+| 🔒 Online veilig en respectvol | Nieuws en media | 1–12 | 55 | 18 | 2 | 2 | 2 | po 19A, 24A, 24B · vo 18A, 23A, 23B |
+| 🎯 Reclame en algoritmes | Nieuws en media | 1–12 | 42 | 18 | 1 | 1 | 1 | digitale geletterdheid po 22B, 24B, 24C · vo 21B, 23C · ML C3, D3 |
+| 🔎 Nepnieuws en betrouwbaarheid | Nieuws en media | 3–12 | 41 | 16 | 1 | 2 | 1 | digitale geletterdheid po 22B · vo 21B · ML C3, D3, E2 |
 
 Gaten: 0.
 
@@ -96,37 +96,6 @@ Gaten: 0.
 **Democratie**
 
 - Meebeslissen en stemmen
-
-**Rechtsstaat**
-
-- Regels en wetten
-- Kinder- en mensenrechten
-
-**Waarden en dilemma's**
-
-- Vrijheid, gelijkwaardigheid en solidariteit
-- Normen en waarden
-- Praten, luisteren en conflicten
-
-**Samenleven en diversiteit**
-
-- Identiteit en groepen
-- Verschillen tussen mensen
-
-**Meedoen en geld**
-
-- Bijdragen aan de samenleving
-- Omgaan met geld
-
-**Nieuws en media**
-
-- Online veilig en respectvol
-
-## Niveau 2 · Groep 4 · Wat mag ik en wat moet ik?
-
-**Democratie**
-
-- Meebeslissen en stemmen
 - Begrippen: meebeslissen en stemmen
 
 **Rechtsstaat**
@@ -134,41 +103,7 @@ Gaten: 0.
 - Regels en wetten
 - Begrippen: regels en wetten
 - Kinder- en mensenrechten
-
-**Waarden en dilemma's**
-
-- Vrijheid, gelijkwaardigheid en solidariteit
-- Normen en waarden
-- Praten, luisteren en conflicten
-
-**Samenleven en diversiteit**
-
-- Identiteit en groepen
-- Verschillen tussen mensen
-
-**Meedoen en geld**
-
-- Bijdragen aan de samenleving
-- Begrippen: bijdragen aan de samenleving
-- Omgaan met geld
-
-**Nieuws en media**
-
-- Online veilig en respectvol
-- Begrippen: online veilig en respectvol
-
-## Niveau 3 · Groep 5 · Meepraten en meedoen
-
-**Democratie**
-
-- Meebeslissen en stemmen
-- Begrippen: meebeslissen en stemmen
-
-**Rechtsstaat**
-
-- Regels en wetten
-- Begrippen: regels en wetten
-- Kinder- en mensenrechten
+- Begrippen: kinder- en mensenrechten
 
 **Waarden en dilemma's**
 
@@ -177,23 +112,141 @@ Gaten: 0.
 - Normen en waarden
 - Begrippen: normen en waarden
 - Praten, luisteren en conflicten
+- Begrippen: praten, luisteren en conflicten
 
 **Samenleven en diversiteit**
 
 - Identiteit en groepen
+- Begrippen: identiteit en groepen
 - Verschillen tussen mensen
+- Begrippen: verschillen tussen mensen
 
 **Meedoen en geld**
 
 - Bijdragen aan de samenleving
 - Begrippen: bijdragen aan de samenleving
+- Duurzaamheid en de wereld
 - Omgaan met geld
 - Begrippen: omgaan met geld
 
 **Nieuws en media**
 
+- Nieuws, feit en mening
 - Online veilig en respectvol
 - Begrippen: online veilig en respectvol
+- Reclame en algoritmes
+
+## Niveau 2 · Groep 4 · Wat mag ik en wat moet ik?
+
+**Democratie**
+
+- Meebeslissen en stemmen
+- Begrippen: meebeslissen en stemmen
+- Gemeente, provincie en waterschap
+- Begrippen: gemeente, provincie en waterschap
+
+**Rechtsstaat**
+
+- Regels en wetten
+- Begrippen: regels en wetten
+- Kinder- en mensenrechten
+- Begrippen: kinder- en mensenrechten
+
+**Waarden en dilemma's**
+
+- Vrijheid, gelijkwaardigheid en solidariteit
+- Begrippen: vrijheid, gelijkwaardigheid en solidariteit
+- Normen en waarden
+- Begrippen: normen en waarden
+- Praten, luisteren en conflicten
+- Begrippen: praten, luisteren en conflicten
+
+**Samenleven en diversiteit**
+
+- Identiteit en groepen
+- Begrippen: identiteit en groepen
+- Verschillen tussen mensen
+- Begrippen: verschillen tussen mensen
+
+**Meedoen en geld**
+
+- Bijdragen aan de samenleving
+- Begrippen: bijdragen aan de samenleving
+- Duurzaamheid en de wereld
+- Begrippen: duurzaamheid en de wereld
+- Omgaan met geld
+- Begrippen: omgaan met geld
+
+**Nieuws en media**
+
+- Nieuws, feit en mening
+- Begrippen: nieuws, feit en mening
+- Online veilig en respectvol
+- Begrippen: online veilig en respectvol
+- Reclame en algoritmes
+- Begrippen: reclame en algoritmes
+
+## Niveau 3 · Groep 5 · Meepraten en meedoen
+
+**Democratie**
+
+- Meebeslissen en stemmen
+- Begrippen: meebeslissen en stemmen
+- Gemeente, provincie en waterschap
+- Begrippen: gemeente, provincie en waterschap
+- Verkiezingen en partijen
+- Begrippen: verkiezingen en partijen
+
+**Rechtsstaat**
+
+- Regels en wetten
+- Begrippen: regels en wetten
+- Grondwet en grondrechten
+- Begrippen: Grondwet en grondrechten
+- Kinder- en mensenrechten
+- Begrippen: kinder- en mensenrechten
+- Politie en rechtspraak
+- Begrippen: politie en rechtspraak
+
+**Waarden en dilemma's**
+
+- Vrijheid, gelijkwaardigheid en solidariteit
+- Begrippen: vrijheid, gelijkwaardigheid en solidariteit
+- Normen en waarden
+- Begrippen: normen en waarden
+- Praten, luisteren en conflicten
+- Begrippen: praten, luisteren en conflicten
+
+**Samenleven en diversiteit**
+
+- Identiteit en groepen
+- Begrippen: identiteit en groepen
+- Verschillen tussen mensen
+- Begrippen: verschillen tussen mensen
+- Geloof en levensbeschouwing
+- Begrippen: geloof en levensbeschouwing
+- Vooroordelen en discriminatie
+- Begrippen: vooroordelen en discriminatie
+
+**Meedoen en geld**
+
+- Bijdragen aan de samenleving
+- Begrippen: bijdragen aan de samenleving
+- Duurzaamheid en de wereld
+- Begrippen: duurzaamheid en de wereld
+- Omgaan met geld
+- Begrippen: omgaan met geld
+
+**Nieuws en media**
+
+- Nieuws, feit en mening
+- Begrippen: nieuws, feit en mening
+- Online veilig en respectvol
+- Begrippen: online veilig en respectvol
+- Reclame en algoritmes
+- Begrippen: reclame en algoritmes
+- Nepnieuws en betrouwbaarheid
+- Begrippen: nepnieuws en betrouwbaarheid
 
 ## Niveau 4 · Groep 6 · Welke rechten heeft iedereen?
 
@@ -205,6 +258,9 @@ Gaten: 0.
 - Gemeente, provincie en waterschap
 - Begrippen: gemeente, provincie en waterschap
 - Begrippen invullen: gemeente, provincie en waterschap
+- Verkiezingen en partijen
+- Begrippen: verkiezingen en partijen
+- Begrippen invullen: verkiezingen en partijen
 
 **Rechtsstaat**
 
@@ -215,6 +271,11 @@ Gaten: 0.
 - Begrippen: Grondwet en grondrechten
 - Begrippen invullen: Grondwet en grondrechten
 - Kinder- en mensenrechten
+- Begrippen: kinder- en mensenrechten
+- Begrippen invullen: kinder- en mensenrechten
+- Politie en rechtspraak
+- Begrippen: politie en rechtspraak
+- Begrippen invullen: politie en rechtspraak
 
 **Waarden en dilemma's**
 
@@ -249,6 +310,8 @@ Gaten: 0.
 - Begrippen: bijdragen aan de samenleving
 - Begrippen invullen: bijdragen aan de samenleving
 - Duurzaamheid en de wereld
+- Begrippen: duurzaamheid en de wereld
+- Begrippen invullen: duurzaamheid en de wereld
 - Omgaan met geld
 - Begrippen: omgaan met geld
 - Begrippen invullen: omgaan met geld
@@ -262,6 +325,11 @@ Gaten: 0.
 - Begrippen: online veilig en respectvol
 - Begrippen invullen: online veilig en respectvol
 - Reclame en algoritmes
+- Begrippen: reclame en algoritmes
+- Begrippen invullen: reclame en algoritmes
+- Nepnieuws en betrouwbaarheid
+- Begrippen: nepnieuws en betrouwbaarheid
+- Begrippen invullen: nepnieuws en betrouwbaarheid
 
 ## Niveau 5 · Groep 7 · Nederland is een democratie
 
@@ -347,6 +415,8 @@ Gaten: 0.
 - Begrippen: reclame en algoritmes
 - Begrippen invullen: reclame en algoritmes
 - Nepnieuws en betrouwbaarheid
+- Begrippen: nepnieuws en betrouwbaarheid
+- Begrippen invullen: nepnieuws en betrouwbaarheid
 
 ## Niveau 6 · Groep 8 · Klaar als burger
 

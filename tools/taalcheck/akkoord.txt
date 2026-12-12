@@ -22,6 +22,7 @@ IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee lette
 JOU_JOUW | jou reclame | Adverteerders betalen om jou reclame te tonen
 KERSTMAN | god | Humanisme: levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Levensbeschouwing is breder: het omvat ook overtuigingen zonder god, zoals het humanisme
+KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal
 KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Wat iemand gelooft of vindt over het leven, met of zonder god
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
@@ -133,6 +134,7 @@ NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Wat is je online ident
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
+NL_SIMPLE_REPLACE_TV_KIJKT | tv kijkt | Hoeveel uur je per dag naar een telefoon, tablet of tv kijkt.
 NL_SIMPLE_REPLACE_TV_KIJKT | tv kijkt | Schermtijd: hoeveel uur je per dag naar een telefoon, tablet of tv kijkt.
 NL_SIMPLE_REPLACE_VMBO_KLAS | vmbo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
 NL_SIMPLE_REPLACE_VWO_KLAS | vwo klas | Voor vmbo klas 3-4 en havo/vwo klas 4

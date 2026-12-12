@@ -65,7 +65,7 @@ function themaLeerdoelen(t){
       vo.length?{volg:v=>({vraag:v.vo.vraag,delen:v.vo.delen})}:{},
       ti.length?{tik:v=>({vraag:v.ti.vraag,woorden:v.ti.woorden,goed:v.ti.goed})}:{},
       sa.length?{sab:v=>v.sa}:{}));
-    const bg=t.begrippen.filter(b=>b[2]<=n);
+    const bg=t.begrippen.filter(b=>b[2]<=n&&!(b[3]<n));   // b[3]: tot welk niveau (eenvoudige begrippen voor groep 3-5)
     if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       uitleg:'Begrippen bij dit thema: '+bg.map(b=>b[0]).join(', ')+'.',
       maak:r=>{ const b=r.pick(bg), ander=bg.filter(x=>x!==b);

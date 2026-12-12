@@ -112,7 +112,7 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   console.log('bijna-dubbele keuzes gecontroleerd: '+bd.length); }
 // Uitleg per foute keuze ('fout § uitleg § denkfout', verbeterronde 4): hooguit 20 woorden, een bekende denkfout,
 // en het aantal vragen met zo'n uitleg mag alleen stijgen (ondergrens hieronder ophogen na elke ronde).
-{ const MIN_FFB=470; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
+{ const MIN_FFB=660; const ids=[...fs.readFileSync(path.join(src,'misconcepties.js'),'utf8').matchAll(/\{id:'([a-z]+)'/g)].map(m=>m[1]); let mv=0; const fl=[];
   ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const e=Object.entries(v.ffb||{}); if(e.length) mv++;
     e.forEach(([f,[fb,tag]])=>{ if(!v.fout.includes(f)) fl.push(t.id+': uitleg hoort bij onbekende keuze '+f);
       if(fb.split(/\s+/).length>20) fl.push(t.id+': uitleg te lang ('+fb.split(/\s+/).length+' woorden): '+fb);
@@ -163,4 +163,12 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   ['didactiek.js','ouders.js','steun.js','docent.js'].forEach(f=>fs.readFileSync(path.join(src,f),'utf8').split('\n').forEach((r,i)=>{ if(VREEMD.test(r)) fl.push(f+':'+(i+1)+' bevat een Taal- of Geschiedenisregel') }));
   if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ vakteksten: '+x)) }
   console.log('vakteksten gecontroleerd (geheugenkaart, thuistips): '+fl.length+' fouten'); }
+// Groep 3-5 (verbeterronde 9): genoeg leerdoelen en genoeg verschillende vragen om een jaar mee te oefenen.
+// Niveau 1-3 minstens 24, 30 en 36 leerdoelen; elk themaleerdoel op niveau 1-3 heeft minstens 12 verschillende vragen.
+{ const MIN={1:24,2:30,3:36}; const fl=[];
+  for(const n of [1,2,3]){ const k=LDS.filter(l=>l.niv===n).length; if(k<MIN[n]) fl.push('niveau '+n+': '+k+' leerdoelen (minimaal '+MIN[n]+')');
+    ctx.THEMAS.filter(t=>t.van<=n&&t.tot>=n).forEach(t=>{ const alle=t.vragen.filter(q=>q.niv<=n); let pool=alle.filter(q=>q.niv>=n-3); if(pool.length<6) pool=alle;
+      const u=new Set(pool.map(q=>q.vraag)).size; if(u<12) fl.push(t.id+'.'+n+': '+u+' verschillende vragen (minimaal 12)') }) }
+  if(fl.length){ fouten++; fl.slice(0,10).forEach(x=>console.log('✗ groep 3-5: '+x)) }
+  console.log('groep 3-5 gecontroleerd (leerdoelen en varianten): '+fl.length+' fouten'); }
 process.exit(fouten?1:0);
