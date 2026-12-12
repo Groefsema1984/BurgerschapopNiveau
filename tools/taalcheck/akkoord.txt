@@ -49,6 +49,7 @@ MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/o
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Matteüseffect | Wat is het Matteüseffect in de verzorgingsstaat?
+MORFOLOGIK_RULE_NL_NL | Niveauop-niveau | © 2026 Op Niveau · Burgerschap op Niveauop-niveau.nlPrivacy
 MORFOLOGIK_RULE_NL_NL | Nozick | Korte uitleg van Rawls, Nozick en het utilisme, rollenkaarten met onbekende posities in de samenleving.
 MORFOLOGIK_RULE_NL_NL | Nozick | Vergelijken: hoe zou een utilist en hoe zou Nozick dit stelsel beoordelen?
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
