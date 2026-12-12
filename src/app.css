@@ -473,3 +473,7 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .vpslim p{margin:8px 0}
 .vpslimey{color:#C8651A}
 .vpzuskaart[data-vak="engels"]{border-top-color:#6544B8}
+/* uitleg vooraf per thema (intro.js) */
+.introkaart h2{margin:6px 0 8px}
+.introwoorden{padding-left:20px;margin:6px 0 0}
+.introwoorden li{margin:4px 0}

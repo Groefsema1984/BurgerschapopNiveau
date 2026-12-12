@@ -26,6 +26,7 @@ KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordel
 KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Wat iemand gelooft of vindt over het leven, met of zonder god
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
+LICHT_AMANDELGEUR | bericht echt | Hoe kun je zien of een bericht echt of nep is?
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
@@ -148,4 +149,5 @@ T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 U | U | Het begint met de letter U.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+VLAKBIJ | dichtbij | De gemeente regelt zaken dichtbij: straten, speeltuinen en afval.
 VLAKBIJ | dichtbij | De gemeente regelt zaken dichtbij: straten, speeltuinen, afval, paspoorten en bijstand. De gemeenteraad wordt gekozen en bepaalt de hoofdlijnen. Het college van
