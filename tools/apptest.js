@@ -22,7 +22,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const wk=await p.locator('.weekkaart').innerText().catch(()=>'');
   ok(/Op weg naar Niveau 8/.test(wk)&&/4 oefendagen/.test(wk)&&!/Weekdoel/.test(wk),'dashboard toont progressiemeter en dagenteller: '+wk.replace(/\n+/g,' | ').slice(0,140));
   if(process.env.FOTO) await p.locator('.weekkaart').screenshot({path:process.env.FOTO+'/home.png'});
-  await p.evaluate(()=>{ startOefen({modus:'slim'}); for(let k=0;k<10;k++){ const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); if(k<9) volgendeItem() } eindeSessie() });
+  await p.evaluate(()=>{ startOefen({modus:'slim'}); if(scherm==='intro') introKlaar(); for(let k=0;k<10;k++){ const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); if(k<9) volgendeItem() } eindeSessie() });
   await p.waitForTimeout(300);
   const uit=await p.locator('#app').innerText();
   ok(/Op weg naar Niveau 8: \d+%/.test(uit)&&/oefendag/.test(uit),'uitslag na een ronde toont progressiemeter en dagenteller');
@@ -86,7 +86,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const nr=await p.evaluate(()=>THEMAS.find(t=>t.van<=S.niv&&LDS.some(l=>l.tv===t.nr&&l.niv<=S.niv)).nr);
   await p.evaluate(nr=>go('thema',{th:nr}),nr); await p.waitForTimeout(300);
   ok(await p.evaluate(nr=>scherm==='thema'&&document.querySelectorAll('.tlkenmerk li').length===THEMAS[nr-1].kern.length&&!!document.querySelector('dl.begrippen'),nr),'themascherm: kernpunten en begrippen van het thema');
-  const tvok=await p.evaluate(nr=>{ startOefen({modus:'tijdvak',tv:nr}); const ids=[]; for(let k=0;k<8;k++){ ids.push(Q.it.ld); const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); volgendeItem() } go('home'); return ids.every(id=>LD[id].tv===nr)?'':ids.join(',') },nr);
+  const tvok=await p.evaluate(nr=>{ startOefen({modus:'tijdvak',tv:nr}); if(scherm==='intro') introKlaar(); const ids=[]; for(let k=0;k<8;k++){ ids.push(Q.it.ld); const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); volgendeItem() } go('home'); return ids.every(id=>LD[id].tv===nr)?'':ids.join(',') },nr);
   ok(tvok==='','oefenen per thema geeft alleen opgaven van dat thema '+tvok);
   // instaptoets: 20 vragen uit alle zes domeinen, elke vraag wordt getoond; alles goed = omhoog, alles fout = laagste niveau
   const instap=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit=[];

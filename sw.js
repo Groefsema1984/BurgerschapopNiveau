@@ -7,6 +7,7 @@
 const APP = 'bon-app-v3', EXTRA = 'bon-extra-v1';
 const KERN = ['./', './index.html', './manifest.webmanifest', './huisstijl/op-niveau.css', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-burgerschap-licht.svg', './huisstijl/logo/png/icoon-192.png', './huisstijl/logo/png/icoon-512.png', './huisstijl/logo/png/icoon-maskable-192.png', './huisstijl/logo/png/icoon-maskable-512.png', './huisstijl/logo/png/icoon-vierkant-180.png'];
 const WACHT_MS = 2000;
+const BASIS = new URL(self.registration.scope).pathname;   // map van de app, meestal /
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(async c => {
@@ -23,6 +24,8 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url);
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
+  // losse pagina's zoals /uitleg/ gewoon via het netwerk: nooit als index.html bewaren
+  if (r.mode === 'navigate' && url.origin === location.origin && ![BASIS, BASIS + 'index.html'].includes(url.pathname)) return;
   if (r.mode === 'navigate' || (url.origin === location.origin)) {
     const sleutel = r.mode === 'navigate' ? './index.html' : r;
     // app-code met de bouwcode in de naam verandert nooit: uit de cache; een nieuwe versie ruimt de oude op

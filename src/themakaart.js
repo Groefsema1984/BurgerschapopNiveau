@@ -21,7 +21,7 @@ function themaKaart(){
 }
 SCHERMEN.thema=function(p){
   const t=THEMAS[(+p.th||1)-1]||THEMAS[0], n=S.niv, later=t.van>n, b=later?0:thB(t.nr), d=DOM[t.dom];
-  const bg=t.begrippen.filter(x=>x[2]<=Math.max(n,t.van)).sort((a,c)=>a[0].localeCompare(c[0],'nl'));
+  const bg=t.begrippen.filter(x=>x[2]<=Math.max(n,t.van)&&!(x[3]<Math.max(n,t.van))).sort((a,c)=>a[0].localeCompare(c[0],'nl'));
   const buren=THEMAS.filter(x=>x.dom===t.dom), i=buren.indexOf(t);
   return `<section class="foto paginakop tvkop" style="border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button>
      <span class="eyebrow" style="display:block;margin-top:10px">${esc(d.naam)} · ${esc(thRef(t.van))} t/m ${esc(thRef(t.tot).toLowerCase())}${later?'':' · '+b+'%'}</span><h1>${t.ic||''} ${esc(t.naam)}</h1></div></section>
@@ -30,7 +30,7 @@ SCHERMEN.thema=function(p){
      <p class="klein zacht" style="margin:10px 0 14px">${later?`Dit thema komt vanaf Niveau ${t.van} (${esc(thRef(t.van).toLowerCase())}). Je kunt de uitleg al lezen.`:b>=DREMPEL?'Dit thema heb je beheerst. Herhaal af en toe, dan blijft het zitten.':'Bij 80% heb je dit thema beheerst.'}</p>
      ${later?'':`<button class="knop vol" onclick="startOefen({modus:'tijdvak',tv:${t.nr}})">Oefen dit thema</button>`}</div>
     <h2 class="sectie">Wat je moet weten</h2>
-    <div class="kaart"><ul class="tlkenmerk">${t.kern.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="kaart"><ul class="tlkenmerk">${themaKern(t,Math.max(n,t.van)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     ${bg.length?`<h2 class="sectie">Begrippen (${bg.length})</h2><div class="kaart"><dl class="begrippen">${bg.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(Cap(x[1]))}.</dd>`).join('')}</dl></div>`:''}
     <p class="zacht klein" style="margin-top:14px">Hoort bij: kerndoelen burgerschap en maatschappijleer (${esc(t.kd||'')}).</p>
     <div class="voet" style="justify-content:center;margin-top:24px">${i>0?`<button class="knop rand" onclick="go('thema',{th:${buren[i-1].nr}})">← ${esc(buren[i-1].naam)}</button>`:''}${i<buren.length-1?`<button class="knop rand" onclick="go('thema',{th:${buren[i+1].nr}})">${esc(buren[i+1].naam)} →</button>`:''}</div>

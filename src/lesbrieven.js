@@ -75,7 +75,8 @@ function lesStart(id){
 }
 function lesNaOefenHtml(id){ const l=LB[id]; if(!l) return '';
   return `<div class="kaart melden" style="text-align:left"><b>Straks in de klas: ${esc(l.titel)}.</b><br>${esc(l.doel)}</div>` }
-function lesThuisHtml(id){ const l=LB[id]; return l&&l.thuis?`<div class="kaart lesthuis" style="text-align:left">🏠 <b>Thuisvraag:</b> ${esc(l.thuis)}</div>`:'' }
+// Thuisvraag met de gedeelde zelfcheck in spreekmodus (intro.js gesprekZc): geen tekstvak, het antwoord wordt nergens bewaard
+function lesThuisHtml(id){ const l=LB[id]; return l&&l.thuis?`<div class="lesthuis" style="text-align:left;margin-top:14px"><span class="eyebrow">🏠 Thuisvraag</span>${gesprekZc('thuis-'+id,l.thuis,l.niv)}</div>`:'' }
 const TERUGVRAGEN = [
   {v:'Hoe goed lukte het doel van de les?',o:['Nog niet','Een beetje','Goed','Heel goed']},
   {v:'Wat deed jij in het gesprek?',o:['Ik zei wat ik vond','Ik luisterde vooral','Ik vond het lastig om mee te doen']},
