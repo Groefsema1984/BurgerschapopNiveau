@@ -156,7 +156,7 @@ function opnSlimBalk() {
 // Roep opnMenuVul() aan bij elke render (bijvoorbeeld in ui.js naast het vullen van #menu).
 const OPN_SITE = 'https://op-niveau.nl/';
 function opnMenuHtml() {
-  return '<a href="' + OPN_SITE + '#apps">De apps</a>'
+  return '<a href="' + OPN_SITE + '#vakken">De vakken</a>'
     + '<a href="' + OPN_SITE + '#zo-werkt-het" onclick="return opnZoWerktHet()">Zo werkt het</a>'
     + '<a href="' + OPN_SITE + 'prijzen.html">Prijzen</a>'
     + '<a href="' + OPN_SITE + 'scholen.html">Voor scholen</a>';
@@ -218,7 +218,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7fbe02dff7';
+const BOUW = '2a71078e53';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
