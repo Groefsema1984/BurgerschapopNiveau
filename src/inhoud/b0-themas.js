@@ -48,8 +48,9 @@ function themaLeerdoelen(t){
   for(let n=t.van;n<=t.tot;n++){
     const alle=t.vragen.filter(q=>q.niv<=n);
     let pool=alle.filter(q=>q.niv>=n-3); if(pool.length<6) pool=alle;
-    // nieuw op dit niveau telt dubbel, zodat de leerling vooral oefent wat bij zijn niveau hoort
-    const gewogen=pool.concat(pool.filter(q=>q.niv===n));
+    // niveau-pool (ronde 9, zoals N&T): eigen niveau telt 8 keer, het niveau eronder 2 keer, ouder 1 keer.
+    // Zo krijgt een leerling die een niveau stijgt vooral nieuwe vragen; oudere komen af en toe terug.
+    const gewogen=[]; for(const q of pool) for(let i=q.niv===n?8:q.niv===n-1?2:1;i>0;i--) gewogen.push(q);
     // andere vormen vanaf hun eigen niveau; nieuw op dit niveau telt dubbel
     const kies=l=>{ const a=l.filter(x=>x.niv<=n); return a.concat(a.filter(x=>x.niv===n)) };
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);

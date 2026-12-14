@@ -203,7 +203,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2b83dc1b68';
+const BOUW = 'a5eb84c0de';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1150,8 +1150,9 @@ function themaLeerdoelen(t){
   for(let n=t.van;n<=t.tot;n++){
     const alle=t.vragen.filter(q=>q.niv<=n);
     let pool=alle.filter(q=>q.niv>=n-3); if(pool.length<6) pool=alle;
-    // nieuw op dit niveau telt dubbel, zodat de leerling vooral oefent wat bij zijn niveau hoort
-    const gewogen=pool.concat(pool.filter(q=>q.niv===n));
+    // niveau-pool (ronde 9, zoals N&T): eigen niveau telt 8 keer, het niveau eronder 2 keer, ouder 1 keer.
+    // Zo krijgt een leerling die een niveau stijgt vooral nieuwe vragen; oudere komen af en toe terug.
+    const gewogen=[]; for(const q of pool) for(let i=q.niv===n?8:q.niv===n-1?2:1;i>0;i--) gewogen.push(q);
     // andere vormen vanaf hun eigen niveau; nieuw op dit niveau telt dubbel
     const kies=l=>{ const a=l.filter(x=>x.niv<=n); return a.concat(a.filter(x=>x.niv===n)) };
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
@@ -2443,6 +2444,60 @@ saboteurs('nieuws', `
 6 | Lees de uitleg over de pers. | In Nederland is er persvrijheid. ; Journalisten mogen kritisch schrijven over de regering. ; *De regering bepaalt wat er in de krant staat. ; Een vrije pers helpt de macht te controleren. | niet / de redactie / journalisten | Door persvrijheid bepaalt de redactie wat er in de krant staat, niet de regering.
 `);
 
+// ===== Groep 3-5: meer tikvragen, zodat er minder meerkeuze is (ronde 9, stap 3) =====
+tikken('bestuur', `
+2 | Tik aan wat de gemeente voor je wijk doet. | *het afval ophalen ; *een speeltuin maken ; de koning kiezen ; *lantaarnpalen neerzetten | De gemeente zorgt voor dingen dicht bij huis, zoals afval, speeltuinen en straatlicht.
+`);
+tikken('verkiezingen', `
+3 | Tik aan wat bij verkiezingen hoort. | *stemmen ; *een stembiljet ; *een stemhokje ; een verjaardagstaart | Bij verkiezingen ga je naar een stemhokje en kleur je een vakje op het stembiljet.
+`);
+tikken('grondrechten', `
+3 | Tik aan wat je in Nederland mag. | *zeggen wat je vindt ; *je eigen geloof kiezen ; iemand pijn doen ; *met anderen een club maken | In Nederland mag je zeggen wat je vindt en je eigen geloof kiezen, maar je mag niemand pijn doen.
+`);
+tikken('recht', `
+3 | Tik aan wie er in een rechtszaal werkt. | *de rechter ; *de advocaat ; de bakker ; *de officier van justitie | In de rechtszaal werken de rechter, de advocaat en de officier van justitie.
+`);
+tikken('basiswaarden', `
+2 | Tik aan wat eerlijk is in de klas. | *iedereen mag meedoen ; *om de beurt praten ; alleen je vrienden laten kiezen ; *samen de regels maken | Eerlijk is: iedereen telt mee en iedereen krijgt een beurt.
+`);
+tikken('dialoog', `
+2 | Tik aan wat je doet als je goed luistert. | *de ander aankijken ; *laten uitpraten ; door de ander heen praten ; *een vraag stellen | Goed luisteren is: aankijken, laten uitpraten en vragen stellen.
+`);
+tikken('identiteit', `
+2 | Tik aan wat bij jou als persoon hoort. | *je naam ; *wat je leuk vindt ; *je familie ; de kleur van de lucht | Wie je bent, gaat over je naam, je familie en wat je leuk vindt.
+`);
+tikken('diversiteit', `
+3 | Tik aan waarin kinderen van elkaar kunnen verschillen. | *de taal die ze thuis spreken ; *wat ze graag eten ; *hun geloof ; of ze mens zijn | Kinderen verschillen in taal, eten en geloof, maar ze zijn allemaal even veel waard.
+`);
+tikken('levensbeschouwing', `
+3 | Tik alle gebedshuizen aan. | *kerk ; *moskee ; *synagoge ; supermarkt | In een kerk, moskee en synagoge komen gelovigen samen om te bidden.
+`);
+tikken('discriminatie', `
+3 | Tik aan wat je kunt doen als een kind wordt buitengesloten. | *het kind vragen mee te spelen ; *het tegen de juf zeggen ; meelachen met de anderen ; *zeggen dat het niet eerlijk is | Als je ziet dat iemand wordt buitengesloten, help je door het kind erbij te halen of het te vertellen.
+`);
+tikken('meedoen', `
+2 | Tik aan hoe je kunt helpen in je buurt. | *afval oprapen ; *een buurvrouw helpen met boodschappen ; *meedoen met een opruimdag ; de straat vies maken | Meedoen is iets doen voor een ander of voor je buurt.
+`);
+tikken('duurzaam', `
+1 | Tik aan wat goed is voor de aarde. | *het licht uitdoen ; *afval scheiden ; een lamp de hele nacht aanlaten ; *met de fiets gaan | Licht uit, afval scheiden en fietsen zijn goed voor de aarde.
+3 | Tik aan wat je opnieuw kunt gebruiken. | *een glazen pot ; *een tas ; *een oud boek ; een gebruikte zakdoek | Veel spullen kun je opnieuw gebruiken. Dat scheelt afval.
+`);
+tikken('nieuws', `
+2 | Tik aan waar je nieuws kunt vinden. | *het Jeugdjournaal ; *de krant ; *een nieuwssite ; een prentenboek | Nieuws vind je in het Jeugdjournaal, de krant en op nieuwssites.
+`);
+tikken('beinvloeding', `
+3 | Tik aan wat reclame is. | *een filmpje over een nieuw speeltje ; *een poster voor frisdrank ; het weerbericht ; *een folder van de supermarkt | Reclame wil dat je iets koopt. Het weerbericht wil dat niet.
+`);
+tikken('desinfo', `
+3 | Tik aan wat je doet als je twijfelt of een bericht klopt. | *het vragen aan een grote mens ; *kijken of het ergens anders ook staat ; het meteen doorsturen ; *kijken wie het heeft gemaakt | Twijfel je? Stuur het niet door, maar controleer het eerst.
+`);
+tikken('mensenrechten', `
+2 | Tik aan waar elk kind recht op heeft. | *naar school gaan ; *spelen ; *een veilig huis ; elke dag een ijsje | Elk kind heeft recht op onderwijs, spelen en veiligheid.
+`);
+tikken('normen', `
+2 | Tik aan wat beleefd is. | *dank je wel zeggen ; *op je beurt wachten ; voordringen ; *hallo zeggen | Beleefd zijn is een norm: zo gaan we vriendelijk met elkaar om.
+`);
+
 // ===== Burgerschap op Niveau · Niveau 1 (groep 3): de eerste stappen =====
 // Leesniveau groep 3 (KWALITEIT.md): korte zinnen, alledaagse woorden, geen bijzinnen in de vraag. De opdracht wordt
 // vanzelf voorgelezen (jong.js). Eerst tikken (meerkeuze, aantikken, volgorde), geen "Wat klopt er niet?" (Saboteur).
@@ -3208,14 +3263,14 @@ vragen('discriminatie',`
 3 | Een kind wordt steeds uitgelachen om zijn kleren. Hoe heet dat? | Pesten | Plagen voor de grap § Als het steeds gebeurt en pijn doet, is het pesten. § groep | Spelen § Spelen is leuk voor iedereen. Dit doet pijn. § begrip | Helpen § Uitlachen helpt niet. Het is pesten. § begrip | Iemand steeds uitlachen of pijn doen, heet pesten.
 3 | Jamal mag niet meedoen omdat hij een andere huidskleur heeft. Wat is dat? | Discriminatie | Een spelregel § Een spelregel geldt voor iedereen. Dit sluit één kind uit. § groep | Een grapje § Iemand buitensluiten om zijn huidskleur is geen grap. § groep | Eerlijk § Het is juist oneerlijk. Iedereen mag meedoen. § groep | Iemand buitensluiten om wie hij is, heet discriminatie. Dat mag niet.
 3 | Je ziet dat een kind wordt gepest. Wat kun je doen? | Het tegen de juf of meester zeggen | Meedoen met pesten § Meedoen maakt het erger. Vertel het een grote mens. § groep | Lachen § Lachen maakt het erger voor het kind. § groep | Weglopen en het vergeten § Dan blijft het pesten doorgaan. Vertel het. § groep | Vertel het aan de juf of meester. Zo help je het kind dat gepest wordt.
-3 | Wat is een vooroordeel? | Een mening over iemand die je niet kent | Een soort ontbijt met brood § Een vooroordeel is geen eten. § begrip | Een grote kast in de gang § Een vooroordeel is geen meubel. § begrip | Een les op school over taal § Een vooroordeel is een mening over iemand die je niet kent. § begrip | Bij een vooroordeel denk je al iets over iemand voordat je hem kent.
+3 | Wat is een vooroordeel? | Een mening over iemand die je niet kent | Een soort ontbijt met brood en melk § Een vooroordeel is geen eten. § begrip | Een grote kast in de gang van school § Een vooroordeel is geen meubel. § begrip | Een les op school over taal § Een vooroordeel is een mening over iemand die je niet kent. § begrip | Bij een vooroordeel denk je al iets over iemand voordat je hem kent.
 3 | Iemand zegt: alle meisjes zijn slecht in voetbal. Wat klopt? | Dat is een vooroordeel | Dat is een feit § Veel meisjes voetballen heel goed. Het is geen feit. § mening | Dat is altijd waar § Het is niet waar. Het is een vooroordeel. § groep | Dat staat in de wet § De wet zegt dat niet. Het is een vooroordeel. § groep | Of je goed voetbalt, hangt niet af van jongen of meisje zijn. Het is een vooroordeel.
 3 | Mag je iemand anders behandelen omdat hij een ander geloof heeft? | Nee, dat mag niet | Ja, dat mag altijd § Iedereen moet gelijk behandeld worden, wat je ook gelooft. § groep | Ja, als je hem niet kent § Ook iemand die je niet kent, behandel je gelijk. § groep | Ja, op school wel § Ook op school behandel je iedereen gelijk. § groep | In Nederland moet iedereen gelijk behandeld worden, welk geloof je ook hebt.
 3 | Wat kun je doen tegen buitensluiten in de klas? | Kinderen zelf vragen om mee te doen | Zelf ook iemand buitensluiten § Dan wordt het erger. Vraag kinderen om mee te doen. § groep | Niets, het is niet jouw probleem § Iedereen kan helpen. Vraag kinderen om mee te doen. § groep | Alleen met je beste vriend spelen § Dan blijft er iemand alleen. Vraag anderen ook. § groep | Vraag kinderen die alleen staan om mee te doen. Zo hoort iedereen erbij.
 3 | Hoe voelt het om buitengesloten te worden? | Verdrietig en alleen | Fijn en blij § Buitengesloten worden is niet fijn. Het maakt je verdrietig. § groep | Je merkt er niets van § Je merkt het wel. Het doet pijn. § groep | Het maakt je sterker § Het doet vooral pijn. Niemand hoort buitengesloten te worden. § groep | Buitengesloten worden maakt je verdrietig en eenzaam.
 3 | Een kind praat anders, met een accent. Wat doe je? | Je luistert gewoon naar wat ze zegt | Je doet haar na § Nadoen is uitlachen. Dat doet pijn. § groep | Je zegt dat ze niet mag praten § Iedereen mag praten. § groep | Je lacht om haar § Uitlachen doet pijn. Luister gewoon. § groep | Een accent is niets geks. Luister naar wat iemand zegt.
 3 | Waarom is schelden niet goed? | Het doet de ander pijn | Omdat het te stil is § Schelden is niet stil. Het doet pijn. § begrip | Omdat het te lang duurt § Het gaat er niet om hoe lang. Het doet pijn. § begrip | Schelden is wel goed § Schelden doet pijn. Het is niet goed. § groep | Scheldwoorden doen pijn, ook al zie je dat niet altijd.
-3 | Een kind wordt online gepest. Wat moet het doen? | Het vertellen aan een grote mens | Terug pesten § Terug pesten maakt het erger. Vertel het. § online | Het geheimhouden § Geheimhouden helpt niet. Vertel het. § online | De tablet weggooien § Dat lost het niet op. Vertel het aan een grote mens. § online | Ook online pesten moet stoppen. Vertel het aan een grote mens die je vertrouwt.
+3 | Een kind wordt online gepest. Wat moet het doen? | Het vertellen aan een grote mens | Zelf ook terug pesten op de tablet § Terug pesten maakt het erger. Vertel het. § online | Het geheimhouden § Geheimhouden helpt niet. Vertel het. § online | De tablet in de vuilnisbak gooien § Dat lost het niet op. Vertel het aan een grote mens. § online | Ook online pesten moet stoppen. Vertel het aan een grote mens die je vertrouwt.
 3 | Iedereen mag meedoen, wat je ook gelooft of hoe je eruitziet. Hoe heet dat? | Gelijke behandeling | Een vooroordeel § Een vooroordeel is juist een oordeel vooraf over iemand. § begrip | Pesten § Pesten doet pijn. Dit is gelijke behandeling. § begrip | Buitensluiten § Buitensluiten is het tegenovergestelde. § begrip | Iedereen gelijk behandelen hoort bij Nederland. Het staat in de Grondwet.
 `);
 vragen('levensbeschouwing',`
@@ -3485,9 +3540,9 @@ vragen('dialoog',`
 vragen('dilemma',`
 8 | Wat is een dilemma? | Een keuze tussen twee opties die allebei nadelen hebben | Een vraag met één goed antwoord § Bij een dilemma is er geen duidelijk goed antwoord. § begrip | Een regel die in de wet staat § Een dilemma is een lastige keuze. § begrip | Een ruzie tussen twee vrienden § Een dilemma kan ook zonder ruzie. § begrip | Bij een dilemma botsen vaak twee waarden.
 8 | Je vriend spiekt bij een toets. Zeg je het tegen de leraar? Welke waarden botsen? | Eerlijkheid en loyaliteit aan je vriend | Vrijheid en gelijkheid voor de wet § Het gaat om eerlijkheid tegenover vriendschap. § begrip | Veiligheid en privacy van de school § Het gaat om eerlijkheid tegenover vriendschap. § begrip | Er botsen geen waarden § Je wilt eerlijk zijn én trouw aan je vriend. § begrip | Er is geen antwoord dat voor iedereen goed is; dat maakt het een dilemma.
-9 | Welke vraag stel je bij gevolgenethiek? | Welke keuze levert het meeste geluk op voor de meeste mensen? | Welke regel moet ik altijd volgen? § Dat past bij plichtethiek. § begrip | Wat zou een goed mens doen? § Dat past bij deugdethiek. § begrip | Wat zegt de meerderheid van mijn vrienden? § Dat is geen ethische theorie. § meerderheid | Gevolgenethiek heet ook utilisme.
-9 | Welke vraag stel je bij plichtethiek? | Welke regel of plicht moet ik altijd volgen, wat de gevolgen ook zijn? | Welke keuze geeft het beste resultaat? § Dat past bij gevolgenethiek. § begrip | Wat vinden de meeste mensen? § Dat is geen ethische theorie. § meerderheid | Wat zou een goed mens doen? § Dat past bij deugdethiek. § begrip | Een bekende denker hierbij is Immanuel Kant.
-9 | De gemeente kan geld uitgeven aan een skatepark of aan meer straatverlichting. Waarom is dit een politiek dilemma? | Er is maar één keer geld en beide keuzes helpen een andere groep | Omdat de gemeente geen geld mag uitgeven § De gemeente mag wel geld uitgeven. § geld | Omdat de rechter moet beslissen § De gemeenteraad beslist. § machten | Omdat er één goed antwoord is § Bij een dilemma is er geen duidelijk goed antwoord. § begrip | Politiek gaat vaak over het verdelen van schaarse middelen.
+9 | Welke vraag stel je bij gevolgenethiek? | Wat levert het meeste geluk op voor de meeste mensen? | Welke regel of plicht moet ik altijd volgen? § Dat past bij plichtethiek. § begrip | Wat zou een goed mens doen? § Dat past bij deugdethiek. § begrip | Wat zegt de meerderheid van mijn vrienden? § Dat is geen ethische theorie. § meerderheid | Gevolgenethiek heet ook utilisme.
+9 | Welke vraag stel je bij plichtethiek? | Welke plicht geldt altijd, wat de gevolgen ook zijn? | Welke keuze geeft het beste resultaat voor de meeste mensen? § Dat past bij gevolgenethiek. § begrip | Wat vinden de meeste mensen in mijn omgeving ervan? § Dat is geen ethische theorie. § meerderheid | Wat zou een goed mens doen? § Dat past bij deugdethiek. § begrip | Een bekende denker hierbij is Immanuel Kant.
+9 | De gemeente kan geld uitgeven aan een skatepark of aan meer straatverlichting. Waarom is dit een politiek dilemma? | Het geld kan maar één keer op en beide helpen een groep | Omdat een gemeente nooit geld mag uitgeven aan iets nieuws § De gemeente mag wel geld uitgeven. § geld | Omdat de rechter moet beslissen § De gemeenteraad beslist. § machten | Omdat er één goed antwoord is § Bij een dilemma is er geen duidelijk goed antwoord. § begrip | Politiek gaat vaak over het verdelen van schaarse middelen.
 10 | Wat is ethisch relativisme? | Het idee dat goed en fout per cultuur of persoon verschillen | Het idee dat er één ware moraal is voor iedereen § Dat is juist het tegenovergestelde. § begrip | Het idee dat ethiek alleen voor familie geldt § Het gaat om goed en fout in het algemeen. § groep | Het idee dat alleen de wet bepaalt wat goed is § Het gaat om cultuur of persoon. § machten | Kritiek: kun je dan nog zeggen dat slavernij fout was?
 11 | Wat is het verschil tussen een juridische en een morele vraag? | Juridisch: wat zegt de wet? Moreel: wat is goed of fout? | Een juridische vraag gaat over geld, een morele over gevoel § Het gaat om wet tegenover goed en fout. § geld | Er is geen verschil, wat mag is altijd goed § Iets kan legaal zijn maar toch moreel fout. § begrip | Een morele vraag kan alleen een rechter beantwoorden § Morele vragen bespreek je in de samenleving. § machten | Iets kan wettelijk mogen en toch door veel mensen fout worden gevonden.
 11 | Wat is euthanasie volgens de Nederlandse wet? | Een arts beëindigt op verzoek het leven van iemand die ondraaglijk en uitzichtloos lijdt | Een arts beslist zelf dat iemand moet sterven § Er moet een eigen verzoek zijn van de patiënt. § begrip | Elke burger mag een ander helpen te sterven § Alleen een arts, volgens strenge regels. § machten | Euthanasie is in Nederland helemaal verboden § Het mag onder strenge voorwaarden sinds 2002. § begrip | Een toetsingscommissie controleert achteraf of de arts zorgvuldig was.
@@ -3507,8 +3562,8 @@ vragen('identiteit',`
 9 | Waarom kunnen jongeren met een migratieachtergrond zich soms tussen twee culturen voelen? | Thuis en buiten kunnen verschillende normen en verwachtingen gelden | Omdat ze bij wet maar bij één cultuur mogen horen § Dat bepaalt geen wet. § groep | Omdat ze geen Nederlands mogen spreken § Ze mogen gewoon Nederlands spreken. § begrip | Omdat cultuur bij iedereen precies hetzelfde is § Juist de verschillen maken het lastig. § groep | Veel jongeren combineren beide culturen tot een eigen mix.
 `);
 vragen('diversiteit',`
-8 | Wat zegt artikel 1 van de Grondwet? | Iedereen in Nederland wordt in gelijke gevallen gelijk behandeld; discriminatie is verboden | Iedereen in Nederland heeft recht op een eigen huis en werk § Dat staat niet in artikel 1. § begrip | Alleen Nederlanders met een paspoort hebben grondrechten § Artikel 1 geldt voor iedereen in Nederland. § groep | Het kiesrecht van alle burgers vanaf achttien jaar § Kiesrecht staat in een ander artikel. § begrip | Sinds 2023 noemt artikel 1 ook handicap en seksuele gerichtheid.
-8 | Wat is het glazen plafond? | Een onzichtbare grens die vrouwen of minderheden tegenhoudt bij het bereiken van topfuncties | Een regel dat bedrijven glazen kantoren moeten hebben § Het gaat om een onzichtbare grens, niet om een gebouw. § begrip | Een wet die topfuncties alleen voor mannen bedoelt § Zo'n wet bestaat niet; de grens is onzichtbaar. § begrip | Een grens aan hoeveel iemand mag verdienen § Het gaat om doorstromen naar de top. § geld | Sinds 2022 geldt er een vrouwenquotum voor raden van commissarissen van beursgenoteerde bedrijven.
+8 | Wat zegt artikel 1 van de Grondwet? | Gelijke behandeling in gelijke gevallen; discriminatie is verboden | Iedereen in Nederland heeft recht op een eigen huis en werk § Dat staat niet in artikel 1. § begrip | Alleen Nederlanders met een paspoort hebben grondrechten § Artikel 1 geldt voor iedereen in Nederland. § groep | Het kiesrecht van alle Nederlandse burgers vanaf achttien jaar § Kiesrecht staat in een ander artikel. § begrip | Sinds 2023 noemt artikel 1 ook handicap en seksuele gerichtheid.
+8 | Wat is het glazen plafond? | Een onzichtbare grens op weg naar topfuncties | Een regel dat bedrijven glazen kantoren moeten hebben § Het gaat om een onzichtbare grens, niet om een gebouw. § begrip | Een wet die topfuncties alleen voor mannen bedoelt § Zo'n wet bestaat niet; de grens is onzichtbaar. § begrip | Een wettelijke grens aan hoeveel iemand per jaar mag verdienen § Het gaat om doorstromen naar de top. § geld | Sinds 2022 geldt er een vrouwenquotum voor raden van commissarissen van beursgenoteerde bedrijven.
 10 | Wat is sociale mobiliteit? | De mate waarin mensen in de samenleving kunnen stijgen of dalen | Hoe vaak mensen verhuizen naar een andere stad § Het gaat om je positie in de samenleving. § begrip | Het aantal mensen met een auto § Het gaat niet om vervoer. § begrip | Hoeveel vrienden iemand heeft § Het gaat om positie, zoals opleiding en inkomen. § groep | Onderwijs is een belangrijke route om te stijgen.
 11 | Waarom spreekt men van kansenongelijkheid in het onderwijs? | Kinderen met dezelfde aanleg krijgen soms een ander schooladvies door hun achtergrond | Omdat alle kinderen in Nederland precies hetzelfde schooladvies krijgen § Dan zou er geen ongelijkheid zijn. § begrip | Omdat scholen zelf kiezen welke kinderen mogen leren lezen § Elk kind leert lezen; het gaat om kansen. § groep | Omdat het onderwijs in Nederland helemaal niet gratis is voor ouders § Basis- en voortgezet onderwijs zijn grotendeels gratis. § geld | De Inspectie van het Onderwijs heeft hier meerdere keren op gewezen.
 11 | Wat is superdiversiteit? | Een samenleving waarin geen enkele groep meer een duidelijke meerderheid vormt | Een samenleving met precies twee culturen die naast elkaar leven § Superdiversiteit gaat juist om heel veel groepen. § groep | Een wet die diversiteit verplicht § Het is een beschrijving, geen wet. § begrip | Een school waar alleen leerlingen uit één en hetzelfde land zitten § Dan is er weinig diversiteit. § groep | In Amsterdam en Rotterdam heeft meer dan de helft van de inwoners een migratieachtergrond.
@@ -3567,8 +3622,8 @@ vragen('duurzaam',`
 7 | Wat is een ecologische voetafdruk? | Hoeveel natuur en ruimte nodig is voor wat iemand gebruikt | De afdruk van je schoen in de modder § Het gaat om gebruik van de aarde. § begrip | Hoeveel kilometer je per dag loopt § Het gaat om alles wat je gebruikt. § begrip | Een vergunning om bomen te kappen § Het is een maat, geen vergunning. § begrip | Als iedereen leeft zoals de gemiddelde Nederlander, zijn er meer dan één aarde nodig.
 8 | Wat is greenwashing? | Een bedrijf doet zich duurzamer voor dan het is | Een bedrijf schildert zijn kantoor groen § Het gaat om misleiden over duurzaamheid. § online | Het schoonmaken van rivieren § Greenwashing is misleiding, geen schoonmaak. § begrip | Een subsidie voor zonnepanelen § Greenwashing is misleiding. § geld | Kijk daarom naar bewijs en keurmerken, niet alleen naar reclame.
 9 | Wat staat er in de Nederlandse Klimaatwet? | Doelen om de uitstoot van broeikasgassen te verminderen, met klimaatneutraal in 2050 | Een verbod op alle auto's vanaf volgend jaar § Zo'n verbod staat er niet in. § begrip | Dat iedereen zonnepanelen moet kopen § Dat staat er niet in. § geld | Een regel dat alleen gemeenten iets moeten doen § Het gaat om doelen voor het hele land. § lagen | Het doel voor 2030 is 55% minder uitstoot dan in 1990.
-10 | Hoe werkt emissiehandel in de EU? | Bedrijven hebben rechten nodig om CO2 uit te stoten; die rechten kun je kopen en verkopen | Bedrijven mogen onbeperkt uitstoten als ze een formulier invullen § Het aantal rechten is juist beperkt. § begrip | Burgers krijgen geld voor elke rit met de auto § Het gaat om bedrijven en rechten. § geld | Alleen landen buiten de EU doen mee § Het is een systeem van de EU. § lagen | Door het aantal rechten te verlagen, wordt uitstoten steeds duurder.
-10 | Wat is een dilemma bij het plaatsen van windmolens op land? | Schone energie tegenover overlast voor omwonenden en natuur | Windmolens leveren helemaal geen energie § Ze leveren wel energie. § begrip | Windmolens mogen bij wet nergens staan § Ze mogen op veel plekken staan. § lagen | Er is geen enkel nadeel § Omwonenden ervaren soms geluid en slagschaduw. § begrip | Het Rijk, de provincie en de gemeente beslissen samen waar ze mogen komen.
+10 | Hoe werkt emissiehandel in de EU? | Bedrijven kopen en verkopen rechten om CO2 uit te stoten | Bedrijven mogen onbeperkt uitstoten als ze een formulier invullen § Het aantal rechten is juist beperkt. § begrip | Burgers krijgen geld van de EU voor elke rit die ze met de auto maken § Het gaat om bedrijven en rechten. § geld | Alleen landen buiten de EU doen mee § Het is een systeem van de EU. § lagen | Door het aantal rechten te verlagen, wordt uitstoten steeds duurder.
+10 | Wat is een dilemma bij het plaatsen van windmolens op land? | Schone energie tegenover overlast voor omwonenden en natuur | Windmolens leveren helemaal geen bruikbare energie op § Ze leveren wel energie. § begrip | Windmolens mogen volgens de wet nergens op land staan § Ze mogen op veel plekken staan. § lagen | Er is geen enkel nadeel § Omwonenden ervaren soms geluid en slagschaduw. § begrip | Het Rijk, de provincie en de gemeente beslissen samen waar ze mogen komen.
 11 | Wat bedoelt men met 'de vervuiler betaalt'? | Wie schade aan het milieu veroorzaakt, betaalt de kosten ervan | De overheid betaalt altijd alle schade aan het milieu § Het principe zegt juist dat de vervuiler betaalt. § geld | Burgers betalen voor alle vervuiling die bedrijven maken § Het gaat om wie vervuilt. § geld | Vervuilen is gratis zolang je het netjes op tijd meldt § Melden maakt vervuilen niet gratis. § begrip | Een voorbeeld is een heffing op CO2-uitstoot.
 11 | Waarom is klimaatbeleid een vraagstuk tussen generaties? | De kosten liggen nu, maar de gevolgen raken vooral latere generaties | Omdat alleen ouderen last hebben van een veranderend klimaat § Juist jongeren krijgen de grootste gevolgen. § groep | Omdat klimaatbeleid alleen over het verleden gaat § Het gaat over nu en de toekomst. § begrip | Omdat kinderen in Nederland bij alle verkiezingen mogen stemmen § Kinderen mogen niet stemmen. § begrip | Ook de Urgenda-zaak ging over de bescherming van toekomstige burgers.
 12 | Wat is een reboundeffect? | Een besparing wordt deels tenietgedaan doordat mensen meer gaan gebruiken | Een bal die terugstuitert als je hem hard tegen een muur gooit § Het gaat om energiegebruik. § begrip | Een nieuwe wet die een oude milieuwet helemaal vervangt § Het gaat om gedrag na een besparing. § machten | Een land dat na een paar jaar uit een klimaatakkoord stapt § Het gaat om meer gebruik na besparing. § lagen | Zuinige auto's kunnen ertoe leiden dat mensen meer kilometers rijden.
@@ -3586,8 +3641,8 @@ vragen('verzorgingsstaat',`
 9 | Wat is de Participatiewet? | De wet over de bijstand en hulp bij het vinden van werk | De wet over stemmen bij verkiezingen § Dat is de Kieswet. § begrip | De wet over de AOW § Dat is de Algemene Ouderdomswet. § geld | De wet over het onderwijs § Dat is een andere wet. § begrip | Gemeenten voeren deze wet sinds 2015 uit.
 11 | Wat is de armoedeval? | Meer gaan werken levert weinig op, omdat toeslagen of uitkering wegvallen | Mensen worden armer doordat ze te veel sparen § Het gaat om toeslagen die wegvallen. § geld | Een plotselinge daling van de beurs § Het gaat om inkomen van huishoudens. § geld | Een wet die werken verbiedt § Werken is niet verboden. § begrip | Daardoor kan het lonend lijken om niet meer te gaan werken.
 11 | Wat is een basisinkomen? | Een vast bedrag dat iedereen krijgt, zonder voorwaarden | Een uitkering voor alleen werklozen § Een basisinkomen is voor iedereen. § geld | Het minimumloon voor jongeren § Het is geen loon. § geld | De AOW voor ouderen § De AOW is alleen voor ouderen. § geld | Voorstanders zien minder regels; tegenstanders vrezen hoge kosten.
-12 | Waarom vinden sommigen het toeslagenstelsel te ingewikkeld? | Toeslagen worden vooraf betaald en kunnen achteraf moeten worden terugbetaald | Omdat toeslagen alleen voor rijke mensen zijn § Toeslagen zijn juist voor lage inkomens. § geld | Omdat toeslagen bij wet verboden zijn § Ze bestaan wel. § begrip | Omdat iedereen precies hetzelfde bedrag krijgt § Het bedrag verschilt per inkomen en situatie. § geld | Het kabinet werkt aan plannen om het stelsel eenvoudiger te maken.
-12 | Wat is een argument vóór een terugtrekkende overheid in de verzorgingsstaat? | Burgers worden zelfstandiger en de kosten blijven betaalbaar | Mensen krijgen dan automatisch meer geld § Een terugtrekkende overheid geeft juist minder. § geld | De overheid krijgt meer taken § Het gaat juist om minder taken. § machten | Niemand hoeft nog belasting te betalen § Belasting blijft nodig. § geld | Tegenstanders vrezen dat kwetsbare mensen tussen wal en schip raken.
+12 | Waarom vinden sommigen het toeslagenstelsel te ingewikkeld? | Toeslagen moeten soms achteraf worden terugbetaald | Omdat toeslagen alleen bedoeld zijn voor mensen met veel geld § Toeslagen zijn juist voor lage inkomens. § geld | Omdat toeslagen bij wet verboden zijn § Ze bestaan wel. § begrip | Omdat iedereen precies hetzelfde bedrag krijgt § Het bedrag verschilt per inkomen en situatie. § geld | Het kabinet werkt aan plannen om het stelsel eenvoudiger te maken.
+12 | Wat is een argument vóór een terugtrekkende overheid in de verzorgingsstaat? | Burgers worden zelfstandiger en de kosten blijven betaalbaar | Mensen krijgen dan automatisch meer geld van de overheid § Een terugtrekkende overheid geeft juist minder. § geld | De overheid krijgt meer taken § Het gaat juist om minder taken. § machten | Niemand hoeft dan nog belasting te betalen aan de overheid § Belasting blijft nodig. § geld | Tegenstanders vrezen dat kwetsbare mensen tussen wal en schip raken.
 `);
 begrippenErbij('meedoen',[['ondernemingsraad','werknemers die meepraten over beslissingen in hun bedrijf',9]]);
 begrippenErbij('duurzaam',[['greenwashing','een bedrijf doet zich milieuvriendelijker voor dan het is',8],['emissiehandel','systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen',10],['reboundeffect','besparing gaat verloren doordat mensen meer gaan gebruiken',12]]);
@@ -3627,6 +3682,11 @@ begrippenErbij('nieuws',[['Raad voor de Journalistiek','orgaan dat klachten over
 begrippenErbij('online',[['Autoriteit Persoonsgegevens','toezichthouder op de privacywet',9],['Digital Services Act','EU-wet met regels voor grote online platforms',11]]);
 begrippenErbij('beinvloeding',[['verborgen reclame','een betaalde post waarbij niet duidelijk is dat ervoor betaald is',8],['bevestigingsbias','je let vooral op informatie die past bij wat je al denkt',9],['native advertising','reclame die eruitziet als een gewoon artikel',10]]);
 begrippenErbij('desinfo',[['prebunking','vooraf uitleggen hoe misleiding werkt',10]]);
+
+vragen('invloed',`
+6 | Je wilt dat er een zebrapad komt bij school. Wie kun je daarvoor het beste een brief sturen? | De gemeente | De koning § De koning gaat niet over zebrapaden. § lagen | De Europese Unie § Een zebrapad regelt de gemeente. § lagen | De politie in een ander land § Het gaat om je eigen gemeente. § lagen | De gemeente gaat over de straten in je buurt.
+6 | Wat is een demonstratie? | Met een groep op straat laten zien wat je vindt | Een toets over de Grondwet § Een demonstratie is geen toets. § begrip | Een vergadering van de gemeenteraad § Bij een demonstratie gaan burgers zelf de straat op. § machten | Een verkiezing voor de klassenvertegenwoordiger § Een demonstratie is geen verkiezing. § begrip | Demonstreren is een grondrecht; je meldt het vooraf bij de gemeente.
+`);
 
 // ===== Burgerschap op Niveau · alle leerdoelen maken (na het inlezen van alle thema's en vragen) =====
 THEMAS.forEach(themaLeerdoelen);

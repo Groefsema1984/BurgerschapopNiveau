@@ -370,3 +370,57 @@ volgordes('beinvloeding', `
 saboteurs('nieuws', `
 6 | Lees de uitleg over de pers. | In Nederland is er persvrijheid. ; Journalisten mogen kritisch schrijven over de regering. ; *De regering bepaalt wat er in de krant staat. ; Een vrije pers helpt de macht te controleren. | niet / de redactie / journalisten | Door persvrijheid bepaalt de redactie wat er in de krant staat, niet de regering.
 `);
+
+// ===== Groep 3-5: meer tikvragen, zodat er minder meerkeuze is (ronde 9, stap 3) =====
+tikken('bestuur', `
+2 | Tik aan wat de gemeente voor je wijk doet. | *het afval ophalen ; *een speeltuin maken ; de koning kiezen ; *lantaarnpalen neerzetten | De gemeente zorgt voor dingen dicht bij huis, zoals afval, speeltuinen en straatlicht.
+`);
+tikken('verkiezingen', `
+3 | Tik aan wat bij verkiezingen hoort. | *stemmen ; *een stembiljet ; *een stemhokje ; een verjaardagstaart | Bij verkiezingen ga je naar een stemhokje en kleur je een vakje op het stembiljet.
+`);
+tikken('grondrechten', `
+3 | Tik aan wat je in Nederland mag. | *zeggen wat je vindt ; *je eigen geloof kiezen ; iemand pijn doen ; *met anderen een club maken | In Nederland mag je zeggen wat je vindt en je eigen geloof kiezen, maar je mag niemand pijn doen.
+`);
+tikken('recht', `
+3 | Tik aan wie er in een rechtszaal werkt. | *de rechter ; *de advocaat ; de bakker ; *de officier van justitie | In de rechtszaal werken de rechter, de advocaat en de officier van justitie.
+`);
+tikken('basiswaarden', `
+2 | Tik aan wat eerlijk is in de klas. | *iedereen mag meedoen ; *om de beurt praten ; alleen je vrienden laten kiezen ; *samen de regels maken | Eerlijk is: iedereen telt mee en iedereen krijgt een beurt.
+`);
+tikken('dialoog', `
+2 | Tik aan wat je doet als je goed luistert. | *de ander aankijken ; *laten uitpraten ; door de ander heen praten ; *een vraag stellen | Goed luisteren is: aankijken, laten uitpraten en vragen stellen.
+`);
+tikken('identiteit', `
+2 | Tik aan wat bij jou als persoon hoort. | *je naam ; *wat je leuk vindt ; *je familie ; de kleur van de lucht | Wie je bent, gaat over je naam, je familie en wat je leuk vindt.
+`);
+tikken('diversiteit', `
+3 | Tik aan waarin kinderen van elkaar kunnen verschillen. | *de taal die ze thuis spreken ; *wat ze graag eten ; *hun geloof ; of ze mens zijn | Kinderen verschillen in taal, eten en geloof, maar ze zijn allemaal even veel waard.
+`);
+tikken('levensbeschouwing', `
+3 | Tik alle gebedshuizen aan. | *kerk ; *moskee ; *synagoge ; supermarkt | In een kerk, moskee en synagoge komen gelovigen samen om te bidden.
+`);
+tikken('discriminatie', `
+3 | Tik aan wat je kunt doen als een kind wordt buitengesloten. | *het kind vragen mee te spelen ; *het tegen de juf zeggen ; meelachen met de anderen ; *zeggen dat het niet eerlijk is | Als je ziet dat iemand wordt buitengesloten, help je door het kind erbij te halen of het te vertellen.
+`);
+tikken('meedoen', `
+2 | Tik aan hoe je kunt helpen in je buurt. | *afval oprapen ; *een buurvrouw helpen met boodschappen ; *meedoen met een opruimdag ; de straat vies maken | Meedoen is iets doen voor een ander of voor je buurt.
+`);
+tikken('duurzaam', `
+1 | Tik aan wat goed is voor de aarde. | *het licht uitdoen ; *afval scheiden ; een lamp de hele nacht aanlaten ; *met de fiets gaan | Licht uit, afval scheiden en fietsen zijn goed voor de aarde.
+3 | Tik aan wat je opnieuw kunt gebruiken. | *een glazen pot ; *een tas ; *een oud boek ; een gebruikte zakdoek | Veel spullen kun je opnieuw gebruiken. Dat scheelt afval.
+`);
+tikken('nieuws', `
+2 | Tik aan waar je nieuws kunt vinden. | *het Jeugdjournaal ; *de krant ; *een nieuwssite ; een prentenboek | Nieuws vind je in het Jeugdjournaal, de krant en op nieuwssites.
+`);
+tikken('beinvloeding', `
+3 | Tik aan wat reclame is. | *een filmpje over een nieuw speeltje ; *een poster voor frisdrank ; het weerbericht ; *een folder van de supermarkt | Reclame wil dat je iets koopt. Het weerbericht wil dat niet.
+`);
+tikken('desinfo', `
+3 | Tik aan wat je doet als je twijfelt of een bericht klopt. | *het vragen aan een grote mens ; *kijken of het ergens anders ook staat ; het meteen doorsturen ; *kijken wie het heeft gemaakt | Twijfel je? Stuur het niet door, maar controleer het eerst.
+`);
+tikken('mensenrechten', `
+2 | Tik aan waar elk kind recht op heeft. | *naar school gaan ; *spelen ; *een veilig huis ; elke dag een ijsje | Elk kind heeft recht op onderwijs, spelen en veiligheid.
+`);
+tikken('normen', `
+2 | Tik aan wat beleefd is. | *dank je wel zeggen ; *op je beurt wachten ; voordringen ; *hallo zeggen | Beleefd zijn is een norm: zo gaan we vriendelijk met elkaar om.
+`);
