@@ -113,7 +113,7 @@
    "ook": []
   },
   "algoritme": {
-   "uitleg": "Reeks stappen waarmee een computer iets beslist, zoals welke video je ziet.",
+   "uitleg": "Een stappenplan dat een computer volgt, zoals welke video je ziet.",
    "niv": 5,
    "dom": "N",
    "ook": [
@@ -339,7 +339,7 @@
    "ook": []
   },
   "biodiversiteit": {
-   "uitleg": "De verscheidenheid aan planten en dieren.",
+   "uitleg": "Hoeveel verschillende soorten planten en dieren er in een gebied leven.",
    "niv": 6,
    "dom": "M",
    "ook": [
@@ -587,7 +587,7 @@
    "ook": []
   },
   "compromis": {
-   "uitleg": "Een oplossing waarbij iedereen een beetje toegeeft.",
+   "uitleg": "Een oplossing waarbij iedereen een beetje opgeeft.",
    "niv": 3,
    "dom": "D",
    "ook": [
@@ -787,7 +787,7 @@
    "ook": []
   },
   "duurzaam": {
-   "uitleg": "Het gaat lang mee en put de aarde niet uit.",
+   "uitleg": "Zo leven dat de aarde later nog goed is.",
    "niv": 4,
    "dom": "M",
    "ook": [
@@ -881,7 +881,7 @@
    "ook": []
   },
   "energie": {
-   "uitleg": "Wat lampen en de verwarming laat werken.",
+   "uitleg": "Wat iets laat bewegen, verwarmen of verlichten.",
    "niv": 2,
    "dom": "M",
    "ook": [
@@ -1017,7 +1017,7 @@
    "ook": []
   },
   "fossiele brandstof": {
-   "uitleg": "Olie, gas of steenkool uit de grond, die je verbrandt voor energie.",
+   "uitleg": "Aardgas, aardolie of steenkool uit de grond. Ze zijn heel lang geleden ontstaan en raken op.",
    "niv": 5,
    "dom": "M",
    "ook": [
@@ -2517,7 +2517,7 @@
    "ook": []
   },
   "recyclen": {
-   "uitleg": "Afval opnieuw gebruiken als grondstof.",
+   "uitleg": "Van oud materiaal of afval nieuwe spullen maken.",
    "niv": 4,
    "dom": "M",
    "ook": [
