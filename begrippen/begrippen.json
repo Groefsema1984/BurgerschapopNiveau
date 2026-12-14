@@ -327,7 +327,7 @@
    "ook": []
   },
   "bidden": {
-   "uitleg": "In stilte of hardop praten met God.",
+   "uitleg": "In stilte of hardop praten met God of met goden.",
    "niv": 3,
    "dom": "S",
    "ook": []
@@ -607,7 +607,7 @@
    "ook": []
   },
   "constitutionele monarchie": {
-   "uitleg": "Land met een koning, die de grondwet beperkt.",
+   "uitleg": "Land met een koning, waarvan de macht door de Grondwet wordt beperkt.",
    "niv": 6,
    "dom": "D",
    "ook": []
@@ -2235,7 +2235,7 @@
    "ook": []
   },
   "plicht": {
-   "uitleg": "Iets wat je moet doen.",
+   "uitleg": "Wat je volgens de wet moet doen.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -2911,7 +2911,7 @@
    "ook": []
   },
   "taak": {
-   "uitleg": "Iets wat jij moet doen.",
+   "uitleg": "Klusje dat jij voor de groep doet.",
    "niv": 1,
    "dom": "M",
    "ook": []

@@ -114,5 +114,5 @@ vragen('verzorgingsstaat',`
 10 | Een partij wil uitkeringen verlagen om werken aantrekkelijker te maken. Welke opvatting over de verzorgingsstaat past daarbij? | Meer nadruk op eigen verantwoordelijkheid en prikkels om te werken | Meer nadruk op solidariteit en juist hogere uitkeringen § Hogere uitkeringen passen niet bij verlagen. Deze partij legt de nadruk op eigen verantwoordelijkheid. § begrip | Alle belastingen afschaffen zodat iedereen meer overhoudt | Geen enkele opvatting, het is alleen een rekensom | Het examenprogramma vraagt politieke discussies over de verzorgingsstaat te herkennen en te vergelijken.
 `);
 vragen('duurzaam',`
-4 | Welke manier van naar school gaan is het meest duurzaam? | Lopen of fietsen | Met de auto, ook als het dichtbij is | Met een taxi | Met een scooter § Een scooter gebruikt brandstof of stroom. Lopen en fietsen kosten geen energie. § begrip | Lopen en fietsen kosten geen brandstof en zijn ook nog gezond.
+4 | Welke manier van naar school gaan is het meest duurzaam? | Lopen of fietsen | Met de auto, ook als het dichtbij is | Met een taxi | Met een scooter § Een scooter gebruikt brandstof of stroom. Lopen en fietsen kosten geen brandstof of stroom. § begrip | Lopen en fietsen kosten geen brandstof en zijn ook nog gezond.
 `);
