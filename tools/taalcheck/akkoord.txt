@@ -71,6 +71,7 @@ MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinst
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Socialisator | Socialisator: persoon of groep van wie je normen en waarden leert, zoals ouders of vrienden.
 MORFOLOGIK_RULE_NL_NL | Stellingenlijn | Stellingenlijn met argumenten
+MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Vraagstukanalyse | Vraagstukanalyse met benaderingswijzen
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
