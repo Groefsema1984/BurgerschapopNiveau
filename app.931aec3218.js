@@ -225,7 +225,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5831b91068';
+const BOUW = '931aec3218';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -7410,6 +7410,11 @@ function gesprekZc(id,vraag,n){
 }
 const _ditKunJeNuGesprek=ditKunJeNuHtml;
 ditKunJeNuHtml=function(){ let h=_ditKunJeNuGesprek(); try{ h+=gesprekHtml() }catch(e){} return h };
+
+// Kwaliteitsronde 14-12 (leesnorm per zin): de uitleg bij een thema-leerdoel in groep 3-6 is de eenvoudige tekst
+// van de uitleg vooraf (INTRO_JONG), niet de kern voor de bovenbouw. Zo leest een kind in groep 3-4 korte zinnen.
+(function(){ try{ for(const ld of LDS){ if(ld.niv>4||!ld.tv||/[bw]$/.test(ld.id)) continue; const t=THEMAS[ld.tv-1]; if(!t||!INTRO_JONG[t.id]) continue;
+  if(ld.uitleg===t.kern.join(' ')) ld.uitleg=themaKern(t,ld.niv).join(' ') } }catch(e){} })();
 
 // ===== Uitlegfilmpjes (Burgerschap op Niveau, overgenomen van Rekenen PR 179) =====
 // De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},

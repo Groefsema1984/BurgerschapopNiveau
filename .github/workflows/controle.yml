@@ -75,3 +75,4 @@ jobs:
           node tools/voorleestest.js
           node tools/koppeltest.js
           node tools/filmtest.js
+          node tools/lanceercheck.js 8765
