@@ -74,3 +74,4 @@ jobs:
           node tools/toetsdubbeltest.js
           node tools/voorleestest.js
           node tools/koppeltest.js
+          node tools/filmtest.js
