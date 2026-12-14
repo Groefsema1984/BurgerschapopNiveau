@@ -53,11 +53,14 @@ MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Matteüseffect | Wat is het Matteüseffect in de verzorgingsstaat?
 MORFOLOGIK_RULE_NL_NL | Niveauop-niveau | © 2026 Op Niveau · Burgerschap op Niveauop-niveau.nlPrivacy
 MORFOLOGIK_RULE_NL_NL | Nozick | Korte uitleg van Rawls, Nozick en het utilisme, rollenkaarten met onbekende posities in de samenleving.
+MORFOLOGIK_RULE_NL_NL | Nozick | Socialisten willen juist meer herverdeling. Nozick is libertariër.
 MORFOLOGIK_RULE_NL_NL | Nozick | Vergelijken: hoe zou een utilist en hoe zou Nozick dit stelsel beoordelen?
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Platenspeurtocht | Platenspeurtocht in tweetallen
+MORFOLOGIK_RULE_NL_NL | Prebunking | Prebunking: vooraf uitleggen hoe misleiding werkt.
 MORFOLOGIK_RULE_NL_NL | Rawls | Korte uitleg van Rawls, Nozick en het utilisme, rollenkaarten met onbekende posities in de samenleving.
+MORFOLOGIK_RULE_NL_NL | Reboundeffect | Reboundeffect: besparing gaat verloren doordat mensen meer gaan gebruiken.
 MORFOLOGIK_RULE_NL_NL | Refoulement | Refoulement: iemand terugsturen naar een land waar hij gevaar loopt.
 MORFOLOGIK_RULE_NL_NL | Rolkaarten | Rolkaarten: burgemeester (voorzitter), wethouder, raadsleden van drie partijen, insprekers (buurtbewoners, ondernemer, kinderen).
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
@@ -103,7 +106,12 @@ MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eé
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
 MORFOLOGIK_RULE_NL_NL | planet | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
+MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: nepnieuws, clickbait, desinformatie, misinformatie, deepfake, factchecker, complottheorie, betrouwbaarheid, satire, bot, trol, prebunki
+MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: nepnieuws, clickbait, desinformatie, misinformatie, deepfake, factchecker, complottheorie, betrouwbaarheid, satire, omgekeerd zoeken op
 MORFOLOGIK_RULE_NL_NL | prosperity | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
+MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: duurzaam, recyclen, klimaatverandering, broeikasgas, biodiversiteit, fossiele brandstof, duurzame energie, ecologische voetafdruk, Klim
+MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt biodiversiteit.
+MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt circulaire economie.
 MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, Europees Hof voor de Rechten van de Mens, verdrag, Amnesty
 MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, verdrag, Amnesty International, universeel, foltering, men
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt UVRM.
@@ -113,11 +121,16 @@ MORFOLOGIK_RULE_NL_NL | rolkaarten | Een eenvoudige zaak (een fiets is gestolen 
 MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | réflexion | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie, informele sanctie.
+MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie, tegencultuur, infor
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie.
+MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt beleefdheid.
+MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt eerlijkheid.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt waarde.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Doen: vul de cirkels in: wat leerde je van wie (socialisatoren)? Je hoeft niets in te vullen wat je niet wilt delen.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Leerlingen noemen socialisatoren en hun invloed.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Wie zijn socialisatoren?
+MORFOLOGIK_RULE_NL_NL | stromanargument | Wat is een stromanargument?
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | tolerantieparadox | Korte tekst over de tolerantieparadox (Popper, 1945), twee casussen (verbod op een politieke partij, vrijheid van meningsuiting en haatzaaien).
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
@@ -136,6 +149,7 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
+NL_SIMPLE_REPLACE_CO_ | CO2 | Emissiehandel: systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Wat is eerlijke handel (fairtrade)?
