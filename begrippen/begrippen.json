@@ -23,7 +23,7 @@
    "ook": []
   },
   "account": {
-   "uitleg": "Eigen plek op een website of app waarmee je inlogt.",
+   "uitleg": "Jouw eigen plek in een app.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -53,7 +53,7 @@
    "ook": []
   },
   "afkomst": {
-   "uitleg": "Uit welk land of welke familie je komt.",
+   "uitleg": "Uit welk land je familie komt.",
    "niv": 2,
    "dom": "S",
    "ook": []
@@ -71,7 +71,7 @@
    "ook": []
   },
   "afval": {
-   "uitleg": "Spullen die je niet meer gebruikt en weggooit.",
+   "uitleg": "Spullen die je weggooit.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -261,13 +261,13 @@
    "ook": []
   },
   "bemiddelaar": {
-   "uitleg": "Iemand die helpt een ruzie op te lossen, zonder partij te kiezen.",
+   "uitleg": "Helpt bij ruzie, zonder partij te kiezen.",
    "niv": 4,
    "dom": "W",
    "ook": []
   },
   "bericht": {
-   "uitleg": "Stukje tekst of film over wat er gebeurd is.",
+   "uitleg": "Stukje tekst of film over nieuws.",
    "niv": 1,
    "dom": "N",
    "ook": []
@@ -303,7 +303,7 @@
    "ook": []
   },
   "beurt": {
-   "uitleg": "Het moment waarop jij aan de reeks bent.",
+   "uitleg": "Jouw moment om iets te doen.",
    "niv": 1,
    "dom": "D",
    "ook": []
@@ -443,7 +443,7 @@
    "ook": []
   },
   "burgemeester": {
-   "uitleg": "Voorzitter van de gemeenteraad en het college, verantwoordelijk voor de openbare orde.",
+   "uitleg": "Voorzitter van de gemeenteraad, zorgt voor de openbare orde.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -467,13 +467,13 @@
    "ook": []
   },
   "buurman": {
-   "uitleg": "Een man die naast of bij je in de straat woont.",
+   "uitleg": "Een man die naast je woont.",
    "niv": 1,
    "dom": "S",
    "ook": []
   },
   "buurt": {
-   "uitleg": "De mensen en straten om je huis heen.",
+   "uitleg": "De straten om je huis heen.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -607,7 +607,7 @@
    "ook": []
   },
   "constitutionele monarchie": {
-   "uitleg": "Land met een koning of koningin waarin de macht door de grondwet is beperkt.",
+   "uitleg": "Land met een koning, die de grondwet beperkt.",
    "niv": 6,
    "dom": "D",
    "ook": []
@@ -655,7 +655,7 @@
    "ook": []
   },
   "delen": {
-   "uitleg": "Iets online zetten of doorsturen zodat anderen het zien.",
+   "uitleg": "Iets online zetten zodat anderen het zien.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -667,7 +667,7 @@
    "ook": []
   },
   "democratie": {
-   "uitleg": "Iedereen mag meepraten en meebeslissen, vaak door te stemmen.",
+   "uitleg": "Iedereen mag meepraten en meebeslissen.",
    "niv": 2,
    "dom": "D",
    "ook": []
@@ -787,7 +787,7 @@
    "ook": []
   },
   "duurzaam": {
-   "uitleg": "Zo gemaakt of gebruikt dat het lang meegaat en de aarde niet uitput.",
+   "uitleg": "Het gaat lang mee en put de aarde niet uit.",
    "niv": 4,
    "dom": "M",
    "ook": [
@@ -881,7 +881,7 @@
    "ook": []
   },
   "energie": {
-   "uitleg": "Wat lampen, de verwarming en de televisie laat werken.",
+   "uitleg": "Wat lampen en de verwarming laat werken.",
    "niv": 2,
    "dom": "M",
    "ook": [
@@ -1057,7 +1057,7 @@
    "ook": []
   },
   "geheim": {
-   "uitleg": "Iets wat alleen jij mag weten en niemand anders.",
+   "uitleg": "Iets wat alleen jij mag weten.",
    "niv": 1,
    "dom": "N",
    "ook": []
@@ -1153,7 +1153,7 @@
    "ook": []
   },
   "gevoel": {
-   "uitleg": "Hoe je je van binnen voelt, zoals blij of bang.",
+   "uitleg": "Zoals blij, bang of boos zijn.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -1183,7 +1183,7 @@
    "ook": []
   },
   "goed doel": {
-   "uitleg": "Organisatie die geld en hulp inzamelt voor anderen.",
+   "uitleg": "Helpt anderen met ingezameld geld.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -1201,7 +1201,7 @@
    "ook": []
   },
   "groep": {
-   "uitleg": "Mensen die iets met elkaar delen of samen iets doen.",
+   "uitleg": "Mensen die samen iets doen of delen.",
    "niv": 2,
    "dom": "S",
    "ook": []
@@ -1219,7 +1219,7 @@
    "ook": []
   },
   "grondwet": {
-   "uitleg": "De belangrijkste wet van Nederland met de grondrechten en de regels voor het bestuur.",
+   "uitleg": "De belangrijkste wet van Nederland, met de grondrechten.",
    "niv": 4,
    "dom": "R",
    "ook": []
@@ -1243,7 +1243,7 @@
    "ook": []
   },
   "helpen": {
-   "uitleg": "Iets doen voor iemand die het nodig heeft.",
+   "uitleg": "Iets doen voor een ander.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -1273,7 +1273,7 @@
    "ook": []
   },
   "hobby": {
-   "uitleg": "Iets wat je in je vrije tijd graag doet.",
+   "uitleg": "Wat je graag doet na school.",
    "niv": 1,
    "dom": "S",
    "ook": []
@@ -1333,7 +1333,7 @@
    "ook": []
   },
   "identiteit": {
-   "uitleg": "Wie je bent en hoe je jezelf ziet.",
+   "uitleg": "Wie je bent.",
    "niv": 2,
    "dom": "S",
    "ook": []
@@ -1429,7 +1429,7 @@
    "ook": []
   },
   "inkomsten": {
-   "uitleg": "Het geld dat je krijgt, zoals zakgeld of loon.",
+   "uitleg": "Geld dat je krijgt, zoals zakgeld.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -1441,7 +1441,7 @@
    "ook": []
   },
   "inspraak": {
-   "uitleg": "Het recht om je mening te geven voordat er een besluit valt.",
+   "uitleg": "Het recht om je mening te geven vóór een besluit.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -1495,13 +1495,13 @@
    "ook": []
   },
   "islam": {
-   "uitleg": "Godsdienst die de profeet Mohammed volgt; het heilige boek is de Koran.",
+   "uitleg": "Godsdienst van moslims; het heilige boek is de Koran.",
    "niv": 4,
    "dom": "S",
    "ook": []
   },
   "jeugdjournaal": {
-   "uitleg": "Nieuws op tv en internet speciaal voor kinderen.",
+   "uitleg": "Nieuws speciaal voor kinderen.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -1513,7 +1513,7 @@
    "ook": []
   },
   "jodendom": {
-   "uitleg": "Godsdienst van het joodse volk; het heilige boek is de Tenach (Thora).",
+   "uitleg": "Godsdienst van joden; het heilige boek is de Tenach.",
    "niv": 4,
    "dom": "S",
    "ook": []
@@ -1591,25 +1591,25 @@
    "ook": []
   },
   "kinderombudsman": {
-   "uitleg": "Komt op voor jongeren onder de 18 en onderzoekt klachten over hoe zij behandeld worden.",
+   "uitleg": "Komt op voor jongeren en onderzoekt hun klachten.",
    "niv": 5,
    "dom": "R",
    "ook": []
   },
   "kinderrecht": {
-   "uitleg": "Recht dat elk kind heeft, zoals onderwijs en bescherming.",
+   "uitleg": "Recht dat elk kind heeft, zoals onderwijs.",
    "niv": 2,
    "dom": "R",
    "ook": []
   },
   "kinderrechtenverdrag": {
-   "uitleg": "Afspraken van de Verenigde Naties over wat elk kind tot 18 jaar mag en krijgt.",
+   "uitleg": "Afspraken tussen landen over de rechten van elk kind.",
    "niv": 4,
    "dom": "R",
    "ook": []
   },
   "klas": {
-   "uitleg": "De kinderen met wie je samen leert op school.",
+   "uitleg": "De kinderen met wie je leert.",
    "niv": 1,
    "dom": "S",
    "ook": []
@@ -1645,7 +1645,7 @@
    "ook": []
   },
   "krant": {
-   "uitleg": "Papier of website met berichten over wat er gebeurd is.",
+   "uitleg": "Papier of website met nieuws.",
    "niv": 1,
    "dom": "N",
    "ook": []
@@ -1657,7 +1657,7 @@
    "ook": []
   },
   "leerlingenraad": {
-   "uitleg": "Groep kinderen die namens alle kinderen meepraat over de school.",
+   "uitleg": "Kinderen die meepraten namens alle kinderen.",
    "niv": 2,
    "dom": "D",
    "ook": []
@@ -1693,7 +1693,7 @@
    "ook": []
   },
   "liegen": {
-   "uitleg": "Iets zeggen waarvan je weet dat het niet klopt.",
+   "uitleg": "Expres iets zeggen wat niet waar is.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -1717,7 +1717,7 @@
    "ook": []
   },
   "luisteren": {
-   "uitleg": "Echt aandacht hebben voor wat de ander zegt.",
+   "uitleg": "Echt letten op wat de ander zegt.",
    "niv": 2,
    "dom": "W",
    "ook": []
@@ -1875,7 +1875,7 @@
    "ook": []
   },
   "minderheid": {
-   "uitleg": "De kleinere groep die niet won bij het stemmen.",
+   "uitleg": "De kleinere groep bij het stemmen.",
    "niv": 2,
    "dom": "D",
    "ook": []
@@ -1983,7 +1983,7 @@
    "ook": []
   },
   "natuur": {
-   "uitleg": "Bomen, planten en dieren die vanzelf groeien en leven.",
+   "uitleg": "Bomen, planten en dieren.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -2055,7 +2055,7 @@
    "ook": []
   },
   "omgekeerd zoeken op afbeelding": {
-   "uitleg": "Een foto in een zoekmachine stoppen om te zien waar hij echt vandaan komt.",
+   "uitleg": "Met een foto nagaan waar die vandaan komt.",
    "niv": 6,
    "dom": "N",
    "ook": []
@@ -2073,7 +2073,7 @@
    "ook": []
   },
   "onderwijs": {
-   "uitleg": "Leren op school van de juf of meester.",
+   "uitleg": "Leren op school.",
    "niv": 1,
    "dom": "R",
    "ook": []
@@ -2151,7 +2151,7 @@
    "ook": []
   },
   "opruimen": {
-   "uitleg": "Zorgen dat alles weer netjes op zijn plek ligt.",
+   "uitleg": "Alles weer netjes op zijn plek leggen.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -2271,7 +2271,7 @@
    "ook": []
   },
   "politie": {
-   "uitleg": "Zorgt voor veiligheid en dat mensen zich aan de wet houden.",
+   "uitleg": "Zorgt voor veiligheid op straat.",
    "niv": 2,
    "dom": "R",
    "ook": []
@@ -2331,7 +2331,7 @@
    "ook": []
   },
   "privacy": {
-   "uitleg": "Het recht dat je persoonlijke dingen van jou blijven.",
+   "uitleg": "Jouw persoonlijke dingen blijven van jou.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -2493,7 +2493,7 @@
    "ook": []
   },
   "rechtsstaat": {
-   "uitleg": "Staat waarin de overheid zich ook aan de wet moet houden en burgers beschermd zijn tegen willekeur.",
+   "uitleg": "Land waar ook de overheid zich aan de wet houdt.",
    "niv": 6,
    "dom": "R",
    "ook": []
@@ -2543,13 +2543,13 @@
    "ook": []
   },
   "regel": {
-   "uitleg": "Wat in een groep wel en niet mag.",
+   "uitleg": "Afspraak over wat wel en niet mag.",
    "niv": 2,
    "dom": "R",
    "ook": []
   },
   "rente": {
-   "uitleg": "Extra geld dat je betaalt als je leent, of krijgt als je spaart.",
+   "uitleg": "Extra geld dat je betaalt bij lenen of krijgt bij sparen.",
    "niv": 4,
    "dom": "M",
    "ook": []
@@ -2561,7 +2561,7 @@
    "ook": []
   },
   "respect": {
-   "uitleg": "Een ander serieus nemen, ook als je het niet met hem eens bent.",
+   "uitleg": "Een ander serieus en netjes behandelen.",
    "niv": 2,
    "dom": "W",
    "ook": []
@@ -2603,7 +2603,7 @@
    "ook": []
   },
   "samen beslissen": {
-   "uitleg": "Met de hele groep afspreken wat jullie doen.",
+   "uitleg": "Met de hele groep iets afspreken.",
    "niv": 1,
    "dom": "D",
    "ook": []
@@ -2639,7 +2639,7 @@
    "ook": []
   },
   "schermtijd": {
-   "uitleg": "Hoeveel uur je per dag naar een telefoon, tablet of tv kijkt.",
+   "uitleg": "Hoe lang je per dag een telefoon, tablet of tv gebruikt.",
    "niv": 4,
    "dom": "N",
    "ook": []
@@ -2747,7 +2747,7 @@
    "ook": []
   },
   "sorry": {
-   "uitleg": "Dat zeg je als je iets fout hebt gedaan.",
+   "uitleg": "Dat zeg je na een fout.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -2759,7 +2759,7 @@
    "ook": []
   },
   "speeltuin": {
-   "uitleg": "Plek met schommels en een glijbaan voor kinderen.",
+   "uitleg": "Plek met schommels en een glijbaan.",
    "niv": 2,
    "dom": "D",
    "ook": []
@@ -2827,7 +2827,7 @@
    "ook": []
   },
   "stemmen": {
-   "uitleg": "Je keuze laten tellen, zoals met je vinger.",
+   "uitleg": "Je keuze laten tellen.",
    "niv": 1,
    "dom": "D",
    "ook": []
@@ -2845,7 +2845,7 @@
    "ook": []
   },
   "straf": {
-   "uitleg": "Gevolg voor iemand die een regel of wet overtreedt.",
+   "uitleg": "Gevolg als je een regel overtreedt.",
    "niv": 2,
    "dom": "R",
    "ook": []
@@ -2911,7 +2911,7 @@
    "ook": []
   },
   "taak": {
-   "uitleg": "Iets wat jij moet doen voor de groep.",
+   "uitleg": "Iets wat jij moet doen.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -2929,7 +2929,7 @@
    "ook": []
   },
   "tablet": {
-   "uitleg": "Plat apparaat met een scherm om aan te raken.",
+   "uitleg": "Plat apparaat met een aanraakscherm.",
    "niv": 1,
    "dom": "N",
    "ook": []
@@ -3013,7 +3013,7 @@
    "ook": []
   },
   "tweede kamer": {
-   "uitleg": "Het gekozen deel van het parlement met 150 leden; maakt wetten en controleert de regering.",
+   "uitleg": "150 gekozen leden; maakt wetten en controleert de regering.",
    "niv": 5,
    "dom": "D",
    "ook": []
@@ -3037,7 +3037,7 @@
    "ook": []
   },
   "uitpraten": {
-   "uitleg": "Iemand laten zeggen wat hij wil, zonder storen.",
+   "uitleg": "De ander laten zeggen wat hij wil.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -3103,7 +3103,7 @@
    "ook": []
   },
   "verantwoordelijkheid": {
-   "uitleg": "Zorgen voor iets of iemand en de gevolgen van je keuzes dragen.",
+   "uitleg": "Zorgen voor iets en de gevolgen van je keuzes dragen.",
    "niv": 4,
    "dom": "W",
    "ook": []
@@ -3175,7 +3175,7 @@
    "ook": []
   },
   "verleiden": {
-   "uitleg": "Iemand iets laten willen wat hij eerst niet wilde.",
+   "uitleg": "Iemand iets laten willen.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -3187,7 +3187,7 @@
    "ook": []
   },
   "verslaggever": {
-   "uitleg": "Iemand die naar een plek gaat en vertelt wat er gebeurt.",
+   "uitleg": "Iemand die vertelt wat er ergens gebeurt.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -3211,7 +3211,7 @@
    "ook": []
   },
   "vervuiling": {
-   "uitleg": "Vuil in de lucht, het water of de grond.",
+   "uitleg": "Vuil in lucht, water of grond.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -3301,19 +3301,19 @@
    "ook": []
   },
   "vrijheid": {
-   "uitleg": "Zelf kunnen kiezen wat je denkt, zegt en doet, zonder anderen te schaden.",
+   "uitleg": "Zelf kiezen, zonder anderen pijn te doen.",
    "niv": 2,
    "dom": "W",
    "ook": []
   },
   "vrijheid van godsdienst": {
-   "uitleg": "Je mag zelf kiezen wat je gelooft, of niet gelooft.",
+   "uitleg": "Zelf kiezen wat je wel of niet gelooft.",
    "niv": 4,
    "dom": "R",
    "ook": []
   },
   "vrijheid van meningsuiting": {
-   "uitleg": "Je mag zeggen en schrijven wat je denkt, binnen de wet.",
+   "uitleg": "Zeggen en schrijven wat je denkt, binnen de wet.",
    "niv": 4,
    "dom": "R",
    "ook": []
@@ -3337,7 +3337,7 @@
    "ook": []
   },
   "vrijwillig": {
-   "uitleg": "Omdat je het zelf wilt, niet omdat het moet.",
+   "uitleg": "Omdat je het zelf wilt.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -3355,7 +3355,7 @@
    "ook": []
   },
   "waarde": {
-   "uitleg": "Iets wat je heel belangrijk vindt, zoals eerlijkheid.",
+   "uitleg": "Iets wat je heel belangrijk vindt.",
    "niv": 2,
    "dom": "W",
    "ook": []
@@ -3397,7 +3397,7 @@
    "ook": []
   },
   "wethouder": {
-   "uitleg": "Bestuurder van de gemeente die een onderwerp beheert, zoals onderwijs of verkeer.",
+   "uitleg": "Bestuurder van de gemeente voor een onderwerp, zoals verkeer.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -3445,7 +3445,7 @@
    "ook": []
   },
   "zorg": {
-   "uitleg": "Eten, een dak en hulp als je ziek bent.",
+   "uitleg": "Eten, een dak en hulp bij ziekte.",
    "niv": 1,
    "dom": "R",
    "ook": []
