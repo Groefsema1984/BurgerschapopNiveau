@@ -129,7 +129,7 @@ lesbrief({id:'2d',niv:2,taak:'D',th:'mensenrechten',titel:'Kinderrechten-detecti
   vraag:['Welk recht zie je in onze klas?','Wat kun jij doen als een kind een recht niet krijgt?'],
   kijk:['Kinderen koppelen een plaat aan het goede recht.','Kinderen noemen wie voor dat recht zorgt.'],
   mak:'Werk met vier platen.',
-  moe:'Tweetallen maken zelf een plaat bij een recht dat nog niet hing.'});
+  moe:'Tweetallen maken zelf een plaat bij een recht dat nog niet op de muur stond.'});
 lesbrief({id:'2e',niv:2,taak:'E',th:'geld',titel:'Wat wil de reclame?',vorm:'Verpakkingen onderzoeken',duur:25,kd:'po 21B, 24',
   doel:'Ik kan herkennen dat reclame wil dat ik iets koop.',
   nodig:'Lege verpakkingen (ontbijtgranen, snoep, speelgoed), of foto\'s ervan.',
