@@ -1,6 +1,6 @@
 # Dekking: thema's, kerndoelen burgerschap en eindtermen maatschappijleer
 
-Automatisch gemaakt met `node tools/dekking.js`. **729 leerdoelen**, 28 thema's, 1417 meerkeuzevragen, 575 begrippen (ook als koppel- en invulvraag) en 162 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
+Automatisch gemaakt met `node tools/dekking.js`. **729 leerdoelen**, 28 thema's, 1416 meerkeuzevragen, 575 begrippen (ook als koppel- en invulvraag) en 162 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
 
 ## Leerdoelen per niveau en domein
 
@@ -77,7 +77,7 @@ po = kerndoelen burgerschap primair onderwijs, vo = kerndoelen onderbouw vo (SLO
 | 🔀 Dilemma's en botsende waarden | Waarden en dilemma's | 5–12 | 38 | 14 | 1 | 2 | 1 | po 20A · vo 19A · ML B1, E (rechtvaardigheid) |
 | 🪞 Identiteit en groepen | Samenleven en diversiteit | 1–9 | 47 | 16 | 0 | 3 | 1 | po 20B · vo 19B · ML C2 |
 | 🌈 Verschillen tussen mensen | Samenleven en diversiteit | 1–12 | 57 | 22 | 0 | 3 | 2 | po 20B · vo 19B · ML E (pluriforme samenleving), C3 |
-| 🕊️ Geloof en levensbeschouwing | Samenleven en diversiteit | 3–12 | 54 | 22 | 1 | 2 | 2 | po 20B · vo 19B (godsdienst en levensovertuiging) |
+| 🕊️ Geloof en levensbeschouwing | Samenleven en diversiteit | 3–12 | 53 | 22 | 1 | 2 | 2 | po 20B · vo 19B (godsdienst en levensovertuiging) |
 | 🚫 Vooroordelen en discriminatie | Samenleven en diversiteit | 3–12 | 53 | 19 | 1 | 2 | 1 | po 20B · vo 19B · ML E2, C2 |
 | 🧳 Migratie en samenleven | Samenleven en diversiteit | 6–12 | 38 | 18 | 1 | 1 | 1 | vo 19B · ML E1, E3 (pluriforme samenleving) |
 | 🙋 Bijdragen aan de samenleving | Meedoen en geld | 1–9 | 47 | 16 | 0 | 3 | 2 | po 21B · vo 20B |

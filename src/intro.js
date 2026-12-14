@@ -8,42 +8,42 @@
 // Raakt de gedeelde motor niet: haakt in via wrappers om toonItem, startOefen en ditKunJeNuHtml.
 
 const INTRO_JONG = {
-  inspraak:{1:['In de klas kies je soms samen. Dat doe je door te stemmen.','Wat de meeste kinderen kiezen, dat gebeurt dan.','Ook als je keuze niet wint, hoor je erbij. De volgende keer kies je weer mee.'],
+  inspraak:{1:['In de klas kies je soms samen. Dat doe je door te stemmen.','Wat de meeste kinderen kiezen, dat gebeurt dan.','Wint jouw keuze niet? Je hoort er toch bij. De volgende keer kies je weer mee.'],
     3:['In een democratie beslissen mensen samen.','Bij stemmen beslist meestal de meerderheid: meer dan de helft.','Bij een compromis geeft iedereen een beetje toe.','In de leerlingenraad praten kinderen mee over de school.']},
-  bestuur:{1:['De gemeente zorgt voor dingen dicht bij huis.','Bijvoorbeeld voor speeltuinen, straten en het ophalen van afval.','De burgemeester en de wethouders zorgen dat dat werk gebeurt.'],
+  bestuur:{1:['De gemeente zorgt voor dingen dicht bij huis.','Zoals speeltuinen, straten en het afval.','De burgemeester en wethouders zorgen daarvoor.'],
     3:['De gemeente regelt zaken dichtbij: straten, speeltuinen en afval.','De inwoners kiezen de gemeenteraad. De gemeenteraad beslist.','De burgemeester is de voorzitter van de gemeenteraad.','Boven de gemeente staan de provincie en het land.']},
-  regels:{1:['Regels zijn afspraken. Ze zorgen dat het fijn en veilig is.','Thuis en in de klas zijn er regels.','Als iedereen zich aan de regels houdt, is het eerlijk.'],
+  regels:{1:['Regels zijn afspraken. Ze zorgen dat het fijn en veilig is.','Thuis en in de klas zijn er regels.','Houdt iedereen zich aan de regels? Dan is het eerlijk.'],
     3:['Regels zorgen dat mensen fijn en veilig samen kunnen leven.','Thuis en op school maak je afspraken. In het land zijn er wetten.','Een wet geldt voor iedereen. Wie een wet overtreedt, kan een straf krijgen.','De politie let erop dat mensen zich aan de wet houden.']},
-  mensenrechten:{1:['Alle kinderen hebben rechten. Dat zijn dingen waar elk kind recht op heeft.','Je hebt recht op eten, een huis, school en spelen.','Volwassenen moeten ervoor zorgen dat je veilig bent.'],
+  mensenrechten:{1:['Alle kinderen hebben rechten. Elk kind heeft daar recht op.','Zoals eten, een huis, school en spelen.','Volwassenen moeten ervoor zorgen dat je veilig bent.'],
     3:['Kinderrechten staan in het Kinderrechtenverdrag. Bijna alle landen doen mee.','Elk kind heeft recht op onderwijs, zorg, bescherming en spelen.','Je mag ook je mening geven over dingen die over jou gaan.']},
-  basiswaarden:{1:['Iedereen is evenveel waard. Niemand is meer of minder.','Je mag zelf dingen kiezen, als je een ander geen pijn doet.','We helpen elkaar, ook als iemand het moeilijk heeft.'],
+  basiswaarden:{1:['Iedereen is evenveel waard. Niemand is meer of minder.','Je mag zelf kiezen. Maar doe niemand pijn.','We helpen elkaar als het moeilijk gaat.'],
     3:['Drie belangrijke waarden zijn vrijheid, gelijkwaardigheid en solidariteit.','Vrijheid: je mag zelf kiezen, zolang je anderen geen kwaad doet.','Gelijkwaardigheid: iedereen is evenveel waard.','Solidariteit: we zorgen voor elkaar.']},
-  normen:{1:['Een waarde is iets wat je belangrijk vindt, zoals eerlijk zijn.','Een norm is hoe je je dan gedraagt, zoals de waarheid zeggen.','Thuis en op school leer je hoe je met elkaar omgaat.'],
+  normen:{1:['Een waarde vind je belangrijk. Zoals eerlijk zijn.','Een norm is hoe je dan doet. Zoals de waarheid zeggen.','Dat leer je thuis en op school.'],
     3:['Waarden zijn dingen die je belangrijk vindt, zoals eerlijkheid of vriendschap.','Normen zijn regels voor gedrag die bij die waarden passen.','Normen kunnen verschillen per gezin, groep of land.']},
   dialoog:{1:['Bij een goed gesprek luister je naar elkaar.','Je laat de ander uitpraten.','Bij ruzie word je eerst rustig. Daarna zoek je samen een oplossing.'],
-    3:['Bij een goed gesprek luister je echt en laat je de ander uitpraten.','Je mag het oneens zijn, maar je blijft vriendelijk.','Bij ruzie zoek je samen een oplossing. Soms helpt iemand anders daarbij.']},
-  identiteit:{1:['Iedereen is anders. Je houdt van andere dingen en je ziet er anders uit.','Je hoort bij groepen: je gezin, je klas en misschien een club.','Dat maakt jou tot wie je bent.'],
-    3:['Je identiteit is wie je bent: wat je leuk vindt en wat je belangrijk vindt.','Je hoort bij meerdere groepen tegelijk, zoals je gezin, je klas en een club.','Groepsdruk is als de groep wil dat je iets doet wat je zelf niet wilt.']},
-  diversiteit:{1:['Mensen zijn verschillend. Ze zien er anders uit, spreken een andere taal of hebben een ander geloof.','Iedereen hoort erbij.','Van elkaar kun je veel leren.'],
+    3:['In een goed gesprek laat je de ander uitpraten.','Je mag het oneens zijn, maar je blijft vriendelijk.','Bij ruzie zoek je samen een oplossing. Soms helpt iemand anders daarbij.']},
+  identiteit:{1:['Iedereen is anders. Je houdt van andere dingen. Je ziet er anders uit.','Je gezin en je klas zijn jouw groepen.','Dat maakt jou tot wie je bent.'],
+    3:['Je identiteit is wie je bent en wat je belangrijk vindt.','Je hoort bij veel groepen: je gezin, je klas, een club.','Groepsdruk: de groep wil iets wat jij niet wilt.']},
+  diversiteit:{1:['Mensen zijn verschillend. Ze zien er anders uit. Ze spreken een andere taal. Of ze hebben een ander geloof.','Iedereen hoort erbij.','Van elkaar kun je veel leren.'],
     3:['In Nederland wonen mensen met verschillende achtergronden, talen en geloven.','Verschillen maken het leven rijker, maar soms botsen ze ook.','Iedereen heeft recht op gelijke behandeling.']},
-  meedoen:{1:['Iedereen kan helpen: thuis, in de klas en in de buurt.','Je kunt bijvoorbeeld de tafel dekken of een klasgenoot helpen.','Samen zorgen we voor een fijne plek.'],
+  meedoen:{1:['Iedereen kan helpen. Thuis, in de klas en in de buurt.','Je kunt de tafel dekken. Of een klasgenoot helpen.','Samen zorgen we voor een fijne plek.'],
     3:['Iedereen heeft taken: als kind, leerling, vriend of buurtbewoner.','Bij rechten horen plichten. Je hebt recht op onderwijs, maar je hebt ook leerplicht.','Vrijwilligers helpen anderen zonder dat ze ervoor betaald krijgen.']},
-  duurzaam:{1:['De aarde is ons huis. We willen dat het later ook een fijne plek is.','Daarom gooien we afval in de goede bak.','En we doen het licht uit als we het niet nodig hebben.'],
-    3:['Duurzaam leven is zo leven dat mensen later ook nog goed kunnen leven.','Het gaat over afval, energie, water en de natuur.','Je kunt zelf helpen: afval scheiden, minder weggooien en zuinig zijn met energie.']},
+  duurzaam:{1:['De aarde is ons huis. Ook later moet het hier fijn zijn.','Daarom gooien we afval in de goede bak.','Gebruik je geen licht? Doe het dan uit.'],
+    3:['Duurzaam leven betekent: mensen later kunnen ook goed leven.','Het gaat over afval, energie, water en de natuur.','Je kunt helpen: afval scheiden en zuinig zijn met energie.']},
   geld:{1:['Met geld kun je dingen kopen.','Je kunt geld maar één keer uitgeven.','Sparen is geld bewaren voor later.'],
-    3:['Je kunt geld maar één keer uitgeven. Daarom is het slim om een plan te maken.','Sparen is geld bewaren voor later.','Reclame probeert je iets te laten kopen wat je misschien niet nodig hebt.']},
+    3:['Je kunt geld maar één keer uitgeven. Daarom is het slim om een plan te maken.','Sparen is geld bewaren voor later.','Reclame wil dat je iets koopt wat je niet nodig hebt.']},
   nieuws:{1:['Nieuws vertelt wat er in de wereld gebeurt.','Een feit is waar. Dat kun je nakijken.','Een mening is wat iemand vindt.'],
     3:['Een feit kun je controleren. Een mening is wat iemand vindt.','Goed nieuws klopt: de journalist kijkt na of het waar is.','Er is ook nieuws speciaal voor kinderen, zoals het Jeugdjournaal.']},
-  online:{1:['Online ben je op de computer, de tablet of de telefoon.','Vertel nooit zomaar je naam, adres of school aan iemand die je niet kent.','Zie je iets naars? Vertel het aan een volwassene.'],
+  online:{1:['Online ben je op internet. Op een tablet of telefoon.','Ken je iemand niet? Vertel dan nooit je naam of adres. Ook niet je school.','Zie je iets naars? Vertel het aan een volwassene.'],
     3:['Wat je online zet, blijft vaak bestaan. Denk na voordat je iets deelt.','Deel je adres en je wachtwoord met niemand.','Online pesten is ook pesten. Vertel het aan een volwassene als je iets naars ziet.']},
   beinvloeding:{1:['Reclame wil dat je iets koopt.','Reclame laat alles mooier lijken dan het is.','Je mag zelf kiezen of je iets wilt.'],
-    3:['Reclame wil je iets laten kopen. Soms zie je niet meteen dat het reclame is.','Influencers krijgen soms geld om iets aan te prijzen. Dan moeten ze dat laten zien.','Apps kiezen wat je te zien krijgt, op basis van wat je eerder bekeek.']},
+    3:['Reclame wil je iets laten kopen. Soms zie je niet meteen dat het reclame is.','Influencers krijgen soms geld om iets aan te prijzen. Dan moeten ze dat laten zien.','Apps laten zien wat lijkt op wat je eerder bekeek.']},
   verkiezingen:{3:['Bij verkiezingen kiezen volwassenen wie er voor hen beslist.','Vanaf 18 jaar mag je stemmen. Stemmen is geheim.','Een politieke partij is een groep mensen met dezelfde ideeën.']},
   grondrechten:{3:['De Grondwet is de belangrijkste wet van Nederland.','Grondrechten beschermen iedereen, bijvoorbeeld de vrijheid om je mening te zeggen.','Artikel 1 zegt: iedereen wordt in gelijke gevallen gelijk behandeld.']},
   recht:{3:['De politie zoekt uit wat er gebeurd is.','Een rechter beslist of iemand schuldig is en welke straf er komt.','Zolang de rechter niets heeft beslist, is iemand onschuldig.']},
-  levensbeschouwing:{3:['Mensen geloven verschillende dingen. Sommigen hebben een geloof, anderen niet.','Bekende geloven zijn het christendom, de islam, het jodendom, het hindoeïsme en het boeddhisme.','In Nederland mag iedereen zelf kiezen wat hij gelooft.']},
-  discriminatie:{3:['Een vooroordeel is een mening over iemand voordat je die persoon kent.','Discriminatie is iemand oneerlijk behandelen om wie hij is, bijvoorbeeld om zijn huidskleur of geloof.','Discriminatie is in Nederland verboden.']},
-  desinfo:{3:['Nepnieuws is nieuws dat niet klopt, maar wel echt lijkt.','Kijk daarom altijd: wie heeft het gemaakt, en staat het ook op een betrouwbare site?','Ook foto\'s kunnen nep zijn.']}
+  levensbeschouwing:{3:['Mensen geloven verschillende dingen. Sommigen hebben een geloof, anderen niet.','Bekende geloven: christendom, islam, jodendom, hindoeïsme en boeddhisme.','In Nederland mag iedereen zelf kiezen wat hij gelooft.']},
+  discriminatie:{3:['Een vooroordeel is een mening over iemand voordat je die persoon kent.','Discriminatie is iemand oneerlijk behandelen, bijvoorbeeld om zijn huidskleur.','Discriminatie is in Nederland verboden.']},
+  desinfo:{3:['Nepnieuws is nieuws dat niet klopt, maar wel echt lijkt.','Kijk daarom: wie maakte het? Staat het ook op een betrouwbare site?','Ook foto\'s kunnen nep zijn.']}
 };
 
 // Gespreksvragen: [groep 3-6, vanaf groep 7]. Altijd vrijwillig; het antwoord wordt nergens bewaard.
@@ -154,3 +154,8 @@ function gesprekZc(id,vraag,n){
 }
 const _ditKunJeNuGesprek=ditKunJeNuHtml;
 ditKunJeNuHtml=function(){ let h=_ditKunJeNuGesprek(); try{ h+=gesprekHtml() }catch(e){} return h };
+
+// Kwaliteitsronde 14-12 (leesnorm per zin): de uitleg bij een thema-leerdoel in groep 3-6 is de eenvoudige tekst
+// van de uitleg vooraf (INTRO_JONG), niet de kern voor de bovenbouw. Zo leest een kind in groep 3-4 korte zinnen.
+(function(){ try{ for(const ld of LDS){ if(ld.niv>4||!ld.tv||/[bw]$/.test(ld.id)) continue; const t=THEMAS[ld.tv-1]; if(!t||!INTRO_JONG[t.id]) continue;
+  if(ld.uitleg===t.kern.join(' ')) ld.uitleg=themaKern(t,ld.niv).join(' ') } }catch(e){} })();

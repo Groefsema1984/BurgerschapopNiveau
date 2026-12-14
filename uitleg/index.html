@@ -16,29 +16,33 @@
 <meta name="theme-color" content="#0C1D48">
 <link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../huisstijl/op-niveau.css">
-<link rel="stylesheet" href="uitleg.css?v=1">
+<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="voorpagina.css?v=1">
 </head>
-<body class="on-body">
+<body class="on-body vp vp-sub">
+
 <header class="on-banner on-raster">
   <div class="on-balk">
     <a href="../"><img class="on-woordmerk" src="../huisstijl/logo/woordmerk-burgerschap-licht.svg" alt="Burgerschap op Niveau" width="190" height="44"></a>
-    <nav class="on-rechts" aria-label="Menu">
-      <a class="on-tab" href="../">Naar de app</a>
-      <a class="on-tab" href="https://op-niveau.nl/">Alle vakken</a>
-      <a class="on-knop on-knop-actie" href="../?test=1">Instaptoets</a>
+    <nav aria-label="Hoofdmenu">
+      <a class="on-tab" href="https://op-niveau.nl/#vakken">De vakken</a><a class="on-tab" href="#stap1">Zo werkt het</a><a class="on-tab" href="https://op-niveau.nl/prijzen.html">Prijzen</a><a class="on-tab" href="https://op-niveau.nl/scholen.html">Voor scholen</a>
     </nav>
-  </div>
-  <div class="held">
-    <div class="on-label">Uitleg</div>
-    <h1>Zo werkt Burgerschap op Niveau</h1>
+    <div class="on-rechts menu-rechts"><a href="https://op-niveau.nl/account.html">Inloggen</a><a class="on-knop on-knop-actie" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a></div>
   </div>
 </header>
+<section class="licht-held" aria-label="Inleiding">
+  <div class="held">
+    <div class="on-label geel">Uitleg</div>
+    <h1>Zo werkt Burgerschap</h1>
+  </div>
+  <div class="vp-golf"></div>
+</section>
 
-<main>
-<article>
+<main class="wrap">
+<article class="verhaal">
   <p class="intro">Burgerschap op Niveau leert uw kind hoe Nederland werkt en hoe we samenleven. Het gaat over democratie, de rechtsstaat, waarden, verschillen tussen mensen, geld en nieuws. Uw kind oefent op het eigen niveau en krijgt bij elke fout uitleg. Op deze pagina ziet u hoe dat eruitziet.</p>
 
-  <h2>1. Beginnen met de gratis instaptoets</h2>
+  <h2 id="stap1">1. Beginnen met de gratis instaptoets</h2>
   <p>Uw kind kiest eerst de groep of klas. Daarna volgen 20 vragen. Gaat het goed, dan worden de vragen moeilijker. Gaat het minder goed, dan worden ze makkelijker. Zo ziet u op welk niveau uw kind kan beginnen. Er wordt geen naam gevraagd en de instaptoets meet alleen kennis, nooit een mening.</p>
   <figure><img src="instaptoets.jpg" alt="Het begin van de instaptoets met de vraag In welke groep of klas zit je en een keuzemenu" width="1440" height="960" loading="lazy"><figcaption>De instaptoets begint met de keuze van de groep of klas.</figcaption></figure>
 
@@ -80,12 +84,28 @@
     <li><b>Klas 5 en 6</b>Vraagstukken van meer kanten en een eigen oordeel</li>
   </ul>
 
-  <div class="knoppen">
-    <a class="on-knop knop-vak" href="../?test=1">Doe de gratis instaptoets</a>
-    <a class="on-knop on-knop-rand" href="https://op-niveau.nl/account.html?aanmelden=1">Probeer 7 dagen gratis</a>
+  <div class="knoppen vp-knoppen">
+    <a class="on-knop on-knop-actie vp-groot" href="../?test=1">Doe de gratis instaptoets</a>
+    <a class="on-knop on-knop-rand vp-groot" href="https://op-niveau.nl/account.html?aanmelden=1">Probeer 7 dagen gratis</a>
   </div>
 </article>
 </main>
-<footer><div class="in"><span>© 2026 Op Niveau · Burgerschap op Niveau</span><a href="https://op-niveau.nl/">op-niveau.nl</a><a href="https://op-niveau.nl/privacy.html">Privacy</a></div></footer>
+
+<footer class="on-onder vp-voet">
+  <nav class="vp-onderwerpen" aria-label="Oefenen per onderwerp">
+    <div><h2>Rekenen</h2><ul><li><a href="https://rekenenopniveau.nl/tafels-oefenen/">Tafels oefenen</a></li><li><a href="https://rekenenopniveau.nl/breuken-oefenen/">Breuken oefenen</a></li><li><a href="https://rekenenopniveau.nl/doorstroomtoets-rekenen-oefenen/">Doorstroomtoets rekenen oefenen</a></li><li><a href="https://rekenenopniveau.nl/rekenen-oefenen-thuis/">Rekenen oefenen thuis</a></li><li><a href="https://rekenenopniveau.nl/rekenen-oefenen-middelbare-school/">Rekenen op de middelbare school</a></li></ul></div>
+    <div><h2>Taal en lezen</h2><ul><li><a href="https://taal-op-niveau.nl/spelling-oefenen/">Spelling oefenen</a></li><li><a href="https://taal-op-niveau.nl/werkwoordspelling-oefenen/">Werkwoordspelling oefenen</a></li><li><a href="https://taal-op-niveau.nl/begrijpend-lezen-oefenen/">Begrijpend lezen oefenen</a></li><li><a href="https://taal-op-niveau.nl/woordenschat-oefenen/">Woordenschat oefenen</a></li><li><a href="https://taal-op-niveau.nl/doorstroomtoets-taal-oefenen/">Doorstroomtoets taal oefenen</a></li></ul></div>
+    <div><h2>Topo</h2><ul><li><a href="https://topoopniveau.nl/provincies-en-hoofdsteden-oefenen/">Provincies en hoofdsteden</a></li><li><a href="https://topoopniveau.nl/topografie-nederland-oefenen/">Topografie Nederland</a></li><li><a href="https://topoopniveau.nl/topografie-europa-oefenen/">Topografie Europa</a></li><li><a href="https://topoopniveau.nl/topografie-wereld-oefenen/">Topografie wereld</a></li><li><a href="https://topoopniveau.nl/topo-toets-oefenen/">Topo-overhoring oefenen</a></li></ul></div>
+    <div><h2>Typen</h2><ul><li><a href="https://typenopniveau.nl/blind-typen-leren/">Blind typen leren</a></li><li><a href="https://typenopniveau.nl/typcursus-voor-kinderen/">Typcursus voor kinderen</a></li><li><a href="https://typenopniveau.nl/typdiploma-halen/">Typdiploma halen</a></li><li><a href="https://typenopniveau.nl/typen-voor-de-middelbare-school/">Typen voor de middelbare school</a></li><li><a href="https://typenopniveau.nl/sneller-leren-typen/">Sneller leren typen</a></li></ul></div>
+    <div><h2>Meer vakken</h2><ul><li><a href="https://engelsopniveau.nl/">Engels</a></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen</a></li><li><a href="https://natuurentechniekopniveau.nl/uitleg/">Natuur &amp; Techniek</a></li><li><a href="https://geschiedenisopniveau.nl/uitleg/">Geschiedenis</a></li><li><a href="https://verkeeropniveau.nl/uitleg/">Verkeer</a></li><li><a href="https://burgerschapopniveau.nl/uitleg/">Burgerschap</a></li></ul></div>
+  </nav>
+  <div class="on-in">
+    <img class="on-woordmerk wm-klein" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="102" height="30">
+    <span>© 2026 Op Niveau</span>
+    <nav aria-label="Onderaan"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a><a href="https://op-niveau.nl/over.html">Over</a><a href="https://op-niveau.nl/wetenschap.html">Waarom het werkt</a><a href="https://op-niveau.nl/contact.html">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav>
+    
+  </div>
+</footer>
+<aside class="vp-plak" aria-label="Snel beginnen"><a class="on-knop on-knop-actie" href="../?test=1">▶ Doe de gratis instaptoets</a></aside>
 </body>
 </html>

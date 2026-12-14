@@ -67,7 +67,7 @@ jobs:
           node tools/introtest.js
           node tools/zelfchecktest.js
           node tools/begrippen.js --check
-          node tools/dubbel.js http://127.0.0.1:8765/index.html 40 10 --max 55
+          node tools/dubbel.js http://127.0.0.1:8765/index.html 40 10 --max 32
           node tools/lesbrieventest.js
           node tools/lokaaltest.js
           node tools/metingtest.js
@@ -75,6 +75,7 @@ jobs:
           node tools/voorleestest.js
           node tools/koppeltest.js
           node tools/filmtest.js
+          LEESNORM_N=60 node tools/leesnorm.js http://127.0.0.1:8765/index.html --max 0
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
