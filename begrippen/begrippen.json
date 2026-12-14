@@ -40,6 +40,12 @@
    "dom": "D",
    "ook": []
   },
+  "adolescentenstrafrecht": {
+   "uitleg": "Jeugdstraf voor jongvolwassenen van 18 tot 23 jaar.",
+   "niv": 11,
+   "dom": "R",
+   "ook": []
+  },
   "advocaat": {
    "uitleg": "Juridisch helper die opkomt voor de verdachte of een partij.",
    "niv": 5,
@@ -50,6 +56,12 @@
    "uitleg": "Uit welk land of welke familie je komt.",
    "niv": 2,
    "dom": "S",
+   "ook": []
+  },
+  "afsplitsing": {
+   "uitleg": "Een raadslid of Kamerlid verlaat zijn fractie en gaat alleen verder.",
+   "niv": 9,
+   "dom": "D",
    "ook": []
   },
   "afspraak": {
@@ -88,6 +100,12 @@
    "dom": "R",
    "ook": []
   },
+  "agnost": {
+   "uitleg": "Iemand die vindt dat je niet kunt weten of er een god is.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
   "algemeen belang": {
    "uitleg": "Wat goed is voor de hele samenleving.",
    "niv": 6,
@@ -112,6 +130,12 @@
    "uitleg": "Organisatie die opkomt voor mensen van wie de mensenrechten worden geschonden.",
    "niv": 6,
    "dom": "R",
+   "ook": []
+  },
+  "antidiscriminatievoorziening": {
+   "uitleg": "Meldpunt in je regio voor vragen en meldingen over ongelijke behandeling.",
+   "niv": 7,
+   "dom": "S",
    "ook": []
   },
   "antisemitisme": {
@@ -146,6 +170,12 @@
     "taal"
    ]
   },
+  "armoedeval": {
+   "uitleg": "Meer werken levert weinig op doordat toeslagen wegvallen.",
+   "niv": 11,
+   "dom": "M",
+   "ook": []
+  },
   "asielzoeker": {
    "uitleg": "Iemand die in een ander land bescherming vraagt als vluchteling.",
    "niv": 6,
@@ -164,10 +194,28 @@
    "dom": "S",
    "ook": []
   },
+  "autonomie": {
+   "uitleg": "De ruimte van een gemeente om zelf regels en beleid te maken.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
+  "autoriteit persoonsgegevens": {
+   "uitleg": "Toezichthouder op de privacywet.",
+   "niv": 9,
+   "dom": "N",
+   "ook": []
+  },
   "avg": {
    "uitleg": "Europese privacywet die je persoonsgegevens beschermt.",
    "niv": 7,
    "dom": "N",
+   "ook": []
+  },
+  "basisinkomen": {
+   "uitleg": "Vast bedrag voor iedereen, zonder voorwaarden.",
+   "niv": 11,
+   "dom": "M",
    "ook": []
   },
   "basiswaarde": {
@@ -204,6 +252,12 @@
    "uitleg": "Vriendelijk en netjes omgaan met anderen.",
    "niv": 2,
    "dom": "W",
+   "ook": []
+  },
+  "beleggen": {
+   "uitleg": "Geld in aandelen of fondsen steken, met kans op winst of verlies.",
+   "niv": 9,
+   "dom": "M",
    "ook": []
   },
   "bemiddelaar": {
@@ -252,6 +306,12 @@
    "uitleg": "Het moment waarop jij aan de reeks bent.",
    "niv": 1,
    "dom": "D",
+   "ook": []
+  },
+  "bevestigingsbias": {
+   "uitleg": "Je let vooral op informatie die past bij wat je al denkt.",
+   "niv": 9,
+   "dom": "N",
    "ook": []
   },
   "bewerkt": {
@@ -314,6 +374,18 @@
    "uitleg": "Twee basisrechten uit de Grondwet die in een situatie tegen elkaar ingaan.",
    "niv": 7,
    "dom": "W",
+   "ook": []
+  },
+  "braindrain": {
+   "uitleg": "Vertrek van hoogopgeleiden uit hun eigen land.",
+   "niv": 11,
+   "dom": "S",
+   "ook": []
+  },
+  "brexit": {
+   "uitleg": "Het vertrek van het Verenigd Koninkrijk uit de EU in 2020.",
+   "niv": 7,
+   "dom": "D",
    "ook": []
   },
   "briefgeheim": {
@@ -382,6 +454,12 @@
    "dom": "D",
    "ook": []
   },
+  "burgerlijke ongehoorzaamheid": {
+   "uitleg": "Bewust en openlijk een regel overtreden om onrecht aan te kaarten.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
   "burgerschap": {
    "uitleg": "Meedoen en bijdragen aan de democratische samenleving.",
    "niv": 5,
@@ -406,10 +484,34 @@
    "dom": "M",
    "ook": []
   },
+  "cassatie": {
+   "uitleg": "De Hoge Raad toetst of het recht goed is toegepast.",
+   "niv": 11,
+   "dom": "R",
+   "ook": []
+  },
+  "catch-allpartij": {
+   "uitleg": "Partij die zoveel mogelijk kiezers uit alle groepen wil trekken.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
   "censuur": {
    "uitleg": "Controle of verbod op wat er gepubliceerd mag worden.",
    "niv": 6,
    "dom": "N",
+   "ook": []
+  },
+  "censuur vooraf": {
+   "uitleg": "Toezicht waarbij een tekst eerst goedgekeurd moet worden voor publicatie.",
+   "niv": 8,
+   "dom": "R",
+   "ook": []
+  },
+  "chambre de réflexion": {
+   "uitleg": "De Eerste Kamer als plek die rustig naar de kwaliteit van wetten kijkt.",
+   "niv": 12,
+   "dom": "D",
    "ook": []
   },
   "checks and balances": {
@@ -442,6 +544,12 @@
    "dom": "N",
    "ook": []
   },
+  "coa": {
+   "uitleg": "Organisatie die asielzoekers opvangt.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "coalitie": {
    "uitleg": "Partijen die samen een meerderheid vormen en samen regeren.",
    "niv": 6,
@@ -458,6 +566,12 @@
    "uitleg": "Beoordeelt of er sprake is van verboden onderscheid.",
    "niv": 9,
    "dom": "S",
+   "ook": []
+  },
+  "commissariaat voor de media": {
+   "uitleg": "Toezichthouder op de regels die gelden bij omroepen.",
+   "niv": 10,
+   "dom": "N",
    "ook": []
   },
   "commissaris van de koning": {
@@ -486,10 +600,22 @@
    "dom": "W",
    "ook": []
   },
+  "constitutioneel hof": {
+   "uitleg": "Hoogste gerecht dat wetten aan de grondwet toetst.",
+   "niv": 12,
+   "dom": "R",
+   "ook": []
+  },
   "constitutionele monarchie": {
    "uitleg": "Land met een koning of koningin waarin de macht door de grondwet is beperkt.",
    "niv": 6,
    "dom": "D",
+   "ook": []
+  },
+  "constitutionele toetsing": {
+   "uitleg": "De rechter controleert of een wet in strijd is met de Grondwet.",
+   "niv": 11,
+   "dom": "R",
    "ook": []
   },
   "controleren": {
@@ -534,6 +660,12 @@
    "dom": "N",
    "ook": []
   },
+  "demissionair": {
+   "uitleg": "Een kabinet dat ontslag heeft genomen en tijdelijk doorwerkt.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "democratie": {
    "uitleg": "Iedereen mag meepraten en meebeslissen, vaak door te stemmen.",
    "niv": 2,
@@ -568,6 +700,12 @@
    "uitleg": "Staat waarin één persoon of groep alle macht heeft.",
    "niv": 6,
    "dom": "R",
+   "ook": []
+  },
+  "digital services act": {
+   "uitleg": "EU-wet met regels voor grote online platforms.",
+   "niv": 11,
+   "dom": "N",
    "ook": []
   },
   "digitale voetafdruk": {
@@ -606,6 +744,12 @@
    "dom": "W",
    "ook": []
   },
+  "districtenstelsel": {
+   "uitleg": "Het land is verdeeld in gebieden die elk een eigen volksvertegenwoordiger kiezen.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
   "diversiteit": {
    "uitleg": "Verscheidenheid: er zijn veel verschillende mensen.",
    "niv": 2,
@@ -624,10 +768,22 @@
    "dom": "D",
    "ook": []
   },
+  "draagvlak": {
+   "uitleg": "Steun van de mensen voor een besluit of plan.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
   "dualisme": {
    "uitleg": "Gescheiden rollen: de raad controleert, het college bestuurt.",
    "niv": 9,
    "dom": "D",
+   "ook": []
+  },
+  "dublinverordening": {
+   "uitleg": "Afspraak dat meestal het eerste EU-land een asielaanvraag behandelt.",
+   "niv": 10,
+   "dom": "S",
    "ook": []
   },
   "duurzaam": {
@@ -700,6 +856,12 @@
    "dom": "W",
    "ook": []
   },
+  "elitetheorie": {
+   "uitleg": "Een kleine groep met veel middelen heeft de meeste macht.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
   "emancipatie": {
    "uitleg": "Een achtergestelde groep krijgt gelijke rechten en kansen.",
    "niv": 7,
@@ -710,6 +872,12 @@
    "uitleg": "Iemand die zijn land verlaat om ergens anders te gaan wonen.",
    "niv": 6,
    "dom": "S",
+   "ook": []
+  },
+  "emissiehandel": {
+   "uitleg": "Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.",
+   "niv": 10,
+   "dom": "M",
    "ook": []
   },
   "energie": {
@@ -724,6 +892,18 @@
    "uitleg": "Nadenken over wat goed en slecht handelen is.",
    "niv": 7,
    "dom": "W",
+   "ook": []
+  },
+  "ethisch relativisme": {
+   "uitleg": "Het idee dat goed en fout per cultuur of persoon verschillen.",
+   "niv": 10,
+   "dom": "W",
+   "ook": []
+  },
+  "etnisch profileren": {
+   "uitleg": "Controleren op afkomst of uiterlijk in plaats van op gedrag.",
+   "niv": 9,
+   "dom": "S",
    "ook": []
   },
   "euro": {
@@ -750,10 +930,22 @@
    "dom": "D",
    "ook": []
   },
+  "europese raad": {
+   "uitleg": "De regeringsleiders van de lidstaten die de grote lijnen bepalen.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "europese unie": {
    "uitleg": "Samenwerkingsverband van 27 landen in ons werelddeel.",
    "niv": 6,
    "dom": "D",
+   "ook": []
+  },
+  "euthanasie": {
+   "uitleg": "Levensbeëindiging door een arts op verzoek van de patiënt.",
+   "niv": 11,
+   "dom": "W",
    "ook": []
   },
   "evenredige vertegenwoordiging": {
@@ -766,6 +958,12 @@
    "uitleg": "Europees Verdrag voor de Rechten van de Mens.",
    "niv": 7,
    "dom": "R",
+   "ook": []
+  },
+  "extraparlementair kabinet": {
+   "uitleg": "Regering die losser aan de coalitiefracties in de Kamer is gebonden.",
+   "niv": 11,
+   "dom": "D",
    "ook": []
   },
   "factchecker": {
@@ -806,6 +1004,12 @@
    "dom": "N",
    "ook": []
   },
+  "foltering": {
+   "uitleg": "Iemand opzettelijk zware pijn doen, bijvoorbeeld om een bekentenis te krijgen.",
+   "niv": 8,
+   "dom": "R",
+   "ook": []
+  },
   "formatie": {
    "uitleg": "De periode na de verkiezingen waarin een nieuw kabinet wordt gevormd.",
    "niv": 6,
@@ -828,6 +1032,18 @@
     "taal"
    ]
   },
+  "fundamentalisme": {
+   "uitleg": "Terug willen naar de letterlijke oorsprong van een geloof.",
+   "niv": 10,
+   "dom": "S",
+   "ook": []
+  },
+  "gastarbeider": {
+   "uitleg": "Arbeider die in de jaren zestig en zeventig werd uitgenodigd om hier te werken.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
   "gebedshuis": {
    "uitleg": "Gebouw waar mensen samen bidden.",
    "niv": 3,
@@ -849,6 +1065,12 @@
   "geheime stemming": {
    "uitleg": "Stemmen zonder dat anderen zien wat je kiest.",
    "niv": 4,
+   "dom": "D",
+   "ook": []
+  },
+  "gekwalificeerde meerderheid": {
+   "uitleg": "Minstens 55 procent van de landen met samen 65 procent van de bevolking.",
+   "niv": 10,
    "dom": "D",
    "ook": []
   },
@@ -888,6 +1110,12 @@
    "dom": "S",
    "ook": []
   },
+  "gemeenschappelijke regeling": {
+   "uitleg": "Samenwerking van steden en dorpen voor één taak, zoals de brandweer.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "gemeente": {
    "uitleg": "Het bestuur van een stad of dorp met de omgeving.",
    "niv": 4,
@@ -910,6 +1138,12 @@
    "uitleg": "Iets wat voor een paar mensen geldt, op een hele groep plakken.",
    "niv": 6,
    "dom": "S",
+   "ook": []
+  },
+  "gespreide verantwoordelijkheid": {
+   "uitleg": "Taken liggen ook bij gezinnen, kerken en verenigingen, niet alleen bij de staat.",
+   "niv": 9,
+   "dom": "W",
    "ook": []
   },
   "getuige": {
@@ -942,6 +1176,12 @@
    "dom": "S",
    "ook": []
   },
+  "glazen plafond": {
+   "uitleg": "Onzichtbare grens die bepaalde groepen tegenhoudt op weg naar de top.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
   "goed doel": {
    "uitleg": "Organisatie die geld en hulp inzamelt voor anderen.",
    "niv": 2,
@@ -952,6 +1192,12 @@
    "uitleg": "Na een ruzie weer vrienden worden.",
    "niv": 1,
    "dom": "W",
+   "ook": []
+  },
+  "greenwashing": {
+   "uitleg": "Een bedrijf doet zich milieuvriendelijker voor dan het is.",
+   "niv": 8,
+   "dom": "M",
    "ook": []
   },
   "groep": {
@@ -1002,6 +1248,18 @@
    "dom": "W",
    "ook": []
   },
+  "herindeling": {
+   "uitleg": "Het samenvoegen van gemeenten tot één nieuwe gemeente.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "herstelrecht": {
+   "uitleg": "Dader en slachtoffer zoeken samen naar het goedmaken van de schade.",
+   "niv": 12,
+   "dom": "R",
+   "ook": []
+  },
   "herverdeling": {
    "uitleg": "Geld van rijk naar arm verschuiven via belastingen en uitkeringen.",
    "niv": 10,
@@ -1018,6 +1276,12 @@
    "uitleg": "Iets wat je in je vrije tijd graag doet.",
    "niv": 1,
    "dom": "S",
+   "ook": []
+  },
+  "hof van justitie": {
+   "uitleg": "Gerecht in Luxemburg dat zorgt dat EU-recht overal hetzelfde wordt uitgelegd.",
+   "niv": 8,
+   "dom": "D",
    "ook": []
   },
   "hoge raad": {
@@ -1062,6 +1326,12 @@
    "dom": "S",
    "ook": []
   },
+  "humanitaire interventie": {
+   "uitleg": "Ingrijpen in een ander land om burgers te beschermen.",
+   "niv": 12,
+   "dom": "R",
+   "ook": []
+  },
   "identiteit": {
    "uitleg": "Wie je bent en hoe je jezelf ziet.",
    "niv": 2,
@@ -1104,16 +1374,58 @@
    "dom": "S",
    "ook": []
   },
+  "incompatibiliteit": {
+   "uitleg": "Twee functies die je niet tegelijk mag hebben, zoals minister en Kamerlid.",
+   "niv": 11,
+   "dom": "R",
+   "ook": []
+  },
+  "ind": {
+   "uitleg": "Dienst die beslist of iemand in Nederland mag blijven.",
+   "niv": 8,
+   "dom": "S",
+   "ook": []
+  },
+  "indeplaatsstelling": {
+   "uitleg": "Een hogere bestuurslaag voert een verwaarloosde taak zelf uit, op kosten van de lagere.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
   "indirecte discriminatie": {
    "uitleg": "Benadeling door een regel die neutraal lijkt.",
    "niv": 12,
    "dom": "S",
    "ook": []
   },
+  "inflatie": {
+   "uitleg": "Prijzen stijgen, waardoor geld minder waard wordt.",
+   "niv": 8,
+   "dom": "M",
+   "ook": []
+  },
   "influencer": {
    "uitleg": "Iemand met veel volgers die anderen beïnvloedt.",
    "niv": 4,
    "dom": "N",
+   "ook": []
+  },
+  "informateur": {
+   "uitleg": "Onderzoekt na de verkiezingen welke partijen samen kunnen regeren.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
+  "informatieplicht": {
+   "uitleg": "Ministers moeten de Kamers vertellen waar die om vragen, tenzij het staatsbelang zich verzet.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
+  "informele sanctie": {
+   "uitleg": "Reactie van anderen op gedrag, zoals een compliment of uitlachen.",
+   "niv": 8,
+   "dom": "W",
    "ook": []
   },
   "inkomsten": {
@@ -1144,6 +1456,24 @@
    "uitleg": "Meedoen in de samenleving met behoud van eigen achtergrond.",
    "niv": 6,
    "dom": "S",
+   "ook": []
+  },
+  "interbestuurlijk toezicht": {
+   "uitleg": "Een hogere bestuurslaag controleert of een lagere zijn wettelijke taken uitvoert.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
+  "internationaal strafhof": {
+   "uitleg": "Gerecht in Den Haag voor genocide en oorlogsmisdaden door personen.",
+   "niv": 10,
+   "dom": "R",
+   "ook": []
+  },
+  "interne markt": {
+   "uitleg": "Goederen, diensten, personen en kapitaal bewegen vrij tussen de lidstaten.",
+   "niv": 9,
+   "dom": "D",
    "ook": []
   },
   "internet": {
@@ -1200,10 +1530,22 @@
    "dom": "D",
    "ook": []
   },
+  "kamervraag": {
+   "uitleg": "Schriftelijke vraag van een volksvertegenwoordiger aan een bewindspersoon.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "kandidaat": {
    "uitleg": "Iemand die gekozen wil worden.",
    "niv": 3,
    "dom": "D",
+   "ook": []
+  },
+  "kansenongelijkheid": {
+   "uitleg": "Kinderen met dezelfde aanleg krijgen niet dezelfde mogelijkheden.",
+   "niv": 11,
+   "dom": "S",
    "ook": []
   },
   "kerk": {
@@ -1221,6 +1563,12 @@
   "kiesdrempel": {
    "uitleg": "Het aantal stemmen dat een partij minstens nodig heeft voor één zetel.",
    "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "kiesraad": {
+   "uitleg": "Onafhankelijke instelling die de officiële uitslag vaststelt.",
+   "niv": 10,
    "dom": "D",
    "ook": []
   },
@@ -1281,6 +1629,12 @@
   "klimaatverandering": {
    "uitleg": "De aarde warmt op en het weer wordt extremer, vooral door broeikasgassen.",
    "niv": 5,
+   "dom": "M",
+   "ook": []
+  },
+  "koopkracht": {
+   "uitleg": "Wat je met je inkomen kunt kopen.",
+   "niv": 9,
    "dom": "M",
    "ook": []
   },
@@ -1386,6 +1740,12 @@
    "dom": "D",
    "ook": []
   },
+  "machtsbron": {
+   "uitleg": "Middel waarmee je invloed kunt uitoefenen, zoals geld of kennis.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
   "machtsmisbruik": {
    "uitleg": "Macht gebruiken voor iets wat niet mag of niet eerlijk is.",
    "niv": 7,
@@ -1410,6 +1770,12 @@
    "dom": "M",
    "ook": []
   },
+  "materiële gelijkheid": {
+   "uitleg": "Dezelfde kansen of uitkomsten in de praktijk, niet alleen dezelfde regels.",
+   "niv": 10,
+   "dom": "W",
+   "ook": []
+  },
   "medebewind": {
    "uitleg": "Het uitvoeren van wetten van het Rijk door een gemeente of provincie.",
    "niv": 12,
@@ -1422,10 +1788,22 @@
    "dom": "N",
    "ook": []
   },
+  "mediation": {
+   "uitleg": "Een neutrale persoon helpt twee partijen samen een oplossing te vinden.",
+   "niv": 8,
+   "dom": "W",
+   "ook": []
+  },
   "mediator": {
    "uitleg": "Getrainde bemiddelaar die helpt bij een conflict.",
    "niv": 5,
    "dom": "W",
+   "ook": []
+  },
+  "meebeslissen": {
+   "uitleg": "Je stemt mee over een besluit, niet alleen je mening geven.",
+   "niv": 7,
+   "dom": "D",
    "ook": []
   },
   "meedoen": {
@@ -1440,6 +1818,12 @@
    "dom": "D",
    "ook": []
   },
+  "meervoudige identiteit": {
+   "uitleg": "Je voelt je deel van meerdere groepen tegelijk.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
   "mening": {
    "uitleg": "Wat iemand vindt.",
    "niv": 4,
@@ -1452,6 +1836,18 @@
    "uitleg": "Recht dat elk mens heeft, waar ook ter wereld.",
    "niv": 4,
    "dom": "R",
+   "ook": []
+  },
+  "mensenrechtenschending": {
+   "uitleg": "Een overheid tast de basisrechten van haar burgers aan.",
+   "niv": 8,
+   "dom": "R",
+   "ook": []
+  },
+  "meritocratie": {
+   "uitleg": "Samenleving waarin prestaties en talent je positie bepalen.",
+   "niv": 12,
+   "dom": "S",
    "ook": []
   },
   "merk": {
@@ -1484,6 +1880,12 @@
    "dom": "D",
    "ook": []
   },
+  "minderheidskabinet": {
+   "uitleg": "Regering zonder vaste meerderheid in de Tweede Kamer.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
   "minimumloon": {
    "uitleg": "Het laagste loon dat een werkgever mag betalen.",
    "niv": 6,
@@ -1504,6 +1906,12 @@
   },
   "ministeriële verantwoordelijkheid": {
    "uitleg": "De bewindspersoon moet het parlement uitleg geven en kan worden weggestuurd, ook voor wat de koning doet.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "ministerraad": {
+   "uitleg": "Wekelijkse vergadering van het kabinet onder leiding van de premier.",
    "niv": 7,
    "dom": "D",
    "ook": []
@@ -1562,6 +1970,18 @@
    "dom": "M",
    "ook": []
   },
+  "nationale ombudsman": {
+   "uitleg": "Onderzoekt klachten van burgers over de overheid.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
+  "native advertising": {
+   "uitleg": "Reclame die eruitziet als een gewoon artikel.",
+   "niv": 10,
+   "dom": "N",
+   "ook": []
+  },
   "natuur": {
    "uitleg": "Bomen, planten en dieren die vanzelf groeien en leven.",
    "niv": 1,
@@ -1572,6 +1992,12 @@
    "uitleg": "Militair bondgenootschap van landen in Europa en Noord-Amerika.",
    "niv": 7,
    "dom": "D",
+   "ook": []
+  },
+  "negatieve vrijheid": {
+   "uitleg": "Vrij zijn van dwang of bemoeienis door anderen.",
+   "niv": 10,
+   "dom": "W",
    "ook": []
   },
   "nep": {
@@ -1592,10 +2018,22 @@
    "dom": "M",
    "ook": []
   },
+  "ngo": {
+   "uitleg": "Maatschappelijke organisatie die geen deel is van de overheid.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "nieuwswaarde": {
    "uitleg": "Hoe belangrijk of interessant een gebeurtenis is voor de krant of het journaal.",
    "niv": 7,
    "dom": "N",
+   "ook": []
+  },
+  "noodtoestand": {
+   "uitleg": "Een uitzonderlijke situatie waarin de regering tijdelijk extra bevoegdheden krijgt.",
+   "niv": 10,
+   "dom": "R",
    "ook": []
   },
   "norm": {
@@ -1628,10 +2066,22 @@
    "dom": "M",
    "ook": []
   },
+  "ondernemingsraad": {
+   "uitleg": "Werknemers die meepraten over beslissingen in hun bedrijf.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
   "onderwijs": {
    "uitleg": "Leren op school van de juf of meester.",
    "niv": 1,
    "dom": "R",
+   "ook": []
+  },
+  "onderzoeksjournalistiek": {
+   "uitleg": "Journalistiek die diep en lang graaft naar misstanden.",
+   "niv": 11,
+   "dom": "N",
    "ook": []
   },
   "online-identiteit": {
@@ -1646,15 +2096,45 @@
    "dom": "R",
    "ook": []
   },
+  "ontzuiling": {
+   "uitleg": "Het verdwijnen van de vaste groepen met eigen partijen, scholen en kranten.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "oordeel uitstellen": {
    "uitleg": "Eerst luisteren en begrijpen, pas daarna een mening vormen.",
    "niv": 6,
    "dom": "W",
    "ook": []
   },
+  "open overheid": {
+   "uitleg": "Het bestuur deelt zijn stukken, zodat burgers kunnen meepraten en controleren.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "openbare orde": {
+   "uitleg": "De rust en veiligheid op straat en op pleinen.",
+   "niv": 9,
+   "dom": "R",
+   "ook": []
+  },
+  "opiniestuk": {
+   "uitleg": "Tekst waarin iemand een mening geeft.",
+   "niv": 8,
+   "dom": "N",
+   "ook": []
+  },
   "opkomst": {
    "uitleg": "Het percentage kiesgerechtigden dat echt gaat stemmen.",
    "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "opkomstplicht": {
+   "uitleg": "Iedere kiezer moet naar het stembureau komen.",
+   "niv": 12,
    "dom": "D",
    "ook": []
   },
@@ -1686,6 +2166,30 @@
    "uitleg": "Iedereen wordt gevraagd zelf verantwoordelijkheid te nemen en mee te doen.",
    "niv": 10,
    "dom": "M",
+   "ook": []
+  },
+  "participatiewet": {
+   "uitleg": "Wet over de bijstand en hulp bij het vinden van werk.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "passief kiesrecht": {
+   "uitleg": "Het recht om gekozen te worden.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "peiling": {
+   "uitleg": "Onderzoek naar hoe mensen op dit moment zouden stemmen.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
+  "persoonlijke aanval": {
+   "uitleg": "Drogreden waarbij je iemand zelf afkraakt in plaats van zijn argument.",
+   "niv": 8,
+   "dom": "W",
    "ook": []
   },
   "persoonsgegevens": {
@@ -1754,6 +2258,18 @@
    "dom": "S",
    "ook": []
   },
+  "polarisatie": {
+   "uitleg": "Groepen en standpunten komen steeds verder van elkaar af te staan.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "poldermodel": {
+   "uitleg": "Overheid, werkgevers en werknemers overleggen tot ze het eens zijn.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
   "politie": {
    "uitleg": "Zorgt voor veiligheid en dat mensen zich aan de wet houden.",
    "niv": 2,
@@ -1766,10 +2282,34 @@
    "dom": "S",
    "ook": []
   },
+  "politieke participatie": {
+   "uitleg": "Meedoen aan het besturen van het land, bijvoorbeeld door te stemmen of actie te voeren.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "politieke partij": {
    "uitleg": "Groep mensen met dezelfde ideeën die mee wil besturen.",
    "niv": 5,
    "dom": "D",
+   "ook": []
+  },
+  "populisme": {
+   "uitleg": "Politieke stijl die het volk tegenover de elite zet.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "positieve discriminatie": {
+   "uitleg": "Voorrang voor een groep met een achterstand, bij gelijke geschiktheid.",
+   "niv": 11,
+   "dom": "W",
+   "ook": []
+  },
+  "prebunking": {
+   "uitleg": "Vooraf uitleggen hoe misleiding werkt.",
+   "niv": 10,
+   "dom": "N",
    "ook": []
   },
   "pressiegroep": {
@@ -1796,6 +2336,12 @@
    "dom": "N",
    "ook": []
   },
+  "privatisering van geloof": {
+   "uitleg": "Godsdienst wordt vooral een persoonlijke keuze.",
+   "niv": 11,
+   "dom": "S",
+   "ook": []
+  },
   "progressief en conservatief": {
    "uitleg": "Vernieuwing willen tegenover vasthouden aan wat er is.",
    "niv": 8,
@@ -1806,6 +2352,12 @@
    "uitleg": "Eenzijdige informatie om mensen een bepaalde mening op te dringen.",
    "niv": 7,
    "dom": "N",
+   "ook": []
+  },
+  "proportionaliteit": {
+   "uitleg": "Een maatregel mag niet zwaarder zijn dan nodig is voor het doel.",
+   "niv": 11,
+   "dom": "R",
    "ook": []
   },
   "provinciale staten": {
@@ -1832,9 +2384,27 @@
    "dom": "D",
    "ook": []
   },
+  "raad van europa": {
+   "uitleg": "Organisatie van 46 landen die de mensenrechten bewaakt met het EVRM.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
   "raad van state": {
    "uitleg": "Adviseert de regering over nieuwe wetten.",
    "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
+  "raad voor de journalistiek": {
+   "uitleg": "Orgaan dat klachten over het werk van verslaggevers beoordeelt.",
+   "niv": 8,
+   "dom": "N",
+   "ook": []
+  },
+  "raadscommissie": {
+   "uitleg": "Groep raadsleden die een besluit voorbereidt voordat de raad stemt.",
+   "niv": 8,
    "dom": "D",
    "ook": []
   },
@@ -1842,6 +2412,12 @@
    "uitleg": "Mensen minder waard vinden of anders behandelen vanwege afkomst of huidskleur.",
    "niv": 5,
    "dom": "S",
+   "ook": []
+  },
+  "reboundeffect": {
+   "uitleg": "Besparing gaat verloren doordat mensen meer gaan gebruiken.",
+   "niv": 12,
+   "dom": "M",
    "ook": []
   },
   "recht": {
@@ -1862,6 +2438,12 @@
    "dom": "D",
    "ook": []
   },
+  "recht van initiatief": {
+   "uitleg": "Kamerleden mogen zelf een wetsvoorstel indienen.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "rechtbank": {
    "uitleg": "Gebouw en instantie waar rechters zaken behandelen.",
    "niv": 5,
@@ -1871,6 +2453,18 @@
   "rechter": {
    "uitleg": "Beslist of iemand schuldig is en welke straf hij krijgt.",
    "niv": 5,
+   "dom": "R",
+   "ook": []
+  },
+  "rechter-commissaris": {
+   "uitleg": "Lid van de rechtbank dat toezicht houdt op het opsporingsonderzoek.",
+   "niv": 11,
+   "dom": "R",
+   "ook": []
+  },
+  "rechterlijk activisme": {
+   "uitleg": "Uitspraken waarmee de rechtspraak volgens critici veel invloed op beleid krijgt.",
+   "niv": 12,
    "dom": "R",
    "ook": []
   },
@@ -1892,6 +2486,12 @@
    "dom": "R",
    "ook": []
   },
+  "rechtsongelijkheid": {
+   "uitleg": "Mensen in dezelfde situatie krijgen niet hetzelfde.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
   "rechtsstaat": {
    "uitleg": "Staat waarin de overheid zich ook aan de wet moet houden en burgers beschermd zijn tegen willekeur.",
    "niv": 6,
@@ -1908,6 +2508,12 @@
    "uitleg": "Boodschap die je wil overhalen iets te kopen of te doen.",
    "niv": 4,
    "dom": "N",
+   "ook": []
+  },
+  "reclassering": {
+   "uitleg": "Organisatie die daders begeleidt zodat ze niet opnieuw een misdrijf plegen.",
+   "niv": 8,
+   "dom": "R",
    "ook": []
   },
   "recyclen": {
@@ -1928,6 +2534,12 @@
    "uitleg": "Alles wat je hebt meegemaakt en geleerd en waarmee je naar de wereld kijkt.",
    "niv": 8,
    "dom": "S",
+   "ook": []
+  },
+  "refoulement": {
+   "uitleg": "Iemand terugsturen naar een land waar hij gevaar loopt.",
+   "niv": 10,
+   "dom": "R",
    "ook": []
   },
   "regel": {
@@ -1952,6 +2564,18 @@
    "uitleg": "Een ander serieus nemen, ook als je het niet met hem eens bent.",
    "niv": 2,
    "dom": "W",
+   "ook": []
+  },
+  "restzetel": {
+   "uitleg": "Zetel die overblijft na de eerste verdeling met de kiesdeler.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "richtlijn": {
+   "uitleg": "EU-regel die een land nog in een eigen wet moet omzetten.",
+   "niv": 9,
+   "dom": "D",
    "ook": []
   },
   "rol": {
@@ -2006,6 +2630,12 @@
    "uitleg": "Lelijke woorden naar iemand roepen.",
    "niv": 3,
    "dom": "S",
+   "ook": []
+  },
+  "schengenzone": {
+   "uitleg": "Landen waartussen je zonder paspoortcontrole kunt reizen.",
+   "niv": 7,
+   "dom": "D",
    "ook": []
   },
   "schermtijd": {
@@ -2072,6 +2702,18 @@
    "uitleg": "Mensen letten op elkaar en spreken elkaar aan op gedrag.",
    "niv": 7,
    "dom": "W",
+   "ook": []
+  },
+  "sociale identiteit": {
+   "uitleg": "Het deel van wie je bent dat komt van de groepen waar je bij hoort.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "sociale mobiliteit": {
+   "uitleg": "Kunnen stijgen of dalen in de samenleving, bijvoorbeeld door opleiding.",
+   "niv": 10,
+   "dom": "S",
    "ook": []
   },
   "sociale ongelijkheid": {
@@ -2160,6 +2802,12 @@
    "dom": "D",
    "ook": []
   },
+  "statushouder": {
+   "uitleg": "Asielzoeker met een verblijfsvergunning.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "stembiljet": {
    "uitleg": "Papier waarop je je keuze rood maakt.",
    "niv": 3,
@@ -2202,10 +2850,28 @@
    "dom": "R",
    "ook": []
   },
+  "strafbeschikking": {
+   "uitleg": "Straf die het Openbaar Ministerie zelf oplegt, zonder rechter.",
+   "niv": 10,
+   "dom": "R",
+   "ook": []
+  },
   "strafrecht": {
    "uitleg": "Recht over misdrijven en straffen, de staat vervolgt.",
    "niv": 7,
    "dom": "R",
+   "ook": []
+  },
+  "strategisch stemmen": {
+   "uitleg": "Een andere partij kiezen dan je favoriet, om een bepaalde uitslag te bereiken.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
+  "stroman": {
+   "uitleg": "Drogreden waarbij je iemands standpunt vertekent om het aan te vallen.",
+   "niv": 7,
+   "dom": "W",
    "ook": []
   },
   "subcultuur": {
@@ -2218,6 +2884,24 @@
    "uitleg": "Gekleurd door een eigen mening.",
    "niv": 6,
    "dom": "N",
+   "ook": []
+  },
+  "subsidiariteit": {
+   "uitleg": "Een taak hoort bij de laagste bestuurslaag die hem goed kan doen.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "suikerfeest": {
+   "uitleg": "Feest aan het eind van de vastenmaand van moslims.",
+   "niv": 7,
+   "dom": "S",
+   "ook": []
+  },
+  "superdiversiteit": {
+   "uitleg": "Zoveel groepen dat geen enkele nog een duidelijke meerderheid is.",
+   "niv": 11,
+   "dom": "S",
    "ook": []
   },
   "synagoge": {
@@ -2250,6 +2934,12 @@
    "dom": "N",
    "ook": []
   },
+  "tbs": {
+   "uitleg": "Behandeling in een kliniek voor daders met een stoornis.",
+   "niv": 10,
+   "dom": "R",
+   "ook": []
+  },
   "team": {
    "uitleg": "Een groep die samen speelt of werkt.",
    "niv": 1,
@@ -2260,6 +2950,18 @@
    "uitleg": "Groot bedrijf dat digitale diensten maakt, zoals sociale media en zoekmachines.",
    "niv": 8,
    "dom": "N",
+   "ook": []
+  },
+  "tegencultuur": {
+   "uitleg": "Groep die zich verzet tegen de normen van de meeste mensen.",
+   "niv": 9,
+   "dom": "W",
+   "ook": []
+  },
+  "tegenmacht": {
+   "uitleg": "Groep of instelling die de macht van een ander begrenst.",
+   "niv": 12,
+   "dom": "D",
    "ook": []
   },
   "toeslag": {
@@ -2290,6 +2992,12 @@
    "uitleg": "Iemand die online expres ruzie of verwarring zaait.",
    "niv": 8,
    "dom": "N",
+   "ook": []
+  },
+  "trolleyprobleem": {
+   "uitleg": "Gedachte-experiment: offer je één persoon om er vijf te redden?",
+   "niv": 12,
+   "dom": "W",
    "ook": []
   },
   "troonrede": {
@@ -2352,6 +3060,12 @@
    "dom": "R",
    "ook": []
   },
+  "unanimiteit": {
+   "uitleg": "Alle lidstaten moeten het eens zijn.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "universeel": {
    "uitleg": "Geldt voor iedereen, overal.",
    "niv": 6,
@@ -2382,6 +3096,12 @@
    "dom": "R",
    "ook": []
   },
+  "veiligheidsraad": {
+   "uitleg": "Orgaan van de VN met vijf vaste leden met veto.",
+   "niv": 9,
+   "dom": "R",
+   "ook": []
+  },
   "verantwoordelijkheid": {
    "uitleg": "Zorgen voor iets of iemand en de gevolgen van je keuzes dragen.",
    "niv": 4,
@@ -2394,6 +3114,18 @@
    "dom": "R",
    "ook": []
   },
+  "verborgen reclame": {
+   "uitleg": "Een betaalde post waarbij niet duidelijk is dat ervoor betaald is.",
+   "niv": 8,
+   "dom": "N",
+   "ook": []
+  },
+  "verbreding": {
+   "uitleg": "Er komen meer lidstaten bij.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
   "verdachte": {
    "uitleg": "Iemand van wie men denkt dat hij een strafbaar feit heeft gepleegd.",
    "niv": 5,
@@ -2404,6 +3136,12 @@
    "uitleg": "De manier waarop een bedrijf aan zijn inkomsten komt.",
    "niv": 7,
    "dom": "N",
+   "ook": []
+  },
+  "verdieping": {
+   "uitleg": "Landen gaan op meer terreinen samenwerken.",
+   "niv": 11,
+   "dom": "D",
    "ook": []
   },
   "verdrag": {
@@ -2460,6 +3198,12 @@
    "dom": "D",
    "ook": []
   },
+  "verticale werking": {
+   "uitleg": "Grondrechten beschermen de burger tegenover de overheid.",
+   "niv": 12,
+   "dom": "R",
+   "ook": []
+  },
   "vertrouwensregel": {
    "uitleg": "De ongeschreven afspraak dat een minister opstapt als de Kamer hem niet meer steunt.",
    "niv": 11,
@@ -2476,6 +3220,12 @@
    "uitleg": "Staat waarin de overheid zorgt voor de bestaanszekerheid van burgers.",
    "niv": 7,
    "dom": "M",
+   "ook": []
+  },
+  "veto": {
+   "uitleg": "Het recht om in je eentje een besluit tegen te houden.",
+   "niv": 11,
+   "dom": "D",
    "ook": []
   },
   "vluchteling": {
@@ -2508,10 +3258,22 @@
    "dom": "M",
    "ook": []
   },
+  "voorlopige hechtenis": {
+   "uitleg": "Een verdachte zit vast tot de zaak voor de rechter komt.",
+   "niv": 8,
+   "dom": "R",
+   "ook": []
+  },
   "vooroordeel": {
    "uitleg": "Mening over iemand voordat je hem echt kent.",
    "niv": 4,
    "dom": "S",
+   "ook": []
+  },
+  "voorrangsprincipe": {
+   "uitleg": "Bij een botsing gaat EU-recht voor op nationaal recht.",
+   "niv": 12,
+   "dom": "D",
    "ook": []
   },
   "vriend": {
@@ -2584,6 +3346,12 @@
    "uitleg": "Iemand die onbetaald werk doet voor anderen.",
    "niv": 2,
    "dom": "M",
+   "ook": []
+  },
+  "waarborgsom": {
+   "uitleg": "Geld dat een nieuwe partij betaalt om mee te doen en terugkrijgt bij genoeg stemmen.",
+   "niv": 8,
+   "dom": "D",
    "ook": []
   },
   "waarde": {
