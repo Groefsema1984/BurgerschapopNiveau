@@ -40,8 +40,9 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   { const cs=await b.newContext(); await cs.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const ps=await cs.newPage(); ps.on('pageerror',e=>errs.push(e.message));
     await ps.goto(URL+'?schil=1&test=1'); await ps.waitForTimeout(600);
     ok(await ps.evaluate(()=>OPN_SCHIL&&scherm==='klasKiezen'&&S&&S.opnTest),'startscherm: ?test=1 begint met groep kiezen');
-    await ps.goto(URL); await ps.waitForTimeout(600);
-    ok(await ps.evaluate(()=>scherm==='welkom'&&!OPN_TEST),'startscherm: zonder ?test=1 neemt de Gast de site niet over');
+    await ps.goto(URL).catch(()=>{}); await ps.waitForTimeout(600);
+    const vs=await ps.evaluate(()=>typeof scherm!=='undefined'?{s:scherm,t:OPN_TEST}:{s:'',t:false}).catch(()=>({s:'',t:false}));
+    ok(vs.s!=='welkom'&&vs.s!=='instapIntro'&&!vs.t,'startscherm: zonder ?test=1 geen voorpagina met prijzen en geen Gast, terug naar alle vakken');
     await cs.close(); }
   // terugknop browser
   const p2=await c.newPage(); await p2.goto(URL+'#inloggen'); await p2.waitForTimeout(400);

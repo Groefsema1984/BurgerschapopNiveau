@@ -37,7 +37,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // schil van op-niveau.nl
   const p2=await c.newPage(); p2.on('pageerror',e=>errs.push(e.message));
   await p2.route(/supabase\.co/,r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
-  await p2.goto(URL+'?schil=1'); await p2.waitForTimeout(800);
+  // ?test=1: de voorpagina zelf gaat in de app terug naar alle vakken; via de instaptoets blijft het vak open
+  await p2.goto(URL+'?schil=1&test=1'); await p2.waitForTimeout(800);
   await p2.evaluate(()=>{ S=nieuweStaat(); Object.assign(S,{id:'P-1',naam:'Proef',klas:'groep 7',niv:4,demo:true}); bewaar(false); go('home') }); await p2.waitForTimeout(300);
   const h=await p2.evaluate(()=>{ const a=document.getElementById('opnAlle'); return a&&!a.hidden?a.href:'' });
   ok(/vg=burgerschap~4~\d+~\d+\.\d+\.\d+\.\d+\.\d+\.\d+/.test(decodeURIComponent(h)),'knop "Alle vakken" met voortgang terug: '+decodeURIComponent(h).replace(/^.*\?/,'?').slice(0,80));
