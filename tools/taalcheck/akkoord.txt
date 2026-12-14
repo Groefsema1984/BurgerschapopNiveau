@@ -116,7 +116,9 @@ MORFOLOGIK_RULE_NL_NL | prebunking | Wat is prebunking?
 MORFOLOGIK_RULE_NL_NL | prosperity | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: duurzaam, recyclen, klimaatverandering, broeikasgas, biodiversiteit, fossiele brandstof, duurzame energie, ecologische voetafdruk, Klim
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt biodiversiteit.
+MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt broeikasgas.
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt circulaire economie.
+MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt emissiehandel.
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Wat is een reboundeffect?
 MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, Europees Hof voor de Rechten van de Mens, verdrag, Amnesty
 MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, verdrag, Amnesty International, universeel, foltering, men
@@ -160,6 +162,7 @@ NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in
 NL_SIMPLE_REPLACE_CO_ | CO2 | Emissiehandel: systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
+NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Wat is eerlijke handel (fairtrade)?
 NL_SIMPLE_REPLACE_MEDIA_INVLOED | media invloed | Waarom hebben media invloed op de politiek?
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
