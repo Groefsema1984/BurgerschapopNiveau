@@ -443,7 +443,7 @@
    "ook": []
   },
   "burgemeester": {
-   "uitleg": "Voorzitter van de gemeenteraad, zorgt voor de openbare orde.",
+   "uitleg": "Voorzitter van de gemeenteraad, zorgt voor veiligheid.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -751,7 +751,7 @@
    "ook": []
   },
   "diversiteit": {
-   "uitleg": "Verscheidenheid: er zijn veel verschillende mensen.",
+   "uitleg": "Allerlei soorten mensen samen.",
    "niv": 2,
    "dom": "S",
    "ook": []
@@ -1129,7 +1129,7 @@
    "ook": []
   },
   "gemeenteraad": {
-   "uitleg": "De gekozen volksvertegenwoordiging van een stad of dorp.",
+   "uitleg": "De gekozen vertegenwoordigers van een gemeente.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -1183,7 +1183,7 @@
    "ook": []
   },
   "goed doel": {
-   "uitleg": "Helpt anderen met ingezameld geld.",
+   "uitleg": "Helpt mensen of dieren met geld.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -1267,7 +1267,7 @@
    "ook": []
   },
   "hindoeïsme": {
-   "uitleg": "Godsdienst uit India met veel goden en het geloof in reïncarnatie.",
+   "uitleg": "Godsdienst uit India met veel goden.",
    "niv": 4,
    "dom": "S",
    "ook": []
@@ -2421,7 +2421,7 @@
    "ook": []
   },
   "recht": {
-   "uitleg": "Iets waar je aanspraak op kunt maken.",
+   "uitleg": "Iets wat je mag of krijgt.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -3343,7 +3343,7 @@
    "ook": []
   },
   "vrijwilliger": {
-   "uitleg": "Iemand die onbetaald werk doet voor anderen.",
+   "uitleg": "Iemand die helpt zonder geld te krijgen.",
    "niv": 2,
    "dom": "M",
    "ook": []
