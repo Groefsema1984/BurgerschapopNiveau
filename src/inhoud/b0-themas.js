@@ -16,6 +16,8 @@ const botst = (a,b) => NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
 const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij']};
 // uitleg bij een foute begripskeuze: wat het gekozen begrip wél betekent (hooguit 20 woorden, zie controleer.js)
+// uitleg vooraf bij een begrippen-leerdoel: de begrippen die op dit niveau nieuw zijn (hooguit 8); zijn dat er minder dan 2, dan de gevraagde
+const kortLijst = (lijst,n) => { const nw=lijst.filter(b=>b[2]===n); return (nw.length>=2?nw:lijst).slice(-8).map(b=>b[0]).join(', ') };
 const begripBetekent = x => `${Cap(x[0])}: ${x[1]}.`;
 // meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg}
 function MC(def){
@@ -79,7 +81,8 @@ function themaLeerdoelen(t){
     const alGevraagd=new Set(t.vragen.filter(q=>q.niv<=n+1).map(q=>{ const m=String(q.vraag).match(/^Wat (?:betekent|is|zijn) (?:het |de |een |je )?'?([^'?(]+?)'?\s*(?:\([^)]*\))?\??$/i); return m?m[1].toLowerCase():'' }).filter(Boolean));
     const bgVraag=bg.filter(b=>!alGevraagd.has(b[0].toLowerCase()));
     if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
-      uitleg:'Begrippen bij dit thema: '+bg.map(b=>b[0]).join(', ')+'.',
+      // twijfellijst 15-12 (Sander): alleen de begrippen noemen die op dit niveau echt gevraagd worden
+      uitleg:'Begrippen bij dit thema: '+kortLijst(bgVraag.length>=2?bgVraag:bg,n)+'.',
       maak:r=>{ const b=r.pick(bgVraag.length>=2?bgVraag:bg), ander=bg.filter(x=>x!==b&&!botst(x[0],b[0]));   // ronde 14-12: ook bij 2 of 3 overgebleven begrippen alleen die vragen (minder bijna-dubbel)
         // uitleg per foute keuze (verbeterronde 8): laat zien wat het verkeerd gekozen begrip wél betekent
         return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${b[1]}.`,
@@ -90,7 +93,7 @@ function themaLeerdoelen(t){
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     const tb=bg.filter(typbaar);
     if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
-      uitleg:'Begrippen bij dit thema: '+tb.map(b=>b[0]).join(', ')+'.',
+      uitleg:'Begrippen bij dit thema: '+kortLijst(tb,n)+'.',
       gen:r=>{ const b=r.pick(tb); return {b,fout:ODD(bg.filter(x=>x!==b&&!botst(x[0],b[0])).map(x=>x[0]),3,r,[b[0]])} },
       alt:v=>OOK_GOED[v.b[0]]||[],
       vraag:v=>`Welk begrip past bij deze uitleg?<br><i>${Cap(v.b[1])}.</i><br><span class="zacht klein">Het begint met de letter <b>${v.b[0].charAt(0).toUpperCase()}</b>.</span>`,
