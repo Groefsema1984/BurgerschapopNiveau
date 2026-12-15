@@ -80,8 +80,10 @@ MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hu
 MORFOLOGIK_RULE_NL_NL | beheerstmee | niveau beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | bezignog | niveau beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: kiesrecht, politieke partij, verkiezingsprogramma, lijsttrekker, stembureau, coalitie, oppositie, formatie, zetel, evenredige vertegenw
+MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: volatiliteit, catch-allpartij, opkomstplicht.
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
+MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion, informateur.
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | chambre | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | dilemmakaarten | Een lijn op de vloer met eens en oneens aan de uiteinden, drie dilemmakaarten.
@@ -111,25 +113,37 @@ MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eé
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
 MORFOLOGIK_RULE_NL_NL | planet | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
+MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: deepfake, factchecker, complottheorie, betrouwbaarheid, satire, bot, trol, prebunking.
 MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: nepnieuws, clickbait, desinformatie, misinformatie, deepfake, factchecker, complottheorie, betrouwbaarheid, satire, bot, trol, prebunki
 MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: nepnieuws, clickbait, desinformatie, misinformatie, deepfake, factchecker, complottheorie, betrouwbaarheid, satire, omgekeerd zoeken op
 MORFOLOGIK_RULE_NL_NL | prebunking | Wat is prebunking?
 MORFOLOGIK_RULE_NL_NL | prosperity | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: duurzaam, recyclen, klimaatverandering, broeikasgas, biodiversiteit, fossiele brandstof, duurzame energie, ecologische voetafdruk, Klim
+MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: ecologische voetafdruk, Klimaatakkoord van Parijs, eerlijke handel, duurzame ontwikkelingsdoelen, circulaire economie, greenwashing, em
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt biodiversiteit.
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt broeikasgas.
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt circulaire economie.
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Dat is de uitleg bij reboundeffect. Je zoekt emissiehandel.
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Wat is een reboundeffect?
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: Amnesty International, universeel, foltering, mensenrechtenschending, Veiligheidsraad, Internationaal Strafhof, refoulement, humanitair
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: Europees Hof voor de Rechten van de Mens, verdrag, Amnesty International, universeel, foltering, Veiligheidsraad, refoulement, humanita
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: Internationaal Strafhof, refoulement.
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: UVRM, Europees Hof voor de Rechten van de Mens, verdrag, Amnesty International, universeel, foltering, Veiligheidsraad, refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, Europees Hof voor de Rechten van de Mens, verdrag, Amnesty
 MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: kinderrecht, mensenrecht, Kinderrechtenverdrag, Kinderombudsman, UVRM, EVRM, verdrag, Amnesty International, universeel, foltering, men
+MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: verdrag, Amnesty International, universeel, foltering, mensenrechtenschending, Veiligheidsraad, Internationaal Strafhof, refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt UVRM.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt foltering.
 MORFOLOGIK_RULE_NL_NL | rolkaart | Voorbereiden: groepjes lezen hun rolkaart en bedenken twee argumenten.
 MORFOLOGIK_RULE_NL_NL | rolkaarten | Een eenvoudige zaak (een fiets is gestolen van het schoolplein, een verdachte zegt dat hij hem leende), rolkaarten, bewijskaarten.
+MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: chambre de réflexion, informateur.
 MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | réflexion | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: beleefdheid, eerlijkheid, socialisator, informele sanctie.
+MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie, tegencultuur, informele sanctie.
+MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: socialisator, informele sanctie.
+MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: socialisator, subcultuur, sanctie, informele sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie, informele sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie, tegencultuur, infor
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie.
@@ -178,6 +192,7 @@ NL_SIMPLE_REPLACE_TV_KIJKT | tv kijkt | Schermtijd: hoeveel uur je per dag naar 
 NL_SIMPLE_REPLACE_VMBO_KLAS | vmbo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
 NL_SIMPLE_REPLACE_VWO_KLAS | vwo klas | Voor vmbo klas 3-4 en havo/vwo klas 4
 RECHTERLIJK | Rechterlijk | Rechterlijk activisme: uitspraken waarmee de rechtspraak volgens critici veel invloed op beleid krijgt.
+RECHTERLIJK | rechterlijk | Begrippen bij dit thema: constitutioneel hof, rechterlijk activisme.
 RECHTERLIJK | rechterlijk | Begrippen bij dit thema: trias politica, wetgevende macht, uitvoerende macht, rechterlijke macht, Montesquieu, rechtsstaat, legaliteitsbeginsel, willekeur, dict
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt constitutioneel hof.
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt uitvoerende macht.
