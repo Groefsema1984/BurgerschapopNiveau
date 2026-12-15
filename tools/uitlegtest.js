@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..'); let fout = 0; const ok = (c, m) => { if
   const r = await p.goto('http://127.0.0.1:8765/uitleg/'); ok(r.status() === 200, 'pagina laadt');
   await p.evaluate(() => document.querySelectorAll('img').forEach(i => i.loading = 'eager')); await p.waitForTimeout(1000);
   ok((await p.$$eval('img', l => l.filter(i => !i.naturalWidth).length)) === 0, 'alle plaatjes zichtbaar');
-  ok(await p.$('a[href="../?test=1"]'), 'knop naar de instaptoets');
+  ok(await p.$('a[href="https://op-niveau.nl/demo/?vak=burgerschap"]') && await p.$('a.on-knop-actie[href*="aanmelden=1"]'), 'knoppen: Probeer een paar vragen (demo) en Probeer 7 dagen gratis (Sander 15-12)');
   ok((await p.$$('figure img')).length >= 6, 'minstens 6 schermafbeeldingen');
   ok(!f.length, 'geen fouten in de console ' + f.join(' | '));
   ok(await p.evaluate(() => document.documentElement.dataset.thema === 'licht'), 'altijd licht');
