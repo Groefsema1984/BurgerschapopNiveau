@@ -252,7 +252,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '194da80f2c';
+const BOUW = '95c5622513';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -7585,7 +7585,7 @@ const VP = {
   basis: 'https://op-niveau.nl/',
   kop: 'Leren meedoen in een democratie',
   intro: 'Burgerschap op Niveau is een online oefenprogramma van groep 3 tot en met 6 vwo. Leerlingen leren over democratie, de rechtsstaat, grondrechten, samenleven, geld en media, precies op hun eigen niveau en met uitleg bij elke fout. Hun burgerschapskaart loopt zichtbaar vol.',
-  usp: ['Op jouw niveau', 'Gebouwd op de kerndoelen burgerschap', 'Een kaart die volloopt'],
+  usp: ['Op jouw niveau', 'Gebouwd op de conceptkerndoelen', 'Een kaart die volloopt'],
   domeinen: 'Democratie · Rechtsstaat · Waarden · Samenleven · Meedoen en geld · Nieuws en media',
   niveaus: 'Twaalf niveaus: in groep 3 tot en met 8 de basis van democratie en samenleven (niveau 6 is het eindniveau van de basisschool), in klas 1 en 2 de democratische rechtsstaat, en daarna maatschappijleer en maatschappelijke vraagstukken.',
   kenmerken: [

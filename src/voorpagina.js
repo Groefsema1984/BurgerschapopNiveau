@@ -7,7 +7,7 @@ const VP = {
   basis: 'https://op-niveau.nl/',
   kop: 'Leren meedoen in een democratie',
   intro: 'Burgerschap op Niveau is een online oefenprogramma van groep 3 tot en met 6 vwo. Leerlingen leren over democratie, de rechtsstaat, grondrechten, samenleven, geld en media, precies op hun eigen niveau en met uitleg bij elke fout. Hun burgerschapskaart loopt zichtbaar vol.',
-  usp: ['Op jouw niveau', 'Gebouwd op de kerndoelen burgerschap', 'Een kaart die volloopt'],
+  usp: ['Op jouw niveau', 'Gebouwd op de conceptkerndoelen', 'Een kaart die volloopt'],
   domeinen: 'Democratie · Rechtsstaat · Waarden · Samenleven · Meedoen en geld · Nieuws en media',
   niveaus: 'Twaalf niveaus: in groep 3 tot en met 8 de basis van democratie en samenleven (niveau 6 is het eindniveau van de basisschool), in klas 1 en 2 de democratische rechtsstaat, en daarna maatschappijleer en maatschappelijke vraagstukken.',
   kenmerken: [
