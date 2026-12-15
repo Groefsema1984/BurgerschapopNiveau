@@ -252,7 +252,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '23841db069';
+const BOUW = '4aa694934f';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1165,7 +1165,7 @@ const NIET_SAMEN = [['beleefd','beleefdheid'],['gebedshuis','kerk'],['gebedshuis
   ['stemmen','kiezen'],['vrij','vrijheid'],['beleefd','respect']];
 const botst = (a,b) => NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
-const OOK_GOED = {beleefd:['beleefdheid'],geloof:['godsdienst'],vrij:['vrijheid']};
+const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij']};
 // uitleg bij een foute begripskeuze: wat het gekozen begrip wél betekent (hooguit 20 woorden, zie controleer.js)
 const begripBetekent = x => `${Cap(x[0])}: ${x[1]}.`;
 // meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg}

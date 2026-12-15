@@ -14,7 +14,7 @@ const NIET_SAMEN = [['beleefd','beleefdheid'],['gebedshuis','kerk'],['gebedshuis
   ['stemmen','kiezen'],['vrij','vrijheid'],['beleefd','respect']];
 const botst = (a,b) => NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
-const OOK_GOED = {beleefd:['beleefdheid'],geloof:['godsdienst'],vrij:['vrijheid']};
+const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij']};
 // uitleg bij een foute begripskeuze: wat het gekozen begrip wél betekent (hooguit 20 woorden, zie controleer.js)
 const begripBetekent = x => `${Cap(x[0])}: ${x[1]}.`;
 // meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg}
