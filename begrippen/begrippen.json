@@ -327,7 +327,7 @@
    "ook": []
   },
   "bidden": {
-   "uitleg": "In stilte of hardop praten met God.",
+   "uitleg": "In stilte of hardop praten met God of met goden.",
    "niv": 3,
    "dom": "S",
    "ook": []
@@ -443,7 +443,7 @@
    "ook": []
   },
   "burgemeester": {
-   "uitleg": "Voorzitter van de gemeenteraad, zorgt voor de openbare orde.",
+   "uitleg": "Voorzitter van de gemeenteraad, zorgt voor veiligheid.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -607,7 +607,7 @@
    "ook": []
   },
   "constitutionele monarchie": {
-   "uitleg": "Land met een koning, die de grondwet beperkt.",
+   "uitleg": "Land met een koning, waarvan de macht door de Grondwet wordt beperkt.",
    "niv": 6,
    "dom": "D",
    "ook": []
@@ -751,7 +751,7 @@
    "ook": []
   },
   "diversiteit": {
-   "uitleg": "Verscheidenheid: er zijn veel verschillende mensen.",
+   "uitleg": "Allerlei soorten mensen samen.",
    "niv": 2,
    "dom": "S",
    "ook": []
@@ -1129,7 +1129,7 @@
    "ook": []
   },
   "gemeenteraad": {
-   "uitleg": "De gekozen volksvertegenwoordiging van een stad of dorp.",
+   "uitleg": "De gekozen vertegenwoordigers van een stad of dorp.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -1183,7 +1183,7 @@
    "ook": []
   },
   "goed doel": {
-   "uitleg": "Helpt anderen met ingezameld geld.",
+   "uitleg": "Helpt mensen of dieren met geld.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -1267,7 +1267,7 @@
    "ook": []
   },
   "hindoeïsme": {
-   "uitleg": "Godsdienst uit India met veel goden en het geloof in reïncarnatie.",
+   "uitleg": "Godsdienst uit India met veel goden.",
    "niv": 4,
    "dom": "S",
    "ook": []
@@ -2235,7 +2235,7 @@
    "ook": []
   },
   "plicht": {
-   "uitleg": "Iets wat je moet doen.",
+   "uitleg": "Wat je volgens de wet moet doen.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -2421,7 +2421,7 @@
    "ook": []
   },
   "recht": {
-   "uitleg": "Iets waar je aanspraak op kunt maken.",
+   "uitleg": "Iets wat je mag of krijgt.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -2911,7 +2911,7 @@
    "ook": []
   },
   "taak": {
-   "uitleg": "Iets wat jij moet doen.",
+   "uitleg": "Klusje dat jij voor de groep doet.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -3343,7 +3343,7 @@
    "ook": []
   },
   "vrijwilliger": {
-   "uitleg": "Iemand die onbetaald werk doet voor anderen.",
+   "uitleg": "Iemand die helpt zonder geld te krijgen.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -3451,7 +3451,7 @@
    "ook": []
   },
   "zorgverzekering": {
-   "uitleg": "Verplichte verzekering vanaf 18 jaar voor de kosten van zorg.",
+   "uitleg": "Verplichte verzekering voor zorgkosten; vanaf 18 jaar sluit je hem zelf af.",
    "niv": 6,
    "dom": "M",
    "ook": []

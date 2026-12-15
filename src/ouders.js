@@ -43,7 +43,7 @@ const NIET_DOEN = {
   grondrechten:'Gebruik "dat is mijn recht" niet om een ander te kwetsen; grondrechten gelden voor iedereen.',
   mensenrechten:'Maak het niet te eng; begin bij rechten die uw kind zelf herkent.',
   machten:'Zeg niet dat rechters "partij kiezen"; leg uit dat ze onafhankelijk zijn en de wet volgen.',
-  recht:'Noem een verdachte niet meteen schuldig; iedereen is onschuldig tot de rechter anders beslist.',
+  recht:'Noem een verdachte niet meteen schuldig; iedereen geldt als onschuldig tot de rechter anders beslist.',
   basiswaarden:'Gebruik vrijheid niet als argument om een ander te schaden; vrijheid stopt waar die van een ander begint.',
   normen:'Zeg niet dat uw normen de enige goede zijn; leg uit waarom ze voor u belangrijk zijn.',
   dialoog:'Onderbreek niet en win de discussie niet voor uw kind; laat het zelf zoeken naar een oplossing.',

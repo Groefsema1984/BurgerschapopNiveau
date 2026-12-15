@@ -72,7 +72,7 @@ volgordes('invloed', `
 7 | Zo werkt een burgerinitiatief. Zet de stappen in de goede volgorde. | Burgers bedenken een voorstel > Ze verzamelen minstens 40.000 handtekeningen > De Tweede Kamer bespreekt het voorstel | Met 40.000 handtekeningen kun je een onderwerp op de agenda van de Tweede Kamer zetten.
 `);
 tikken('invloed', `
-6 | Tik alle legale manieren aan om invloed uit te oefenen. | *een petitie starten ; *demonstreren met toestemming ; *een brief aan de gemeenteraad schrijven ; een bushokje vernielen ; *lid worden van een politieke partij | Er zijn veel legale manieren: petities, demonstreren, inspreken, lid worden van een partij of belangengroep. Geweld en vernielingen horen daar niet bij.
+6 | Tik alle legale manieren aan om invloed uit te oefenen. | *een petitie starten ; *vreedzaam demonstreren ; *een brief aan de gemeenteraad schrijven ; een bushokje vernielen ; *lid worden van een politieke partij | Er zijn veel legale manieren: petities, demonstreren, inspreken, lid worden van een partij of belangengroep. Geweld en vernielingen horen daar niet bij.
 `);
 saboteurs('invloed', `
 8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | ~vanwege de veiligheid of de openbare orde | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
@@ -146,7 +146,7 @@ volgordes('dialoog', `
 4 | Zo voer je een goed klassengesprek. Zet de stappen in de goede volgorde. | Je luistert naar wat de ander zegt > Je vraagt door als je iets niet snapt > Je vertelt je eigen mening met een argument > Je zoekt samen naar wat jullie allebei vinden | In een dialoog luister je eerst, vraag je door en geef je daarna je mening met argumenten.
 `);
 tikken('dialoog', `
-5 | Tik alle zinnen aan die een argument geven. | *Ik vind dat, omdat ; Jij snapt er niks van ; *Een reden daarvoor is ; Dat is gewoon zo ; *Uit het onderzoek blijkt dat | Een argument is een reden waarom je iets vindt. "Jij snapt er niks van" valt de persoon aan, niet de mening.
+5 | Tik alle zinnen aan die een argument geven. | *Ik vind dit, omdat het veilig is ; Jij snapt er niks van ; *Een reden daarvoor is dat het gezond is ; Dat is gewoon zo ; *Uit onderzoek blijkt dat het helpt | Een argument is een reden waarom je iets vindt. "Jij snapt er niks van" valt de persoon aan, niet de mening.
 `);
 
 saboteurs('dilemma', `
@@ -257,7 +257,7 @@ saboteurs('online', `
 `);
 
 tikken('beinvloeding', `
-5 | Tik alle trucs aan die reclame gebruikt. | *een bekende influencer ; *"Nu met 50% korting!" ; *"Op = op" ; de echte prijs eerlijk vergelijken | Reclame maakt het aantrekkelijk met bekende mensen, kortingen en haast ("op = op").
+5 | Tik alle trucs aan die reclame gebruikt. | *een bekende influencer ; *"Nu met 50% korting!" ; *"Op is op" ; de echte prijs eerlijk vergelijken | Reclame maakt het aantrekkelijk met bekende mensen, kortingen en haast ("op is op").
 `);
 saboteurs('beinvloeding', `
 7 | Lees de uitleg over algoritmes. | Sociale media gebruiken algoritmes. ; Een algoritme kiest welke berichten jij ziet. ; *Het algoritme laat iedereen precies dezelfde berichten zien. ; Zo kun je in een filterbubbel komen. | andere / verschillende / wat bij jou past | Het algoritme toont elke gebruiker andere berichten, passend bij wat je eerder bekeek.
