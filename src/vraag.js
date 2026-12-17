@@ -50,9 +50,37 @@ function normTekst(s,ld={}){
   if(!ld.leesteken) t=t.replace(/[.!?;:,]+$/,'').trim();
   return t;
 }
-function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
+// checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
+// zonder trema of accent ("hindoeisme") en met spatie in plaats van koppelteken ("wij zij denken"). Kennisvak: de inhoud telt, niet de spelling.
+// ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
+function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
+  // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
+  // bij een naam niet ("de Ruyter", "De Gelderlander", "De Nachtwacht van Rembrandt"). Naam = een van de goede antwoorden
+  // eindigt op een woord met hoofdletter (keuring 16: over álle goede antwoorden samen, zodat een alt 'de ruyter' niet telt als gewoon woord)
+  const kaal=g=>NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim();
+  const naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(kaal(g)));
+  return alle.some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
+    return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
+// checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
+// met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
+// Vrije verbetering (~), keuring 16 ronde 6: nakijken op de goede voorbeelden (juist + alt). Goed als bij één voorbeeld:
+// alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
+// staan en er geen extra ontkenning bij komt ("niet vanwege de veiligheid" is fout), en er hooguit 2 onbekende woorden bij staan.
+const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
+function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
+  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+    if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
+    // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
+    const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
+    return extra.length<=2&&extra.every(x=>VAKWOORDEN.has(x)) }) }
+// alle woorden (4+ letters) uit de vakteksten; build.py vult de lijst bij het bouwen
+const VAKWOORDEN=new Set('/*VAKWOORDEN*/'.split(' '));
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -136,7 +164,7 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik de delen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'tik':
-      h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Tik nog een keer om het weg te halen.':'Tik het woord aan. Tik nog een keer om het weg te halen.'}</p>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alles aan wat erbij hoort. Tik nog een keer om het weg te halen.':'Tik het woord aan. Tik nog een keer om het weg te halen.'}</p>`;
       break;
     case 'koppel':
       h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
@@ -210,7 +238,7 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb));
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;

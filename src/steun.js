@@ -52,7 +52,14 @@ function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
-  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim().replace(/^(\d+)(?=\p{Lu})/u,'$1. '); o.textContent=t?' '+t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' });
+  // checkronde 17-12: knoppen als "Opnieuw" niet voorlezen; zinsnummer los van de zin ("2. Amsterdam", ook met aanhalingsteken);
+  // een vraag zonder leesteken aan het eind (ook na een open plek) krijgt een pauze, anders plakt de stem hem aan de eerste keuze
+  kloon.querySelectorAll('.knop').forEach(x=>x.remove());
+  kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });
+  kloon.querySelectorAll('.vraag').forEach(v=>{ const t=v.textContent.trim(); if(t&&!/[.?!:]$/.test(t)||/(…|\.{3}|_{2,})[\s"'”’)]*$/.test(t)) v.append('. ') });
+  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim().replace(/^(\d+)(?=\p{Lu})/u,'$1. ');
+    // een keuze die al op een leesteken (eventueel met aanhalingsteken erachter) eindigt, krijgt geen tweede punt
+    o.textContent=t?' '+(/[.?!]["'”’)]*$/.test(t)?t+' ':t.replace(/:$/,'')+'. '):' ' });
   kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|\.{3,}|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').trim();
 }

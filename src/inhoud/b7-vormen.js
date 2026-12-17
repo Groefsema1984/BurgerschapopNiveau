@@ -75,7 +75,7 @@ tikken('invloed', `
 6 | Tik alle legale manieren aan om invloed uit te oefenen. | *een petitie starten ; *vreedzaam demonstreren ; *een brief aan de gemeenteraad schrijven ; een bushokje vernielen ; *lid worden van een politieke partij | Er zijn veel legale manieren: petities, demonstreren, inspreken, lid worden van een partij of belangengroep. Geweld en vernielingen horen daar niet bij.
 `);
 saboteurs('invloed', `
-8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | ~vanwege de veiligheid of de openbare orde | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
+8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / voor de veiligheid / als het niet veilig is / als het onveilig is / omdat het onveilig is / als het gevaarlijk is / omdat het gevaarlijk is / omdat het gevaarlijk wordt / bij gevaar / bij onrust / openbare orde / orde bewaren | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
 `);
 
 volgordes('regels', `
@@ -160,7 +160,7 @@ tikken('identiteit', `
 3 | Tik alle groepen aan waar een kind bij kan horen. | *een gezin ; *een sportclub ; *een klas ; een land op de maan | Je hoort bij veel groepen tegelijk: je gezin, je klas, je club.
 `);
 saboteurs('identiteit', `
-5 | Lees de uitleg over identiteit. | Je identiteit is wie je bent. ; Groepen waar je bij hoort, horen bij je identiteit. ; *Je identiteit blijft je hele leven precies hetzelfde. ; Je kunt meerdere identiteiten tegelijk hebben. | ~verandert | Je identiteit ontwikkelt zich: wat je belangrijk vindt en bij welke groepen je hoort, kan veranderen.
+5 | Lees de uitleg over identiteit. | Je identiteit is wie je bent. ; Groepen waar je bij hoort, horen bij je identiteit. ; *Je identiteit blijft je hele leven precies hetzelfde. ; Je kunt meerdere identiteiten tegelijk hebben. | verandert / kan veranderen / ontwikkelt zich / groeit mee / wordt anders / blijft niet hetzelfde / niet hetzelfde | Je identiteit ontwikkelt zich: wat je belangrijk vindt en bij welke groepen je hoort, kan veranderen.
 `);
 
 tikken('diversiteit', `
@@ -184,7 +184,7 @@ tikken('discriminatie', `
 5 | Tik alle voorbeelden van discriminatie aan. | *Een sollicitant krijgt geen baan vanwege zijn achternaam ; Een leerling krijgt een onvoldoende omdat hij niet geleerd heeft ; *Een meisje mag niet meedoen omdat ze een hoofddoek draagt ; *Een man in een rolstoel wordt geweigerd bij de club | Discriminatie is mensen ongelijk behandelen om wie ze zijn (afkomst, geloof, beperking...), niet om wat ze doen.
 `);
 saboteurs('discriminatie', `
-6 | Lees de uitleg over vooroordelen. | Een vooroordeel is een mening over iemand voordat je hem kent. ; *Een vooroordeel is hetzelfde als discriminatie. ; Bij discriminatie behandel je iemand echt anders. ; Bij discriminatie kun je een melding doen bij een meldpunt. | ~geen discriminatie | Een vooroordeel zit in je hoofd. Discriminatie is wat je doet: iemand ongelijk behandelen.
+6 | Lees de uitleg over vooroordelen. | Een vooroordeel is een mening over iemand voordat je hem kent. ; *Een vooroordeel is hetzelfde als discriminatie. ; Bij discriminatie behandel je iemand echt anders. ; Bij discriminatie kun je een melding doen bij een meldpunt. | geen discriminatie / niet hetzelfde als discriminatie / niet hetzelfde / iets anders dan discriminatie / verschilt van discriminatie | Een vooroordeel zit in je hoofd. Discriminatie is wat je doet: iemand ongelijk behandelen.
 `);
 
 volgordes('migratie', `
@@ -194,7 +194,7 @@ tikken('migratie', `
 6 | Tik alle redenen aan waarom mensen migreren. | *werk ; *oorlog in hun land ; *studie ; *bij familie gaan wonen ; omdat het in Nederland vaak regent | Mensen migreren om werk, studie, familie of omdat ze vluchten voor oorlog of vervolging.
 `);
 saboteurs('migratie', `
-7 | Lees de uitleg over vluchtelingen. | Een vluchteling is iemand die zijn land moet ontvluchten. ; Dat komt door oorlog of vervolging. ; *Een arbeidsmigrant is ook een vluchteling. ; Het Vluchtelingenverdrag beschermt vluchtelingen. | ~geen vluchteling | Een arbeidsmigrant komt vrijwillig voor werk en is geen vluchteling.
+7 | Lees de uitleg over vluchtelingen. | Een vluchteling is iemand die zijn land moet ontvluchten. ; Dat komt door oorlog of vervolging. ; *Een arbeidsmigrant is ook een vluchteling. ; Het Vluchtelingenverdrag beschermt vluchtelingen. | geen vluchteling / niet een vluchteling / komt om te werken / komt hier werken / komt voor werk / geld verdienen | Een arbeidsmigrant komt vrijwillig voor werk en is geen vluchteling.
 `);
 
 tikken('meedoen', `
@@ -253,7 +253,7 @@ tikken('online', `
 3 | Tik alles aan wat je beter niet online deelt. | *je adres ; *je wachtwoord ; een tekening van een kat ; *je telefoonnummer ; je lievelingskleur | Persoonlijke gegevens zoals je adres, telefoonnummer en wachtwoord deel je niet online.
 `);
 saboteurs('online', `
-4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik je naam en geboortedatum, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | ~een lange zin die niemand kan raden | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
+4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik je naam en geboortedatum, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord / niemand kan raden | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
 `);
 
 tikken('beinvloeding', `
@@ -270,7 +270,7 @@ tikken('desinfo', `
 6 | Tik alle signalen aan dat een bericht nepnieuws kan zijn. | *alles in HOOFDLETTERS ; *geen bron vermeld ; *"Deel dit voordat het wordt verwijderd!" ; een bekende krant als bron ; *een vreemd webadres | Nepnieuws herken je aan schreeuwerige koppen, geen bron, haast om te delen en vreemde webadressen.
 `);
 saboteurs('desinfo', `
-6 | Lees de uitleg over deepfakes. | Een deepfake is een nepvideo die met AI is gemaakt. ; Iemand lijkt dan iets te zeggen wat hij nooit zei. ; *Een deepfake herken je altijd meteen. ; Kijk daarom goed naar de bron. | ~niet altijd | Deepfakes zijn vaak heel echt. Je herkent ze niet altijd, daarom is de bron zo belangrijk.
+6 | Lees de uitleg over deepfakes. | Een deepfake is een nepvideo die met AI is gemaakt. ; Iemand lijkt dan iets te zeggen wat hij nooit zei. ; *Een deepfake herken je altijd meteen. ; Kijk daarom goed naar de bron. | niet altijd / niet meteen / vaak niet / soms niet / bijna nooit / moeilijk te herkennen | Deepfakes zijn vaak heel echt. Je herkent ze niet altijd, daarom is de bron zo belangrijk.
 `);
 
 // ---------- tweede reeks: meer keuze, zodat dezelfde opgave minder vaak terugkomt ----------
@@ -308,7 +308,7 @@ volgordes('grondrechten', `
 4 | Zet deze wetten in de goede volgorde: van belangrijkst naar minder belangrijk. | de Grondwet > een gewone wet van het Rijk > een regel van de gemeente | De Grondwet is het belangrijkst. Andere wetten en regels moeten ermee kloppen.
 `);
 saboteurs('mensenrechten', `
-5 | Lees de uitleg over de rechten van het kind. | Het Kinderrechtenverdrag geldt voor iedereen onder de 18. ; Kinderen hebben recht op onderwijs. ; Kinderen hebben recht op bescherming tegen geweld. ; *Kinderen mogen nooit hun mening geven. | wel / mogen / hun mening geven | Kinderen hebben het recht hun mening te geven over zaken die hen aangaan.
+5 | Lees de uitleg over de rechten van het kind. | Het Kinderrechtenverdrag geldt voor iedereen onder de 18. ; Kinderen hebben recht op onderwijs. ; Kinderen hebben recht op bescherming tegen geweld. ; *Kinderen mogen nooit hun mening geven. | wel / wel hun mening geven / mogen wel hun mening geven | Kinderen hebben het recht hun mening te geven over zaken die hen aangaan.
 `);
 tikken('machten', `
 8 | Tik alles aan wat bij de wetgevende macht hoort. | *de regering ; *de Staten-Generaal ; de rechtbank ; de politie | De wetgevende macht bestaat in Nederland uit de regering en het parlement (Staten-Generaal) samen.
