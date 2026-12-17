@@ -252,7 +252,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1b4d6c1492';
+const BOUW = '3c48c08344';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1249,10 +1249,13 @@ function themaLeerdoelen(t){
       sa.length?{sab:v=>v.sa}:{}));
     const bg=t.begrippen.filter(b=>b[2]<=n&&!(b[3]<n));   // b[3]: tot welk niveau (eenvoudige begrippen voor groep 3-5)
     // begrippen die het thema-leerdoel zelf al vraagt ("Wat betekent X?") niet nog eens als begripvraag
-    const alGevraagd=new Set(t.vragen.filter(q=>q.niv<=n+1).map(q=>{ const m=String(q.vraag).match(/^Wat (?:betekent|is|zijn) (?:het |de |een |je )?'?([^'?(]+?)'?\s*(?:\([^)]*\))?\??$/i); return m?m[1].toLowerCase():'' }).filter(Boolean));
-    const bgVraag=bg.filter(b=>!alGevraagd.has(b[0].toLowerCase()));
-    const bgPool=recentPool(bgVraag.length>=2?bgVraag:bg,n);
-    if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
+    const gevraagd=f=>new Set(t.vragen.filter(f).map(q=>{ const m=String(q.vraag).match(/^Wat (?:betekent|is|zijn) (?:het |de |een |je )?'?([^'?(]+?)'?\s*(?:\([^)]*\))?\??$/i); return m?m[1].toLowerCase():'' }).filter(Boolean));
+    const alGevraagd=gevraagd(q=>q.niv<=n+1), buurGevraagd=gevraagd(q=>q.niv>=n-1&&q.niv<=n+1);
+    const bgVraag=bg.filter(b=>!alGevraagd.has(b[0].toLowerCase())), bgBuur=bg.filter(b=>!buurGevraagd.has(b[0].toLowerCase()));
+    // checkronde 17-12: te weinig over? Sla dan in elk geval de begrippen over die op dit niveau of een niveau ernaast al gevraagd worden.
+    // Vanaf groep 7 (niveau 5) vervalt de begrippenvraag als er dan geen 2 begrippen overblijven: het thema-leerdoel vraagt ze al.
+    const bgPool=recentPool(bgVraag.length>=2?bgVraag:bgBuur.length>=2?bgBuur:bg,n);
+    if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (Sander): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
       maak:r=>{ const b=r.pick(bgPool), ander=bg.filter(x=>x!==b&&!botst(x[0],b[0]));   // ronde 14-12: ook bij 2 of 3 overgebleven begrippen alleen die vragen (minder bijna-dubbel)
@@ -2212,7 +2215,7 @@ tikken('verkiezingen', `
 `);
 saboteurs('verkiezingen', `
 6 | Lees wat Noor schrijft over de verkiezingen. | Normaal zijn er elke vier jaar Tweede Kamerverkiezingen. ; Je mag stemmen vanaf 18 jaar. ; *De partij met de meeste stemmen regeert altijd in haar eentje. ; Meestal moeten partijen samenwerken in een coalitie. | samen met andere partijen / met andere partijen / samen / niet alleen / niet in haar eentje / bijna nooit in haar eentje / meestal niet in haar eentje / in een coalitie / coalitie / de coalitie / meerdere partijen samen | Meestal heeft geen partij alleen een meerderheid. Daarom regeren meerdere partijen samen in een coalitie.
-9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van vijf procent. ; Daardoor komen er veel partijen in de Kamer. | één zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
+9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van vijf procent. ; Daardoor komen er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67 / 0.67% / 0.67 procent / 0,67 procent van de stemmen / 0.67 procent van de stemmen / 1 op 150 / één op 150 / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
 `);
 
 volgordes('europa', `
@@ -2870,7 +2873,7 @@ saboteurs('machten', `
 12 | Lees de uitleg over de Hoge Colleges van Staat. | De Raad van State adviseert over wetsvoorstellen. ; De Algemene Rekenkamer controleert de uitgaven van het Rijk. ; *De Nationale ombudsman doet uitspraak in strafzaken. ; Ook de Staten-Generaal zijn een Hoog College van Staat. | klachten over de overheid / klachten / klachten van burgers over de overheid | De Nationale ombudsman behandelt klachten van burgers over de overheid. Strafzaken zijn voor de rechter.
 `);
 saboteurs('verkiezingen', `
-11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens 5 procent van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | één zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
+11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens 5 procent van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67 / 0.67% / 0.67 procent / 0,67 procent van de stemmen / 0.67 procent van de stemmen / 1 op 150 / één op 150 / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
 `);
 
 // ---------------- begrippen voor niveau 11 en 12 ----------------
@@ -3182,11 +3185,11 @@ const BEGRIP_JONG={
   grondrechten:[['demonstratie','met veel mensen op straat laten zien wat je vindt',3],['vrij','je mag zelf kiezen wat je doet',3],['beschermen','zorgen dat iemand veilig is',3],['persvrijheid','kranten mogen zelf kiezen wat ze schrijven',3]],
   recht:[['aangifte','bij de politie melden wat er is gebeurd',3],['agent','iemand die bij de politie werkt',3],['bewijs','iets wat laat zien wat er echt gebeurd is',3],['getuige','iemand die zag wat er gebeurde',3]],
   verkiezingen:[['stembus','doos waarin je je stembriefje stopt',3],['stembiljet','papier waarop je je keuze rood maakt',3],['kandidaat','iemand die gekozen wil worden',3],['uitslag','wie of wat er gewonnen heeft',3]],
-  desinfo:[['echt','het is werkelijk zo gebeurd',3],['nep','niet echt, het lijkt maar zo',3],['controleren','goed nakijken of iets klopt',3],['bewerkt','later veranderd, bijvoorbeeld een foto',3]]
+  desinfo:[['echt','het is werkelijk zo gebeurd',3],['nep','niet echt, het lijkt maar zo',3],['controleren','goed nakijken of iets klopt',3,5],['bewerkt','later veranderd, bijvoorbeeld een foto',3,5]]
 };
-// eenvoudige begrippen tellen tot en met groep 8 (niveau 6), daarna gaan ze niet meer mee in de begrippenvragen.
-// Een 4e getal (b[3]) zet de grens lager: checkronde 17-12, geen kleuterbegrippen meer in groep 7.
-for(const [id,l] of Object.entries(BEGRIP_JONG)) TH[id].begrippen.push(...l.map(b=>[b[0],b[1],b[2],b[3]??6]));
+// eenvoudige begrippen (groep 3-5) tellen tot en met groep 6 (niveau 4); een 4e getal (b[3]) zet de grens lager.
+// checkronde 17-12: in groep 7-8 geen kleuterbegrippen meer als goed antwoord.
+for(const [id,l] of Object.entries(BEGRIP_JONG)) TH[id].begrippen.push(...l.map(b=>[b[0],b[1],b[2],b[3]??4]));
 
 // --- niveau 1 (groep 3): aanvulling op b8-groep3.js ---
 vragen('inspraak',`

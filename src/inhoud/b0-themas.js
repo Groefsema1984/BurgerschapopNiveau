@@ -98,10 +98,13 @@ function themaLeerdoelen(t){
       sa.length?{sab:v=>v.sa}:{}));
     const bg=t.begrippen.filter(b=>b[2]<=n&&!(b[3]<n));   // b[3]: tot welk niveau (eenvoudige begrippen voor groep 3-5)
     // begrippen die het thema-leerdoel zelf al vraagt ("Wat betekent X?") niet nog eens als begripvraag
-    const alGevraagd=new Set(t.vragen.filter(q=>q.niv<=n+1).map(q=>{ const m=String(q.vraag).match(/^Wat (?:betekent|is|zijn) (?:het |de |een |je )?'?([^'?(]+?)'?\s*(?:\([^)]*\))?\??$/i); return m?m[1].toLowerCase():'' }).filter(Boolean));
-    const bgVraag=bg.filter(b=>!alGevraagd.has(b[0].toLowerCase()));
-    const bgPool=recentPool(bgVraag.length>=2?bgVraag:bg,n);
-    if(bg.length>=4) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
+    const gevraagd=f=>new Set(t.vragen.filter(f).map(q=>{ const m=String(q.vraag).match(/^Wat (?:betekent|is|zijn) (?:het |de |een |je )?'?([^'?(]+?)'?\s*(?:\([^)]*\))?\??$/i); return m?m[1].toLowerCase():'' }).filter(Boolean));
+    const alGevraagd=gevraagd(q=>q.niv<=n+1), buurGevraagd=gevraagd(q=>q.niv>=n-1&&q.niv<=n+1);
+    const bgVraag=bg.filter(b=>!alGevraagd.has(b[0].toLowerCase())), bgBuur=bg.filter(b=>!buurGevraagd.has(b[0].toLowerCase()));
+    // checkronde 17-12: te weinig over? Sla dan in elk geval de begrippen over die op dit niveau of een niveau ernaast al gevraagd worden.
+    // Vanaf groep 7 (niveau 5) vervalt de begrippenvraag als er dan geen 2 begrippen overblijven: het thema-leerdoel vraagt ze al.
+    const bgPool=recentPool(bgVraag.length>=2?bgVraag:bgBuur.length>=2?bgBuur:bg,n);
+    if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (Sander): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
       maak:r=>{ const b=r.pick(bgPool), ander=bg.filter(x=>x!==b&&!botst(x[0],b[0]));   // ronde 14-12: ook bij 2 of 3 overgebleven begrippen alleen die vragen (minder bijna-dubbel)
