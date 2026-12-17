@@ -67,19 +67,16 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
 // met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
-const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
-// keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
-// staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
-const STOP_VERBETER=new Set(['vanwege','omdat','doordat','zodat','wanneer','want','maar','door','voor','over','naar','met','zijn','haar','hun','iets','iemand','dat','die','dit','deze','wordt','worden','heeft','hebben']);   // dragen de verbetering niet
+// Vrije verbetering (~), keuring 16 ronde 5: alleen nakijken op de goede voorbeelden (juist + alt). Goed als een voorbeeld als
+// woordgroep in de invoer staat, de invoer niet méér ontkenningen (niet/geen/nooit) heeft dan dat voorbeeld ("niet vanwege de
+// veiligheid" is fout) en minder dan de helft van de woorden onbekend is (geen woordsalade als "abc verandert").
+const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
-  // keuring 16 ronde 4: een ontkenning die niet in de voorbeeldverbetering staat, draait hem om ("verandert niet")
-  const vb=new Set([sb.juist].concat(sb.alt||[]).flatMap(w)); if(tw.some(x=>/^(niet|geen|nooit)$/.test(x)&&!vb.has(x))) return false;
-  const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
-  if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
-  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!STOP_VERBETER.has(x)&&!fw.has(x);
-  const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
-  return tw.filter(x=>sleutel.has(x)).length>=(sleutel.size>=3?2:1) }   // bij 3+ sleutelwoorden er twee eisen
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), t=' '+tw.join(' ')+' ';
+  const neg=a=>a.filter(x=>/^(niet|geen|nooit)$/.test(x)).length;
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v); if(!k.length||!t.includes(' '+k.join(' ')+' ')||neg(tw)>neg(k)) return false;
+    const bekend=new Set(k), vreemd=tw.filter(x=>!bekend.has(x)&&!fw.has(x)&&!KORT_WOORD.test(x)&&!/^\d+$/.test(x)).length;
+    return vreemd*2<tw.length }) }
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){

@@ -252,7 +252,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '18f6ce7848';
+const BOUW = '155ce80712';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -655,19 +655,16 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
 // met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
-const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
-// keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
-// staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
-const STOP_VERBETER=new Set(['vanwege','omdat','doordat','zodat','wanneer','want','maar','door','voor','over','naar','met','zijn','haar','hun','iets','iemand','dat','die','dit','deze','wordt','worden','heeft','hebben']);   // dragen de verbetering niet
+// Vrije verbetering (~), keuring 16 ronde 5: alleen nakijken op de goede voorbeelden (juist + alt). Goed als een voorbeeld als
+// woordgroep in de invoer staat, de invoer niet méér ontkenningen (niet/geen/nooit) heeft dan dat voorbeeld ("niet vanwege de
+// veiligheid" is fout) en minder dan de helft van de woorden onbekend is (geen woordsalade als "abc verandert").
+const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
-  // keuring 16 ronde 4: een ontkenning die niet in de voorbeeldverbetering staat, draait hem om ("verandert niet")
-  const vb=new Set([sb.juist].concat(sb.alt||[]).flatMap(w)); if(tw.some(x=>/^(niet|geen|nooit)$/.test(x)&&!vb.has(x))) return false;
-  const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
-  if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
-  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!STOP_VERBETER.has(x)&&!fw.has(x);
-  const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
-  return tw.filter(x=>sleutel.has(x)).length>=(sleutel.size>=3?2:1) }   // bij 3+ sleutelwoorden er twee eisen
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), t=' '+tw.join(' ')+' ';
+  const neg=a=>a.filter(x=>/^(niet|geen|nooit)$/.test(x)).length;
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v); if(!k.length||!t.includes(' '+k.join(' ')+' ')||neg(tw)>neg(k)) return false;
+    const bekend=new Set(k), vreemd=tw.filter(x=>!bekend.has(x)&&!fw.has(x)&&!KORT_WOORD.test(x)&&!/^\d+$/.test(x)).length;
+    return vreemd*2<tw.length }) }
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -2259,7 +2256,7 @@ tikken('invloed', `
 6 | Tik alle legale manieren aan om invloed uit te oefenen. | *een petitie starten ; *vreedzaam demonstreren ; *een brief aan de gemeenteraad schrijven ; een bushokje vernielen ; *lid worden van een politieke partij | Er zijn veel legale manieren: petities, demonstreren, inspreken, lid worden van een partij of belangengroep. Geweld en vernielingen horen daar niet bij.
 `);
 saboteurs('invloed', `
-8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | ~vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / als het niet veilig is / omdat het gevaarlijk wordt / voor de veiligheid | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
+8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | ~vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / voor de veiligheid / als het niet veilig is / als het onveilig is / omdat het onveilig is / als het gevaarlijk is / omdat het gevaarlijk is / omdat het gevaarlijk wordt / bij gevaar / bij onrust | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
 `);
 
 volgordes('regels', `
@@ -2344,7 +2341,7 @@ tikken('identiteit', `
 3 | Tik alle groepen aan waar een kind bij kan horen. | *een gezin ; *een sportclub ; *een klas ; een land op de maan | Je hoort bij veel groepen tegelijk: je gezin, je klas, je club.
 `);
 saboteurs('identiteit', `
-5 | Lees de uitleg over identiteit. | Je identiteit is wie je bent. ; Groepen waar je bij hoort, horen bij je identiteit. ; *Je identiteit blijft je hele leven precies hetzelfde. ; Je kunt meerdere identiteiten tegelijk hebben. | ~verandert / kan veranderen / ontwikkelt zich / groeit mee / wordt anders | Je identiteit ontwikkelt zich: wat je belangrijk vindt en bij welke groepen je hoort, kan veranderen.
+5 | Lees de uitleg over identiteit. | Je identiteit is wie je bent. ; Groepen waar je bij hoort, horen bij je identiteit. ; *Je identiteit blijft je hele leven precies hetzelfde. ; Je kunt meerdere identiteiten tegelijk hebben. | ~verandert / kan veranderen / ontwikkelt zich / groeit mee / wordt anders / blijft niet hetzelfde / niet hetzelfde | Je identiteit ontwikkelt zich: wat je belangrijk vindt en bij welke groepen je hoort, kan veranderen.
 `);
 
 tikken('diversiteit', `
@@ -2378,7 +2375,7 @@ tikken('migratie', `
 6 | Tik alle redenen aan waarom mensen migreren. | *werk ; *oorlog in hun land ; *studie ; *bij familie gaan wonen ; omdat het in Nederland vaak regent | Mensen migreren om werk, studie, familie of omdat ze vluchten voor oorlog of vervolging.
 `);
 saboteurs('migratie', `
-7 | Lees de uitleg over vluchtelingen. | Een vluchteling is iemand die zijn land moet ontvluchten. ; Dat komt door oorlog of vervolging. ; *Een arbeidsmigrant is ook een vluchteling. ; Het Vluchtelingenverdrag beschermt vluchtelingen. | ~geen vluchteling / niet een vluchteling / komt om te werken / komt werken | Een arbeidsmigrant komt vrijwillig voor werk en is geen vluchteling.
+7 | Lees de uitleg over vluchtelingen. | Een vluchteling is iemand die zijn land moet ontvluchten. ; Dat komt door oorlog of vervolging. ; *Een arbeidsmigrant is ook een vluchteling. ; Het Vluchtelingenverdrag beschermt vluchtelingen. | ~geen vluchteling / niet een vluchteling / komt om te werken / komt hier werken / komt voor werk | Een arbeidsmigrant komt vrijwillig voor werk en is geen vluchteling.
 `);
 
 tikken('meedoen', `
