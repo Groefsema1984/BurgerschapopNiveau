@@ -20,7 +20,7 @@ const botst = (a,b) => NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
 const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij'],
   // checkronde 17-12: gangbare andere vormen die ook goed zijn
-  uitsluiting:['uitsluiten','buitensluiten'],buitensluiten:['uitsluiten','uitsluiting'],'censuur vooraf':['censuur'],
+  uitsluiting:['uitsluiten','buitensluiten','buiten sluiten'],buitensluiten:['uitsluiten','uitsluiting','buiten sluiten'],'censuur vooraf':['censuur'],
   gelijkheidsbeginsel:['gelijke behandeling'],WW:['werkloosheidsuitkering','werkloosheidswet'],'open overheid':['openbaarheid van bestuur','openbaarheid'],
   'rechterlijke macht':['rechtspraak'],stembureau:['stemlokaal'],'BKR-registratie':['BKR','BKR registratie'],
   'Hof van Justitie':['Hof van Justitie van de Europese Unie','Hof van Justitie van de EU','Europees Hof van Justitie'],

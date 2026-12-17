@@ -41,7 +41,7 @@ tikken('rijk', `
 7 | Tik alle rechten van de Tweede Kamer aan. | *recht van amendement ; *recht van enquête ; recht om rechters te ontslaan ; *recht van initiatief ; recht om de koning te kiezen | De Tweede Kamer mag wetsvoorstellen wijzigen (amendement), zelf wetten voorstellen (initiatief) en groot onderzoek doen (enquête).
 `);
 saboteurs('rijk', `
-5 | Lees de uitleg over het parlement. | Nederland heeft een parlement. ; *De Tweede Kamer heeft 75 leden. ; De Eerste Kamer heeft 75 leden. ; Samen heten ze de Staten-Generaal. | 150 / 150 leden / honderdvijftig / honderdvijftig leden / 150 Kamerleden | De Tweede Kamer heeft 150 leden, de Eerste Kamer 75.
+5 | Lees de uitleg over het parlement. | Nederland heeft een parlement. ; *De Tweede Kamer heeft 75 leden. ; De Eerste Kamer heeft 75 leden. ; Samen heten ze de Staten-Generaal. | 150 / 150 leden / honderdvijftig / honderdvijftig leden / 150 Kamerleden / honderdvijftig Kamerleden / 150 zetels / honderdvijftig zetels | De Tweede Kamer heeft 150 leden, de Eerste Kamer 75.
 8 | Lees de uitleg over ministeriële verantwoordelijkheid. | De koning is onschendbaar. ; *De koning legt zelf verantwoording af aan het parlement. ; De ministers zijn verantwoordelijk voor wat de regering doet. ; Een minister die het vertrouwen kwijt is, treedt meestal af. | de ministers / ministers / de minister | De koning is onschendbaar: de ministers zijn verantwoordelijk en leggen verantwoording af aan het parlement.
 `);
 
@@ -55,7 +55,7 @@ tikken('verkiezingen', `
 `);
 saboteurs('verkiezingen', `
 6 | Lees wat Noor schrijft over de verkiezingen. | Normaal zijn er elke vier jaar Tweede Kamerverkiezingen. ; Je mag stemmen vanaf 18 jaar. ; *De partij met de meeste stemmen regeert altijd in haar eentje. ; Meestal moeten partijen samenwerken in een coalitie. | samen met andere partijen / met andere partijen / samen / niet alleen / niet in haar eentje / bijna nooit in haar eentje / meestal niet in haar eentje / in een coalitie / coalitie / de coalitie / meerdere partijen samen | Meestal heeft geen partij alleen een meerderheid. Daarom regeren meerdere partijen samen in een coalitie.
-9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van vijf procent. ; Daardoor komen er veel partijen in de Kamer. | één zetel / 1 zetel / een volle zetel | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
+9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van vijf procent. ; Daardoor komen er veel partijen in de Kamer. | één zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
 `);
 
 volgordes('europa', `
