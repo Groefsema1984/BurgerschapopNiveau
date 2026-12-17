@@ -75,7 +75,7 @@ tikken('invloed', `
 6 | Tik alle legale manieren aan om invloed uit te oefenen. | *een petitie starten ; *vreedzaam demonstreren ; *een brief aan de gemeenteraad schrijven ; een bushokje vernielen ; *lid worden van een politieke partij | Er zijn veel legale manieren: petities, demonstreren, inspreken, lid worden van een partij of belangengroep. Geweld en vernielingen horen daar niet bij.
 `);
 saboteurs('invloed', `
-8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | ~vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / voor de veiligheid / als het niet veilig is / als het onveilig is / omdat het onveilig is / als het gevaarlijk is / omdat het gevaarlijk is / omdat het gevaarlijk wordt / bij gevaar / bij onrust | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
+8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden omdat hij het niet eens is met de mening. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | ~vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / voor de veiligheid / als het niet veilig is / als het onveilig is / omdat het onveilig is / als het gevaarlijk is / omdat het gevaarlijk is / omdat het gevaarlijk wordt / bij gevaar / bij onrust / openbare orde / orde bewaren | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
 `);
 
 volgordes('regels', `
@@ -194,7 +194,7 @@ tikken('migratie', `
 6 | Tik alle redenen aan waarom mensen migreren. | *werk ; *oorlog in hun land ; *studie ; *bij familie gaan wonen ; omdat het in Nederland vaak regent | Mensen migreren om werk, studie, familie of omdat ze vluchten voor oorlog of vervolging.
 `);
 saboteurs('migratie', `
-7 | Lees de uitleg over vluchtelingen. | Een vluchteling is iemand die zijn land moet ontvluchten. ; Dat komt door oorlog of vervolging. ; *Een arbeidsmigrant is ook een vluchteling. ; Het Vluchtelingenverdrag beschermt vluchtelingen. | ~geen vluchteling / niet een vluchteling / komt om te werken / komt hier werken / komt voor werk | Een arbeidsmigrant komt vrijwillig voor werk en is geen vluchteling.
+7 | Lees de uitleg over vluchtelingen. | Een vluchteling is iemand die zijn land moet ontvluchten. ; Dat komt door oorlog of vervolging. ; *Een arbeidsmigrant is ook een vluchteling. ; Het Vluchtelingenverdrag beschermt vluchtelingen. | ~geen vluchteling / niet een vluchteling / komt om te werken / komt hier werken / komt voor werk / geld verdienen | Een arbeidsmigrant komt vrijwillig voor werk en is geen vluchteling.
 `);
 
 tikken('meedoen', `
@@ -253,7 +253,7 @@ tikken('online', `
 3 | Tik alles aan wat je beter niet online deelt. | *je adres ; *je wachtwoord ; een tekening van een kat ; *je telefoonnummer ; je lievelingskleur | Persoonlijke gegevens zoals je adres, telefoonnummer en wachtwoord deel je niet online.
 `);
 saboteurs('online', `
-4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik je naam en geboortedatum, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | ~een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
+4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik je naam en geboortedatum, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | ~een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord / niemand kan raden | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
 `);
 
 tikken('beinvloeding', `

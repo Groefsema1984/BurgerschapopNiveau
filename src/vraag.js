@@ -67,16 +67,20 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
 // met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
-// Vrije verbetering (~), keuring 16 ronde 5: alleen nakijken op de goede voorbeelden (juist + alt). Goed als een voorbeeld als
-// woordgroep in de invoer staat, de invoer niet méér ontkenningen (niet/geen/nooit) heeft dan dat voorbeeld ("niet vanwege de
-// veiligheid" is fout) en minder dan de helft van de woorden onbekend is (geen woordsalade als "abc verandert").
+// Vrije verbetering (~), keuring 16 ronde 6: nakijken op de goede voorbeelden (juist + alt). Goed als bij één voorbeeld:
+// alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
+// staan en er geen extra ontkenning bij komt ("niet vanwege de veiligheid" is fout), en er hooguit 2 onbekende woorden bij staan.
 const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), t=' '+tw.join(' ')+' ';
-  const neg=a=>a.filter(x=>/^(niet|geen|nooit)$/.test(x)).length;
-  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v); if(!k.length||!t.includes(' '+k.join(' ')+' ')||neg(tw)>neg(k)) return false;
-    const bekend=new Set(k), vreemd=tw.filter(x=>!bekend.has(x)&&!fw.has(x)&&!KORT_WOORD.test(x)&&!/^\d+$/.test(x)).length;
-    return vreemd*2<tw.length }) }
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
+  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+    if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
+    // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
+    const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
+    return extra.length<=2&&extra.every(x=>VAKWOORDEN.has(x)) }) }
+// alle woorden (4+ letters) uit de vakteksten; build.py vult de lijst bij het bouwen
+const VAKWOORDEN=new Set('/*VAKWOORDEN*/'.split(' '));
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
