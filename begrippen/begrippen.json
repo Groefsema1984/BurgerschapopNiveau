@@ -41,7 +41,7 @@
    "ook": []
   },
   "adolescentenstrafrecht": {
-   "uitleg": "Jeugdstraf voor jongvolwassenen van 18 tot 23 jaar.",
+   "uitleg": "Jongeren van 16 tot 23 jaar kunnen volgens het jeugd- of volwassenenstrafrecht worden berecht.",
    "niv": 11,
    "dom": "R",
    "ook": []
@@ -279,7 +279,7 @@
    "ook": []
   },
   "bescherming": {
-   "uitleg": "Zorgen dat niemand jou pijn doet.",
+   "uitleg": "Je veilig houden voor pijn.",
    "niv": 1,
    "dom": "R",
    "ook": []
@@ -309,7 +309,7 @@
    "ook": []
   },
   "bevestigingsbias": {
-   "uitleg": "Je let vooral op informatie die past bij wat je al denkt.",
+   "uitleg": "Denkfout: je gelooft sneller informatie die past bij wat je al dacht.",
    "niv": 9,
    "dom": "N",
    "ook": []
@@ -587,7 +587,7 @@
    "ook": []
   },
   "compromis": {
-   "uitleg": "Een oplossing waarbij iedereen een beetje opgeeft.",
+   "uitleg": "Een oplossing waarbij iedereen een beetje toegeeft.",
    "niv": 3,
    "dom": "D",
    "ook": [
@@ -595,7 +595,7 @@
    ]
   },
   "conflict": {
-   "uitleg": "Ruzie of botsing van belangen of meningen.",
+   "uitleg": "Botsing van belangen of meningen.",
    "niv": 3,
    "dom": "W",
    "ook": []
@@ -607,7 +607,7 @@
    "ook": []
   },
   "constitutionele monarchie": {
-   "uitleg": "Land met een koning, waarvan de macht door de Grondwet wordt beperkt.",
+   "uitleg": "Land met een koning van wie de macht door de Grondwet wordt beperkt.",
    "niv": 6,
    "dom": "D",
    "ook": []
@@ -780,7 +780,7 @@
    "dom": "D",
    "ook": []
   },
-  "dublinverordening": {
+  "dublinregels": {
    "uitleg": "Afspraak dat meestal het eerste EU-land een asielaanvraag behandelt.",
    "niv": 10,
    "dom": "S",
@@ -1057,7 +1057,7 @@
    "ook": []
   },
   "geheim": {
-   "uitleg": "Iets wat alleen jij mag weten.",
+   "uitleg": "Iets wat je niet mag doorvertellen.",
    "niv": 1,
    "dom": "N",
    "ook": []
@@ -1081,7 +1081,7 @@
    "ook": []
   },
   "gelijk behandelen": {
-   "uitleg": "Niemand voortrekken: voor iedereen dezelfde regels.",
+   "uitleg": "Niemand voortrekken en voor iedereen dezelfde regels.",
    "niv": 3,
    "dom": "S",
    "ook": []
@@ -1159,7 +1159,7 @@
    "ook": []
   },
   "gevolgenethiek": {
-   "uitleg": "Een keuze is goed als die het meeste geluk oplevert voor de meeste mensen.",
+   "uitleg": "Een keuze is goed als die de beste uitkomst heeft.",
    "niv": 10,
    "dom": "W",
    "ook": []
@@ -1183,7 +1183,7 @@
    "ook": []
   },
   "goed doel": {
-   "uitleg": "Helpt mensen of dieren met geld.",
+   "uitleg": "Club die geld ophaalt voor anderen.",
    "niv": 2,
    "dom": "M",
    "ook": []
@@ -1243,7 +1243,7 @@
    "ook": []
   },
   "helpen": {
-   "uitleg": "Iets doen voor een ander.",
+   "uitleg": "Iemand een handje geven bij iets moeilijks.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -1513,7 +1513,7 @@
    "ook": []
   },
   "jodendom": {
-   "uitleg": "Godsdienst van joden; het heilige boek is de Tenach.",
+   "uitleg": "Godsdienst van joden; het belangrijkste heilige boek is de Thora.",
    "niv": 4,
    "dom": "S",
    "ook": []
@@ -1561,7 +1561,7 @@
    "ook": []
   },
   "kiesdrempel": {
-   "uitleg": "Het aantal stemmen dat een partij minstens nodig heeft voor één zetel.",
+   "uitleg": "Het minimum aantal stemmen dat een partij nodig heeft om in de Kamer te komen.",
    "niv": 9,
    "dom": "D",
    "ook": []
@@ -1663,7 +1663,7 @@
    "ook": []
   },
   "leerplicht": {
-   "uitleg": "Kinderen moeten naar school, van 5 tot 16 jaar.",
+   "uitleg": "Kinderen van 5 tot ongeveer 16 jaar moeten naar school.",
    "niv": 4,
    "dom": "R",
    "ook": []
@@ -1789,7 +1789,7 @@
    "ook": []
   },
   "mediation": {
-   "uitleg": "Een neutrale persoon helpt twee partijen samen een oplossing te vinden.",
+   "uitleg": "Gesprek waarin een neutrale persoon twee partijen helpt samen een oplossing te vinden.",
    "niv": 8,
    "dom": "W",
    "ook": []
@@ -1869,7 +1869,7 @@
    "ook": []
   },
   "miljoenennota": {
-   "uitleg": "De begroting: wat het Rijk het komende jaar uitgeeft en ontvangt.",
+   "uitleg": "Overzicht van de plannen en de begroting van het Rijk voor volgend jaar.",
    "niv": 6,
    "dom": "D",
    "ook": []
@@ -1911,7 +1911,7 @@
    "ook": []
   },
   "ministerraad": {
-   "uitleg": "Wekelijkse vergadering van het kabinet onder leiding van de premier.",
+   "uitleg": "Wekelijkse vergadering van alle bewindspersonen met een eigen departement, onder leiding van de premier.",
    "niv": 7,
    "dom": "D",
    "ook": []
@@ -1929,7 +1929,7 @@
    "ook": []
   },
   "montesquieu": {
-   "uitleg": "Franse denker die de verdeling van de macht in drie delen bedacht (1748).",
+   "uitleg": "Franse denker die de verdeling van de macht in drie delen beschreef (1748).",
    "niv": 7,
    "dom": "R",
    "ook": []
@@ -2157,7 +2157,7 @@
    "ook": []
   },
   "overtreding": {
-   "uitleg": "Het niet houden aan een regel of lichte wet.",
+   "uitleg": "Iets doen wat niet mag, zoals door rood fietsen.",
    "niv": 4,
    "dom": "R",
    "ook": []
@@ -2555,7 +2555,7 @@
    "ook": []
   },
   "resocialisatie": {
-   "uitleg": "Een veroordeelde helpen om weer gewoon mee te doen in de samenleving.",
+   "uitleg": "Het doel van straffen dat een veroordeelde weer gewoon kan meedoen in de samenleving.",
    "niv": 9,
    "dom": "R",
    "ook": []
@@ -2815,7 +2815,7 @@
    "ook": []
   },
   "stembureau": {
-   "uitleg": "Plek waar je je stem uitbrengt.",
+   "uitleg": "Gebouw of lokaal waar je gaat stemmen.",
    "niv": 5,
    "dom": "D",
    "ook": []
@@ -3037,7 +3037,7 @@
    "ook": []
   },
   "uitpraten": {
-   "uitleg": "De ander laten zeggen wat hij wil.",
+   "uitleg": "Samen praten tot de ruzie over is.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -3337,7 +3337,7 @@
    "ook": []
   },
   "vrijwillig": {
-   "uitleg": "Omdat je het zelf wilt.",
+   "uitleg": "Iets doen omdat je het zelf wilt.",
    "niv": 1,
    "dom": "M",
    "ook": []

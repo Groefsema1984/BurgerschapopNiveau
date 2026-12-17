@@ -20,7 +20,7 @@ vragen('regels',`
 1 | Daan wil de pen van Mila. Wat doet hij? | Hij vraagt het eerst | Hij pakt hem gewoon § De pen is van Mila. Daan vraagt het eerst. § vrijheid | Hij verstopt hem § Verstoppen is niet eerlijk. § begrip | Hij gooit hem weg § Weggooien is niet netjes. Vraag het eerst. § begrip | Je vraagt eerst of je iets mag lenen. Dat is een regel.
 1 | Kun je samen klassenregels maken? | Ja, met de hele klas | Nee, dat kan nooit § Het kan wel. De hele klas kan samen regels maken. § begrip | Alleen in de vakantie § Het kan altijd, niet alleen in de vakantie. § begrip | Alleen als het regent § Het weer maakt niet uit. § begrip | Veel klassen maken samen regels. Dan snapt iedereen ze goed.
 1 | Wat doe je bij een rood stoplicht? | Je wacht | Je rent snel over § Bij rood is het gevaarlijk. Je wacht op groen. § begrip | Je fietst door § Doorfietsen bij rood is gevaarlijk. § begrip | Je gaat dansen § Bij rood wacht je. Je danst niet. § begrip | Rood betekent stoppen. Die regel geldt voor iedereen.
-1 | Iemand houdt zich niet aan een regel. Wie helpt? | De juf of meester | Niemand § Er helpt wel iemand. De juf of meester. § begrip | Een vreemde op straat § Een vreemde kent de klas niet. De juf of meester helpt. § machten | De poes § Een poes kan niet helpen. § begrip | De juf of meester praat erover. Zo leer je ervan.
+1 | In de klas breekt iemand een regel. Wie helpt? | De juf of meester | Niemand § Er helpt wel iemand. De juf of meester. § begrip | Een vreemde op straat § Een vreemde kent de klas niet. De juf of meester helpt. § machten | De poes § Een poes kan niet helpen. § begrip | De juf of meester praat erover. Zo leer je ervan.
 `);
 vragen('mensenrechten',`
 1 | Wat heeft elk kind nodig? | Eten, een huis en zorg | Een eigen auto § Een auto is niet nodig. Eten, een huis en zorg wel. § begrip | Een groot zwembad § Een zwembad is fijn, maar niet nodig. § begrip | Een eigen telefoon § Een telefoon heb je niet nodig. § begrip | Elk kind heeft recht op eten, een huis en zorg.
@@ -54,7 +54,7 @@ vragen('identiteit',`
 1 | Bij welke groepen hoor jij? | Bij je gezin en je klas | Bij niemand, je bent alleen § Je hoort bij je gezin en je klas. § groep | Alleen bij de juf en de meester § Je hoort ook bij je gezin en klas. § begrip | Alleen bij je beste vriend § Je hoort bij meer groepen dan een vriend. § begrip | Je hoort bij groepen: je gezin, je klas, je club.
 1 | Wat zegt iets over wie jij bent? | Wat je leuk vindt | De kleur van de lucht § De lucht zegt niets over jou. § begrip | Het weer van vandaag § Het weer is voor iedereen hetzelfde. Wat jij leuk vindt, is van jou. § begrip | Het getal tien § Een getal zegt niets over jou. § begrip | Wat je leuk vindt, hoort bij wie jij bent.
 1 | Sem houdt van voetbal. Aya houdt van dansen. Mag dat? | Ja, iedereen mag iets anders leuk vinden | Nee, ze moeten allebei hetzelfde kiezen § Ze mogen iets anders kiezen. § begrip | Nee, voetbal is beter dan dansen § Geen hobby is beter. Iedereen mag iets anders leuk vinden. § groep | Nee, dansen is beter dan voetbal § Dansen is niet beter. Allebei is leuk. § begrip | Ieder kind is anders. Dat is prima.
-1 | Kinderen die samen leren, zijn een ... | klas | stoel § Op een stoel zit je. Kinderen die samen leren, zijn een klas. § begrip | taart § Een taart is iets om te eten. § begrip | fiets § Een fiets is iets om op te rijden. § begrip | Een klas is een groep kinderen die samen leren.
+1 | Kinderen die samen leren. Hoe heet die groep? | klas | stoel § Op een stoel zit je. Kinderen die samen leren, zijn een klas. § begrip | taart § Een taart is iets om te eten. § begrip | fiets § Een fiets is iets om op te rijden. § begrip | Een klas is een groep kinderen die samen leren.
 `);
 vragen('diversiteit',`
 1 | Zijn alle kinderen hetzelfde? | Nee, iedereen is anders | Ja, precies hetzelfde § Iedereen is anders. Dat is juist leuk. § groep | Alleen jongens zijn anders § Ook meisjes zijn anders. § begrip | Alleen meisjes zijn anders § Ook jongens zijn anders. § begrip | Iedereen is anders. Dat maakt de klas mooi.
@@ -96,7 +96,7 @@ tikken('normen', `
 1 | Tik alle beleefde woorden aan. | *dank je wel ; *alsjeblieft ; *sorry ; ga weg ; jammer dan | Dank je wel, alsjeblieft en sorry zijn beleefde woorden.
 `);
 tikken('meedoen', `
-1 | Tik alles aan waarmee je een ander helpt. | *opruimen ; *iets uitlenen ; *de deur openhouden ; iemand uitlachen ; voordringen | Opruimen, uitlenen en de deur openhouden helpen een ander.
+1 | Tik alles aan waarmee je een ander helpt. | *samen de klas opruimen ; *iets uitlenen ; *de deur openhouden ; iemand uitlachen ; voordringen | Opruimen, uitlenen en de deur openhouden helpen een ander.
 `);
 tikken('diversiteit', `
 1 | Tik aan waarin kinderen anders kunnen zijn. | *haarkleur ; *de taal thuis ; *wat ze leuk vinden ; *lengte ; hoeveel ze waard zijn | Kinderen verschillen in veel dingen. Maar iedereen is evenveel waard.
