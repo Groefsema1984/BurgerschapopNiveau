@@ -37,8 +37,8 @@ const BEGRIP_JONG={
   desinfo:[['echt','het is werkelijk zo gebeurd',3],['nep','niet echt, het lijkt maar zo',3],['controleren','goed nakijken of iets klopt',3],['bewerkt','later veranderd, bijvoorbeeld een foto',3]]
 };
 // eenvoudige begrippen tellen tot en met groep 8 (niveau 6), daarna gaan ze niet meer mee in de begrippenvragen.
-// Een 4e getal (b[3]) zet de grens lager: checkronde 17-12, geen kleuterbegrippen meer in groep 7.
-for(const [id,l] of Object.entries(BEGRIP_JONG)) TH[id].begrippen.push(...l.map(b=>[b[0],b[1],b[2],b[3]??6]));
+// Een 4e getal (b[3]) zet de grens anders. Begrippen van niveau 1 (groep 3) tellen tot niveau 4: checkronde 17-12, geen kleuterbegrippen in groep 7-8.
+for(const [id,l] of Object.entries(BEGRIP_JONG)) TH[id].begrippen.push(...l.map(b=>[b[0],b[1],b[2],b[3]??(b[2]<=1?4:6)]));
 
 // --- niveau 1 (groep 3): aanvulling op b8-groep3.js ---
 vragen('inspraak',`

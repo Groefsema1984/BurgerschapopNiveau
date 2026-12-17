@@ -252,7 +252,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1b4d6c1492';
+const BOUW = '5a076e81c2';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2212,7 +2212,7 @@ tikken('verkiezingen', `
 `);
 saboteurs('verkiezingen', `
 6 | Lees wat Noor schrijft over de verkiezingen. | Normaal zijn er elke vier jaar Tweede Kamerverkiezingen. ; Je mag stemmen vanaf 18 jaar. ; *De partij met de meeste stemmen regeert altijd in haar eentje. ; Meestal moeten partijen samenwerken in een coalitie. | samen met andere partijen / met andere partijen / samen / niet alleen / niet in haar eentje / bijna nooit in haar eentje / meestal niet in haar eentje / in een coalitie / coalitie / de coalitie / meerdere partijen samen | Meestal heeft geen partij alleen een meerderheid. Daarom regeren meerdere partijen samen in een coalitie.
-9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van vijf procent. ; Daardoor komen er veel partijen in de Kamer. | één zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
+9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van vijf procent. ; Daardoor komen er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67% / 0.67 procent / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
 `);
 
 volgordes('europa', `
@@ -2870,7 +2870,7 @@ saboteurs('machten', `
 12 | Lees de uitleg over de Hoge Colleges van Staat. | De Raad van State adviseert over wetsvoorstellen. ; De Algemene Rekenkamer controleert de uitgaven van het Rijk. ; *De Nationale ombudsman doet uitspraak in strafzaken. ; Ook de Staten-Generaal zijn een Hoog College van Staat. | klachten over de overheid / klachten / klachten van burgers over de overheid | De Nationale ombudsman behandelt klachten van burgers over de overheid. Strafzaken zijn voor de rechter.
 `);
 saboteurs('verkiezingen', `
-11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens 5 procent van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | één zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
+11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens 5 procent van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67% / 0.67 procent / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
 `);
 
 // ---------------- begrippen voor niveau 11 en 12 ----------------
@@ -3185,8 +3185,8 @@ const BEGRIP_JONG={
   desinfo:[['echt','het is werkelijk zo gebeurd',3],['nep','niet echt, het lijkt maar zo',3],['controleren','goed nakijken of iets klopt',3],['bewerkt','later veranderd, bijvoorbeeld een foto',3]]
 };
 // eenvoudige begrippen tellen tot en met groep 8 (niveau 6), daarna gaan ze niet meer mee in de begrippenvragen.
-// Een 4e getal (b[3]) zet de grens lager: checkronde 17-12, geen kleuterbegrippen meer in groep 7.
-for(const [id,l] of Object.entries(BEGRIP_JONG)) TH[id].begrippen.push(...l.map(b=>[b[0],b[1],b[2],b[3]??6]));
+// Een 4e getal (b[3]) zet de grens anders. Begrippen van niveau 1 (groep 3) tellen tot niveau 4: checkronde 17-12, geen kleuterbegrippen in groep 7-8.
+for(const [id,l] of Object.entries(BEGRIP_JONG)) TH[id].begrippen.push(...l.map(b=>[b[0],b[1],b[2],b[3]??(b[2]<=1?4:6)]));
 
 // --- niveau 1 (groep 3): aanvulling op b8-groep3.js ---
 vragen('inspraak',`
