@@ -1,6 +1,6 @@
 # Dekking: thema's, kerndoelen burgerschap en eindtermen maatschappijleer
 
-Automatisch gemaakt met `node tools/dekking.js`. **729 leerdoelen**, 28 thema's, 1414 meerkeuzevragen, 575 begrippen (ook als koppel- en invulvraag) en 162 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
+Automatisch gemaakt met `node tools/dekking.js`. **725 leerdoelen**, 28 thema's, 1414 meerkeuzevragen, 575 begrippen (ook als koppel- en invulvraag) en 162 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
 
 ## Leerdoelen per niveau en domein
 
@@ -10,7 +10,7 @@ Automatisch gemaakt met `node tools/dekking.js`. **729 leerdoelen**, 28 thema's,
 | 2 | Groep 4 | 4 | 4 | 6 | 4 | 6 | 6 | 30 |
 | 3 | Groep 5 | 6 | 8 | 6 | 8 | 6 | 8 | 42 |
 | 4 | Groep 6 | 9 | 12 | 9 | 12 | 9 | 12 | 63 |
-| 5 | Groep 7 | 12 | 12 | 10 | 12 | 9 | 12 | 67 |
+| 5 | Groep 7 | 12 | 12 | 10 | 11 | 8 | 10 | 63 |
 | 6 | Groep 8 | 16 | 15 | 12 | 15 | 12 | 12 | 82 |
 | 7 | Klas 1 | 15 | 12 | 12 | 15 | 12 | 12 | 78 |
 | 8 | Klas 2 | 15 | 12 | 12 | 15 | 12 | 12 | 78 |
@@ -43,15 +43,15 @@ Aantal leerdoelen per thema en niveau.
 | 🪞 Identiteit en groepen | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
 | 🌈 Verschillen tussen mensen | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 33 |
 | 🕊️ Geloof en levensbeschouwing |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
-| 🚫 Vooroordelen en discriminatie |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
+| 🚫 Vooroordelen en discriminatie |  |  | 2 | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 28 |
 | 🧳 Migratie en samenleven |  |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
 | 🙋 Bijdragen aan de samenleving | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
-| 🌱 Duurzaamheid en de wereld | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
+| 🌱 Duurzaamheid en de wereld | 1 | 2 | 2 | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 31 |
 | 💶 Omgaan met geld | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |  |  |  | 24 |
 | 🏥 Werk, belasting en verzorgingsstaat |  |  |  |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
-| 📰 Nieuws, feit en mening | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
+| 📰 Nieuws, feit en mening | 1 | 2 | 2 | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 31 |
 | 🔒 Online veilig en respectvol | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 33 |
-| 🎯 Reclame en algoritmes | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 32 |
+| 🎯 Reclame en algoritmes | 1 | 2 | 2 | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 31 |
 | 🔎 Nepnieuws en betrouwbaarheid |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 29 |
 
 ## Koppeling met kerndoelen en eindtermen
@@ -388,7 +388,6 @@ Gaten: 0.
 - Begrippen: geloof en levensbeschouwing
 - Begrippen invullen: geloof en levensbeschouwing
 - Vooroordelen en discriminatie
-- Begrippen: vooroordelen en discriminatie
 - Begrippen invullen: vooroordelen en discriminatie
 
 **Meedoen en geld**
@@ -397,7 +396,6 @@ Gaten: 0.
 - Begrippen: bijdragen aan de samenleving
 - Begrippen invullen: bijdragen aan de samenleving
 - Duurzaamheid en de wereld
-- Begrippen: duurzaamheid en de wereld
 - Begrippen invullen: duurzaamheid en de wereld
 - Omgaan met geld
 - Begrippen: omgaan met geld
@@ -406,13 +404,11 @@ Gaten: 0.
 **Nieuws en media**
 
 - Nieuws, feit en mening
-- Begrippen: nieuws, feit en mening
 - Begrippen invullen: nieuws, feit en mening
 - Online veilig en respectvol
 - Begrippen: online veilig en respectvol
 - Begrippen invullen: online veilig en respectvol
 - Reclame en algoritmes
-- Begrippen: reclame en algoritmes
 - Begrippen invullen: reclame en algoritmes
 - Nepnieuws en betrouwbaarheid
 - Begrippen: nepnieuws en betrouwbaarheid
