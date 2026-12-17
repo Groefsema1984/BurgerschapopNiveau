@@ -17,7 +17,7 @@ const BEGRIP_JONG={
   inspraak:[['stemmen','je keuze laten tellen',1],['kiezen','uit een paar dingen er één uitzoeken',1],['beurt','jouw moment om iets te doen',1],['samen beslissen','met de hele groep iets afspreken',1]],
   regels:[['eerlijk','niemand speelt vals of krijgt te weinig',1],['veilig','niemand krijgt pijn of raakt gewond',1],['verboden','het mag niet van de regels',1],['toestemming','iemand zegt tegen jou dat het mag',1]],
   mensenrechten:[['bescherming','je veilig houden voor pijn',1],['zorg','eten, een dak en hulp bij ziekte',1],['onderwijs','leren op school',1],['spelen','plezier maken met speelgoed of met vrienden',1]],
-  basiswaarden:[['helpen','iemand een handje helpen bij iets moeilijks',1],['troosten','iemand die verdrietig is weer blij maken',1],['vriendelijk','aardig en lief zijn tegen andere mensen',1],['meedoen','erbij horen en samen spelen of werken',1]],
+  basiswaarden:[['helpen','een ander iets moeilijks laten lukken',1],['troosten','iemand die verdrietig is weer blij maken',1],['vriendelijk','aardig en lief zijn tegen andere mensen',1],['meedoen','erbij horen en samen spelen of werken',1]],
   normen:[['sorry','dat zeg je na een fout',1],['liegen','expres iets zeggen wat niet waar is',1],['beleefd','netjes en vriendelijk tegen anderen',1,4],['valsspelen','bij een spel stiekem de regels breken',1]],
   dialoog:[['ruzie','als mensen heel boos op elkaar zijn',1],['goedmaken','na een ruzie weer vrienden worden',1],['gevoel','zoals blij, bang of boos zijn',1],['uitpraten','samen praten tot de ruzie over is',1]],
   identiteit:[['familie','je ouders, broers, zussen, opa en oma',1],['vriend','iemand met wie je graag speelt',1],['hobby','wat je graag doet na school',1],['klas','de kinderen met wie je leert',1]],
