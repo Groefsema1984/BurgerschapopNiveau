@@ -19,11 +19,11 @@ const BEGRIP_JONG={
   mensenrechten:[['bescherming','je veilig houden voor pijn',1],['zorg','eten, een dak en hulp bij ziekte',1],['onderwijs','leren op school',1],['spelen','plezier maken met speelgoed of met vrienden',1]],
   basiswaarden:[['helpen','een ander iets moeilijks laten lukken',1],['troosten','iemand die verdrietig is weer blij maken',1],['vriendelijk','aardig en lief zijn tegen andere mensen',1],['meedoen','erbij horen en samen spelen of werken',1]],
   normen:[['sorry','dat zeg je na een fout',1],['liegen','expres iets zeggen wat niet waar is',1],['beleefd','netjes en vriendelijk tegen anderen',1,4],['valsspelen','bij een spel stiekem de regels breken',1]],
-  dialoog:[['ruzie','als mensen heel boos op elkaar zijn',1],['goedmaken','na een ruzie weer vrienden worden',1],['gevoel','zoals blij, bang of boos zijn',1],['uitpraten','samen praten tot de ruzie over is',1]],
+  dialoog:[['ruzie','als mensen heel boos op elkaar zijn',1],['goedmaken','na boos zijn weer vrienden worden',1],['gevoel','zoals blij, bang of boos zijn',1],['uitpraten','samen praten tot niemand meer boos is',1]],
   identiteit:[['familie','je ouders, broers, zussen, opa en oma',1],['vriend','iemand met wie je graag speelt',1],['hobby','wat je graag doet na school',1],['klas','de kinderen met wie je leert',1]],
   diversiteit:[['verschillend','niet hetzelfde, maar anders',1,4],['taal','woorden om mee te praten, zoals Nederlands',1,4],['feest','een dag waarop je samen iets viert',1,4],['buurman','een man die naast je woont',1,3]],
   meedoen:[['opruimen','alles weer netjes op zijn plek leggen',1],['taak','klusje dat jij voor de groep doet',1],['team','een groep die samen speelt of werkt',1],['vrijwillig','iets doen omdat je het zelf wilt',1]],
-  geld:[['munt','rond stukje metaal waarmee je betaalt',1,4],['briefje','papiergeld, zoals van vijf of tien euro',1,4],['winkel','plek waar je dingen kunt kopen',1,4],['prijs','hoeveel geld iets kost in de winkel',1,4]],
+  geld:[['munt','rond stukje metaal waarmee je betaalt',1,4],['briefje','papiergeld, zoals van vijf of tien euro',1,4],['winkel','plek waar je dingen kunt kopen',1,4],['prijs','hoeveel geld iets kost',1,4]],
   online:[['tablet','plat apparaat met een aanraakscherm',1],['internet','computers en telefoons die met elkaar praten',1],['app','een spelletje of programma op een telefoon',1],['geheim','iets wat je niet mag doorvertellen',1]],
   duurzaam:[['afval','spullen die je weggooit',1],['zuinig','niet meer gebruiken dan je nodig hebt',1],['energie','wat iets laat bewegen, verwarmen of verlichten',2],['natuur','bomen, planten en dieren',1],['vervuiling','vuil in lucht, water of grond',2]],
   beinvloeding:[['kopen','met geld iets van een winkel krijgen',1],['aanbieding','iets wat even minder geld kost',1],['verleiden','iemand iets laten willen',2],['spotje','kort filmpje dat iets wil verkopen',2],['merk','naam van een bedrijf op een product',2]],
@@ -34,7 +34,7 @@ const BEGRIP_JONG={
   grondrechten:[['demonstratie','met veel mensen op straat laten zien wat je vindt',3],['vrij','je mag zelf kiezen wat je doet',3],['beschermen','zorgen dat iemand veilig is',3],['persvrijheid','kranten mogen zelf kiezen wat ze schrijven',3]],
   recht:[['aangifte','bij de politie melden wat er is gebeurd',3],['agent','iemand die bij de politie werkt',3],['bewijs','iets wat laat zien wat er echt gebeurd is',3],['getuige','iemand die zag wat er gebeurde',3]],
   verkiezingen:[['stembus','doos waarin je je stembriefje stopt',3],['stembiljet','papier waarop je je keuze rood maakt',3],['kandidaat','iemand die gekozen wil worden',3],['uitslag','wie of wat er gewonnen heeft',3]],
-  desinfo:[['echt','het is werkelijk zo gebeurd',3],['nep','niet echt, het lijkt maar zo',3],['controleren','goed nakijken of iets klopt',3,5],['bewerkt','later veranderd, bijvoorbeeld een foto',3,5]]
+  desinfo:[['echt','het is werkelijk zo gebeurd',3],['nep','het lijkt waar, maar het klopt niet',3],['controleren','goed nakijken of iets klopt',3,5],['bewerkt','later veranderd, bijvoorbeeld een foto',3,5]]
 };
 // eenvoudige begrippen (groep 3-5) tellen tot en met groep 6 (niveau 4); een 4e getal (b[3]) zet de grens lager.
 // checkronde 17-12: in groep 7-8 geen kleuterbegrippen meer als goed antwoord.
