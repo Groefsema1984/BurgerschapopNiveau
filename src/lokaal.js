@@ -47,13 +47,13 @@ SCHERMEN.lokaalQuiz=function(){
   const q=LQ.rij[LQ.i], tik=q.vorm==='tik';
   const cls=(o,j)=>{ if(!LQ.klaar) return LQ.keuze.includes(j)?'kies':''; const g=tik?q.goed.includes(o):o===q.goed; return g?'goed':LQ.keuze.includes(j)?'fout':'' };
   return `<div class="wrap smal"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Mijn gemeente · vraag ${LQ.i+1} van ${LQ.rij.length}</span>
-   <h2 style="margin:8px 0 14px">${esc(q.vraag)}</h2>${tik?'<p class="zacht klein" style="margin-top:-6px">Tik alles wat klopt en kies dan Controleer.</p>':''}
+   <h2 style="margin:8px 0 14px">${esc(q.vraag)}</h2>${tik?`<p class="zacht klein" style="margin-top:-6px">Tik er ${AANTAL_WOORD[q.goed.length]||q.goed.length} aan en kies dan Controleer.</p>`:''}
    <div class="opties">${q.opts.map((o,j)=>`<button class="optie ${cls(o,j)}" ${LQ.klaar?'disabled':''} onclick="lokaalKies(${j})"><span>${esc(o)}</span></button>`).join('')}</div>
    ${LQ.klaar?`<p class="lokfb ${LQ.ok?'goed':'fout'}"><b>${LQ.ok?'Goed!':'Niet helemaal.'}</b> ${esc(q.uitleg)}</p>`:''}
-   <div class="voet">${LQ.klaar?`<button class="knop" onclick="LQ.i++;LQ.klaar=false;LQ.keuze=[];go('lokaalQuiz')">Volgende →</button>`:tik?`<button class="knop" ${LQ.keuze.length?'':'disabled'} onclick="lokaalControleer()">Controleer</button>`:''}</div></div></div>`;
+   <div class="voet">${LQ.klaar?`<button class="knop" onclick="LQ.i++;LQ.klaar=false;LQ.keuze=[];go('lokaalQuiz')">Volgende →</button>`:tik?`<button class="knop" ${LQ.keuze.length===q.goed.length?'':'disabled'} onclick="lokaalControleer()">Controleer</button>`:''}</div></div></div>`;
 };
 function lokaalKies(j){ const q=LQ.rij[LQ.i]; if(LQ.klaar) return;
-  if(q.vorm==='tik'){ LQ.keuze=LQ.keuze.includes(j)?LQ.keuze.filter(x=>x!==j):LQ.keuze.concat(j); go('lokaalQuiz'); return }
+  if(q.vorm==='tik'){ LQ.keuze=LQ.keuze.includes(j)?LQ.keuze.filter(x=>x!==j):LQ.keuze.slice(LQ.keuze.length>=q.goed.length?1:0).concat(j); go('lokaalQuiz'); return }   // nooit meer keuzes dan goede antwoorden (vaste regel 21-12)
   LQ.keuze=[j]; lokaalControleer() }
 function lokaalControleer(){ const q=LQ.rij[LQ.i];
   const ok=q.vorm==='tik'?(LQ.keuze.length===q.goed.length&&LQ.keuze.every(j=>q.goed.includes(q.opts[j]))):q.opts[LQ.keuze[0]]===q.goed;
