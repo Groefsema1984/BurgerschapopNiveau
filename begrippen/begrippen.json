@@ -23,7 +23,7 @@
    "ook": []
   },
   "account": {
-   "uitleg": "Jouw eigen plek in een app.",
+   "uitleg": "Jouw eigen plek waar je inlogt.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -359,7 +359,7 @@
    "ook": []
   },
   "boete": {
-   "uitleg": "Geldbedrag dat je moet betalen als straf.",
+   "uitleg": "Geld betalen omdat je iets deed wat niet mag.",
    "niv": 3,
    "dom": "R",
    "ook": []
@@ -443,7 +443,7 @@
    "ook": []
   },
   "burgemeester": {
-   "uitleg": "Voorzitter van de gemeenteraad, zorgt voor veiligheid.",
+   "uitleg": "Leider van de gemeente, zorgt voor rust en veiligheid.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -839,7 +839,7 @@
    "ook": []
   },
   "eerlijkheid": {
-   "uitleg": "De waarheid vertellen en niet valsspelen.",
+   "uitleg": "De waarheid vertellen en niets stiekem doen.",
    "niv": 2,
    "dom": "W",
    "ook": []
@@ -1117,7 +1117,7 @@
    "ook": []
   },
   "gemeente": {
-   "uitleg": "Het bestuur van een stad of dorp met de omgeving.",
+   "uitleg": "Het bestuur van je woonplaats en de omgeving.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -1129,7 +1129,7 @@
    "ook": []
   },
   "gemeenteraad": {
-   "uitleg": "De gekozen vertegenwoordigers van een stad of dorp.",
+   "uitleg": "De gekozen mensen die over je woonplaats beslissen.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -1189,7 +1189,7 @@
    "ook": []
   },
   "goedmaken": {
-   "uitleg": "Na een ruzie weer vrienden worden.",
+   "uitleg": "Na boos zijn weer vrienden worden.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -1597,7 +1597,7 @@
    "ook": []
   },
   "kinderrecht": {
-   "uitleg": "Recht dat elk kind heeft, zoals onderwijs.",
+   "uitleg": "Recht van elk kind, zoals veilig wonen.",
    "niv": 2,
    "dom": "R",
    "ook": []
@@ -1875,7 +1875,7 @@
    "ook": []
   },
   "minderheid": {
-   "uitleg": "De kleinere groep bij het stemmen.",
+   "uitleg": "Het kleinere deel van een groep.",
    "niv": 2,
    "dom": "D",
    "ook": []
@@ -2001,7 +2001,7 @@
    "ook": []
   },
   "nep": {
-   "uitleg": "Niet echt, het lijkt maar zo.",
+   "uitleg": "Het lijkt waar, maar het klopt niet.",
    "niv": 3,
    "dom": "N",
    "ook": []
@@ -2211,7 +2211,7 @@
    "ook": []
   },
   "pesten": {
-   "uitleg": "Iemand steeds opnieuw pijn doen, uitlachen of buitensluiten.",
+   "uitleg": "Iemand steeds opnieuw expres pijn doen of kwetsen.",
    "niv": 4,
    "dom": "S",
    "ook": []
@@ -2319,7 +2319,7 @@
    "ook": []
   },
   "prijs": {
-   "uitleg": "Hoeveel geld iets kost in de winkel.",
+   "uitleg": "Hoeveel geld iets kost.",
    "niv": 1,
    "dom": "M",
    "ook": []
@@ -2367,7 +2367,7 @@
    "ook": []
   },
   "provincie": {
-   "uitleg": "Bestuurslaag tussen gemeente en Rijk; Nederland heeft er twaalf.",
+   "uitleg": "Bestuur van een groot gebied; Nederland heeft er twaalf.",
    "niv": 4,
    "dom": "D",
    "ook": []
@@ -2543,7 +2543,7 @@
    "ook": []
   },
   "regel": {
-   "uitleg": "Afspraak over wat wel en niet mag.",
+   "uitleg": "Zegt wat wel en niet mag.",
    "niv": 2,
    "dom": "R",
    "ook": []
@@ -2845,7 +2845,7 @@
    "ook": []
   },
   "straf": {
-   "uitleg": "Gevolg als je een regel overtreedt.",
+   "uitleg": "Gevolg na iets wat niet mag.",
    "niv": 2,
    "dom": "R",
    "ook": []
@@ -3037,7 +3037,7 @@
    "ook": []
   },
   "uitpraten": {
-   "uitleg": "Samen praten tot de ruzie over is.",
+   "uitleg": "Samen praten tot niemand meer boos is.",
    "niv": 1,
    "dom": "W",
    "ook": []
@@ -3361,7 +3361,7 @@
    "ook": []
   },
   "wachtwoord": {
-   "uitleg": "Geheim woord waarmee je je account beschermt.",
+   "uitleg": "Jouw sleutel om in te loggen.",
    "niv": 2,
    "dom": "N",
    "ook": []
@@ -3385,7 +3385,7 @@
    "ook": []
   },
   "wet": {
-   "uitleg": "Regel die voor iedereen in het land geldt.",
+   "uitleg": "Door de overheid gemaakt, voor iedereen in het land.",
    "niv": 3,
    "dom": "R",
    "ook": []
@@ -3397,7 +3397,7 @@
    "ook": []
   },
   "wethouder": {
-   "uitleg": "Bestuurder van de gemeente voor een onderwerp, zoals verkeer.",
+   "uitleg": "Bestuurder op het stadhuis voor één onderwerp, zoals verkeer.",
    "niv": 4,
    "dom": "D",
    "ook": []
