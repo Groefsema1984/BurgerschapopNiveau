@@ -66,6 +66,7 @@ function instapVraag(){
     let n=maakNietMc(ld,'instap');
     if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
+  else if(it.vorm==='mc'&&(vormen.slice(-1)[0]==='mc'?Math.random()<0.7:Math.random()<0.2)){ const n=maakNietMc(ld,'instap'); if(n) it=n }   // niet steeds mc, mc, iets anders: vaker al na één meerkeuzevraag (en soms meteen) een andere vorm
   vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
