@@ -28,7 +28,7 @@ SCHERMEN.thema=function(p){
    <div class="wrap smal">
     <div class="kaart"><div class="tlbalk groot"><i style="width:${b}%"></i></div>
      <p class="klein zacht" style="margin:10px 0 14px">${later?`Dit thema komt vanaf Niveau ${t.van} (${esc(thRef(t.van).toLowerCase())}). Je kunt de uitleg al lezen.`:b>=DREMPEL?'Dit thema heb je beheerst. Herhaal af en toe, dan blijft het zitten.':'Bij 80% heb je dit thema beheerst.'}</p>
-     ${later?'':`<button class="knop vol" onclick="startOefen({modus:'tijdvak',tv:${t.nr}})">Oefen dit thema</button>`}</div>
+     ${later?'':`<button class="knop vol" onclick="startOefen({modus:'tijdvak',tv:${t.nr}})">Oefen dit thema</button>`}${['desinfo','nieuws','beinvloeding'].includes(t.id)&&n>=5?` <button class="knop rand" onclick="nlStart()">🔍 Trucdetector</button>`:''}</div>
     <h2 class="sectie">Wat je moet weten</h2>
     <div class="kaart"><ul class="tlkenmerk">${themaKern(t,Math.max(n,t.van)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     ${bg.length?`<h2 class="sectie">Begrippen (${bg.length})</h2><div class="kaart"><dl class="begrippen">${bg.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(Cap(x[1]))}.</dd>`).join('')}</dl></div>`:''}
