@@ -1,6 +1,6 @@
 # Dekking: thema's, kerndoelen burgerschap en eindtermen maatschappijleer
 
-Automatisch gemaakt met `node tools/dekking.js`. **725 leerdoelen**, 28 thema's, 1414 meerkeuzevragen, 575 begrippen (ook als koppel- en invulvraag) en 162 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
+Automatisch gemaakt met `node tools/dekking.js`. **725 leerdoelen**, 28 thema's, 1428 meerkeuzevragen, 582 begrippen (ook als koppel- en invulvraag) en 163 volgorde-, aantik- en Saboteur-opgaven. Zie [BRONNEN.md](BRONNEN.md) voor de kerndoelen en eindtermen.
 
 ## Leerdoelen per niveau en domein
 
@@ -61,8 +61,8 @@ po = kerndoelen burgerschap primair onderwijs, vo = kerndoelen onderbouw vo (SLO
 | Thema | Domein | Niveaus | Vragen | Begrippen | Volgorde | Aantikken | Saboteur | Kerndoelen en eindtermen |
 |---|---|---|---|---|---|---|---|---|
 | ✋ Meebeslissen en stemmen | Democratie | 1–6 | 44 | 14 | 3 | 2 | 2 | po 21A |
-| 🏛️ Gemeente, provincie en waterschap | Democratie | 2–12 | 67 | 28 | 3 | 3 | 3 | po 21A · vo 20A · ML D3 |
-| 👑 Regering en parlement | Democratie | 5–12 | 52 | 27 | 4 | 2 | 3 | po 21A · vo 20A · ML C (havo/vwo), D3 |
+| 🏛️ Gemeente, provincie en waterschap | Democratie | 2–12 | 69 | 29 | 3 | 3 | 3 | po 21A · vo 20A · ML D3 |
+| 👑 Regering en parlement | Democratie | 5–12 | 64 | 33 | 4 | 2 | 4 | po 21A · vo 20A · ML C (havo/vwo), D3 |
 | 🗳️ Verkiezingen en partijen | Democratie | 3–12 | 66 | 33 | 4 | 3 | 4 | po 21A · vo 20A · ML D2, D3 |
 | 🇪🇺 Europa en de wereld | Democratie | 6–12 | 45 | 23 | 2 | 1 | 2 | vo 19A · ML C3, E3 |
 | 📣 Invloed uitoefenen | Democratie | 6–12 | 45 | 23 | 1 | 1 | 1 | po 21A · vo 20A · ML D2, D4 |

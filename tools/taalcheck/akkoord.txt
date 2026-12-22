@@ -95,7 +95,10 @@ MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion, informateur.
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Raad van State. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Statuut. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij demissionair. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij recht van initiatief. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij rijksministerraad. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij vertrouwensregel. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | chambre | Wat betekent chambre de réflexion?
@@ -172,7 +175,10 @@ MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: chambre de réflex
 MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | réflexion | Chambre de réflexion: de Eerste Kamer als plek die rustig naar de kwaliteit van wetten kijkt.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Raad van State. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Statuut. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij demissionair. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij recht van initiatief. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij rijksministerraad. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij vertrouwensregel. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | réflexion | Wat betekent chambre de réflexion?
@@ -252,6 +258,11 @@ RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij uitvoerende macht. Je zoekt rechterlijk activisme.
 RECHTERLIJK | rechterlijk | Drie groepskaarten (wetgevend: regering en parlement, uitvoerend: regering en ministeries, rechterlijk: rechters), een wetsvoorstel (bijvoorbeeld: telefoonverbo
 RECHTERLIJK | rechterlijk | Wat betekent rechterlijk activisme?
+SINT_X | Sint Maarten | Gevolmachtigde minister: vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
+SINT_X | Sint Maarten | Gouverneur: vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
+SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag
+SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
+SINT_X | Sint Maarten | Vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
 STAP-VOOR-STAP-PLAN | stap voor stap achteruit | Verklaren: hoe gaat een democratie stap voor stap achteruit? Zet de stappen in een schema.
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
