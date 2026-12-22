@@ -17,7 +17,7 @@ const NIET_SAMEN = [['beleefd','beleefdheid'],['gebedshuis','kerk'],['gebedshuis
   ['chambre de réflexion','Eerste Kamer'],['briefgeheim','recht op privacy'],['belang','algemeen belang'],['belang','eigenbelang'],
   ['rechter','rechtbank'],['inclusie','integratie'],['kiesdrempel','kiesdeler'],
   // verbeterronde 21-12: het ene begrip staat in de uitleg van het andere (natuurlijke paren)
-  ['grondrecht','Grondwet'],['groepsdruk','groep'],['straf','boete'],['regel','wet'],['gemeente','gemeenteraad'],['gemeente','burgemeester'],['rente','lenen'],['rente','sparen'],['gebedshuis','bidden'],['huisregel','regel']];
+  ['grondrecht','Grondwet'],['groepsdruk','groep'],['straf','boete'],['regel','wet'],['gemeente','gemeenteraad'],['gemeente','burgemeester'],['ministerraad','rijksministerraad'],['rente','lenen'],['rente','sparen'],['gebedshuis','bidden'],['huisregel','regel']];
 const botst = (a,b) => NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
 const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij'],
