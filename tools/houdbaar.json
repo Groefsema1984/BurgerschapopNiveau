@@ -1,0 +1,83 @@
+{
+  "uitleg": "Vragen over regels en actualiteit die kunnen verouderen (kwaliteitsnorm A.2). Elke regel: een stukje tekst dat in de vraag staat, de datum tot wanneer het zeker klopt, de bron en wat je dan nakijkt. tools/houdbaarcheck.js faalt als een datum voorbij is of als de tekst niet meer in de inhoud staat. Na nakijken: tekst bijwerken en een nieuwe datum zetten.",
+  "items": [
+    {
+      "zoek": "politieke reclame, die sinds oktober 2025 geldt",
+      "tot": "2027-10-10",
+      "bron": "Verordening (EU) 2024/900, eur-lex.europa.eu; geldt sinds 10-10-2025",
+      "nakijken": "Geldt de verordening nog zo? Zijn er nieuwe regels voor politieke advertenties?"
+    },
+    {
+      "zoek": "Dublinregels (sinds 2026 in het Europese asiel- en migratiepact)",
+      "tot": "2027-06-12",
+      "bron": "EU-asiel- en migratiepact, van toepassing sinds 12-6-2026 (Rijksoverheid, ind.nl)",
+      "nakijken": "Werkt het pact zo in de praktijk? Heet de regeling nog zo?"
+    },
+    {
+      "zoek": "Wat regelt de Digital Services Act",
+      "tot": "2027-12-31",
+      "bron": "Verordening (EU) 2022/2065, eur-lex.europa.eu",
+      "nakijken": "Zijn de plichten voor grote platforms veranderd?"
+    },
+    {
+      "zoek": "Hoeveel Nederlandse leden heeft het Europees Parlement",
+      "tot": "2029-06-01",
+      "bron": "Europees Parlement 2024-2029: 31 Nederlandse zetels (europarl.europa.eu)",
+      "nakijken": "Aantal zetels na de Europese verkiezingen van 2029."
+    },
+    {
+      "zoek": "In Nederland is de kiesdrempel één volle zetel",
+      "tot": "2027-12-31",
+      "bron": "Kieswet; kiesdeler = 1/150 van de geldige stemmen (kiesraad.nl)",
+      "nakijken": "Er is politiek debat over een hogere kiesdrempel. Is de Kieswet veranderd?"
+    },
+    {
+      "zoek": "Een aparte kiesdrempel kent Nederland niet",
+      "tot": "2027-12-31",
+      "bron": "Kieswet (kiesraad.nl)",
+      "nakijken": "Is er een kiesdrempel ingevoerd?"
+    },
+    {
+      "zoek": "De Europese Unie heeft 27 lidstaten",
+      "tot": "2027-12-31",
+      "bron": "europa.eu (27 lidstaten sinds de brexit, 2020)",
+      "nakijken": "Is er een nieuw land lid geworden of uitgetreden?"
+    },
+    {
+      "zoek": "Waarom heeft het Europees Parlement minder macht dan een nationaal parlement",
+      "tot": "2027-12-31",
+      "bron": "VWEU art. 225 en 294: initiatief bij de Commissie (europarl.europa.eu)",
+      "nakijken": "Er is debat over een initiatiefrecht voor het Parlement. Is dat ingevoerd?"
+    },
+    {
+      "zoek": "Bij de Tweede Kamer is de voorkeurdrempel een kwart van de kiesdeler",
+      "tot": "2027-10-01",
+      "bron": "Kieswet (kiesraad.nl)",
+      "nakijken": "Is de voorkeurdrempel in de Kieswet veranderd?"
+    },
+    {
+      "zoek": "Sinds 2020 werkt Nederland met een nieuwe donorwet",
+      "tot": "2027-12-31",
+      "bron": "Donorwet, geldt sinds 1-7-2020 (rijksoverheid.nl, donorregister.nl)",
+      "nakijken": "Geldt het systeem met 'geen bezwaar' nog zo?"
+    },
+    {
+      "zoek": "De Wet goed verhuurderschap vraagt van verhuurders",
+      "tot": "2027-12-31",
+      "bron": "Wet goed verhuurderschap, geldt sinds 1-7-2023 (rijksoverheid.nl)",
+      "nakijken": "Is de wet veranderd of geëvalueerd met nieuwe regels?"
+    },
+    {
+      "zoek": "Een wet botst met een verdragsbepaling die alleen een opdracht aan de staat geeft",
+      "tot": "2027-12-31",
+      "bron": "Grondwet art. 94 en 120 (wetten.overheid.nl)",
+      "nakijken": "Is artikel 120 (toetsingsverbod) of artikel 94 gewijzigd? Constitutionele toetsing staat politiek ter discussie."
+    },
+    {
+      "zoek": "Mag een Nederlandse rechter een wet toetsen aan de Grondwet?",
+      "tot": "2027-12-31",
+      "bron": "Grondwet art. 120 (wetten.overheid.nl)",
+      "nakijken": "Geldt het toetsingsverbod van artikel 120 nog? Zo niet: vraag en antwoord aanpassen."
+    }
+  ]
+}

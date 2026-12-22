@@ -22,6 +22,8 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 JOU_JOUW | jou reclame | Adverteerders betalen om jou reclame te tonen
+KERSTMAN | god | Het is eerder andersom: levensbeschouwing is het bredere begrip, ook zonder god.
+KERSTMAN | god | Humanisme is een levensbeschouwing zonder kerk en zonder god.
 KERSTMAN | god | Humanisme: levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Levensbeschouwing is breder: het omvat ook overtuigingen zonder god, zoals het humanisme
 KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal
@@ -41,9 +43,12 @@ MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: a
 MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische rechtsstaat is een voorwaarde om mee te kunnen praten. Oefenen door jezelf te overhoren werkt beter dan herlezen 
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
+MORFOLOGIK_RULE_NL_NL | Breakstone | Waarom werkt dit? Onderzoekers noemen dit inenten tegen nepnieuws. Wie trucs in het klein ziet, trapt er later minder in. Dat bleek uit onderzoek met het spel B
 MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.
 MORFOLOGIK_RULE_NL_NL | Celio | Terugblikken. Reflectie maakt maatschappelijke projecten effectiever (Celio, Durlak en Dymnicki, 2011).
 MORFOLOGIK_RULE_NL_NL | Chambre | Chambre de réflexion: de Eerste Kamer als plek die rustig naar de kwaliteit van wetten kijkt.
+MORFOLOGIK_RULE_NL_NL | Communitaristen | Communitaristen hebben kritiek op het liberalisme. Wat is de kern daarvan?
+MORFOLOGIK_RULE_NL_NL | Communitaristen | Dat lijkt op het liberalisme zelf. Communitaristen benadrukken juist de gemeenschap.
 MORFOLOGIK_RULE_NL_NL | Contact© | Burgerschap op NiveauDemocratie, rechtsstaat en samenleven, adaptief geoefend van groep 3 tot en met 6 vwo.Contact© 2026 Op Niveau · Alle rechten voorbehouden 3
 MORFOLOGIK_RULE_NL_NL | Contact© | Burgerschap op NiveauDemocratie, rechtsstaat en samenleven, adaptief geoefend van groep 5 tot en met de bovenbouw.Contact© 2026 Op Niveau · Alle rechten voorbeh
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
@@ -72,9 +77,18 @@ MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinst
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Socialisator | Socialisator: persoon of groep van wie je normen en waarden leert, zoals ouders of vrienden.
 MORFOLOGIK_RULE_NL_NL | Stellingenlijn | Stellingenlijn met argumenten
+MORFOLOGIK_RULE_NL_NL | Tajfel | Tajfel liet juist zien dat een willekeurige indeling al genoeg is.
+MORFOLOGIK_RULE_NL_NL | Tajfel | Wat zegt de sociale-identiteitstheorie van Tajfel?
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
+MORFOLOGIK_RULE_NL_NL | Trucdetector | Trucdetector: nepnieuwsLeer de zes trucs van nepnieuws herkennen›
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Vraagstukanalyse | Vraagstukanalyse met benaderingswijzen
+MORFOLOGIK_RULE_NL_NL | Wolkenburcht | @Gemeente_W0lkenburcht: "Morgen zijn alle scholen in Wolkenburcht dicht!"
+MORFOLOGIK_RULE_NL_NL | Wolkenburcht | Een filmpje van een overstroming gaat rond als "nu in Wolkenburcht". Het filmpje is uit een ander land.
+MORFOLOGIK_RULE_NL_NL | Wolkendam | @Gemeente_Wolkend4m: "Morgen zijn alle scholen in Wolkendam dicht!"
+MORFOLOGIK_RULE_NL_NL | Wolkendam | Een filmpje van een overstroming gaat rond als "nu in Wolkendam". Het filmpje is uit een ander land.
+MORFOLOGIK_RULE_NL_NL | astroturfing | Echte acties van burgers zijn geen astroturfing.
+MORFOLOGIK_RULE_NL_NL | astroturfing | Wat is astroturfing?
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
 MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
 MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
@@ -118,6 +132,7 @@ MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d 
 MORFOLOGIK_RULE_NL_NL | leugenaarsdividend | Wat bedoelt men met het leugenaarsdividend?
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | migratieparadox | Wat is de migratieparadox?
 MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod om iemand terug te sturen naar een land waar hij vervolgd wordt (non-refoulement)
 MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod op terugsturen naar vervolging (non-refoulement)
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
@@ -184,6 +199,7 @@ MORFOLOGIK_RULE_NL_NL | réflexion | Waarom wordt de Eerste Kamer ook wel 'chamb
 MORFOLOGIK_RULE_NL_NL | réflexion | Wat betekent chambre de réflexion?
 MORFOLOGIK_RULE_NL_NL | réflexion | chambre de réflexion
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | sociale-identiteitstheorie | Wat zegt de sociale-identiteitstheorie van Tajfel?
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: beleefdheid, eerlijkheid, socialisator, informele sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie, tegencultuur, informele sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: socialisator, informele sanctie, beleefdheid, eerlijkheid.
@@ -226,6 +242,9 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zetelversplintering | Waarom kan een hoge zetelversplintering het regeren lastiger maken?
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
+NL_CHECKCASE_OVERHEID | Overheid | Standpunt A: "Burgers moeten minder vliegen." Standpunt B: "Overheid en bedrijven moeten het oplossen." Welke beoordeling past het best?
+NL_CHECKCASE_WIFI | Wifi | Professor Ben Visser zegt: "Wifi maakt planten ziek." Hij is professor in de muziek.
+NL_CHECKCASE_WIFI | Wifi | Professor Teun Wolkenveld zegt: "Wifi maakt planten ziek." Hij is professor in de muziek.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Bedrijven kopen en verkopen rechten om CO2 uit te stoten
 NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Emissiehandel: systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
@@ -257,6 +276,7 @@ RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt uitvoerende macht.
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij uitvoerende macht. Je zoekt rechterlijk activisme.
 RECHTERLIJK | rechterlijk | Drie groepskaarten (wetgevend: regering en parlement, uitvoerend: regering en ministeries, rechterlijk: rechters), een wetsvoorstel (bijvoorbeeld: telefoonverbo
+RECHTERLIJK | rechterlijk | Wat bedoelen critici met 'rechterlijk activisme'?
 RECHTERLIJK | rechterlijk | Wat betekent rechterlijk activisme?
 SINT_X | Sint Maarten | Gevolmachtigde minister: vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
 SINT_X | Sint Maarten | Gouverneur: vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
