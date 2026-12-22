@@ -112,3 +112,5 @@ jobs:
         run: node tools/emojicheck.js --max 1
       - name: Naar de inhoud-link (toegankelijkheid)
         run: node tools/naarinhoudtest.js
+      - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
+        run: node tools/houdbaarcheck.js
