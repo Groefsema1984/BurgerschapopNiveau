@@ -78,6 +78,7 @@ jobs:
           node tools/lokaaltest.js
           node tools/klasrapporttest.js
           node tools/houdbaarcheck.js
+          node tools/rangcheck.js
           node tools/actualiteittest.js
           node tools/trucdetectortest.js
           node tools/metingtest.js
