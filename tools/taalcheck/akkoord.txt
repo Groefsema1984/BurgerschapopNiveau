@@ -95,7 +95,10 @@ MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion, informateur.
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Raad van State. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Statuut. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij demissionair. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij recht van initiatief. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij rijksministerraad. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij vertrouwensregel. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | chambre | Wat betekent chambre de réflexion?
@@ -172,7 +175,10 @@ MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: chambre de réflex
 MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | réflexion | Chambre de réflexion: de Eerste Kamer als plek die rustig naar de kwaliteit van wetten kijkt.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Raad van State. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Statuut. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij demissionair. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij recht van initiatief. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij rijksministerraad. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij vertrouwensregel. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | réflexion | Wat betekent chambre de réflexion?

@@ -484,6 +484,12 @@
    "dom": "M",
    "ook": []
   },
+  "caribisch nederland": {
+   "uitleg": "Bonaire, Sint-Eustatius en Saba samen: drie bijzondere gemeenten.",
+   "niv": 6,
+   "dom": "D",
+   "ook": []
+  },
   "cassatie": {
    "uitleg": "De Hoge Raad toetst of het recht goed is toegepast.",
    "niv": 11,
@@ -856,6 +862,12 @@
    "dom": "W",
    "ook": []
   },
+  "eilandsraad": {
+   "uitleg": "Gekozen raad van Bonaire, Sint-Eustatius of Saba.",
+   "niv": 7,
+   "dom": "D",
+   "ook": []
+  },
   "elitetheorie": {
    "uitleg": "Een kleine groep met veel middelen heeft de meeste macht.",
    "niv": 12,
@@ -1164,6 +1176,12 @@
    "dom": "W",
    "ook": []
   },
+  "gevolmachtigde minister": {
+   "uitleg": "Vertegenwoordigt Aruba, Curaçao of Sint-Maarten in Den Haag.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "gezag": {
    "uitleg": "Macht die mensen als terecht aanvaarden.",
    "niv": 9,
@@ -1192,6 +1210,12 @@
    "uitleg": "Na boos zijn weer vrienden worden.",
    "niv": 1,
    "dom": "W",
+   "ook": []
+  },
+  "gouverneur": {
+   "uitleg": "Vertegenwoordigt de koning op Aruba, Curaçao of Sint-Maarten.",
+   "niv": 7,
+   "dom": "D",
    "ook": []
   },
   "greenwashing": {
@@ -1552,6 +1576,12 @@
    "uitleg": "Gebedshuis van christenen.",
    "niv": 4,
    "dom": "S",
+   "ook": []
+  },
+  "kiescollege": {
+   "uitleg": "Gekozen inwoners van Caribisch Nederland die meestemmen voor de Eerste Kamer.",
+   "niv": 9,
+   "dom": "D",
    "ook": []
   },
   "kiesdeler": {
@@ -2578,6 +2608,12 @@
    "dom": "D",
    "ook": []
   },
+  "rijksministerraad": {
+   "uitleg": "De ministerraad plus een minister van elk Caribisch land.",
+   "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
   "rol": {
    "uitleg": "Gedrag dat bij een positie hoort, zoals leerling, zus of keeper.",
    "niv": 5,
@@ -2806,6 +2842,12 @@
    "uitleg": "Asielzoeker met een verblijfsvergunning.",
    "niv": 9,
    "dom": "S",
+   "ook": []
+  },
+  "statuut": {
+   "uitleg": "Regels voor de samenwerking van de vier landen; staat boven de Grondwet.",
+   "niv": 7,
+   "dom": "D",
    "ook": []
   },
   "stembiljet": {
