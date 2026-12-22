@@ -1177,7 +1177,7 @@
    "ook": []
   },
   "gevolmachtigde minister": {
-   "uitleg": "Vertegenwoordigt Aruba, Curaçao of Sint-Maarten in Den Haag.",
+   "uitleg": "Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.",
    "niv": 8,
    "dom": "D",
    "ook": []
@@ -1213,7 +1213,7 @@
    "ook": []
   },
   "gouverneur": {
-   "uitleg": "Vertegenwoordigt de koning op Aruba, Curaçao of Sint-Maarten.",
+   "uitleg": "Vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.",
    "niv": 7,
    "dom": "D",
    "ook": []
@@ -2845,7 +2845,7 @@
    "ook": []
   },
   "statuut": {
-   "uitleg": "Regels voor de samenwerking van de vier landen; staat boven de Grondwet.",
+   "uitleg": "Regels voor de samenwerking van de vier landen in het Koninkrijk.",
    "niv": 7,
    "dom": "D",
    "ook": []
