@@ -134,6 +134,7 @@ home(){
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
         <button class="verder" onclick="lokaalKeuze()?lokaalStart():go('lokaal')"><b>Mijn gemeente</b><small>Wie beslist er in jouw dorp of stad?${lokaalKeuze()?' · '+esc(lokaalKeuze().kern):''}</small><span>›</span></button>
+        ${n>=5?`<button class="verder" onclick="nlStart()"><b>Trucdetector: nepnieuws</b><small>Leer de zes trucs van nepnieuws herkennen</small><span>›</span></button>`:''}
         <button class="verder" onclick="startFit()"><b>Begrippenflits · 2 minuten</b><small>Begrippen vlot en foutloos herkennen${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
@@ -396,6 +397,7 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   // klassenopdrachten: bibliotheek, één lesbrief, de oefenset van een lesbrief (#les=…) en de terugblik (#terugblik=…)
   if(location.hash==='#lokaal') return go('lokaal');
+  if(location.hash==='#trucdetector') return nlStart();
   if(location.hash==='#kalender') return go('kalender');
   { const h=location.hash.match(/^#(lesbrieven|lesbrief|les|terugblik)(?:=([0-9]{1,2}[a-e]))?(?:&g=([a-z]+\.[a-z-]+))?$/);
     if(h){ const id=h[2]; if(h[3]&&GEMEENTEN[h[3].split('.')[0]]) lokaalZet(h[3]); if(h[1]==='lesbrieven'||!LB[id]) return go('lesbrieven');

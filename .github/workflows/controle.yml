@@ -75,6 +75,10 @@ jobs:
           node tools/dubbel.js http://127.0.0.1:8765/index.html 40 10 --max 32
           node tools/lesbrieventest.js
           node tools/lokaaltest.js
+          node tools/klasrapporttest.js
+          node tools/houdbaarcheck.js
+          node tools/actualiteittest.js
+          node tools/trucdetectortest.js
           node tools/metingtest.js
           node tools/toetsdubbeltest.js
           node tools/voorleestest.js

@@ -424,3 +424,17 @@ tikken('mensenrechten', `
 tikken('normen', `
 2 | Tik aan wat beleefd is. | *dank je wel zeggen ; *op je beurt wachten ; voordringen ; *hallo zeggen | Beleefd zijn is een norm: zo gaan we vriendelijk met elkaar om.
 `);
+
+// grote ronde 22-12: vijf leerdoelen hadden alleen meerkeuze (tools/vormmeting.js). Hier een tikvraag op hun niveau.
+tikken('identiteit', `
+1 | Mila stelt zich voor in de klas. Tik alles aan wat ze kan vertellen. | *haar naam ; *wat ze graag doet ; *hoe oud ze is ; hoe laat het is | Je naam hoort bij jou. Wat je graag doet ook. En hoe oud je bent. De tijd zegt niets over jou.
+`);
+tikken('nieuws', `
+1 | Tik aan wat echt nieuws kan zijn. | *De bakker in de straat gaat dicht. ; *De brug in het dorp is kapot. ; Een reus woont in de wolken. ; Een kat kan praten. | Nieuws is echt gebeurd. Reuzen en pratende katten zijn verzonnen.
+`);
+tikken('beinvloeding', `
+1 | Tik aan wat een reclame vaak zegt. | *Het is het beste! ; *Nu nieuw! ; *Koop het snel! ; Het is een beetje saai. | Reclame zegt dat iets het beste is. Saaie dingen zegt reclame niet.
+`);
+tikken('dilemma', `
+5 | Tik alle situaties aan die een dilemma zijn. | *Je mag één vriend meenemen, maar twee vrienden willen mee. ; *Je hebt beloofd op je broertje te passen. Je beste vriend vraagt of je hem komt helpen. ; *Je vriendin vraagt of je haar tekening mooi vindt. Jij vindt hem lelijk. ; Je kiest tussen appelsap en water. ; Het regent, dus je trekt je jas aan. | Bij een dilemma botsen twee dingen die je allebei belangrijk vindt. Kiezen tussen appelsap en water is gewoon een keuze. Bij regen een jas aantrekken ook.
+`);
