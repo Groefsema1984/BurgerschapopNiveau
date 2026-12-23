@@ -1,12 +1,12 @@
 // Burgerschap op Niveau © 2026 Op Niveau. Rang van het goede antwoord (keuring 16, grote ronde 22-12).
-// Bij de eigen vragen niveau 11-12 uit de grote ronde mag het goede antwoord in hooguit 50% van de vragen bij de twee
+// Bij de eigen vragen niveau 11-12 (b8b, b8i, b8j) mag het goede antwoord in hooguit 50% van de vragen bij de twee
 // langste keuzes horen. Anders werkt "kies de langste" of "streep de kortste keuzes weg". Gelijke lengte telt niet als langer.
-// Oudere bestanden worden alleen gemeten (INFO), tot ze in een eigen ronde zijn nagekeken.
+// INFO: bestanden die alleen gemeten worden (nu geen; b8b is sinds 23-12 bewaakt).
 // Gebruik: node tools/rangcheck.js   (exitcode 1 als een bewaakt bestand boven de grens komt)
 const fs=require('fs'),path=require('path');
-const MAX=0.5, BEWAAKT=['b8i-bovenbouw1.js','b8j-bovenbouw2.js'], INFO=['b8b-bovenbouw.js'];
+const MAX=0.5, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js'], INFO=[];
 // minimaal aantal vragen per bewaakt bestand: leest de check er minder, dan is de opmaak veranderd en faalt hij
-const MIN_N={'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90};
+const MIN_N={'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90};
 const dir=path.join(__dirname,'..','src','inhoud'); let fout=0;
 function meet(f){
   const s=fs.readFileSync(path.join(dir,f),'utf8'); let n=0,top2=0,kort=0,blok=0; const rang=[0,0,0,0,0];
