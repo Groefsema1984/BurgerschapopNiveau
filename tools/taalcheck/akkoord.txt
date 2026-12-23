@@ -87,6 +87,7 @@ MORFOLOGIK_RULE_NL_NL | Wolkenburcht | @Gemeente_W0lkenburcht: "Morgen zijn alle
 MORFOLOGIK_RULE_NL_NL | Wolkenburcht | Een filmpje van een overstroming gaat rond als "nu in Wolkenburcht". Het filmpje is uit een ander land.
 MORFOLOGIK_RULE_NL_NL | Wolkendam | @Gemeente_Wolkend4m: "Morgen zijn alle scholen in Wolkendam dicht!"
 MORFOLOGIK_RULE_NL_NL | Wolkendam | Een filmpje van een overstroming gaat rond als "nu in Wolkendam". Het filmpje is uit een ander land.
+MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
 MORFOLOGIK_RULE_NL_NL | astroturfing | Echte acties van burgers zijn geen astroturfing.
 MORFOLOGIK_RULE_NL_NL | astroturfing | Wat is astroturfing?
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
