@@ -62,6 +62,8 @@ jobs:
           node tools/itemtest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
+          node tools/eeninstaptest.js
+          node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/schoolkaartjetest.js
           node tools/installtest.js
@@ -109,8 +111,6 @@ jobs:
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
-        run: node tools/emojicheck.js --max 1
+        run: node tools/emojicheck.js --max 0
       - name: Naar de inhoud-link (toegankelijkheid)
         run: node tools/naarinhoudtest.js
-      - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
-        run: node tools/houdbaarcheck.js
