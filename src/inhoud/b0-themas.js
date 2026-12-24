@@ -84,7 +84,8 @@ function themaLeerdoelen(t){
     // andere vormen vanaf hun eigen niveau; nieuw op dit niveau telt dubbel
     // checkronde 17-12: in het vo (niveau 7+) geen tik-, volgorde- of verbetervragen uit groep 3-5 (niveau 1-3), die zijn te kinderachtig.
     // Is er in het vo niets van niveau 4 of hoger, dan vervalt die vorm op dit niveau.
-    const kies=l=>{ const a=l.filter(x=>x.niv<=n&&(n<7||x.niv>=4)); return a.concat(a.filter(x=>x.niv===n)) };
+    // keuring 16 (24-12): tik-, volgorde- en verbetervragen van niveau 1-2 alleen tot twee niveaus hoger (anders krijgt groep 6-8 vaak groep-3-vragen)
+    const kies=l=>{ const a=l.filter(x=>x.niv<=n&&(x.niv>2||n<=x.niv+2)&&(n<7||x.niv>=4)); return a.concat(a.filter(x=>x.niv===n)) };
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
