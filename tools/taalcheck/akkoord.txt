@@ -141,6 +141,7 @@ MORFOLOGIK_RULE_NL_NL | id-kaart | Een bankpas en schoolpas tellen niet als iden
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | klassenpot | geld uit de klassenpot pakken
 MORFOLOGIK_RULE_NL_NL | klassenvis | een naam voor de klassenvis
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | l'esprit | Montesquieu beschreef in 1748 in 'De l'esprit des lois' dat de macht verdeeld moet worden om de vrijheid te beschermen.
@@ -278,6 +279,7 @@ NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te sto
 NL_SIMPLE_REPLACE_EEN_IEDER | Een ieder | Een ieder verbindende verdragsbepalingen gaan in Nederland boven de wet (artikel 94 Grondwet). Zo beïnvloeden het EVRM en EU-recht het Nederlandse recht.
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Wat is eerlijke handel (fairtrade)?
 NL_SIMPLE_REPLACE_MEDIA_INVLOED | media invloed | Waarom hebben media invloed op de politiek?
+NL_SIMPLE_REPLACE_MIJNE | mijne | Jouw taal is net zo mooi als de mijne.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_NOVIB | Novib | Voorbeelden zijn Greenpeace, Amnesty International en Oxfam Novib.
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Begrippen bij dit thema: privacy, wachtwoord, account, delen, persoonsgegevens, cyberpesten, online identiteit, digitale voetafdruk, schermtijd.
