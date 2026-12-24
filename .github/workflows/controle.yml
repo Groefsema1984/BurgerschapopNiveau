@@ -61,8 +61,8 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/afwisseltest.js
-          # tijdelijke uitzondering alleen voor niveau 3 (per leerdoel maar één tik- en één koppelvraag, thread 10 vult aan); faalt na de datum of zodra niveau 3 de grens zelf haalt
-          node tools/toetsafwisseltest.js --uitzondering 3 --tot 2027-01-15
+          # niveau 3-4 hebben sinds b8l-tik-niv34.js genoeg tikvarianten: geen uitzondering meer
+          node tools/toetsafwisseltest.js
           node tools/tikschudtest.js
           node tools/itemtest.js
           node tools/noodremtest.js
