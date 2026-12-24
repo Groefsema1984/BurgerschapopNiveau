@@ -227,7 +227,7 @@ saboteurs('geld', `
 `);
 
 volgordes('verzorgingsstaat', `
-8 | Zo werkt de WW. Zet de stappen in de goede volgorde. | Je werkt en je werkgever betaalt premie > Je raakt je baan kwijt > Je vraagt een uitkering aan bij het UWV > Je krijgt een tijdje een uitkering en zoekt nieuw werk | De WW is een werknemersverzekering: werkgevers betalen premie, en wie werkloos wordt krijgt tijdelijk een uitkering.
+8 | Zo werkt de WW. Zet de stappen in de goede volgorde. | Je werkt en je werkgever betaalt premie > Je raakt je baan kwijt > Je vraagt een uitkering aan bij het UWV > Je krijgt een tijdje een uitkering en zoekt nieuw werk | De WW is een werknemersverzekering: werkgevers betalen premie, en wie werkloos wordt, krijgt tijdelijk een uitkering.
 `);
 tikken('verzorgingsstaat', `
 6 | Tik alle voorzieningen van de verzorgingsstaat aan. | *AOW voor ouderen ; *kinderbijslag ; *bijstand ; een gratis auto ; *WW bij werkloosheid | De verzorgingsstaat zorgt voor bestaanszekerheid: AOW, kinderbijslag, bijstand, WW en meer.
@@ -394,7 +394,7 @@ tikken('identiteit', `
 2 | Tik aan wat bij jou als persoon hoort. | *je naam ; *wat je leuk vindt ; *je familie ; de kleur van de lucht | Wie je bent, gaat over je naam, je familie en wat je leuk vindt.
 `);
 tikken('diversiteit', `
-3 | Tik aan waarin kinderen van elkaar kunnen verschillen. | *de taal die ze thuis spreken ; *wat ze graag eten ; *hun geloof ; of ze mens zijn | Kinderen verschillen in taal, eten en geloof, maar ze zijn allemaal even veel waard.
+3 | Tik aan waarin kinderen van elkaar kunnen verschillen. | *de taal die ze thuis spreken ; *wat ze graag eten ; *hun geloof ; of ze mens zijn | Kinderen verschillen in taal, eten en geloof, maar ze zijn allemaal evenveel waard.
 `);
 tikken('levensbeschouwing', `
 3 | Tik alle gebedshuizen aan. | *kerk ; *moskee ; *synagoge ; supermarkt | In een kerk, moskee en synagoge komen gelovigen samen om te bidden.
