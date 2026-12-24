@@ -308,7 +308,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9ea660f029';
+const BOUW = 'fc06538bc4';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -318,7 +318,7 @@ const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:6,doel:9},{id:'havo',jaren:5,start
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 3;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
-const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'burgniveau-dev-staat' : 'burgniveau-v1';
 const OUTBOX = 'burgniveau-outbox';
 const IDLE_MS = 90*1000;
