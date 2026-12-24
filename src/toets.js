@@ -10,7 +10,9 @@ const vormVraag = it => it.vorm==='tik'?(it.tik?(w=>[it.tik.vraag,w.slice().sort
 const itemSleutel = it => [['tik','koppel','volgorde'].includes(it.vorm)?it.vorm:'',vormVraag(it),it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
 // tweelingvragen (12-12): ook dezelfde vraag in een andere vorm of met andere keuzes telt als dubbel (tweelingSleutel in adaptief.js)
 const sleutelsVan = it => [itemSleutel(it)].concat(tweelingSleutels(it)).filter(Boolean);
-function uniekItem(maak,gezien){ let it; for(let i=0;i<60;i++){ it=maak(); if(!sleutelsVan(it).some(k=>gezien.has(k))) break } sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
+function uniekItem(maak,gezien,reserve){ const nieuw=x=>!sleutelsVan(x).some(k=>gezien.has(k)); let it; for(let i=0;i<60;i++){ it=maak(); if(nieuw(it)) break }
+  if(!nieuw(it)&&reserve) zoek: for(const m of reserve) for(let i=0;i<5;i++){ const x=m(); if(nieuw(x)){ it=x; break zoek } }   // geen nieuwe vraag meer in dit leerdoel: een ander leerdoel (keuring 16 G1)
+  sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
 
 // Zoals uniekItem, maar geeft null als er geen nieuwe vraag meer is (dan liever een extra vraag minder dan een tweeling; keuring 16 G1).
 function uniekOfNiets(maak,gezien,reserve){ const voor=new Set(gezien); const it=uniekItem(maak,gezien,reserve); return sleutelsVan(it).some(k=>voor.has(k))?null:it }
@@ -24,8 +26,9 @@ function geenDrieMc(items,bron,vanaf=0,gezien=null){
   for(let i=Math.max(2,vanaf);i<items.length;i++){ if(!drie(i)) continue;
     const bezet=new Set(items.filter((x,k)=>k!==i).flatMap(sleutelsVan)); if(gezien) gezien.forEach(k=>bezet.add(k));
     const eigen=new Set(sleutelsVan(items[i])); const vrij=x=>!!x&&!sleutelsVan(x).some(k=>bezet.has(k)&&!eigen.has(k));
-    const it0=items[i]; let n=toetsNietMc(LD[it0.ld],bron); if(!vrij(n)) n=null;
-    if(!n) for(const ld of shuffle(LDS.filter(l=>l.dom===it0.dom&&l.niv===it0.niv&&l.id!==it0.ld&&!l.kort))){ const x=toetsNietMc(ld,bron); if(vrij(x)){ n=x; break } }
+    const poging=ld=>{ for(let t=0;t<8;t++){ const x=toetsNietMc(ld,bron); if(vrij(x)) return x } return null };   // een paar seeds proberen: één botsing betekent niet dat het leerdoel op is (keuring 16 B2)
+    const it0=items[i]; let n=poging(LD[it0.ld]);
+    if(!n) for(const ld of shuffle(LDS.filter(l=>l.dom===it0.dom&&l.niv===it0.niv&&l.id!==it0.ld&&!l.kort))){ const x=poging(ld); if(x){ n=x; break } }
     if(n){ items[i]=n; if(gezien) sleutelsVan(n).forEach(k=>gezien.add(k)); continue }
     // geen andere vorm binnen dit leerdoel of domein: vragen van plek wisselen (de verdeling over domeinen blijft gelijk)
     const j=items.findIndex((x,k)=>k>i&&x.vorm!=='mc'); if(j>0){ items[i]=items[j]; items[j]=it0; continue }
