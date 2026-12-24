@@ -14,7 +14,7 @@ const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:6,doel:9},{id:'havo',jaren:5,start
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 3;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
-const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'burgniveau-dev-staat' : 'burgniveau-v1';
 const OUTBOX = 'burgniveau-outbox';
 const IDLE_MS = 90*1000;
