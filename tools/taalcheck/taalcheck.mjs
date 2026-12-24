@@ -92,8 +92,15 @@ if (INHOUD) {
   const SRC = path.join(ROOT, 'src');
   const files = ['core.js', 'svg.js', 'vraag.js', 'adaptief.js'].filter(f => fs.existsSync(path.join(SRC, f))).map(f => path.join(SRC, f))
     .concat(fs.readdirSync(path.join(ROOT, INHOUD)).filter(f => /\.js$/.test(f)).sort().map(f => path.join(ROOT, INHOUD, f)));
-  vm.runInContext(files.map(f => fs.readFileSync(f, 'utf8')).join('\n') + '\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=typeof vormen!=="undefined"?vormen:null;globalThis.TEKSTEN=typeof TEKSTEN!=="undefined"?TEKSTEN:null;', ctx);
-  const { LDS, maakItem, vormen, TEKSTEN } = ctx;
+  vm.runInContext(files.map(f => fs.readFileSync(f, 'utf8')).join('\n') + '\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=typeof vormen!=="undefined"?vormen:null;globalThis.TEKSTEN=typeof TEKSTEN!=="undefined"?TEKSTEN:null;globalThis.THEMAS=typeof THEMAS!=="undefined"?THEMAS:null;', ctx);
+  const { LDS, maakItem, vormen, TEKSTEN, THEMAS } = ctx;
+  // alle tik-, volgorde- en verbetervragen in hun geheel (niet alleen wat de steekproef met zaden trekt)
+  if (Array.isArray(THEMAS)) for (const t of THEMAS) {
+    const waar = `${INHOUD} · ${t.id}`;
+    for (const x of t.tik || []) for (const y of [x.vraag, x.uitleg, ...(x.woorden || [])]) if (y) voegToe(String(y), waar);
+    for (const x of t.volg || []) for (const y of [x.vraag, x.uitleg, ...(x.delen || [])]) if (y) voegToe(String(y), waar);
+    for (const x of t.sab || []) for (const y of [x.intro, x.uitleg, x.juist]) if (y) voegToe(String(y), waar);
+  }
   const zaden = cfg.zaden || 6;
   for (const ld of LDS) {
     const waar = `${INHOUD} · ${ld.id}`;
@@ -107,6 +114,10 @@ if (INHOUD) {
       for (const st of it.stappen || []) voegToe(typeof st === 'object' ? String(st.t || st[0] || '') : String(st), waar);
       if (it.check) { voegToe(String(it.check.vraag), waar); for (const o of it.check.opties || []) if (o.goed) voegToe(String(o.t), waar); }
       if (it.sab) voegToe(String(it.sab.intro || ''), waar);
+      // tik- en volgordevragen: eigen vraagtekst, alle woorden en de uitleg (keuring 16, 24-12: werden niet gelezen)
+      if (it.vvraag) voegToe(String(it.vvraag), waar);
+      if (it.tik) { for (const x of [it.tik.vraag, it.tik.uitleg]) if (x) voegToe(String(x), waar); for (const w of it.tik.woorden || []) voegToe(String(w), waar); }
+      if (typeof ld.goedUitleg === 'function') { try { const g = ld.goedUitleg(it.v, it); if (g) voegToe(String(g), waar); } catch {} }
     }
   }
   if (TEKSTEN) for (const t of (Array.isArray(TEKSTEN) ? TEKSTEN : Object.values(TEKSTEN))) voegToe(typeof t === 'string' ? t : [t.titel, t.tekst, t.inhoud, t.t].filter(Boolean).join('\n'), `${INHOUD} · leestekst`);
