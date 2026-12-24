@@ -15,7 +15,7 @@ const root = path.join(__dirname, '..'); let fout = 0; const ok = (c, m) => { if
   ok(await p.evaluate(() => document.documentElement.dataset.thema === 'licht'), 'altijd licht');
   const html = fs.readFileSync(path.join(root, 'uitleg/index.html'), 'utf8');
   ok(!/hang/i.test(html), 'geen "hangen"'); ok(!/€\s?\d/.test(html), 'geen prijzen');
-  ok(/burgerschapopniveau\.nl\/uitleg\//.test(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8')), 'in de sitemap');
+  ok(/op-niveau\.nl\/burgerschap\/uitleg\//.test(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8')), 'in de sitemap');
   ok(/BASIS \+ 'index\.html'/.test(fs.readFileSync(path.join(root, 'sw.js'), 'utf8')), 'service worker laat losse pagina\'s met rust');
   await b.close(); if (fout) { console.log(fout + ' fout(en)'); process.exit(1) } console.log('Alle uitlegtests geslaagd');
 })();
