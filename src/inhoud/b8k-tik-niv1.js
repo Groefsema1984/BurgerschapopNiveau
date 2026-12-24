@@ -47,7 +47,7 @@ tikken('normen', `
 1 | Wat doe je in de bus? | *blijven zitten ; *zachtjes praten ; *je plek geven aan iemand die moeilijk loopt ; hard gillen ; je voeten op de stoel zetten | In de bus let je op anderen. Gillen en voeten op de stoel horen niet.
 1 | Je vriend is jarig. Wat doe je? | *je vriend feliciteren ; *samen zingen ; zelf het cadeau openmaken ; als eerste de taart pakken ; het feestje overnemen | Je feliciteert de jarige en zingt. Het cadeau is voor de jarige. Je wacht tot de jarige de taart uitdeelt.
 1 | Je moet hoesten. Wat doe je? | *in je elleboog hoesten ; *een papieren zakdoek pakken ; in je hand hoesten ; in iemands gezicht hoesten | Hoest in je elleboog of in een zakdoek. Niet in je hand. Dan komen bacteriën op je hand.
-1 | Je wint een spel. Wat doe je? | *zeggen: goed gespeeld ; *de ander een hand geven ; de ander uitlachen ; opscheppen tegen iedereen | Zo blijft het spel leuk voor allebei. Uitlachen en opscheppen doen de ander pijn.
+1 | Je leent een spel van een vriend. Wat doe je? | *er zuinig op zijn ; *het op tijd teruggeven ; het houden zonder te vragen ; het uitlenen aan een ander | Het spel is van je vriend. Pas er goed op en geef het terug. Houden of doorgeven mag niet zomaar.
 `);
 
 tikken('dialoog', `
@@ -62,7 +62,7 @@ tikken('identiteit', `
 1 | Wat kies jij zelf? | *je lievelingskleur ; *je hobby ; de dag van je verjaardag ; wie je opa en oma zijn | Je kleur en je hobby kies je zelf. Je verjaardag en je opa en oma niet.
 1 | Waar kun je goed in worden? | *tekenen ; *voetballen ; jarig zijn ; ouder worden | Tekenen en voetballen kun je oefenen. Jarig zijn en ouder worden gaan vanzelf.
 1 | Bij welke clubs kan een kind horen? | *een voetbalclub ; *een zwemclub ; *een muziekclub ; de bakker ; het ziekenhuis | Bij een club hoor je bij een groep. Bakker en ziekenhuis zijn geen club.
-1 | Wat kun je voelen? | *blij ; *boos ; *bang ; jarig ; lang | Blij, boos en bang voel je vanbinnen. Jarig en lang voel je niet.
+1 | Waar kun je trots op zijn? | *dat je iets nieuws hebt geleerd ; *dat je een ander hebt geholpen ; dat je het duurste speelgoed hebt ; dat je een ander hebt uitgelachen | Trots ben je op wat je zelf doet. Duur speelgoed zegt niets over jou. Uitlachen is gemeen.
 `);
 
 tikken('diversiteit', `
@@ -99,7 +99,7 @@ tikken('geld', `
 tikken('nieuws', `
 1 | Wat heeft een verslaggever bij zich? | *een microfoon ; *een camera ; een toverstaf ; een schep | Met een microfoon en camera neemt ze op. Een toverstaf en schep heeft ze niet nodig.
 1 | Je vertelt wat er gebeurd is. Wat doe je? | *zeggen wat je echt zag ; *zeggen waar het was ; dingen erbij verzinnen ; alleen het spannende stuk vertellen | Vertel wat echt gebeurde, en waar. Verzinnen klopt niet. Een stuk weglaten ook niet.
-1 | Nieuws maakt je bang. Wat helpt? | *erover praten met een grote mens ; *even iets anders gaan doen ; het aan niemand vertellen ; nog meer enge filmpjes kijken | Praten en iets anders doen helpen. Alles binnenhouden of meer kijken maakt het erger.
+1 | Wat kun je in de schoolkrant zetten? | *een stukje over het schoolfeest ; *een foto van de moestuin ; het geheim van je vriend ; een verzonnen ruzie van de juf | De schoolkrant vertelt wat echt op school gebeurt. Geheimen en verzonnen dingen horen er niet in.
 1 | Waar kan het Jeugdjournaal over gaan? | *een storm ; *een nieuwe dierentuin ; *een sportwedstrijd ; wat jij gisteren at ; jouw nieuwe sokken | Nieuws is voor veel mensen belangrijk. Je eten en je sokken zijn geen nieuws.
 `);
 volgordes('nieuws', `
