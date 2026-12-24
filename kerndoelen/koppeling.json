@@ -1,5 +1,5 @@
 {
- "versie": "2026-12-12",
+ "versie": "2026-12-24",
  "vak": "burgerschap",
  "status": "concept",
  "bron": [
@@ -7,7 +7,7 @@
   "https://www.eerstekamer.nl/nonav/overig/20251121/kerndoelen_en_toelichting_mens_en_2/document",
   "Stb. 2026, 146 (inwerkingtreding)"
  ],
- "toelichting": "Definitieve conceptkerndoelen burgerschap (BU) en digitale geletterdheid (DG), juli 2025, en conceptkerndoelen mens en maatschappij (MM), 2025. Wettelijk vanaf 1-8-2027 via een aparte AMvB (Stb. 2026, 146); nummers kunnen bij vaststelling nog wijzigen. Niveau 1-6 = po-codes, niveau 7-12 = onderbouw-vo-codes (kerndoelen gelden alleen in de onderbouw; voor 10-12 dichtstbijzijnde). Kerndoel BU-PO-19A/BU-VO-18A (democratische oefenplaats) is een taak van de school en wordt niet gekoppeld.",
+ "toelichting": "Definitieve conceptkerndoelen burgerschap (BU) en digitale geletterdheid (DG), juli 2025, en conceptkerndoelen mens en maatschappij (MM), 2025. Wettelijk vanaf 1-8-2027 via een aparte AMvB (Stb. 2026, 146); nummers kunnen bij vaststelling nog wijzigen. Niveau 1-6 = po-codes, niveau 7-12 = onderbouw-vo-codes (kerndoelen gelden alleen in de onderbouw; voor 10-12 dichtstbijzijnde). Kerndoel BU-PO-19A/BU-VO-18A (democratische oefenplaats) is een taak van de school en wordt niet gekoppeld. Kerndoelen-advies 24-12: de thema's dilemma en vraagstuk horen ook bij MM po 25A-B en vo 24A-B (waarden en belangen, vraagstukken); geld niveau 7-9 hoort bij MM-VO-27B (economische keuzes en gevolgen).",
  "codes": {
   "BU-PO-20A": "Burgerschap po 20A: redeneert over het belang van basiswaarden van de democratische rechtsstaat",
   "BU-PO-20B": "Burgerschap po 20B: verkent hoe die kan omgaan met diversiteit in de samenleving",
@@ -23,6 +23,11 @@
   "MM-VO-28A": "Mens en maatschappij onderbouw vo 28A: de samenleving als sociaal systeem",
   "MM-VO-28B": "Mens en maatschappij onderbouw vo 28B: invloed en macht, overheden in Koninkrijk en EU",
   "MM-VO-28C": "Mens en maatschappij onderbouw vo 28C: omgaan met diversiteit, tolerantie en inclusie",
+  "MM-PO-25A": "Mens en maatschappij po 25A: maatschappelijke verschijnselen en ontwikkelingen analyseren, waarden en belangen benoemen",
+  "MM-PO-25B": "Mens en maatschappij po 25B: maatschappelijke vraagstukken onderzoeken",
+  "MM-VO-24A": "Mens en maatschappij onderbouw vo 24A: maatschappelijke verschijnselen analyseren, waarden en belangen afwegen",
+  "MM-VO-24B": "Mens en maatschappij onderbouw vo 24B: maatschappelijke vraagstukken onderzoeken en mogelijke oplossingen evalueren",
+  "MM-VO-27B": "Mens en maatschappij onderbouw vo 27B: economische keuzes en hun mogelijke gevolgen",
   "DG-PO-22B": "Digitale geletterdheid po 22B: doelgericht navigeren, betrouwbaarheid van bronnen, hoe makers aandacht trekken",
   "DG-PO-24A": "Digitale geletterdheid po 24A: veilig omgaan met systemen, data en privacy; ongepaste content",
   "DG-PO-24B": "Digitale geletterdheid po 24B: weloverwogen keuzes, respectvol online, invloed op denken en gedrag",
@@ -2078,133 +2083,177 @@
   },
   "dilemma.5": {
    "kd": [
-    "BU-PO-20A"
+    "BU-PO-20A",
+    "MM-PO-25A",
+    "MM-PO-25B"
    ],
    "ref": ""
   },
   "dilemma.6": {
    "kd": [
-    "BU-PO-20A"
+    "BU-PO-20A",
+    "MM-PO-25A",
+    "MM-PO-25B"
    ],
    "ref": ""
   },
   "dilemma.6b": {
    "kd": [
-    "BU-PO-20A"
+    "BU-PO-20A",
+    "MM-PO-25A",
+    "MM-PO-25B"
    ],
    "ref": ""
   },
   "dilemma.6w": {
    "kd": [
-    "BU-PO-20A"
+    "BU-PO-20A",
+    "MM-PO-25A",
+    "MM-PO-25B"
    ],
    "ref": ""
   },
   "dilemma.7": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.7b": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.7w": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.8": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.8b": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.8w": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.9": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.9b": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.9w": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.10": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.10b": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.10w": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.11": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.11b": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.11w": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.12": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.12b": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
   "dilemma.12w": {
    "kd": [
-    "BU-VO-19A"
+    "BU-VO-19A",
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   },
@@ -3437,55 +3486,55 @@
   },
   "geld.7": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.7b": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.7w": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.8": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.8b": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.8w": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.9": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.9b": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
   "geld.9w": {
    "kd": [
-    "MM-VO-28A"
+    "MM-VO-27B"
    ],
    "ref": ""
   },
@@ -4793,6 +4842,69 @@
   "desinfo.5w": {
    "kd": [
     "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.4": {
+   "kd": [
+    "MM-PO-25A",
+    "MM-PO-25B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.5": {
+   "kd": [
+    "MM-PO-25A",
+    "MM-PO-25B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.6": {
+   "kd": [
+    "MM-PO-25A",
+    "MM-PO-25B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.7": {
+   "kd": [
+    "MM-VO-24A",
+    "MM-VO-24B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.8": {
+   "kd": [
+    "MM-VO-24A",
+    "MM-VO-24B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.9": {
+   "kd": [
+    "MM-VO-24A",
+    "MM-VO-24B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.10": {
+   "kd": [
+    "MM-VO-24A",
+    "MM-VO-24B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.11": {
+   "kd": [
+    "MM-VO-24A",
+    "MM-VO-24B"
+   ],
+   "ref": ""
+  },
+  "vraagstuk.12": {
+   "kd": [
+    "MM-VO-24A",
+    "MM-VO-24B"
    ],
    "ref": ""
   }

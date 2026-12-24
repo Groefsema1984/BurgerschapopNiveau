@@ -41,7 +41,7 @@ const NIVEAUS = [
 const SUBDOMEINEN = {
   D:[{id:'inspraak',naam:'Meebeslissen en stemmen'},{id:'bestuur',naam:'Gemeente, provincie en waterschap'},{id:'rijk',naam:'Regering en parlement'},{id:'verkiezingen',naam:'Verkiezingen en partijen'},{id:'europa',naam:'Europa en de wereld'},{id:'invloed',naam:'Invloed uitoefenen'}],
   R:[{id:'regels',naam:'Regels en wetten'},{id:'grondrechten',naam:'Grondwet en grondrechten'},{id:'mensenrechten',naam:'Kinder- en mensenrechten'},{id:'machten',naam:'Scheiding der machten'},{id:'recht',naam:'Politie en rechtspraak'}],
-  W:[{id:'basiswaarden',naam:'Vrijheid, gelijkwaardigheid, solidariteit'},{id:'normen',naam:'Normen en waarden'},{id:'dialoog',naam:'Praten, luisteren en conflicten'},{id:'dilemma',naam:'Dilemma\'s en botsende waarden'}],
+  W:[{id:'basiswaarden',naam:'Vrijheid, gelijkwaardigheid, solidariteit'},{id:'normen',naam:'Normen en waarden'},{id:'dialoog',naam:'Praten, luisteren en conflicten'},{id:'dilemma',naam:'Dilemma\'s en botsende waarden'},{id:'vraagstuk',naam:'Maatschappelijke vraagstukken'}],
   S:[{id:'identiteit',naam:'Identiteit en groepen'},{id:'diversiteit',naam:'Verschillen tussen mensen'},{id:'levensbeschouwing',naam:'Geloof en levensbeschouwing'},{id:'discriminatie',naam:'Vooroordelen en discriminatie'},{id:'migratie',naam:'Migratie en samenleven'}],
   M:[{id:'meedoen',naam:'Bijdragen aan de samenleving'},{id:'duurzaam',naam:'Duurzaamheid en de wereld'},{id:'geld',naam:'Omgaan met geld'},{id:'verzorgingsstaat',naam:'Werk, belasting en verzorgingsstaat'}],
   N:[{id:'nieuws',naam:'Nieuws, feit en mening'},{id:'online',naam:'Online veilig en respectvol'},{id:'beinvloeding',naam:'Reclame en algoritmes'},{id:'desinfo',naam:'Nepnieuws en betrouwbaarheid'}]

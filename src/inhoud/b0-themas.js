@@ -86,19 +86,21 @@ function themaLeerdoelen(t){
     // Is er in het vo niets van niveau 4 of hoger, dan vervalt die vorm op dit niveau.
     // keuring 16 (24-12): tik-, volgorde- en verbetervragen van niveau 1-2 alleen tot één niveau hoger (anders krijgt groep 5-8 vaak groep-3-vragen)
     const kies=l=>{ const a=l.filter(x=>x.niv<=n&&(x.niv>2||n<=x.niv+1)&&(n<7||x.niv>=4)); return a.concat(a.filter(x=>x.niv===n)) };
-    const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab);
+    const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab), kp=kies((t.kop||[]).filter(x=>x.niv>=n-3));   // kop: koppelvragen 'Wie wil wat?' (thema vraagstuk), alleen van dit niveau of hooguit 3 lager
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
       maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb};
-        if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); return v },
+        if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); if(kp.length) v.kp=r.pick(kp); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
       goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;
         if(vorm==='volgorde') return v.vo.uitleg;   // de goede volgorde zelf toont de app al (uitwerking)
         if(vorm==='tik') return v.ti.uitleg;
+        if(vorm==='koppel') return v.kp.uitleg;
         return v.uitleg||'' }},
       vo.length?{volg:v=>({vraag:v.vo.vraag,delen:v.vo.delen})}:{},
       ti.length?{tik:v=>({vraag:v.ti.vraag,woorden:v.ti.woorden,goed:v.ti.goed})}:{},
-      sa.length?{sab:v=>v.sa}:{}));
+      sa.length?{sab:v=>v.sa}:{},
+      kp.length?{koppel:v=>({vraag:v.kp.vraag,paren:v.kp.paren})}:{}));
     const bg=t.begrippen.filter(b=>b[2]<=n&&!(b[3]<n));   // b[3]: tot welk niveau (eenvoudige begrippen voor groep 3-5)
     // begrippen die het thema-leerdoel zelf al vraagt ("Wat betekent X?") niet nog eens als begripvraag
     const gevraagd=f=>new Set(t.vragen.filter(f).map(q=>{ const m=String(q.vraag).match(/^Wat (?:betekent|is|zijn) (?:het |de |een |je )?'?([^'?(]+?)'?\s*(?:\([^)]*\))?\??$/i); return m?m[1].toLowerCase():'' }).filter(Boolean));
@@ -179,7 +181,7 @@ thema({id:'normen',dom:'W',naam:'Normen en waarden',ic:'🧭',van:1,tot:9,kd:'po
 thema({id:'dialoog',dom:'W',naam:'Praten, luisteren en conflicten',ic:'💬',van:1,tot:8,kd:'po 19A, 20A, 21A · vo 18A, 19A',
   kern:['Bij een goed gesprek luister je echt naar elkaar en laat je de ander uitspreken.','Je mag het oneens zijn. Val de mening aan, niet de persoon.','Bij een ruzie kun je samen een oplossing zoeken. Soms helpt een bemiddelaar, zoals een mediator.','Een dialoog is een gesprek om elkaar te begrijpen. Een discussie is een gesprek om te overtuigen.'],
   begrippen:[['luisteren','echt letten op wat de ander zegt',2],['ik-boodschap','vertellen wat jij voelt, zonder de ander te beschuldigen',3],['conflict','botsing van belangen of meningen',3],['bemiddelaar','helpt bij ruzie, zonder partij te kiezen',4],['mediator','getrainde bemiddelaar die helpt bij een conflict',5],['dialoog','gesprek om elkaar beter te begrijpen',5],['discussie','gesprek waarin je met argumenten probeert te overtuigen',4],['standpunt','wat je vindt over een onderwerp',4],['oordeel uitstellen','eerst luisteren en begrijpen, pas daarna een mening vormen',6],['perspectief','de manier waarop iemand vanuit zijn eigen situatie naar iets kijkt',6]]});
-thema({id:'dilemma',dom:'W',naam:'Dilemma\'s en botsende waarden',ic:'🔀',van:5,tot:12,kd:'po 20A · vo 19A · ML B1, E (rechtvaardigheid)',
+thema({id:'dilemma',dom:'W',naam:'Dilemma\'s en botsende waarden',ic:'🔀',van:5,tot:12,kd:'po 20A · vo 19A · M&M po 25A-B, vo 24A-B · ML B1, E (rechtvaardigheid)',
   kern:['Een dilemma is een keuze tussen twee dingen die allebei belangrijk zijn.','Basiswaarden kunnen botsen. Vrijheid van meningsuiting kan botsen met het verbod op discriminatie.','Grondrechten zijn niet onbeperkt: soms beperkt de wet ze om anderen te beschermen.','Bij een ethische afweging kijk je naar gevolgen, plichten en goed gedrag.'],
   begrippen:[['dilemma','lastige keuze tussen twee dingen die allebei belangrijk zijn',5],['afweging','voor- en nadelen naast elkaar zetten om te kiezen',5],['belang','wat goed is voor iemand of een groep',5],['algemeen belang','wat goed is voor de hele samenleving',6],['eigenbelang','wat goed is voor jezelf',6],['ethiek','nadenken over wat goed en slecht handelen is',7],['moreel','te maken met goed en kwaad',7],['botsende grondrechten','twee basisrechten uit de Grondwet die in een situatie tegen elkaar ingaan',7],['gevolgenethiek','een keuze is goed als die de beste uitkomst heeft',10],['plichtethiek','een keuze is goed als je je aan de regel houdt, wat er ook van komt',10],['deugdethiek','handelen zoals een goed en wijs mens zou doen',10]]});
 
