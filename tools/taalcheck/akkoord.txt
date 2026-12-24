@@ -1,6 +1,8 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+BETEKENT_HEEFT | zijn betekent | Solidair zijn betekent dat je ook voor anderen zorgt. Delen met iemand die niets heeft, is solidair.
+BETEKENT_HEEFT | zijn betekent | Tolerant zijn betekent: je hoeft het niet eens te zijn, maar je accepteert dat de ander anders leeft of denkt.
 BETEKENT_HEEFT | zijn heeft | Snel zijn heeft niets met eerlijkheid te maken. Eerlijk is: de waarheid spreken.
 BETEKENT_HEEFT | zijn hoort | Bij ziek zijn hoort juist zorg. Elk kind heeft recht op goede zorg.
 DER | der | Begrippen invullen: scheiding der machten
@@ -22,6 +24,7 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 JOU_JOUW | jou reclame | Adverteerders betalen om jou reclame te tonen
+KERSTMAN | god | Het humanisme gaat uit van de mens: zelf nadenken, verantwoordelijkheid nemen en respect voor anderen, zonder god.
 KERSTMAN | god | Het is eerder andersom: levensbeschouwing is het bredere begrip, ook zonder god.
 KERSTMAN | god | Humanisme is een levensbeschouwing zonder kerk en zonder god.
 KERSTMAN | god | Humanisme: levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
@@ -30,6 +33,8 @@ KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordel
 KERSTMAN | god | Levensovertuiging zonder god, met de mens en zijn verantwoordelijkheid centraal.
 KERSTMAN | god | Wat iemand gelooft of vindt over het leven, met of zonder god
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
+KOMMA_MAAR | gekozen maar | De burgemeester wordt niet gekozen maar benoemd door de Kroon (de regering), meestal voor zes jaar. De gemeenteraad mag eerst een voorkeur geven.
+KOMMA_MAAR | gekozen maar | De burgemeester wordt niet gekozen maar benoemd door de regering (de Kroon), na een voorkeur van de gemeenteraad.
 LICHT_AMANDELGEUR | bericht echt | Hoe kun je zien of een bericht echt of nep is?
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | recht hoef | Een recht hoef je niet te verdienen met goed gedrag.
@@ -39,6 +44,7 @@ MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -
 MORFOLOGIK_RULE_NL_NL | -ig | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -personen | Voorbeelden zijn de emancipatie van vrouwen (kiesrecht 1919), van arbeiders en van lhbtiq+-personen.
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
 MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische rechtsstaat is een voorwaarde om mee te kunnen praten. Oefenen door jezelf te overhoren werkt beter dan herlezen 
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
@@ -55,6 +61,7 @@ MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Durlak | Terugblikken. Reflectie maakt maatschappelijke projecten effectiever (Celio, Durlak en Dymnicki, 2011).
 MORFOLOGIK_RULE_NL_NL | Dymnicki | Terugblikken. Reflectie maakt maatschappelijke projecten effectiever (Celio, Durlak en Dymnicki, 2011).
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Helpwanted | Sextortion is strafbaar. Ga nooit in op eisen, bewaar bewijs en zoek hulp (bijvoorbeeld bij Helpwanted of de politie).
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
@@ -83,14 +90,17 @@ MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Trucdetector | Trucdetector: nepnieuwsLeer de zes trucs van nepnieuws herkennen›
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Vraagstukanalyse | Vraagstukanalyse met benaderingswijzen
+MORFOLOGIK_RULE_NL_NL | Wineburg | Onderzoekers van Stanford (Wineburg en McGrew) zagen dat professionele factcheckers zo werken.
 MORFOLOGIK_RULE_NL_NL | Wolkenburcht | @Gemeente_W0lkenburcht: "Morgen zijn alle scholen in Wolkenburcht dicht!"
 MORFOLOGIK_RULE_NL_NL | Wolkenburcht | Een filmpje van een overstroming gaat rond als "nu in Wolkenburcht". Het filmpje is uit een ander land.
 MORFOLOGIK_RULE_NL_NL | Wolkendam | @Gemeente_Wolkend4m: "Morgen zijn alle scholen in Wolkendam dicht!"
 MORFOLOGIK_RULE_NL_NL | Wolkendam | Een filmpje van een overstroming gaat rond als "nu in Wolkendam". Het filmpje is uit een ander land.
 MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
+MORFOLOGIK_RULE_NL_NL | aanlaten | een lamp de hele nacht aanlaten
 MORFOLOGIK_RULE_NL_NL | astroturfing | Echte acties van burgers zijn geen astroturfing.
 MORFOLOGIK_RULE_NL_NL | astroturfing | Wat is astroturfing?
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
+MORFOLOGIK_RULE_NL_NL | autoplay | Ontwerpers gebruiken trucs zoals meldingen en autoplay om je aandacht vast te houden.
 MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
 MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
 MORFOLOGIK_RULE_NL_NL | beheerstmee | niveau beheerstmee bezignog niet geoefendkomt op een hoger niveau
@@ -118,21 +128,29 @@ MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij vertrouwensregel. Je zoek
 MORFOLOGIK_RULE_NL_NL | chambre | Waarom wordt de Eerste Kamer ook wel 'chambre de réflexion' genoemd?
 MORFOLOGIK_RULE_NL_NL | chambre | Wat betekent chambre de réflexion?
 MORFOLOGIK_RULE_NL_NL | chambre | chambre de réflexion
+MORFOLOGIK_RULE_NL_NL | communitaristen | Bekende communitaristen zijn Michael Sandel en Amitai Etzioni.
 MORFOLOGIK_RULE_NL_NL | dilemmakaarten | Een lijn op de vloer met eens en oneens aan de uiteinden, drie dilemmakaarten.
 MORFOLOGIK_RULE_NL_NL | dilemmalijntje | Het dilemmalijntje
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
 MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | geoefendkomt | niveau beheerstmee bezignog niet geoefendkomt op een hoger niveau
+MORFOLOGIK_RULE_NL_NL | gescreenshot | Ook een berichtje dat verdwijnt, kan gescreenshot worden.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | id-kaart | Een bankpas en schoolpas tellen niet als identiteitsbewijs. Neem een paspoort of id-kaart mee.
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | klassenvis | een naam voor de klassenvis
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
+MORFOLOGIK_RULE_NL_NL | l'esprit | Montesquieu beschreef in 1748 in 'De l'esprit des lois' dat de macht verdeeld moet worden om de vrijheid te beschermen.
+MORFOLOGIK_RULE_NL_NL | leerlingbemiddelaars | Op veel scholen zijn leerlingbemiddelaars die helpen bij ruzies.
+MORFOLOGIK_RULE_NL_NL | leerlingmediatoren | Op veel scholen helpen leerlingmediatoren bij ruzies.
 MORFOLOGIK_RULE_NL_NL | leugenaarsdividend | Wat bedoelt men met het leugenaarsdividend?
+MORFOLOGIK_RULE_NL_NL | lois | Montesquieu beschreef in 1748 in 'De l'esprit des lois' dat de macht verdeeld moet worden om de vrijheid te beschermen.
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | maken-gebruiken-weggooien | In plaats van maken-gebruiken-weggooien worden spullen gerepareerd, hergebruikt en gerecycled.
 MORFOLOGIK_RULE_NL_NL | migratieparadox | Wat is de migratieparadox?
 MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod om iemand terug te sturen naar een land waar hij vervolgd wordt (non-refoulement)
 MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod op terugsturen naar vervolging (non-refoulement)
@@ -152,6 +170,7 @@ MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: nepnieuws, clickba
 MORFOLOGIK_RULE_NL_NL | prebunking | Begrippen bij dit thema: prebunking, bot, trol, misinformatie.
 MORFOLOGIK_RULE_NL_NL | prebunking | Wat is prebunking?
 MORFOLOGIK_RULE_NL_NL | prosperity | Bij duurzaamheidsvraagstukken spelen 'mensen, planeet en welvaart' (people, planet, prosperity). Wat bedoelt men daarmee?
+MORFOLOGIK_RULE_NL_NL | pushfactoren | Er zijn pushfactoren (zoals oorlog of armoede) en pullfactoren (zoals werk en veiligheid).
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: duurzaam, recyclen, klimaatverandering, broeikasgas, biodiversiteit, fossiele brandstof, duurzame energie, ecologische voetafdruk, Klim
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: ecologische voetafdruk, Klimaatakkoord van Parijs, eerlijke handel, duurzame ontwikkelingsdoelen, circulaire economie, greenwashing, em
 MORFOLOGIK_RULE_NL_NL | reboundeffect | Begrippen bij dit thema: reboundeffect, emissiehandel, duurzame ontwikkelingsdoelen, circulaire economie.
@@ -182,6 +201,7 @@ MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt Veiligheidsraad.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt foltering.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt humanitaire interventie.
+MORFOLOGIK_RULE_NL_NL | refoulement | Dit heet het verbod op refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Wat betekent refoulement?
 MORFOLOGIK_RULE_NL_NL | rolkaart | Voorbereiden: groepjes lezen hun rolkaart en bedenken twee argumenten.
 MORFOLOGIK_RULE_NL_NL | rolkaarten | Een eenvoudige zaak (een fiets is gestolen van het schoolplein, een verdachte zegt dat hij hem leende), rolkaarten, bewijskaarten.
@@ -225,7 +245,9 @@ MORFOLOGIK_RULE_NL_NL | socialisatoren | Doen: vul de cirkels in: wat leerde je 
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Leerlingen noemen socialisatoren en hun invloed.
 MORFOLOGIK_RULE_NL_NL | socialisatoren | Wie zijn socialisatoren?
 MORFOLOGIK_RULE_NL_NL | stromanargument | Wat is een stromanargument?
+MORFOLOGIK_RULE_NL_NL | tabletspelletjes | Niet alles gebeurt op een scherm. Filmpjes en tabletspelletjes wel.
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
+MORFOLOGIK_RULE_NL_NL | terugpesten | Niet terugpesten, bewijs bewaren, blokkeren en melden, en praten met iemand die je vertrouwt.
 MORFOLOGIK_RULE_NL_NL | tolerantieparadox | Korte tekst over de tolerantieparadox (Popper, 1945), twee casussen (verbod op een politieke partij, vrijheid van meningsuiting en haatzaaien).
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
@@ -253,9 +275,11 @@ NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen
 NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
+NL_SIMPLE_REPLACE_EEN_IEDER | Een ieder | Een ieder verbindende verdragsbepalingen gaan in Nederland boven de wet (artikel 94 Grondwet). Zo beïnvloeden het EVRM en EU-recht het Nederlandse recht.
 NL_SIMPLE_REPLACE_FAIRTRADE | fairtrade | Wat is eerlijke handel (fairtrade)?
 NL_SIMPLE_REPLACE_MEDIA_INVLOED | media invloed | Waarom hebben media invloed op de politiek?
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
+NL_SIMPLE_REPLACE_NOVIB | Novib | Voorbeelden zijn Greenpeace, Amnesty International en Oxfam Novib.
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Begrippen bij dit thema: privacy, wachtwoord, account, delen, persoonsgegevens, cyberpesten, online identiteit, digitale voetafdruk, schermtijd.
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Begrippen bij dit thema: privacy, wachtwoord, account, delen, persoonsgegevens, cyberpesten, online identiteit, digitale voetafdruk, tweestapsverificatie, AVG, 
 NL_SIMPLE_REPLACE_ONLINE_IDENTITEIT | online identiteit | Wat is je online identiteit?
@@ -294,3 +318,4 @@ U | U | Het begint met de letter U.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 VLAKBIJ | dichtbij | De gemeente regelt zaken dichtbij: straten, speeltuinen en afval.
 VLAKBIJ | dichtbij | De gemeente regelt zaken dichtbij: straten, speeltuinen, afval, paspoorten en bijstand. De gemeenteraad wordt gekozen en bepaalt de hoofdlijnen. Het college van
+XXX_DING | EU regels | Daarom maakt de EU regels, zoals de Digital Services Act en de AI-verordening.
