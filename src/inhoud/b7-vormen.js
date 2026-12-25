@@ -82,7 +82,7 @@ volgordes('regels', `
 4 | Er is ruzie op het plein. Zet de stappen in de goede volgorde. | Je stopt en haalt rustig adem > Je vertelt wat er gebeurde > Je luistert naar de ander > Samen bedenk je een oplossing | Bij een ruzie eerst rustig worden, dan vertellen en luisteren, en samen een oplossing zoeken.
 `);
 tikken('regels', `
-2 | Tik alle regels aan die in de klas gelden. | *je vinger opsteken ; *op je beurt wachten ; door de klas rennen ; *netjes met spullen omgaan | Klassenregels zorgen ervoor dat iedereen fijn kan werken.
+2 | Welke regels gelden in de klas? | *je vinger opsteken ; *op je beurt wachten ; door de klas rennen ; *netjes met spullen omgaan | Klassenregels zorgen ervoor dat iedereen fijn kan werken.
 5 | Tik alles aan wat een wet is (en dus door de overheid is gemaakt). | *de leerplicht ; de huisregel dat je om 8 uur naar bed moet ; *de verkeersregels ; *het verbod op stelen ; de regel dat je in de klas je pet afzet | Wetten gelden voor iedereen in het land. Huisregels en schoolregels gelden alleen thuis of op school.
 `);
 saboteurs('regels', `
@@ -240,7 +240,7 @@ volgordes('nieuws', `
 5 | Zo maakt een journalist een nieuwsbericht. Zet de stappen in de goede volgorde. | De journalist hoort over een gebeurtenis > Hij zoekt uit wat er echt gebeurd is > Hij checkt het bij minstens twee bronnen > Hij schrijft het bericht en de redactie controleert het | Goede journalisten controleren hun informatie bij meerdere bronnen voordat ze iets publiceren.
 `);
 tikken('nieuws', `
-4 | Tik alle woorden aan die laten zien dat het een mening is. | Het museum gaat morgen open. ; *Ik vind ; *het mooiste ; *volgens mij ; Er kwamen 500 bezoekers. | Een mening herken je aan woorden als "ik vind", "volgens mij" en "het mooiste". Een feit kun je controleren.
+4 | Welke woorden laten zien dat het een mening is? | Het museum gaat morgen open. ; *Ik vind ; *het mooiste ; *volgens mij ; Er kwamen 500 bezoekers. | Een mening herken je aan woorden als "ik vind", "volgens mij" en "het mooiste". Een feit kun je controleren.
 `);
 saboteurs('nieuws', `
 5 | Lees wat Mila vertelt over feiten en meningen. | Een feit kun je controleren. ; "Amsterdam is de hoofdstad van Nederland" is een feit. ; *"Voetbal is de leukste sport" is een feit. ; Een mening is wat iemand vindt. | mening / een mening | "De leukste sport" is wat iemand vindt: een mening.
@@ -299,7 +299,7 @@ saboteurs('europa', `
 9 | Lees de uitleg over de instellingen van de EU. | De Europese Commissie bestaat uit één commissaris per lidstaat. ; *Het Europees Parlement wordt benoemd door de regeringen. ; In de Raad van de EU zitten ministers van de lidstaten. ; De Europese Raad bestaat uit de regeringsleiders. | gekozen / door de burgers gekozen / burgers | Het Europees Parlement wordt gekozen door de burgers van de EU.
 `);
 volgordes('regels', `
-2 | Zo ga je in de klas naar de wc. Zet de stappen in de goede volgorde. | Je steekt je vinger op > De juf zegt dat het mag > Je pakt het wc-kaartje > Je gaat rustig naar de wc | Regels in de klas zorgen dat het rustig blijft.
+2 | Zo ga je naar de wc. Zet de stappen in de goede volgorde. | Je steekt je vinger op > De juf zegt dat het mag > Je pakt het wc-kaartje > Je gaat rustig naar de wc | Regels in de klas zorgen dat het rustig blijft.
 `);
 saboteurs('regels', `
 3 | Lees wat Fleur vertelt over de regels in de klas. | In onze klas hebben we samen regels gemaakt. ; We steken onze vinger op als we iets willen zeggen. ; *Als iemand praat, praten we er doorheen. ; We ruimen samen de klas op. | luisteren / luisteren we / zijn we stil | Als iemand praat, luister je. Dan kan iedereen zijn beurt krijgen.
@@ -359,7 +359,7 @@ saboteurs('verzorgingsstaat', `
 7 | Lees de uitleg over belasting. | De overheid heft belasting. ; Met dat geld betaalt ze bijvoorbeeld wegen en onderwijs. ; *Wie meer verdient, betaalt in Nederland minder belasting. ; Dat heet een progressief belastingstelsel. | meer / juist meer | Bij een progressief stelsel betaal je over een hoger inkomen een hoger percentage belasting.
 `);
 volgordes('online', `
-2 | Je ziet iets geks of naars op de tablet. Zet de stappen in de goede volgorde. | Je stopt met kijken > Je vertelt het aan een volwassene > Samen kijken jullie wat je moet doen | Zie je iets naars? Stop en vertel het aan een volwassene.
+2 | Je ziet iets naars op de tablet. Zet de stappen in de goede volgorde. | Je stopt met kijken > Je vertelt het aan een volwassene > Samen kijken jullie wat je moet doen | Zie je iets naars? Stop en vertel het aan een volwassene.
 `);
 saboteurs('online', `
 3 | Lees de tips voor veilig internetten. | Je deelt je wachtwoord met niemand. ; *Je klikt op elke link die je krijgt. ; Je vraagt hulp als je iets naars ziet. ; Je bent online net zo aardig als in het echt. | niet / niet zomaar / niet op elke link | Klik niet zomaar op links: ze kunnen naar nep-websites of virussen leiden.
@@ -373,7 +373,7 @@ saboteurs('nieuws', `
 
 // ===== Groep 3-5: meer tikvragen, zodat er minder meerkeuze is (ronde 9, stap 3) =====
 tikken('bestuur', `
-2 | Tik aan wat de gemeente voor je wijk doet. | *het afval ophalen ; *een speeltuin maken ; de koning kiezen ; *lantaarnpalen neerzetten | De gemeente zorgt voor dingen dicht bij huis, zoals afval, speeltuinen en straatlicht.
+2 | Wat doet de gemeente voor je wijk? | *het afval ophalen ; *een speeltuin maken ; de koning kiezen ; *lantaarnpalen neerzetten | De gemeente zorgt voor dingen dicht bij huis, zoals afval, speeltuinen en straatlicht.
 `);
 tikken('verkiezingen', `
 3 | Tik aan wat bij verkiezingen hoort. | *stemmen ; *een stembiljet ; *een stemhokje ; een verjaardagstaart | Bij verkiezingen ga je naar een stemhokje en kleur je een vakje op het stembiljet.
@@ -388,7 +388,7 @@ tikken('basiswaarden', `
 2 | Tik aan wat eerlijk is in de klas. | *iedereen mag meedoen ; *om de beurt praten ; alleen je vrienden laten kiezen ; *samen de regels maken | Eerlijk is: iedereen telt mee en iedereen krijgt een beurt.
 `);
 tikken('dialoog', `
-2 | Tik aan wat je doet als je goed luistert. | *de ander aankijken ; *laten uitpraten ; door de ander heen praten ; *een vraag stellen | Goed luisteren is: aankijken, laten uitpraten en vragen stellen.
+2 | Wat doe je als je goed luistert? | *de ander aankijken ; *laten uitpraten ; door de ander heen praten ; *een vraag stellen | Goed luisteren is: aankijken, laten uitpraten en vragen stellen.
 `);
 tikken('identiteit', `
 2 | Tik aan wat bij jou als persoon hoort. | *je naam ; *wat je leuk vindt ; *je familie ; de kleur van de lucht | Wie je bent, gaat over je naam, je familie en wat je leuk vindt.
@@ -403,7 +403,7 @@ tikken('discriminatie', `
 3 | Tik aan wat je kunt doen als een kind wordt buitengesloten. | *het kind vragen mee te spelen ; *het tegen de juf zeggen ; meelachen met de anderen ; *zeggen dat het niet eerlijk is | Als je ziet dat iemand wordt buitengesloten, help je door het kind erbij te halen of het te vertellen.
 `);
 tikken('meedoen', `
-2 | Tik aan hoe je kunt helpen in je buurt. | *afval oprapen ; *een buurvrouw helpen met boodschappen ; *meedoen met een opruimdag ; de straat vies maken | Meedoen is iets doen voor een ander of voor je buurt.
+2 | Hoe help je in je buurt? | *afval oprapen ; *een buurvrouw helpen met boodschappen ; *meedoen met een opruimdag ; de straat vies maken | Meedoen is iets doen voor een ander of voor je buurt.
 `);
 tikken('duurzaam', `
 1 | Tik aan wat goed is voor de aarde. | *het licht uitdoen ; *afval scheiden ; een lamp de hele nacht aanlaten ; *met de fiets gaan | Licht uit, afval scheiden en fietsen zijn goed voor de aarde.
