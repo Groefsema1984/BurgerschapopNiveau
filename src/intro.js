@@ -120,7 +120,11 @@ function introKlaar(){
     S.intro[t.id+'.'+introBand(n)]=S.intro[t.id+'.'+introBand(n)]||Date.now(); for(let m=t.van;m<n;m++){ S.intro[t.id+'.n'+m]=S.intro[t.id+'.n'+m]||Date.now(); S.intro[t.id+'.'+introBand(m)]=S.intro[t.id+'.'+introBand(m)]||Date.now() } }   // band en lagere niveaus van dit thema tellen als gezien
   bewaar(false);
   try{ stopVoorlezen() }catch(e){}
-  const it=INTRO_IT; INTRO_IT=null; if(it) _toonItemIntro(it); else go('thema',{th:p.th});
+  let it=INTRO_IT; INTRO_IT=null;
+  // keuring 16 (25-12, H1): een begripsvraag werd gemaakt vóór de uitleg vooraf; maak hem opnieuw, zodat de eerste vraag na de
+  // uitleg ook al de situatie of 'kiezen uit 3' krijgt (dat kan pas als de uitleg getoond is)
+  if(it&&/\.\d+b$/.test(it.ld)&&typeof maakItem==='function'){ try{ const nw=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm:it.vorm}); if(nw){ for(const k of ['tussen','leeropdracht','herkomst']) if(it[k]!==undefined) nw[k]=it[k]; it=nw } }catch(e){} }
+  if(it) _toonItemIntro(it); else go('thema',{th:p.th});
 }
 function introStop(){ try{ stopVoorlezen() }catch(e){} if(INTRO_IT){ INTRO_IT=null; stopSessie() } else go('thema',{th:(param||{}).th}) }
 SCHERMEN.intro=function(p){
