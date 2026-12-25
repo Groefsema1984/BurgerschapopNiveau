@@ -129,7 +129,7 @@ function gesprekGehad(){ try{ return JSON.parse(localStorage.getItem(GESPREK_SLE
 function gesprekNoteer(k){ try{ const g=gesprekGehad(); g[k]=1; localStorage.setItem(GESPREK_SLEUTEL,JSON.stringify(g)) }catch(e){} }
 function gesprekVraag(t,n){ const v=GESPREK[t.id]; if(!v) return null; return n<=4?(v[0]||null):(v[1]||null) }
 const _startOefenGesprek=startOefen;
-startOefen=function(ctx){ const r=_startOefenGesprek(ctx); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
+startOefen=function(ctx,vormenVan){ const r=_startOefenGesprek(ctx,vormenVan); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
 // Welk thema hoort bij deze ronde? Een thema-ronde, of een thema dat in deze ronde de 80% haalde.
 function gesprekThema(){
   if(!SES||SES.soort!=='oefen'||!SES.ctx||SES.ctx.opdracht) return null;
