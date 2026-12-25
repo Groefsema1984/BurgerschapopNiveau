@@ -1,4 +1,4 @@
-#meldwoorden 2 burgerschap
+#meldwoorden 3 burgerschap
 #blok
 account
 adres
@@ -557,6 +557,7 @@ andeee
 andel
 andelst
 anderea
+anderen
 andi
 andie
 andijk
@@ -1099,6 +1100,7 @@ benoit
 benoite
 benoît
 benschop
+bent
 bente
 bentelo
 benthe
@@ -1469,6 +1471,7 @@ bunny
 bunschoten-spakenburg
 burak
 burdaard
+buren
 burgerbrug
 burgerveen
 burgh-haamstede
@@ -2083,6 +2086,7 @@ daisy
 dakota
 dale
 dalem
+dalen
 dalenna
 dalerpeel
 dalerveen
@@ -2191,6 +2195,7 @@ dax
 dayle
 dayna
 ddene
+de
 dean
 deana
 deane
@@ -2326,6 +2331,7 @@ diena
 diepenheim
 diepenveen
 dierdre
+dieren
 diessen
 diete
 dieter
@@ -2334,6 +2340,7 @@ diever
 dieverbrug
 diewke
 diffelen
+dijken
 dikra
 dila
 dilan
@@ -2571,6 +2578,7 @@ ebonee
 ebony
 ebru
 ece
+echt
 echteld
 echten
 echtenerbrug
@@ -2581,6 +2589,7 @@ edam
 eddi
 eddie
 eddy
+ede
 edee
 edeline
 eden
@@ -2612,6 +2621,7 @@ eelderwolde
 eemdijk
 eemnes
 eemshaven
+een
 een-west
 eenrum
 eenum
@@ -2714,6 +2724,7 @@ elizabeth
 elizan
 elize
 elka
+elke
 elkenrade
 ell
 ella
@@ -3681,6 +3692,7 @@ han
 hana
 hanae
 hanane
+handel
 hank
 hanna
 hannah
@@ -3783,6 +3795,7 @@ hedwiga
 hedy
 hee
 heeg
+heel
 heelsum
 heelweg
 heemserveen
@@ -3845,6 +3858,7 @@ heloise
 helsa
 helvoirt
 helyn
+hem
 hemelum
 hemmen
 hempens
@@ -3939,6 +3953,7 @@ hoenderloo
 hoensbroek
 hoenzadriel
 hoevelaken
+hoeven
 hollandscheveld
 holli
 hollie
@@ -3996,6 +4011,7 @@ huijbergen
 huisduinen
 huisseling
 huissen
+huizen
 huizinge
 hulda
 hulsberg
@@ -5375,6 +5391,7 @@ lettele
 letti
 lettie
 letty
+leunen
 leur
 leusden
 leuth
@@ -5579,6 +5596,7 @@ lonna
 lonne
 lonni
 lonnie
+loon
 loosbroek
 loosdrecht
 loozen
@@ -5630,6 +5648,7 @@ lorrin
 lorry
 lory
 losdorp
+losser
 lot
 lothar
 lotta
@@ -5824,6 +5843,7 @@ mady
 mae
 maegan
 maeva
+mag
 magali
 magalie
 magda
@@ -6548,6 +6568,7 @@ morgana
 morgane
 morganica
 morganne
+morgen
 moria
 mories
 moris
@@ -7294,6 +7315,7 @@ peperga
 pepi
 pepijn
 pepita
+per
 peri
 peria
 perl
@@ -8819,6 +8841,7 @@ trudey
 trudi
 trudie
 trudy
+trui
 trula
 tuana
 tubbergen
@@ -8924,6 +8947,7 @@ valry
 valthe
 valthermond
 valérie
+van
 vanda
 vanessa
 vania
@@ -9111,6 +9135,7 @@ waaksens
 waal
 waalre
 waalwijk
+waarde
 waardenburg
 waarder
 waardhuizen
@@ -9296,6 +9321,7 @@ windraak
 windy
 wini
 winifred
+winkel
 winna
 winnah
 winne
@@ -9545,6 +9571,7 @@ zenia
 zenna
 zennewijnen
 zeno
+zetten
 zevenaar
 zevenbergen
 zevenhoven
@@ -10387,7 +10414,6 @@ den
 denk
 denken
 denker
-denkfout
 denkt
 departement
 der
@@ -10629,7 +10655,6 @@ euro's
 euroland
 euthanasie
 even
-evenredig
 evenredige
 evenveel
 evenwicht
@@ -10737,7 +10762,6 @@ gecontroleerd
 gecontroleerde
 gedaan
 gedachte
-gedachte-experiment
 gedeeld
 gedeelde
 gedoogpartner
@@ -11674,7 +11698,6 @@ meepraten
 meer
 meerdere
 meerderheid
-meerderheidsstelsel
 meervoudige
 meest
 meestal
@@ -11802,7 +11825,6 @@ moslimdiscriminatie
 moslims
 motie
 motiveren
-mozaïek
 multiculturele
 munt
 munten
@@ -11887,11 +11909,11 @@ nieuwsgierig
 nieuwssite
 nieuwssites
 nieuwswaarde
+niveau
 nodig
 noemen
 noemt
 nog
-non-refoulement
 nood
 noodtoestand
 noodwetten
@@ -11920,7 +11942,6 @@ omgekeerde
 omgeving
 omroep
 omroepen
-omslag
 omslagstelsel
 omstandigheden
 omvat
@@ -12337,7 +12358,6 @@ probeert
 proberen
 probleem
 problemen
-procedure
 procedures
 procent
 proces
@@ -12641,7 +12661,6 @@ seksuele
 selecteren
 selectie
 selectieve
-september
 serieus
 sexting
 sextortion
@@ -12675,7 +12694,6 @@ smaad
 smaak
 smelt
 smelten
-smeltkroes
 smiley
 sms'en
 snappen
@@ -12695,7 +12713,6 @@ snoepzak
 sociaal
 sociaaldemocraten
 sociaaldemocratie
-sociaaldemocratisch
 sociaaldemocratische
 sociale
 socialisatie
@@ -13200,7 +13217,6 @@ verandering
 verandert
 verantwoordelijk
 verantwoordelijkheid
-verband
 verbergen
 verbeteren
 verbieden
@@ -13443,7 +13459,6 @@ volgorde
 volgt
 volk
 volksgezondheid
-volksraadpleging
 volksvertegenwoordiger
 volksvertegenwoordiging
 volksverzekering
@@ -13822,3 +13837,320 @@ zwemclub
 zwemdiploma
 zwijgrecht
 én
+#groep
+aan je ouders vragen
+abonnement opzeggen
+achteraf betalen
+afval ophalen
+algemeen belang
+algemene rekenkamer
+alle kinderen
+allebei is prima
+alleen je ouders
+allemaal anders
+allerlei soorten mensen samen
+amerikaanse dollar
+amnesty international
+autoriteit persoonsgegevens
+bedrijf van het product
+belasting betalen
+besluiten en beleid
+betalen met je bankpas
+bij de bestuursrechter
+bij de gemeente
+bij een gemeente
+bij het gemeentehuis
+bij het gft-afval
+bij het jeugdjournaal
+bij het oud papier
+bij het plastic
+bij je voetbalteam
+bijvoorbeeld het jeugdjournaal
+bkr registratie
+botsende grondrechten
+bruto loon
+buiten sluiten
+burgemeester en de wethouders
+burgerlijke ongehoorzaamheid
+caribisch nederland
+catch allpartij
+censuur vooraf
+chambre de reflexion
+chambre de réflexion
+checks and balances
+circulaire economie
+civiel recht
+civiele zaak
+commissariaat voor de media
+commissaris van de koning
+constitutioneel hof
+constitutionele monarchie
+constitutionele toetsing
+controleerbaar feit
+dan bots je niet
+dan is het eerlijk
+dank je wel
+dank je wel zeggen
+dat is een vooroordeel
+dat is haar keuze
+dat je iets koopt
+demonstratie houden
+den haag
+dichtdoen tijdens het poetsen
+digital services act
+digitale voetafdruk
+doet de ander pijn
+door te werken
+dualisme en monisme
+duurzame energie
+duurzame ontwikkelingsdoelen
+ecologische voetafdruk
+eerlijke handel
+eerst je ouder vragen
+eerste kamer
+eigendom tegenover gezondheid
+electorale volatiliteit
+elke vier jaar
+elke vijf jaar
+er iets mee knutselen
+ethisch relativisme
+etnisch profileren
+europees hof van justitie
+europees parlement
+europese commissie
+europese raad
+europese unie
+even diep ademhalen
+evenredige vertegenwoordiging
+extraparlementair kabinet
+eén stem
+fiets geeft geen uitlaatgassen
+fossiele brandstof
+foto is bewerkt
+gebedshuis van christenen
+gebedshuis van joden
+gebedshuis van moslims
+geboorte van jezus
+gedeputeerde staten
+geheime stemming
+gekwalificeerde meerderheid
+geld bewaren voor later
+geld dat je uitgeeft
+gelijk behandelen
+gelijke behandeling
+gemeenschappelijke regeling
+genoeg eten
+gerucht dat niet klopt
+gespreide verantwoordelijkheid
+gesprek of iets goedmaken
+gevolmachtigde minister
+gezondheid en vrijheid
+glazen plafond
+goed doel
+groei betaalt schone techniek
+grote mensen
+hem inleveren voor statiegeld
+hij kiest geen partij
+hij vraagt het eerst
+hoeveel geld iets kost
+hof van justitie
+hoge raad
+hoger beroep
+hoogste rechter van nederland
+horizontale werking
+humanitaire interventie
+hun nadeel goedmaken
+ieder twee
+iedereen is evenveel waard
+iedereen is uniek
+iedereen mag iets zeggen
+iedereen telt mee
+iemand iets laten willen
+in brussel en straatsburg
+in de glasbak
+in de krant
+in de rechtbank
+in den haag
+in een kerk
+in een moskee
+in een spaarpot
+in een stemlokaal
+in een synagoge
+in het gemeentehuis
+in het verkiezingsprogramma
+indirecte discriminatie
+informele sanctie
+interbestuurlijk toezicht
+internationaal strafhof
+interne markt
+is reclame
+is waarschijnlijk een nepsite
+is werkelijk zo gebeurd
+je bent stil
+je dekt de tafel
+je doet samen dingen
+je helpt haar
+je keuze laten tellen
+je laat anderen uitpraten
+je luistert en wacht
+je ouders
+je speelt niet vals
+je sportclub
+je spreekt de waarheid
+je vinger opsteken
+je vraagt het
+je wacht
+je zegt het eerlijk
+je zegt het niet
+kan reclame zijn
+kijken naar de gevolgen
+klassiek grondrecht
+klimaatakkoord van parijs
+koning en de ministers
+korter douchen
+kunstmatige intelligentie
+lief berichtje
+links en rechts
+lopen of fietsen
+maatschappelijk dilemma
+maatschappelijk middenveld
+maatschappelijke stage
+materiele gelijkheid
+materiële gelijkheid
+meervoudige identiteit
+mening van de schrijver
+met een rood potlood
+met euro's
+met geld
+minister president
+minister treedt af
+multiculturele samenleving
+naar de kringloop brengen
+naar de politie
+nagaan of beweringen kloppen
+nationale ombudsman
+nationale soevereiniteit
+native advertising
+negatieve vrijheid
+netto loon
+nieuws speciaal voor kinderen
+normen verschillen per cultuur
+officier van justitie
+om de beurt schommelen
+om de beurt spelen
+om meer te verkopen
+om mensen te misleiden
+omgekeerd zoeken op afbeelding
+ongeveer dertig
+online identiteit
+online pesten
+oordeel uitstellen
+open overheid
+openbaarheid van bestuur
+openbare orde
+overbruggend sociaal kapitaal
+passief kiesrecht
+persoonlijke aanval
+plantjes water geven
+pluriforme samenleving
+politicus bedreigen
+politieke gezindheid
+politieke participatie
+politieke partij
+positieve discriminatie
+privatisering van geloof
+progressief en conservatief
+provinciale staten
+publieke omroep
+raad controleert het college
+raad kan hem ontslaan
+raad van europa
+raad van state
+raad voor de journalistiek
+recht om te spelen
+recht op goede zorg
+recht op onderwijs
+recht op privacy
+recht van enquete
+recht van enquête
+recht van initiatief
+rechter commissaris
+rechterlijk activisme
+rechterlijke macht
+reclame wil iets verkopen
+regering en het parlement
+retrospectief stemmen
+ruim de helft
+samen beslissen
+seksuele gerichtheid
+seksuele oriëntatie
+seksuele voorkeur
+selectieve berichtgeving
+sociaal grondrecht
+sociale bewijskracht
+sociale cohesie
+sociale controle
+sociale identiteit
+sociale mobiliteit
+sociale ongelijkheid
+sorry zeggen
+speciale preventie
+spullen die je weggooit
+staat geleid door religie
+staten generaal
+strategisch stemmen
+tafels opruimen
+tempel van hindoes
+tirannie van de meerderheid
+trias politica
+trui aantrekken
+tweede kamer
+uitspraak over wat hoort
+uitvoerende macht
+van de europese unie
+veel steun bij betrokkenen
+veilig huis
+veiligheid en privacy
+verborgen reclame
+verdrietig en alleen
+verenigd koninkrijk
+verenigde naties
+verschillende belangen botsen
+verticale werking
+via buitenparlementaire actie
+voor alle kinderen
+voor iedereen in nederland
+voorlopige hechtenis
+voorzitter van het waterschap
+vrij verkeer
+vrijheid en solidariteit
+vrijheid van godsdienst
+vrijheid van het individu
+vrijheid van levensovertuiging
+vrijheid van meningsuiting
+vrijheid van onderwijs
+vrijheid van vereniging
+waar informatie vandaan komt
+wat hij heeft gezien
+wat iemand vindt
+wat is er
+wat je leuk vindt
+we luisteren naar elkaar
+we stemmen allemaal
+weer heel maken
+wet verwerpen
+wetgevende macht
+wie heeft dit gemaakt
+wie je bent
+wij zij denken
+ze krijgt schulden
+ze zorgt voor speeltuinen
+zeggen wat je voelt
+zelf vergelijken
+zes weken sparen
+zijn tas dragen
+zodat je het onthoudt
+zodat je snel koopt
+zodat kinderen het willen
+zorg voor de natuur
+zwemclub die er traint
