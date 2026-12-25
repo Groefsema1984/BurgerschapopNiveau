@@ -89,10 +89,13 @@ function themaKern(t,n){
   if(b===3) return j[3]||j[1]||t.kern;
   return t.kern;
 }
+// precies de begrippen die de begrippenvraag van dit niveau vraagt (t.introPool, hooguit 8), anders de 4 nieuwste
 function introBegrippen(t,n){
+  const p=t.introPool&&t.introPool[n]; if(p&&p.length) return p.slice().sort((a,c)=>c[2]-a[2]);
   return t.begrippen.filter(x=>x[2]<=n&&!(x[3]<n)).sort((a,c)=>c[2]-a[2]).slice(0,4);
 }
-const introSleutel = (t,n) => t.id+'.'+introBand(n);
+// een niveau met nieuwe begrippen krijgt een eigen uitleg vooraf (eerst leren, dan oefenen); verder één per band
+const introSleutel = (t,n) => t.begrippen.some(x=>x[2]===n&&!(x[3]<n))?t.id+'.n'+n:t.id+'.'+introBand(n);
 function introThema(it){ const ld=it&&LD[it.ld]; return ld&&THEMAS[ld.tv-1] }
 function introNodig(it){
   if(!it||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||['herhaal','spiegel','onderhoud','succes'].includes(it.bron)) return false;

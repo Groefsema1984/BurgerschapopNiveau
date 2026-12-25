@@ -109,19 +109,27 @@ function themaLeerdoelen(t){
     // checkronde 17-12: te weinig over? Sla dan in elk geval de begrippen over die op dit niveau of een niveau ernaast al gevraagd worden.
     // Vanaf groep 7 (niveau 5) vervalt de begrippenvraag als er dan geen 2 begrippen overblijven: het thema-leerdoel vraagt ze al.
     const bgPool=recentPool(bgVraag.length>=2?bgVraag:bgBuur.length>=2?bgBuur:bg,n);
-    if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
+    // feedback Sander 25-12 (begripsvragen te moeilijk, ook in het begin): de uitleg vooraf toont precies de begrippen die dit niveau vraagt,
+    // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
+    (t.introPool=t.introPool||{})[n]=bgPool;
+    if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (Sander): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
       maak:r=>{ const b=r.pick(bgPool), ander=bg.filter(x=>x!==b&&!botst(x[0],b[0]));   // ronde 14-12: ook bij 2 of 3 overgebleven begrippen alleen die vragen (minder bijna-dubbel)
         // uitleg per foute keuze (verbeterronde 8): laat zien wat het verkeerd gekozen begrip wél betekent
-        return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
+        const uitPool=ander.filter(x=>bgPool.includes(x));
+        return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),foutPool:uitPool.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
               ffb:Object.fromEntries(ander.map(x=>[Cap(x[1]),[`Dat is de uitleg bij ${x[0]}. Je zoekt ${b[0]}.`,'begrip']]))}
-          : {vraag:`Welk begrip past bij deze uitleg?<br><i>${metPunt(Cap(b[1]))}</i>`,goed:b[0],fout:ander.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
+          : {vraag:`Welk begrip past bij deze uitleg?<br><i>${metPunt(Cap(b[1]))}</i>`,goed:b[0],fout:ander.map(x=>x[0]),foutPool:uitPool.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
               ffb:Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']]))} },
+      // begripsvragen in stapjes (feedback 25-12, advies 16): bij oefenen kies je de eerste 3 keer uit 3 (2 woorden die je net in de uitleg
+      // vooraf zag), daarna uit 4. Afleiders eerst uit de woorden van dit niveau.
+      gen:function(r){ const v=this.maak(r), oefen=typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof S!=='undefined'&&S&&S.ld, s=oefen?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
+        let f=ODD(v.foutPool,k,r,uit); if(f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },
       koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(bg)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     const tb=bg.filter(typbaar), tbPool=recentPool(tb,n);
-    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
+    if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
       uitleg:'Begrippen bij dit thema: '+kortLijst(tbPool)+'.',
       // afleiders eerst uit dezelfde nieuwe begrippen (anders is het goede antwoord vaak het langste woord)
       gen:r=>{ const b=r.pick(tbPool), mag=x=>x!==b&&!botst(x[0],b[0]); let f=ODD(tbPool.filter(mag).map(x=>x[0]),3,r,[b[0]]);
@@ -209,7 +217,7 @@ thema({id:'meedoen',dom:'M',naam:'Bijdragen aan de samenleving',ic:'🙋',van:1,
 thema({id:'duurzaam',dom:'M',naam:'Duurzaamheid en de wereld',ic:'🌱',van:4,tot:12,kd:'po 21B · vo 20B (duurzaamheidsvraagstukken)',
   kern:['Duurzaam leven betekent zo leven dat mensen later ook nog goed kunnen leven op aarde.','Duurzaamheidsvraagstukken gaan bijvoorbeeld over klimaat, energie, biodiversiteit, voeding en afval.','Bij zulke vraagstukken botsen belangen: van mensen nu en later, hier en elders.','Je kunt bijdragen: minder verspillen, recyclen en meepraten.'],
   begrippen:[['duurzaam','zo leven dat de aarde later nog goed is',4],['recyclen','van oud materiaal of afval nieuwe spullen maken',4],['klimaatverandering','de aarde warmt op en het weer wordt extremer, vooral door broeikasgassen',5],['broeikasgas','gas zoals CO2 dat warmte vasthoudt in de atmosfeer',6],['biodiversiteit','hoeveel verschillende soorten planten en dieren er in een gebied leven',6],['fossiele brandstof','aardgas, aardolie of steenkool uit de grond. Ze zijn heel lang geleden ontstaan en raken op',5],['duurzame energie','stroom of warmte die niet opraakt, zoals uit zon en wind',5],['ecologische voetafdruk','hoeveel ruimte en grondstoffen jouw manier van leven gebruikt',6],['Klimaatakkoord van Parijs','afspraak van bijna alle landen (2015) om de opwarming van de aarde te beperken',7],['eerlijke handel','kopen en verkopen waarbij de makers een redelijke prijs krijgen',6],['duurzame ontwikkelingsdoelen','17 doelen van de Verenigde Naties voor een betere wereld in 2030',8],['circulaire economie','manier van produceren zonder afval: grondstoffen worden steeds opnieuw gebruikt',8]]});
-thema({id:'geld',dom:'M',naam:'Omgaan met geld',ic:'💶',van:1,tot:9,kd:'po 21B · financiële vaardigheden (Wijzer in geldzaken) · ML D/E',
+thema({id:'geld',dom:'M',naam:'Omgaan met geld',ic:'💶',van:1,tot:9,kd:'po 21B · M&M po 28A · financiële vaardigheden (Wijzer in geldzaken) · ML D/E',
   kern:['Je kunt geld maar één keer uitgeven. Maak een plan: wat komt erin (inkomsten) en wat gaat eruit (uitgaven)?','Sparen is geld bewaren voor later. Lenen kost geld: je betaalt het terug, met rente erbij.','Reclame en aanbiedingen proberen je iets te laten kopen dat je misschien niet nodig hebt.','Pas op met achteraf betalen en abonnementen: kleine bedragen kunnen samen een schuld worden.'],
   begrippen:[['inkomsten','geld dat je krijgt, zoals zakgeld',2],['uitgaven','het geld dat je uitgeeft',2],['sparen','geld bewaren voor later',2],['budget','het bedrag dat je voor iets kunt uitgeven',4],['lenen','geld krijgen dat je later terug moet betalen',3],['rente','extra geld dat je betaalt bij lenen of krijgt bij sparen',4],['schuld','geld dat je nog moet terugbetalen',3],['pinnen','betalen met je bankpas',3],['abonnement','vaste betaling elke maand of elk jaar voor een dienst',4],['impulsaankoop','iets kopen zonder erover na te denken',5],['bruto loon','wat je verdient voordat er belasting en premies af gaan',6],['netto loon','wat je na aftrek van belasting echt op je rekening krijgt',6],['achteraf betalen','nu iets kopen en het geld pas later overmaken; een vorm van lenen',6],['phishing','oplichting via een nepbericht of nepsite om je bankgegevens te stelen',6],['geldezel','iemand die zijn bankrekening uitleent aan criminelen; dat is strafbaar',7],['BKR-registratie','lijst bij een bureau met je leningen en achterstanden',8]]});
 thema({id:'verzorgingsstaat',dom:'M',naam:'Werk, belasting en verzorgingsstaat',ic:'🏥',van:6,tot:12,kd:'vo 20B · ML D (verzorgingsstaat, havo/vwo), E3',

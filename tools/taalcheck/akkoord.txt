@@ -109,9 +109,13 @@ MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: kiesrecht, po
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: volatiliteit, catch-allpartij, opkomstplicht, districtenstelsel, polarisatie.
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: volatiliteit, catch-allpartij, opkomstplicht, kiesdeler, districtenstelsel, populisme, polarisatie.
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Begrippen bij dit thema: volatiliteit, catch-allpartij, opkomstplicht.
+MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij catch-allpartij. Je zoekt volatiliteit.
+MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij districtenstelsel. Je zoekt catch-allpartij.
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij formatie. Je zoekt catch-allpartij.
+MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij opkomstplicht. Je zoekt catch-allpartij.
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij passief kiesrecht. Je zoekt catch-allpartij.
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij verkiezingsprogramma. Je zoekt catch-allpartij.
+MORFOLOGIK_RULE_NL_NL | catch-allpartij | Dat is de uitleg bij volatiliteit. Je zoekt catch-allpartij.
 MORFOLOGIK_RULE_NL_NL | catch-allpartij | Wat betekent catch-allpartij?
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
@@ -119,9 +123,13 @@ MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion, informateur, vertrouwensregel, minderheidskabinet, extraparlementair kabinet.
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: chambre de réflexion, informateur.
 MORFOLOGIK_RULE_NL_NL | chambre | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Nationale ombudsman. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Raad van State. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij Statuut. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij chambre de réflexion. Je zoekt Nationale ombudsman.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij chambre de réflexion. Je zoekt informateur.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij demissionair. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij informateur. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij recht van initiatief. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij rijksministerraad. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | chambre | Dat is de uitleg bij vertrouwensregel. Je zoekt chambre de réflexion.
@@ -195,6 +203,8 @@ MORFOLOGIK_RULE_NL_NL | refoulement | Begrippen bij dit thema: verdrag, Amnesty 
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij Amnesty International. Je zoekt refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij Europees Hof voor de Rechten van de Mens. Je zoekt refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij Kinderombudsman. Je zoekt refoulement.
+MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij Veiligheidsraad. Je zoekt refoulement.
+MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij foltering. Je zoekt refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij humanitaire interventie. Je zoekt refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij mensenrecht. Je zoekt refoulement.
 MORFOLOGIK_RULE_NL_NL | refoulement | Dat is de uitleg bij refoulement. Je zoekt Europees Hof voor de Rechten van de Mens.
@@ -211,9 +221,13 @@ MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: chambre de réflex
 MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: chambre de réflexion, informateur.
 MORFOLOGIK_RULE_NL_NL | réflexion | Begrippen bij dit thema: kabinet, minister, minister-president, Tweede Kamer, Eerste Kamer, Staten-Generaal, Prinsjesdag, troonrede, Miljoenennota, ministeriële
 MORFOLOGIK_RULE_NL_NL | réflexion | Chambre de réflexion: de Eerste Kamer als plek die rustig naar de kwaliteit van wetten kijkt.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Nationale ombudsman. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Raad van State. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij Statuut. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij chambre de réflexion. Je zoekt Nationale ombudsman.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij chambre de réflexion. Je zoekt informateur.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij demissionair. Je zoekt chambre de réflexion.
+MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij informateur. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij recht van initiatief. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij rijksministerraad. Je zoekt chambre de réflexion.
 MORFOLOGIK_RULE_NL_NL | réflexion | Dat is de uitleg bij vertrouwensregel. Je zoekt chambre de réflexion.
@@ -234,11 +248,14 @@ MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, be
 MORFOLOGIK_RULE_NL_NL | socialisator | Begrippen bij dit thema: waarde, norm, beleefdheid, eerlijkheid, socialisatie, socialisator, cultuur, subcultuur, sociale controle, sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij beleefdheid. Je zoekt socialisator.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij cultuur. Je zoekt socialisator.
+MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij eerlijkheid. Je zoekt socialisator.
+MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij informele sanctie. Je zoekt socialisator.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij sanctie. Je zoekt socialisator.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij sociale controle. Je zoekt socialisator.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisatie. Je zoekt socialisator.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt beleefdheid.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt eerlijkheid.
+MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt informele sanctie.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij socialisator. Je zoekt waarde.
 MORFOLOGIK_RULE_NL_NL | socialisator | Dat is de uitleg bij subcultuur. Je zoekt socialisator.
 MORFOLOGIK_RULE_NL_NL | socialisator | Wat betekent socialisator?
@@ -297,7 +314,9 @@ RECHTERLIJK | rechterlijk | Begrippen bij dit thema: constitutioneel hof, rechte
 RECHTERLIJK | rechterlijk | Begrippen bij dit thema: constitutioneel hof, rechterlijk activisme.
 RECHTERLIJK | rechterlijk | Begrippen bij dit thema: trias politica, wetgevende macht, uitvoerende macht, rechterlijke macht, Montesquieu, rechtsstaat, legaliteitsbeginsel, willekeur, dict
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij constitutioneel hof. Je zoekt rechterlijk activisme.
+RECHTERLIJK | rechterlijk | Dat is de uitleg bij incompatibiliteit. Je zoekt rechterlijk activisme.
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij legaliteitsbeginsel. Je zoekt rechterlijk activisme.
+RECHTERLIJK | rechterlijk | Dat is de uitleg bij noodtoestand. Je zoekt rechterlijk activisme.
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt constitutioneel hof.
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt noodtoestand.
 RECHTERLIJK | rechterlijk | Dat is de uitleg bij rechterlijk activisme. Je zoekt uitvoerende macht.
