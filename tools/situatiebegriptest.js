@@ -33,6 +33,7 @@ let fout = 0; const ok = (c, m) => { if (!c) { fout++; console.log('✗ ' + m) }
     SES = { soort: 'oefen' }; const fouten = []; let sit = 0, tot = 0, na = 0;
     for (const ld of LDS.filter(l => /\.\d+b$/.test(l.id) && l.niv <= 4)) {
       for (let i = 0; i < 6; i++) {
+        S.intro = S.intro || {}; S.intro[ld.sub + '.g' + ld.niv] = 1;   // uitleg vooraf van dit niveau gezien
         S.ld[ld.id] = Object.assign({}, S.ld[ld.id] || {}, { n: i < 3 ? 0 : 5 });
         const it = maakItem(ld.id, { seed: 31 + i * 7919, vorm: 'mc', trede: 3 }), v = it.v;
         if (i >= 3) { if (v.sit) na++; continue }
@@ -46,6 +47,16 @@ let fout = 0; const ok = (c, m) => { if (!c) { fout++; console.log('✗ ' + m) }
     return { sit, tot, na, fouten: fouten.slice(0, 8) };
   });
   ok(o.sit > o.tot * 0.6, `bij oefenen de eerste keren een situatie (${o.sit} van ${o.tot})`);
+  // keuring 16 (25-12): elke situatie kan ook echt getoond worden (staat in de pool van een begripsvraag bij het oefenen)
+  const dek = await p.evaluate(() => {
+    SES = { soort: 'oefen' }; const gezien = new Set();
+    for (const ld of LDS.filter(l => /\.\d+b$/.test(l.id))) for (let i = 0; i < 60; i++) {
+      S.intro = S.intro || {}; S.intro[ld.sub + '.g' + ld.niv] = 1;   // uitleg vooraf van dit niveau gezien
+      S.ld[ld.id] = Object.assign({}, S.ld[ld.id] || {}, { n: 0 }); const v = ld.gen(RNG(17 + i * 104729)); if (v.sit) gezien.add(ld.sub + ':' + v.goed) }
+    const nooit = []; for (const t of THEMAS) for (const w of Object.keys(t.sitBegrip || {})) if (!gezien.has(t.id + ':' + w)) nooit.push(t.id + ':' + w);
+    return nooit;
+  });
+  ok(!dek.length, 'elke situatie wordt bij het oefenen getoond' + (dek.length ? ` (${dek.length} nooit): ` + dek.slice(0, 15).join(', ') : ''));
   ok(o.na === 0, 'na 2 keer weer de gewone begripsvraag');
   ok(!o.fouten.length, 'één goed antwoord en uitleg bij elke foute keuze' + (o.fouten.length ? ': ' + o.fouten.join(', ') : ''));
   await b.close(); if (fout) { console.log(fout + ' fout(en)'); process.exit(1) } console.log('Alle situatie-begriptests geslaagd');

@@ -93,6 +93,7 @@ function themaLeerdoelen(t){
       uitleg:t.kern.join(' '),
       fig:v=>v.fig||'',
       maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
+        if(q.kern) v.kern=q.kern;   // twee helften van een argumentpaar (b8o) niet in één ronde (tweelingSleutels)
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); if(kp.length) v.kp=r.pick(kp); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
       goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;
@@ -116,7 +117,11 @@ function themaLeerdoelen(t){
     // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
     // koppelen heeft minstens 3 woorden nodig: zijn er in bgPool minder, dan koppelt het de nieuwste begrippen, en die staan dan ook in de uitleg vooraf
     const kpPool=bgPool.length>=3?bgPool:recentPool(bg,n);
+    // stap 2 (keuring 16 25-12): situaties voor de begrippen van dit niveau en het niveau eronder, ook als die begrippen elders in
+    // het thema al gevraagd worden (anders werden 52 van de 180 situaties nooit getoond); ze staan dan ook in de uitleg vooraf
+    const sitPool=t.sitBegrip?bg.filter(x=>t.sitBegrip[x[0]]&&x[2]>=n-1&&x[2]<=n):[];
     (t.introPool=t.introPool||{})[n]=bgPool.concat(kpPool.filter(x=>!bgPool.includes(x)));
+    t.introPool[n]=t.introPool[n].concat(sitPool.filter(x=>!t.introPool[n].includes(x)));
     if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (eigenaar): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
@@ -134,9 +139,9 @@ function themaLeerdoelen(t){
           s=gezien?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
         // eerst de situatie, dan het begrip (stap 2, keuring 16 25-12): de eerste 2 keer bij het oefenen een korte situatie
         // uit b8p-situatie-begrip.js; de begrippen uit t.sitNiet zouden ook passen en komen dus niet als foute keuze
-        const sitKan=oefen&&(ldS(this.id).n||0)<2&&t.sitBegrip?bgPool.filter(x=>t.sitBegrip[x[0]]):[];
+        const sitKan=gezien&&(ldS(this.id).n||0)<2?sitPool:[];   // alleen na de uitleg vooraf van dit niveau (daar staan de woorden in)
         if(sitKan.length){ const b=r.pick(sitKan), niet=(t.sitNiet||{})[b[0]]||[], ander=bg.filter(x=>x!==b&&!botst(x[0],b[0])&&!niet.includes(x[0]));
-          if(ander.length>=k){ v.vraag=t.sitBegrip[b[0]]; v.goed=b[0]; v.fout=ander.map(x=>x[0]); v.foutPool=ander.filter(x=>bgPool.includes(x)).map(x=>x[0]);
+          if(ander.length>=k){ v.vraag=t.sitBegrip[b[0]]; v.goed=b[0]; v.fout=ander.map(x=>x[0]); v.foutPool=ander.filter(x=>t.introPool[n].includes(x)).map(x=>x[0]);
             v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true } }
         uit[0]=v.goed; let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
       // keuring 16: koppelen uit de woorden van de uitleg vooraf

@@ -6,9 +6,9 @@
 // INFO: bestanden die alleen gemeten worden (nu geen; b8b is sinds 23-12 bewaakt).
 // Gebruik: node tools/rangcheck.js   (exitcode 1 als een bewaakt bestand boven de grens komt)
 const fs=require('fs'),path=require('path');
-const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js','b8m-vraagstukken.js'], INFO=[];
+const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js','b8m-vraagstukken.js','b8o-argumenten.js'], INFO=[];
 // minimaal aantal vragen per bewaakt bestand: leest de check er minder, dan is de opmaak veranderd en faalt hij
-const MIN_N={'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44};
+const MIN_N={'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44,'b8o-argumenten.js':40};
 const dir=path.join(__dirname,'..','src','inhoud'); let fout=0;
 function meet(f){ return meetTekst(fs.readFileSync(path.join(dir,f),'utf8')) }
 function meetTekst(s){

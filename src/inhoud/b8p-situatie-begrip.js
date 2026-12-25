@@ -39,7 +39,7 @@ sitBegrip('bestuur',[
 
 sitBegrip('verkiezingen',[
   ['stembus','Na het stemmen stop je je briefje in een dichte doos. Hoe heet die doos?'],
-  ['stembiljet','Op dit papier staan alle namen. Je maakt er één vakje rood. Hoe heet het?',['kandidaat']],
+  ['stembiljet','Op dit papier staan alle namen. Je maakt er één vakje rood. Hoe heet dit papier?'],
   ['kandidaat','Bram staat op de lijst. Je kunt op hem stemmen. Wat is Bram?'],
   ['uitslag','Na het tellen hoor je wie de meeste stemmen heeft. Hoe heet dat?'],
 ]);
@@ -75,7 +75,7 @@ sitBegrip('grondrechten',[
 sitBegrip('mensenrechten',[
   ['kinderrecht','Elk kind mag naar school en mag spelen. Wat zijn dat?',['onderwijs','spelen','mensenrecht']],
   ['mensenrecht','Niemand mag gemarteld worden, waar ter wereld je ook woont. Wat is dat?',['kinderrecht']],
-  ['Kinderrechtenverdrag','Bijna alle landen hebben afspraken over de rechten van kinderen ondertekend. Hoe heet dat?',['kinderrecht']],
+  ['Kinderrechtenverdrag','Bijna alle landen hebben afspraken over de rechten van kinderen ondertekend. Hoe heet dat?',['kinderrecht','verdrag']],
   ['bescherming','Een kind wordt thuis geslagen. Een hulpverlener zorgt dat het veilig is. Wat krijgt het kind?',['zorg']],
   ['zorg','Noor is ziek. De dokter helpt haar beter te worden. Wat krijgt Noor?',['bescherming']],
   ['onderwijs','Elke ochtend gaat Sem naar school. Wat krijgt Sem?',['kinderrecht']],
@@ -90,7 +90,7 @@ sitBegrip('recht',[
 ]);
 
 sitBegrip('basiswaarden',[
-  ['vrijheid','Je mag zelf kiezen welke hobby je doet. Hoe heet dat?'],
+  ['vrijheid','Je mag zelf kiezen welke hobby je doet. Hoe heet dat?',['negatieve vrijheid']],
   ['gelijkwaardigheid','Jongens en meisjes zijn evenveel waard. Hoe heet dat?',['gelijke behandeling','respect']],
   ['solidariteit','Iedereen geeft een beetje geld voor een klasgenoot die alles kwijt is. Hoe heet dat?',['helpen']],
   ['respect','Tom is het niet eens met Ayla. Toch luistert hij goed. Wat laat Tom zien?',['vriendelijk','gelijkwaardigheid']],
@@ -117,7 +117,7 @@ sitBegrip('dialoog',[
   ['ik-boodschap','Lina zegt: "Ik word boos als je mijn pen pakt." Hoe heet zo\'n zin?'],
   ['conflict','Twee kinderen willen allebei de bal. Ze worden boos op elkaar. Hoe heet dat?',['ruzie']],
   ['bemiddelaar','Mila helpt twee ruziënde klasgenoten om het samen op te lossen. Ze kiest geen kant. Wat is Mila?'],
-  ['discussie','De klas praat over de vraag of er een snoepverbod moet komen. Iedereen geeft zijn mening. Hoe heet dat?',['standpunt']],
+  ['discussie','De klas praat over de vraag of er een snoepverbod moet komen. Iedereen geeft zijn mening. Hoe heet dat?',['standpunt','dialoog']],
   ['standpunt','Omar zegt: "Ik vind dat we langer buiten moeten spelen." Wat geeft Omar?',['discussie']],
   ['ruzie','Bram en Jesse schreeuwen naar elkaar. Wat hebben ze?',['conflict']],
   ['goedmaken','Na de ruzie geeft Finn een hand. Ze zijn weer vrienden. Wat doet hij?',['uitpraten']],
@@ -137,7 +137,7 @@ sitBegrip('identiteit',[
 ]);
 
 sitBegrip('diversiteit',[
-  ['diversiteit','De kinderen komen uit veel landen. Ze spreken veel talen. Hoe heet dat?',['verschillend']],
+  ['diversiteit','De kinderen komen uit veel landen. Ze spreken veel talen. Hoe heet dat?',['verschillend','multiculturele samenleving','superdiversiteit','pluriforme samenleving']],
   ['afkomst','De ouders van Yara komen uit Marokko. Waar zegt dat iets over?'],
   ['handicap','Sem zit in een rolstoel. Hij kan zijn benen niet gebruiken. Wat heeft Sem?'],
   ['levensovertuiging','Lotte gelooft niet in een god. Ze vindt goed leven wel heel belangrijk. Wat heeft Lotte?'],
@@ -223,7 +223,7 @@ sitBegrip('nieuws',[
 
 sitBegrip('online',[
   ['privacy','Je adres en je foto\'s zijn van jou. Een ander mag ze niet zomaar zien. Hoe heet dat?',['geheim']],
-  ['wachtwoord','Met dit geheime woord open je je account. Wat is het?'],
+  ['wachtwoord','Alleen jij kent dit woord. Zo open je je account. Wat is het?',['geheim']],
   ['account','Je maakt een eigen plek in een spel. Je kiest een naam en een wachtwoord. Wat maak je?'],
   ['delen','Je stuurt een foto naar je vrienden. Wat doe je?'],
   ['persoonsgegevens','Je naam, je adres en je geboortedatum. Wat zijn dat?',['privacy']],
