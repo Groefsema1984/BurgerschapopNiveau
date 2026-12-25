@@ -11,6 +11,21 @@ const {chromium}=require('playwright');
         if(m[3]==='w'){ if(!namen.has(v.b[0].toLowerCase())) mis.push(ld.id+' invullen: '+v.b[0]) }
         else { const g=String(v.goed).toLowerCase(); if(!namen.has(g)&&!bet.has(g)) mis.push(ld.id+' kiezen: '+v.goed);
           if(ld.koppel){ const k=ld.koppel(v,RNG(5000+i)); k.paren.forEach(([w])=>{ if(!namen.has(w.toLowerCase())) mis.push(ld.id+' koppelen: '+w) }) } } } }
+    // keuring 16 (25-12): kiezen uit 3 alleen met woorden van de uitleg die echt getoond is (eigen niveau); een buurniveau krijgt 4 keuzes
+    // en nooit twee keuzes met dezelfde stam (gelijk behandelen / gelijke behandeling)
+    const st=w=>String(w).toLowerCase().split(/\s+/).map(x=>x.replace(/[^a-z]/g,'').slice(0,5)).join(' '), zelfdeStam=(a,b)=>a!==b&&st(a).length>=5&&st(a)===st(b);   // eigen kopie: de test controleert botst()
+    const oudS=S; S={}; const oudSES=typeof SES!=='undefined'?SES:undefined; SES={soort:'oefen'};
+    for(const ld of LDS){ const m=ld.id.match(/^([a-z]+)\.(\d+)([bw])$/); if(!m) continue; const t=TH[m[1]], niv=+m[2];
+      for(const eigen of [niv-1,niv,niv+1]){ if(eigen<t.van) continue;
+        S.intro={}; S.intro[t.id+'.g'+eigen]=1; S.ld={}; S.niv=eigen;
+        const getoond=new Set(introBegrippen(t,eigen).flatMap(x=>[x[0].toLowerCase(),Cap(x[1]).toLowerCase()]));
+        for(let i=0;i<20;i++){ const v=ld.gen(RNG(300+i*31)); n++;
+          if(m[3]==='w'){ (v.fout||[]).forEach(f=>{ if(zelfdeStam(v.b[0],f)) mis.push(ld.id+' goed en fout met dezelfde stam: '+v.b[0]+' / '+f) }); continue }
+          const opt=[v.goed].concat(v.fout).map(x=>String(x));
+          if(eigen!==niv){ SES={soort:'toets'}; const w=ld.gen(RNG(300+i*31)); SES={soort:'oefen'}; if(w.fout.length!==v.fout.length) mis.push(ld.id+' buurniveau (eigen niveau '+eigen+') krijgt kiezen uit '+opt.length+' zonder getoonde uitleg') }
+          if(eigen===niv&&opt.length<4&&opt.some(x=>!getoond.has(x.toLowerCase()))) mis.push(ld.id+' kiezen uit '+opt.length+' (eigen niveau '+eigen+') met woord buiten de getoonde uitleg: '+opt.find(x=>!getoond.has(x.toLowerCase())));
+          if(/^Welk begrip/.test(v.vraag)) for(let c=1;c<opt.length;c++) if(zelfdeStam(opt[0],opt[c])) mis.push(ld.id+' goed en fout met dezelfde stam: '+opt[0]+' / '+opt[c]) } } }
+    S=oudS; SES=oudSES;
     return {n,mis:[...new Set(mis)]} });
   await b.close();
   r.mis.slice(0,process.env.ALLES?999:15).forEach(x=>console.log('✗ '+x));
