@@ -130,7 +130,13 @@ function themaLeerdoelen(t){
       gen:function(r){ const v=this.maak(r), oefen=typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof S!=='undefined'&&S&&S.ld,
           gezien=oefen&&typeof introSleutel==='function'&&!!(S.intro||{})[introSleutel(t,n)],   // keuring 16: alleen als de uitleg vooraf echt getoond is
           s=gezien?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
-        let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },
+        // eerst de situatie, dan het begrip (stap 2, keuring 16 25-12): de eerste 2 keer bij het oefenen een korte situatie
+        // uit b8p-situatie-begrip.js; de begrippen uit t.sitNiet zouden ook passen en komen dus niet als foute keuze
+        const sitKan=oefen&&(ldS(this.id).n||0)<2&&t.sitBegrip?bgPool.filter(x=>t.sitBegrip[x[0]]):[];
+        if(sitKan.length){ const b=r.pick(sitKan), niet=(t.sitNiet||{})[b[0]]||[], ander=bg.filter(x=>x!==b&&!botst(x[0],b[0])&&!niet.includes(x[0]));
+          if(ander.length>=k){ v.vraag=t.sitBegrip[b[0]]; v.goed=b[0]; v.fout=ander.map(x=>x[0]); v.foutPool=ander.filter(x=>bgPool.includes(x)).map(x=>x[0]);
+            v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true } }
+        uit[0]=v.goed; let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },
       // keuring 16: koppelen uit de woorden van de uitleg vooraf
       koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
