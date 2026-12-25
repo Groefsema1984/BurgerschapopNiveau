@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
           if(ld.koppel){ const k=ld.koppel(v,RNG(5000+i)); k.paren.forEach(([w])=>{ if(!namen.has(w.toLowerCase())) mis.push(ld.id+' koppelen: '+w) }) } } } }
     // keuring 16 (25-12): kiezen uit 3 alleen met woorden van de uitleg die echt getoond is (eigen niveau); een buurniveau krijgt 4 keuzes
     // en nooit twee keuzes met dezelfde stam (gelijk behandelen / gelijke behandeling)
-    const st=w=>String(w).toLowerCase().split(/\s+/).map(x=>x.replace(/[^a-z]/g,'').slice(0,5)).join(' '), zelfdeStam=(a,b)=>a!==b&&st(a).length>=5&&st(a)===st(b);   // eigen kopie: de test controleert botst()
+    const st=w=>String(w).toLowerCase().split(/\s+/).map(x=>{ x=x.replace(/[^a-z]/g,''); const m=/^(.{4,}?)(heid|ing|en|er|e|s)$/.exec(x); return m?m[1]:x }).join(' '), zelfdeStam=(a,b)=>a!==b&&st(a).length>=4&&st(a)===st(b);   // eigen kopie: de test controleert botst()
     const oudS=S; S={}; const oudSES=typeof SES!=='undefined'?SES:undefined; SES={soort:'oefen'};
     for(const ld of LDS){ const m=ld.id.match(/^([a-z]+)\.(\d+)([bw])$/); if(!m) continue; const t=TH[m[1]], niv=+m[2];
       for(const eigen of [niv-1,niv,niv+1]){ if(eigen<t.van) continue;
@@ -27,6 +27,15 @@ const {chromium}=require('playwright');
           if(/^Welk begrip/.test(v.vraag)) for(let c=1;c<opt.length;c++) if(zelfdeStam(opt[0],opt[c])) mis.push(ld.id+' goed en fout met dezelfde stam: '+opt[0]+' / '+opt[c]) } } }
     S=oudS; SES=oudSES;
     return {n,mis:[...new Set(mis)]} });
+  // keuring 16 (H1, 25-12): in de echte volgorde (vraag gemaakt -> uitleg vooraf -> introKlaar) krijgt de eerste begripsvraag
+  // al kiezen uit 3; de vraag wordt na de uitleg opnieuw gemaakt
+  const echt=await p.evaluate(()=>{ const mis=[]; const oudS=S, oudSES=typeof SES!=='undefined'?SES:undefined, oudP=param;
+    for(const ld of LDS){ const m=ld.id.match(/^([a-z]+)\.(\d+)b$/); if(!m||+m[2]>6) continue; const t=TH[m[1]], niv=+m[2];
+      S=Object.assign({},oudS||{},{intro:{},ld:{},niv}); SES={soort:'oefen',n:10,i:0,res:[],ctx:{}};
+      INTRO_IT=maakItem(ld.id,{}); param={th:t.nr,niv}; introKlaar();
+      if(1+(Q.it.v.fout||[]).length>=4) mis.push(ld.id+' eerste vraag na de uitleg vooraf heeft '+(1+Q.it.v.fout.length)+' keuzes') }
+    S=oudS; SES=oudSES; param=oudP; return mis });
+  r.mis=r.mis.concat(echt);
   await b.close();
   r.mis.slice(0,process.env.ALLES?999:15).forEach(x=>console.log('✗ '+x));
-  console.log(r.mis.length?`✗ ${r.mis.length} begrippen gevraagd die niet in de uitleg vooraf staan`:`✓ uitleg vooraf dekt alle begrippenvragen (${r.n} vragen)`); process.exit(r.mis.length?1:0) })();
+  console.log(r.mis.length?`✗ ${r.mis.length} fouten bij de uitleg vooraf (zie hierboven)`:`✓ uitleg vooraf dekt alle begrippenvragen (${r.n} vragen)`); process.exit(r.mis.length?1:0) })();

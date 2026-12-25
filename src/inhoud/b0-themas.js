@@ -9,7 +9,7 @@ const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
 // blinde controle 15-12: begrippen die zo dicht bij elkaar liggen dat ze nooit samen als keuze of koppelpaar mogen staan
 // (anders zijn er twee goede antwoorden)
-const NIET_SAMEN = [['beleefd','beleefdheid'],['gebedshuis','kerk'],['gebedshuis','moskee'],['gebedshuis','synagoge'],['gebedshuis','mandir'],
+const NIET_SAMEN = [['beleefd','beleefdheid'],['secularisering','secularisatie'],['gebedshuis','kerk'],['gebedshuis','moskee'],['gebedshuis','synagoge'],['gebedshuis','mandir'],
   ['verslaggever','journalist'],['klas','groep'],['plicht','taak'],['bemiddelaar','mediator'],['uitpraten','luisteren'],['vriendelijk','respect'],
   ['stemmen','kiezen'],['vrij','vrijheid'],['beleefd','respect'],
   // checkronde 17-12
@@ -19,8 +19,9 @@ const NIET_SAMEN = [['beleefd','beleefdheid'],['gebedshuis','kerk'],['gebedshuis
   // verbeterronde 21-12: het ene begrip staat in de uitleg van het andere (natuurlijke paren)
   ['grondrecht','Grondwet'],['groepsdruk','groep'],['straf','boete'],['regel','wet'],['gemeente','gemeenteraad'],['gemeente','burgemeester'],['ministerraad','rijksministerraad'],['rente','lenen'],['rente','sparen'],['gebedshuis','bidden'],['huisregel','regel']];
 // keuring 16 (25-12): twee woorden met dezelfde stam (gelijk behandelen / gelijke behandeling) zijn allebei goed: nooit samen als keuzes
-const stam = w => String(w).toLowerCase().split(/\s+/).map(x=>x.replace(/[^a-z]/g,'').slice(0,5)).join(' ');   // per woord de eerste 5 letters
-const botst = (a,b) => (a!==b&&stam(a).length>=5&&stam(a)===stam(b))||NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+// per woord de stam zonder buiging (-heid, -ing, -en, -er, -e, -s); keuring 16 H7: de eerste 5 letters was te grof (burgemeester~burgerschap)
+const stam = w => String(w).toLowerCase().split(/\s+/).map(x=>{ x=x.replace(/[^a-z]/g,''); const m=/^(.{4,}?)(heid|ing|en|er|e|s)$/.exec(x); return m?m[1]:x }).join(' ');
+const botst = (a,b) => (a!==b&&stam(a).length>=4&&stam(a)===stam(b))||NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
 const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij'],
   // checkronde 17-12: gangbare andere vormen die ook goed zijn
