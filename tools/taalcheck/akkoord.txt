@@ -50,6 +50,7 @@ MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 49%. De helft is 50%.
+MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Breakstone | Waarom werkt dit? Onderzoekers noemen dit inenten tegen nepnieuws. Wie trucs in het klein ziet, trapt er later minder in. Dat bleek uit onderzoek met het spel B
 MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.
 MORFOLOGIK_RULE_NL_NL | Celio | Terugblikken. Reflectie maakt maatschappelijke projecten effectiever (Celio, Durlak en Dymnicki, 2011).
@@ -138,6 +139,7 @@ MORFOLOGIK_RULE_NL_NL | chambre | Waarom wordt de Eerste Kamer ook wel 'chambre 
 MORFOLOGIK_RULE_NL_NL | chambre | Wat betekent chambre de réflexion?
 MORFOLOGIK_RULE_NL_NL | chambre | chambre de réflexion
 MORFOLOGIK_RULE_NL_NL | communitaristen | Bekende communitaristen zijn Michael Sandel en Amitai Etzioni.
+MORFOLOGIK_RULE_NL_NL | cultivatietheorie | Wat zegt de cultivatietheorie?
 MORFOLOGIK_RULE_NL_NL | dilemmakaarten | Een lijn op de vloer met eens en oneens aan de uiteinden, drie dilemmakaarten.
 MORFOLOGIK_RULE_NL_NL | dilemmalijntje | Het dilemmalijntje
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
@@ -286,6 +288,7 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zetelversplintering | Waarom kan een hoge zetelversplintering het regeren lastiger maken?
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
 NL_CHECKCASE_OVERHEID | Overheid | Standpunt A: "Burgers moeten minder vliegen." Standpunt B: "Overheid en bedrijven moeten het oplossen." Welke beoordeling past het best?
+NL_CHECKCASE_SOCIAL_MEDIA | Social Media | Wat moet een influencer volgens de Reclamecode Social Media doen bij betaalde berichten?
 NL_CHECKCASE_WIFI | Wifi | Professor Ben Visser zegt: "Wifi maakt planten ziek." Hij is professor in de muziek.
 NL_CHECKCASE_WIFI | Wifi | Professor Teun Wolkenveld zegt: "Wifi maakt planten ziek." Hij is professor in de muziek.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Bedrijven kopen en verkopen rechten om CO2 uit te stoten
