@@ -95,6 +95,11 @@ jobs:
           LEESNORM_N=60 node tools/leesnorm.js http://127.0.0.1:8765/index.html --max 0
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
+      - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout
+        run: |
+          python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8796 node tools/soepeltest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
