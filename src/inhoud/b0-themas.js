@@ -111,7 +111,9 @@ function themaLeerdoelen(t){
     const bgPool=recentPool(bgVraag.length>=2?bgVraag:bgBuur.length>=2?bgBuur:bg,n);
     // feedback Sander 25-12 (begripsvragen te moeilijk, ook in het begin): de uitleg vooraf toont precies de begrippen die dit niveau vraagt,
     // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
-    (t.introPool=t.introPool||{})[n]=bgPool;
+    // koppelen heeft minstens 3 woorden nodig: zijn er in bgPool minder, dan koppelt het de nieuwste begrippen, en die staan dan ook in de uitleg vooraf
+    const kpPool=bgPool.length>=3?bgPool:recentPool(bg,n);
+    (t.introPool=t.introPool||{})[n]=bgPool.concat(kpPool.filter(x=>!bgPool.includes(x)));
     if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (Sander): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
@@ -123,21 +125,37 @@ function themaLeerdoelen(t){
           : {vraag:`Welk begrip past bij deze uitleg?<br><i>${metPunt(Cap(b[1]))}</i>`,goed:b[0],fout:ander.map(x=>x[0]),foutPool:uitPool.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
               ffb:Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']]))} },
       // begripsvragen in stapjes (feedback 25-12, advies 16): bij oefenen kies je de eerste 3 keer uit 3 (2 woorden die je net in de uitleg
-      // vooraf zag), daarna uit 4. Afleiders eerst uit de woorden van dit niveau.
-      gen:function(r){ const v=this.maak(r), oefen=typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof S!=='undefined'&&S&&S.ld, s=oefen?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
-        let f=ODD(v.foutPool,k,r,uit); if(f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },
-      koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(bg)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
+      // vooraf zag), daarna uit 4 (afleiders uit alle begrippen tot dit niveau, zoals voorheen).
+      gen:function(r){ const v=this.maak(r), oefen=typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof S!=='undefined'&&S&&S.ld,
+          gezien=oefen&&typeof introSleutel==='function'&&!!(S.intro||{})[introSleutel(t,n)],   // keuring 16: alleen als de uitleg vooraf echt getoond is
+          s=gezien?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
+        let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },
+      // keuring 16: koppelen uit de woorden van de uitleg vooraf
+      koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
-    const tb=bg.filter(typbaar), tbPool=recentPool(tb,n);
+    // keuring 16 (25-12): invullen vraagt alleen woorden uit de uitleg vooraf (bgPool); zijn dat er minder dan 2, dan komen de
+    // typbare woorden erbij in de uitleg vooraf (t.introPool), zodat alles wat gevraagd wordt ook getoond is.
+    const tb=bg.filter(typbaar), tbAfl=recentPool(tb,n), tbUit=bgPool.filter(typbaar), tbPool=tbUit.length>=2?tbUit:tbAfl;   // afleiders (tbAfl) zoals voorheen
+    if(tbUit.length<2&&n>=4&&tb.length>=4) t.introPool[n]=t.introPool[n].concat(tbPool.filter(x=>!t.introPool[n].includes(x)));
     if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
       uitleg:'Begrippen bij dit thema: '+kortLijst(tbPool)+'.',
       // afleiders eerst uit dezelfde nieuwe begrippen (anders is het goede antwoord vaak het langste woord)
-      gen:r=>{ const b=r.pick(tbPool), mag=x=>x!==b&&!botst(x[0],b[0]); let f=ODD(tbPool.filter(mag).map(x=>x[0]),3,r,[b[0]]);
-        if(f.length<3) f=f.concat(ODD(bg.filter(mag).map(x=>x[0]),3-f.length,r,[b[0]].concat(f))); return {b,fout:f} },
+      gen:r=>{ const b=r.pick(tbPool), mag=x=>x!==b&&!botst(x[0],b[0]);
+        // keuring 16 (25-12): het gevraagde woord komt uit de uitleg vooraf; afleiders van ongeveer dezelfde lengte (geen lengte-cue)
+        // en het goede woord op een willekeurige plek in de lengte-volgorde: k afleiders langer, de rest korter
+        const past=x=>(x[0]+' '+x[1]).split(' ').length<=(n<=2?8:n<=4?12:15);   // de uitleg bij een foute keuze moet ook binnen de leesnorm passen
+        const L=b[0].length, al=[...new Set(bg.filter(x=>mag(x)&&past(x)).map(x=>x[0]))].filter(x=>x.toLowerCase()!==b[0].toLowerCase());
+        // is het gevraagde woord het langste van het thema, dan mogen langere afleiders uit een ander thema van dit niveau komen
+        let lang=al.filter(x=>x.length>L).sort((x,y)=>x.length-y.length); const kort=al.filter(x=>x.length<=L).sort((x,y)=>y.length-x.length);
+        if(lang.length<2) lang=lang.concat(THEMAS.filter(u=>u!==t).flatMap(u=>u.begrippen.filter(x=>x[2]<=n&&!(x[3]<n)&&typbaar(x)&&x[0].length>L&&!botst(x[0],b[0])&&past(x)).map(x=>x[0])).sort((x,y)=>x.length-y.length).slice(0,4));
+        const k0=Math.floor(r.f()*4)||Math.floor(r.f()*4), k=Math.max(Math.min(k0,lang.length),Math.min(3-kort.length,lang.length,3));   // na het aanvullen van lang
+        const f=k>0?ODD(lang.slice(0,k+2),k,r,[b[0]]):[], f2=f.length<3?ODD(kort.slice(0,3-f.length+2),3-f.length,r,[b[0]].concat(f)):[];
+        let fout=f.concat(f2); if(fout.length<3) fout=fout.concat(ODD(al,3-fout.length,r,[b[0]].concat(fout)));
+        return {b,fout} },
       alt:v=>ookGoed(v.b[0]),
       vraag:v=>`Welk begrip past bij deze uitleg?<br><i>${metPunt(Cap(v.b[1]))}</i><br><span class="zacht klein letterhint">Het begint met de letter <b>${v.b[0].charAt(0).toUpperCase()}</b>.</span>`,
       antw:v=>v.b[0],
-      opties:v=>[[v.b[0],true]].concat(v.fout.map(f=>{ const x=bg.find(y=>y[0]===f); return [f,false,x?begripBetekent(x):'',x?'begrip':''] })),
+      opties:v=>[[v.b[0],true]].concat(v.fout.map(f=>{ const x=bg.find(y=>y[0]===f)||THEMAS.flatMap(u=>u.begrippen).filter(y=>y[0]===f).sort((p,q)=>p[1].length-q[1].length)[0]; return [f,false,x?begripBetekent(x):'',x?'begrip':''] })),
       goedUitleg:v=>`${Cap(v.b[0])}: ${metPunt(v.b[1])}`});
   }
 }

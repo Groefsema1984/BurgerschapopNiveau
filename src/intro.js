@@ -95,23 +95,29 @@ function introBegrippen(t,n){
   return t.begrippen.filter(x=>x[2]<=n&&!(x[3]<n)).sort((a,c)=>c[2]-a[2]).slice(0,4);
 }
 // een niveau met nieuwe begrippen krijgt een eigen uitleg vooraf (eerst leren, dan oefenen); verder één per band
-const introSleutel = (t,n) => t.begrippen.some(x=>x[2]===n&&!(x[3]<n))?t.id+'.n'+n:t.id+'.'+introBand(n);
+// (alleen op het eigen niveau van het kind; een vraag van een niveau hoger of lager valt onder de uitleg van de band)
+const introSleutel = (t,n) => n===(typeof S!=='undefined'&&S&&S.niv)&&t.begrippen.some(x=>x[2]===n&&!(x[3]<n))?t.id+'.n'+n:t.id+'.'+introBand(n);
+// de uitleg vooraf gaat altijd over het eigen niveau van het kind (of het eerste niveau van het thema),
+// ook als de eerste vraag een herhaalvraag van lager of een uitdaging van hoger is
+const introNiv = it => { const t=introThema(it); return Math.max(t?t.van:1, S.niv||it.niv) };
 function introThema(it){ const ld=it&&LD[it.ld]; return ld&&THEMAS[ld.tv-1] }
 function introNodig(it){
   if(!it||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||['herhaal','spiegel','onderhoud','succes'].includes(it.bron)) return false;
   if(SES.introGehad||SES.ctx&&(SES.ctx.opdracht||SES.ctx.les||['fouten','herhaal'].includes(SES.ctx.modus))) return false;   // na een lesbrief is de uitleg al geweest
   const t=introThema(it); if(!t) return false;
-  return !((S.intro||{})[introSleutel(t,it.niv)]);
+  return !((S.intro||{})[introSleutel(t,introNiv(it))]);
 }
 let INTRO_IT=null;
 const _toonItemIntro=toonItem;
 toonItem=function(it){
-  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:it.niv}); introVoorlezen(it.niv); return }
+  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:introNiv(it)}); introVoorlezen(introNiv(it)); return }
   return _toonItemIntro(it);
 };
 function introVoorlezen(niv){ if(niv<=2&&typeof autoLezen==='function'&&autoLezen()) setTimeout(()=>{ try{ if(!bezigMetVoorlezen()) voorlezen() }catch(e){} },450) }
 function introKlaar(){
-  const p=param||{}, t=THEMAS[(+p.th||1)-1]; S.intro=S.intro||{}; if(t) S.intro[introSleutel(t,+p.niv||S.niv)]=Date.now(); bewaar(false);
+  const p=param||{}, t=THEMAS[(+p.th||1)-1], n=+p.niv||S.niv; S.intro=S.intro||{};
+  if(t){ S.intro[introSleutel(t,n)]=Date.now(); S.intro[t.id+'.'+introBand(n)]=S.intro[t.id+'.'+introBand(n)]||Date.now(); for(let m=t.van;m<n;m++){ S.intro[t.id+'.n'+m]=S.intro[t.id+'.n'+m]||Date.now(); S.intro[t.id+'.'+introBand(m)]=S.intro[t.id+'.'+introBand(m)]||Date.now() } }   // band en lagere niveaus van dit thema tellen als gezien
+  bewaar(false);
   try{ stopVoorlezen() }catch(e){}
   const it=INTRO_IT; INTRO_IT=null; if(it) _toonItemIntro(it); else go('thema',{th:p.th});
 }
