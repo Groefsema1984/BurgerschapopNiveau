@@ -42,12 +42,12 @@ function stembiljet(rood){   // rood: lijst van [lijst, kandidaat]
   [['Ja, want beide vakjes zijn netjes rood','Netjes is niet genoeg. Je mag maar op één kandidaat stemmen.'],
    ['Ja, de stem gaat naar de eerste kandidaat','Bij twee rode vakjes telt geen van beide. De stem is ongeldig.'],
    ['Nee, je moet ook je naam erop zetten','Je naam zet je er nooit op. Stemmen is geheim.']],
-  'Je stemt op één kandidaat. Maak je twee vakjes rood, dan is de stem ongeldig en telt hij niet mee.',stembiljet(twee),'begrip'));
+  'Je stemt op één kandidaat. Maak je twee vakjes rood? Dan is de stem ongeldig.',stembiljet(twee),'begrip'));
 [[1,1],[2,0],[0,2]].forEach(([a,b],v)=>beeldvraag(v<2?'verkiezingen':'inspraak',v<2?6:4,'Telt dit stembiljet mee als geldige stem?',
-  'Ja, er is precies één vakje rood',
-  [['Nee, je moet ook een partij omcirkelen','Omcirkelen hoeft niet. Eén rood vakje bij een kandidaat is genoeg.'],
-   ['Nee, je moet je naam erop schrijven','Je naam zet je er nooit op. Stemmen is geheim.'],
-   ['Nee, je moet twee vakjes rood maken','Bij twee rode vakjes is je stem juist ongeldig.']],
+  'Ja, precies één vakje is rood',
+  [['Nee, omcirkel ook de partij','Omcirkelen hoeft niet. Eén rood vakje bij een kandidaat is genoeg.'],
+   ['Nee, je naam moet erop','Je naam zet je er nooit op. Stemmen is geheim.'],
+   ['Nee, maak twee vakjes rood','Bij twee rode vakjes is je stem juist ongeldig.']],
   'Eén rood vakje bij één kandidaat is een geldige stem. Je naam zet je er niet op: stemmen is geheim.',stembiljet([[a,b]]),'begrip'));
 
 // ---------- 2. Zetels in de Tweede Kamer (verkiezingen, rijk) ----------
@@ -63,14 +63,17 @@ const BL_ZETELS=[
   [['Groen',45],['Paars',31],['Oranje',29],['Blauw',24],['Rood',14],['Geel',7]],
   [['Geel',39],['Rood',36],['Blauw',33],['Groen',21],['Oranje',15],['Paars',6]]];
 const blZ=(z,p)=>z.find(x=>x[0]===p)[1];
+// keuring 16 (25-12): de som staat niet in de keuzes, anders hoef je de grafiek niet te lezen
+const BL_JA='Ja, samen hebben ze 76 zetels of meer', BL_NEE='Nee, samen hebben ze minder dan 76';
+function blMeerderheid(ja,n1,n2,s){ return [ja?BL_JA:BL_NEE,
+  [[ja?BL_NEE:BL_JA,`Tel de zetels op: ${n1} + ${n2} = ${s}. Dat is ${ja?'76 of meer':'minder dan 76'}.`],
+   [ja?'Nee, ze hebben alle 150 zetels nodig':'Ja, de grootste partijen winnen altijd',ja?'Voor een meerderheid heb je de helft plus één nodig: 76, niet alle 150.':'Groot zijn is niet genoeg. Tel de zetels op: je hebt er 76 nodig.'],
+   ['Dat kun je niet zien in de grafiek',`Je kunt het optellen: ${n1} + ${n2} = ${s}. Een meerderheid is 76.`]]] }
 BL_ZETELS.forEach((z,v)=>{
   // vraag A: hebben de twee grootste partijen samen een meerderheid?
   const [p1,n1]=z[0], [p2,n2]=z[1], s=n1+n2, ja=s>=76;
   beeldvraag(v<2?'verkiezingen':'rijk',v<2?7:6,`Hebben partij ${p1} en partij ${p2} samen een meerderheid?`,
-    ja?`Ja, samen hebben ze ${s} zetels`:`Nee, samen hebben ze ${s} zetels`,
-    [[ja?`Nee, samen hebben ze ${s} zetels`:`Ja, samen hebben ze ${s} zetels`,`Een meerderheid is 76 zetels of meer. ${s} is ${ja?'meer':'minder'} dan dat.`],
-     [ja?`Nee, ze hebben 150 zetels nodig`:`Ja, de grootste partijen winnen altijd`,ja?'Voor een meerderheid heb je de helft plus één nodig: 76, niet alle 150.':'Groot zijn is niet genoeg. Tel de zetels op: je hebt er 76 nodig.'],
-     [`Dat kun je niet zien in de grafiek`,`Je kunt het optellen: ${n1} + ${n2} = ${s}. Een meerderheid is 76.`]],
+    ...blMeerderheid(ja,n1,n2,s),
     `${n1} + ${n2} = ${s} zetels. Een meerderheid in de Tweede Kamer is 76 van de 150 zetels.`,zetelgrafiek(z),'meerderheid');
   // vraag B: welke drie partijen samen? Precies één drietal haalt 76.
   const drie=[[0,3,5],[1,2,4],[0,4,5],[2,3,4],[1,3,5],[0,1,2],[0,2,3],[1,2,3]].map(t=>t.map(i=>z[i]));
@@ -88,12 +91,12 @@ function triasSchema(volg){   // volg: welke macht op plek A, B, C
   volg.forEach((m,i)=>{ const x=8+i*132, [,taak,wie]=BL_MACHT[m];
     o+=blVak(x,32,124,124,{f:'#fff7ec',st:'#a85400'})+blTekst(x+62,56,String.fromCharCode(65+i),{a:'middle',b:true,s:20,k:'#a85400'});
     const t=taak.split(' '), r1=t.slice(0,Math.ceil(t.length/2)).join(' '), r2=t.slice(Math.ceil(t.length/2)).join(' ');
-    o+=blTekst(x+62,86,r1,{a:'middle',s:12})+blTekst(x+62,102,r2,{a:'middle',s:12})+blTekst(x+62,136,wie,{a:'middle',s:10,k:'#626873'}) });
+    o+=blTekst(x+62,86,r1,{a:'middle',s:12})+blTekst(x+62,102,r2,{a:'middle',s:12})+blTekst(x+62,136,wie,{a:'middle',s:11,k:'#626873'}) });
   return blSvg(404,164,o,'Drie vakken A, B en C: '+volg.map((m,i)=>`${String.fromCharCode(65+i)} ${BL_MACHT[m][1]}`).join('; ')) }
 [[0,1,2],[2,0,1],[1,2,0]].forEach((volg,v)=>{
   const fig=triasSchema(volg), L=['A','B','C'];
   // vraag naar de naam van de macht op een plek
-  const plek=(v+1)%3, m=volg[plek], naamGoed=BL_MACHT[m][0];
+  const m=v, plek=volg.indexOf(m), naamGoed=BL_MACHT[m][0];
   const andere=[0,1,2].filter(x=>x!==m).map(x=>[BL_MACHT[x][0],`De ${BL_MACHT[x][0]} ${BL_MACHT[x][1]}. Dat staat bij letter ${L[volg.indexOf(x)]}.`]);
   beeldvraag('machten',6+v,`Welke macht staat bij letter ${L[plek]}?`,naamGoed,
     andere.concat([['controlerende macht','Die macht bestaat niet als aparte macht. Lees wat er in het vak staat.']]),
@@ -118,7 +121,8 @@ const BL_WET_FOUT=[['De burgemeester ondertekent de wet','De burgemeester gaat o
   ['Alle inwoners stemmen in een referendum','Nederland heeft geen referendum over wetten. Het parlement stemt namens ons.'],
   ['De koning schrijft het wetsvoorstel','De koning schrijft geen wetten. De regering, dus de ministers, doet dat.']];
 [1,2,3,4].forEach((leeg,v)=>{ const goed=BL_WET[leeg];
-  const fout=BL_WET_FOUT.filter((x,i)=>i!==v%4).slice(0,3);
+  // keuring 16 (25-12): afleiders zijn echte stappen van een andere plek, dan moet je de volgorde in het schema lezen
+  const fout=[leeg-1,leeg+1,leeg+2<BL_WET.length?leeg+2:leeg-2].map(i=>[BL_WET[i],`Die stap is er wel, maar staat op plek ${i+1}${i===leeg-1?', vlak boven het vraagteken':''}. Kijk wat ervoor en erna komt.`]);
   beeldvraag('rijk',v<2?7:8,'Welke stap hoort op de plek van het vraagteken?',goed,fout,
     `Na "${BL_WET[leeg-1]}" komt: ${goed.charAt(0).toLowerCase()+goed.slice(1)}.`,wetSchema(leeg),'machten') });
 
@@ -128,20 +132,20 @@ function gemeenteSchema(leeg){
   const tk=(k)=>k===leeg?'?':BL_GEM[k], vk=(k,x,y,w)=>blVak(x,y,w,34,{f:k===leeg?'#fff7ec':'#fff',st:k===leeg?'#a85400':'#626873'})+blTekst(x+w/2,y+22,tk(k),{a:'middle',s:13,b:k===leeg});
   let o=blTekst(4,16,'Wie bestuurt de gemeente?',{b:true,s:14});
   o+=vk('inw',20,28,140)+blPijl(90,62,90,96)+blTekst(98,84,'kiezen',{s:11,k:'#626873'});
-  o+=vk('raad',20,98,140)+blPijl(90,132,90,166)+blTekst(98,154,'kiest en controleert',{s:11,k:'#626873'});
+  o+=vk('raad',20,98,140)+blPijl(90,132,90,166)+blTekst(98,154,'kiest en controleert het college',{s:11,k:'#626873'});
   o+=blVak(10,168,330,62,{f:'#f4f4f2',st:'#999'})+blTekst(175,224,'samen: college van burgemeester en wethouders',{a:'middle',s:11,k:'#626873'});
   o+=vk('weth',20,174,140)+vk('burg',190,174,140);
   o+=blVak(190,98,140,34,{f:'#fff'})+blTekst(260,120,'De regering',{a:'middle',s:13})+blPijl(260,132,260,172)+blTekst(266,154,'benoemt',{s:11,k:'#626873'});
-  return blSvg(350,236,o,'Schema gemeentebestuur met een vraagteken bij een van de vakken') }
+  return blSvg(350,236,o,'Schema gemeentebestuur. Bovenaan: '+tk('inw')+'. Zij kiezen: '+tk('raad')+'. Die kiest en controleert het college: '+tk('weth')+' en '+tk('burg')+'. '+tk('burg')+' wordt benoemd door de regering. Het vraagteken staat bij een van de vakken.') }
 const BL_GEM_FOUT={
-  inw:[['De burgemeester','De burgemeester wordt benoemd, niet gekozen. Hij kiest de gemeenteraad ook niet.'],['De Tweede Kamer','De Tweede Kamer kiezen we voor het hele land.'],['De wethouders','De wethouders worden gekozen door de gemeenteraad. Kijk naar de pijl.']],
-  raad:[['De Tweede Kamer','De Tweede Kamer gaat over het hele land, niet over de gemeente.'],['De provincie','De provincie staat boven de gemeente en kiest de wethouders niet.'],['De rechter','Een rechter oordeelt over ruzies en misdaden. Hij bestuurt de gemeente niet.']],
+  inw:[['De burgemeester','De burgemeester wordt benoemd, niet gekozen. De burgemeester kiest de gemeenteraad ook niet.'],['De Tweede Kamer','De Tweede Kamer kiezen we voor het hele land.'],['De wethouders','De wethouders worden gekozen door de gemeenteraad. Kijk naar de pijl.']],
+  raad:[['De Tweede Kamer','De Tweede Kamer gaat over het hele land, niet over de gemeente.'],['De provincie','De provincie staat boven de gemeente en kiest de wethouders niet.'],['De rechter','Een rechter oordeelt over ruzies en misdaden. Een rechter bestuurt de gemeente niet.']],
   weth:[['De ministers','Ministers horen bij de regering van het land, niet bij de gemeente.'],['De inwoners','De inwoners staan bovenaan: zij kiezen de gemeenteraad.'],['De politie','De politie zorgt voor veiligheid. Ze hoort niet bij het college.']],
-  burg:[['De koning','De koning benoemt niet zelf. De regering benoemt de burgemeester.'],['De wethouder','Wethouders worden door de raad gekozen. Kijk naar de pijl van de regering.'],['De minister-president','De minister-president leidt het land, niet de gemeente.']]};
+  burg:[['De koning','De koning doet dat niet alleen. De Kroon (koning en minister) benoemt de burgemeester, na een advies van de gemeenteraad.'],['De wethouder','Wethouders worden door de raad gekozen. Kijk naar de pijl van de regering.'],['De minister-president','De minister-president leidt het land, niet de gemeente.']]};
 ['inw','raad','weth','burg'].forEach((k,v)=>{
   beeldvraag('bestuur',v<2?4:5,'Wie staat op de plek van het vraagteken?',BL_GEM[k],BL_GEM_FOUT[k],
     {inw:'De inwoners kiezen elke vier jaar de gemeenteraad.',raad:'De gemeenteraad wordt gekozen door de inwoners. De raad kiest en controleert de wethouders.',
-     weth:'De gemeenteraad kiest de wethouders. Samen met de burgemeester vormen zij het college.',burg:'De regering benoemt de burgemeester. Hij leidt samen met de wethouders de gemeente.'}[k],gemeenteSchema(k),'lagen') });
+     weth:'De gemeenteraad kiest de wethouders. Samen met de burgemeester vormen zij het college.',burg:'De Kroon (koning en minister) benoemt de burgemeester, na een advies van de gemeenteraad. De burgemeester leidt samen met de wethouders de gemeente.'}[k],gemeenteSchema(k),'lagen') });
 
 // ---------- 6. Het Koninkrijk der Nederlanden (rijk) ----------
 const BL_LAND=['Nederland','Aruba','Curaçao','Sint Maarten'];
@@ -150,12 +154,12 @@ function koninkrijkSchema(leeg){
   BL_LAND.forEach((l,i)=>{ const x=6+i*94; o+=blPijl(190,38,x+43,62)+blVak(x,64,86,32,{f:l===BL_LAND[leeg]?'#fff7ec':'#fff',st:l===BL_LAND[leeg]?'#a85400':'#626873'})+blTekst(x+43,85,i===leeg?'?':l,{a:'middle',s:12,b:i===leeg}) });
   o+=blTekst(190,120,'4 landen',{a:'middle',s:11,k:'#626873'});
   if(leeg!==0) o+=blVak(6,130,180,48,{f:'#f4f4f2',st:'#999'})+blTekst(14,148,'Bijzondere gemeenten',{s:11,b:true})+blTekst(14,166,'Bonaire, Sint-Eustatius, Saba',{s:11})+blPijl(49,96,49,128);
-  return blSvg(384,leeg!==0?184:126,o,'Schema Koninkrijk der Nederlanden met vier landen, een ervan is een vraagteken') }
+  return blSvg(384,leeg!==0?184:126,o,'Schema Koninkrijk der Nederlanden met vier landen: '+BL_LAND.map((l,i)=>i===leeg?'vraagteken':l).join(', ')+'.'+(leeg!==0?' Onder Nederland: bijzondere gemeenten Bonaire, Sint-Eustatius en Saba.':'')) }
 [1,2,3].forEach((leeg,v)=>{ const goed=BL_LAND[leeg];
   beeldvraag('rijk',v<2?5:6,'Welk land hoort op de plek van het vraagteken?',goed,
-    [['Bonaire','Bonaire hoort bij het Koninkrijk, maar is een bijzondere gemeente van Nederland, geen land.'],
-     ['Suriname','Suriname is sinds 1975 een onafhankelijk land. Het hoort niet bij het Koninkrijk.'],
-     ['België','België is een buurland met een eigen koning. Het hoort niet bij ons Koninkrijk.']],
+    // keuring 16 (25-12): afleiders die ook in het schema staan, dan moet je kijken welk land nog ontbreekt
+    BL_LAND.filter((l,i)=>i!==leeg).map(l=>[l,`${l} staat al in het schema. Kijk welk land nog ontbreekt.`]).slice(0,2)
+      .concat([['Bonaire','Bonaire staat in het schema bij de bijzondere gemeenten. Het is geen land.']]),
     `Het Koninkrijk bestaat uit vier landen: Nederland, Aruba, Curaçao en Sint Maarten.`,koninkrijkSchema(leeg),'lagen') });
 
 // ---------- 7. Zakgeld in een grafiek (geld) ----------
@@ -204,13 +208,12 @@ BL_KLAS.forEach(([titel,rij],v)=>{
      [String(tel[2]),'Dat zijn de rondjes van een andere rij.']],
     `Bij ${twee} staan ${n2} rondjes. Dat zijn ${n2} kinderen.`,fig);
   // groep 5: meer dan de helft?
-  const half=som/2, meer=nw>half;
-  beeldvraag('inspraak',3,`De klas heeft ${som} kinderen. Kiest meer dan de helft voor ${win}?`,
-    meer?`Ja, ${nw} is meer dan de helft`:`Nee, ${nw} is niet meer dan de helft`,
-    [[meer?`Nee, ${nw} is niet meer dan de helft`:`Ja, ${nw} is meer dan de helft`,`De helft van ${som} is ${half}. ${nw} is ${meer?'meer':'niet meer'} dan dat.`],
-     [meer?'Nee, dan moet iedereen het kiezen':'Ja, want het zijn de meeste rondjes',meer?'Meer dan de helft is genoeg. Iedereen hoeft niet.':'De meeste is niet altijd meer dan de helft.'],
-     ['Dat kun je niet tellen',`Je kunt het tellen. ${win} heeft ${nw} rondjes.`]],
-    `De helft van ${som} is ${half}. ${win} heeft ${nw} stemmen.`,fig,'meerderheid');
+  // keuring 16 (25-12): geen getallen in de vraag of de keuzes; je moet zelf alle rondjes tellen
+  const half=som/2, hs=String(half).replace('.',','), uitk=nw>half?0:nw===half?1:2, OPT=['Ja, meer dan de helft','Nee, precies de helft','Nee, minder dan de helft'];
+  beeldvraag('inspraak',3,`Kiest meer dan de helft van de klas voor ${win}?`,OPT[uitk],
+    OPT.filter((x,i)=>i!==uitk).map(x=>[x,`Tel alle rondjes: de klas heeft ${som} kinderen. De helft is ${hs}. ${Cap(win)} heeft ${nw} stemmen.`])
+      .concat([[uitk===0?'Nee, dan moet iedereen het kiezen':'Ja, want het zijn de meeste rondjes',uitk===0?'Meer dan de helft is genoeg. Iedereen hoeft niet.':'De meeste is niet altijd meer dan de helft.']]),
+    `De klas heeft ${som} kinderen. De helft is ${hs}. ${Cap(win)} heeft ${nw} stemmen.`,fig,'meerderheid');
 });
 
 // ---------- 9. Afval in de klas (duurzaam, groep 5-6) ----------
@@ -222,16 +225,13 @@ function staafjes(titel,eenheid,rij,kl){   // liggende staven met getal erachter
 const BL_AFVAL=[[['papier',6],['plastic',3],['groente en fruit',4],['restafval',2]],[['papier',4],['plastic',5],['groente en fruit',2],['restafval',3]],
   [['papier',3],['plastic',2],['groente en fruit',6],['restafval',4]],[['papier',7],['plastic',4],['groente en fruit',3],['restafval',5]],
   [['papier',2],['plastic',6],['groente en fruit',5],['restafval',3]],[['papier',5],['plastic',3],['groente en fruit',2],['restafval',6]]];
+// keuring 16 (25-12): per grafiek één vraag, gekoppeld aan een afspraak van de klas (niet alleen aflezen)
+const BL_AFSPRAAK={papier:'Papier aan twee kanten gebruiken',plastic:'Een eigen drinkbeker meenemen','groente en fruit':'Alleen fruit meenemen dat je opeet',restafval:'Afval beter scheiden in de juiste bak'};
 BL_AFVAL.forEach((rij,v)=>{ const fig=staafjes('Afval in onze klas in één week','zakken',rij);
-  const srt=rij.slice().sort((a,b)=>b[1]-a[1]);
-  beeldvraag('duurzaam',3,'Van welk afval heeft de klas het meest?',srt[0][0],
-    srt.slice(1).map(([k,n])=>[k,`Van ${k} zijn er ${n} zakken. Dat is minder.`]),
-    `De langste staaf is ${srt[0][0]}: ${srt[0][1]} zakken.`,fig);
-  const s=rij[0][1]+rij[1][1];
-  beeldvraag('duurzaam',4,'Hoeveel zakken papier en plastic zijn er samen?',`${s} zakken`,
-    [[`${s+1} zakken`,`Kijk nog eens: ${rij[0][1]} + ${rij[1][1]} = ${s}.`],[`${rij[0][1]} zakken`,'Dat is alleen het papier. Tel het plastic erbij.'],
-     [`${s+rij[3][1]} zakken`,'Je telde het restafval ook mee. Dat hoort er niet bij.']].filter(x=>x[0]!==`${s} zakken`),
-    `Papier ${rij[0][1]} + plastic ${rij[1][1]} = ${s} zakken.`,fig);
+  const srt=rij.slice().sort((a,b)=>b[1]-a[1]), [hoog,nh]=srt[0];
+  beeldvraag('duurzaam',3+v%2,'De klas wil minder afval. Welke afspraak helpt bij de grootste stapel?',BL_AFSPRAAK[hoog],
+    srt.slice(1).map(([k,n])=>[BL_AFSPRAAK[k],`Die afspraak helpt bij ${k}. Daarvan zijn maar ${n} zakken.`]),
+    `De langste staaf is ${hoog}: ${nh} zakken. Daar helpt deze afspraak het meest.`,fig,'aflezen');
 });
 
 // ---------- 10. Een kassabon (geld, groep 4-6) ----------
@@ -247,13 +247,14 @@ BL_BON.forEach((reg,v)=>{ const fig=kassabon(reg), tot=reg.reduce((a,x)=>a+x[1],
     srt.slice(1).map(([d,e])=>[d,`${d} kost € ${e}. Dat is minder.`]).concat([['alles kost evenveel','Kijk naar de prijzen. Die zijn niet gelijk.']]),
     `${Cap(srt[0][0])} kost € ${srt[0][1]}. Dat is het meest.`,fig,'geld');
   beeldvraag('geld',3,'Hoeveel kost alles samen?',`€ ${tot}`,
-    [[`€ ${tot-1}`,'Dat is één euro te weinig. Tel nog eens.'],[`€ ${tot+2}`,'Dat is te veel. Tel alleen de prijzen op.'],
-     [`€ ${srt[0][1]}`,'Dat is alleen het duurste ding.']],
+    [[srt[0][1],'Dat is alleen het duurste ding.'],[tot-1,'Dat is één euro te weinig. Tel nog eens.'],[tot+2,'Dat is te veel. Tel alleen de prijzen op.'],[tot+1,'Dat is één euro te veel. Tel nog eens.']]
+      .filter((x,i,a)=>x[0]!==tot&&a.findIndex(y=>y[0]===x[0])===i).slice(0,3).map(([n,u])=>[`€ ${n}`,u]),
     `${reg.map(x=>x[1]).join(' + ')} = ${tot} euro.`,fig,'geld');
   const t=20-tot;
   beeldvraag('geld',4,'Je betaalt alles met € 20. Hoeveel krijg je terug?',`€ ${t}`,
-    [[`€ ${tot}`,'Dat is wat je betaalt. Je krijgt terug wat over is.'],[`€ ${t+1}`,`Kijk nog eens: 20 - ${tot} = ${t}.`],
-     [`€ ${t-2}`,`Dat is te weinig. 20 - ${tot} = ${t}.`]],
+    // keuring 16 (25-12): afleiders nooit gelijk aan het goede antwoord of aan elkaar
+    [[tot,'Dat is wat je betaalt. Je krijgt terug wat over is.'],[t+1,`Dat is te veel. 20 - ${tot} = ${t}.`],[t-1,`Dat is te weinig. 20 - ${tot} = ${t}.`],[t+2,`Dat is te veel. 20 - ${tot} = ${t}.`],[t-2,`Dat is te weinig. 20 - ${tot} = ${t}.`]]
+      .filter((x,i,a)=>x[0]!==t&&x[0]>0&&a.findIndex(y=>y[0]===x[0])===i).slice(0,3).map(([n,u])=>[`€ ${n}`,u]),
     `Alles kost € ${tot}. 20 - ${tot} = ${t} euro terug.`,fig,'geld');
 });
 
@@ -292,11 +293,14 @@ BL_OPK.forEach((rij,v)=>{ const fig=staafjes('Opkomst bij de gemeenteraadsverkie
     rij.filter(x=>x!==laag).map(([g,n])=>[g,`In ${g} was de opkomst ${n}%. Dat is meer dan de helft.`]),
     `In ${laag[0]} was de opkomst ${laag[1]}%. De helft is 50%.`,fig);
   const [g,n]=rij[(v+2)%4];
-  beeldvraag('verkiezingen',8+v%2,`Wat betekent de opkomst in ${g}?`,`${n} van elke 100 kiezers hebben gestemd`,
-    [[`${n}% van de kiezers stemde op dezelfde partij`,'Opkomst zegt niet op wie je stemt. Alleen of je stemt.'],
-     [`${n} inwoners van ${g} hebben gestemd`,'Het is een percentage: zoveel van elke 100 kiezers.'],
-     [`${n} van elke 100 inwoners, ook kinderen, stemden`,'Kinderen mogen niet stemmen. Het gaat om kiezers van 18 jaar en ouder.']],
-    `Opkomst ${n}% betekent: ${n} van elke 100 mensen die mogen stemmen, gingen ook stemmen.`,fig,'begrip');
+  // keuring 16 (25-12): het getal staat niet in de vraag; je leest de opkomst af en rekent 100 min de opkomst
+  const ander=rij[(v+3)%4][1];
+  beeldvraag('verkiezingen',8+v%2,`Hoeveel van elke 100 kiezers in ${g} stemden niet?`,`${100-n}`,
+    [[n,`Dat is de opkomst: zoveel gingen wel stemmen. Niet gestemd: 100 - ${n} = ${100-n}.`],
+     [100-ander,`Dat hoort bij een andere gemeente. In ${g} was de opkomst ${n}%.`],
+     [100-n+10,`Reken nog eens: 100 - ${n} = ${100-n}.`],[100-n-10,`Reken nog eens: 100 - ${n} = ${100-n}.`]]
+      .filter((x,i,a)=>x[0]!==100-n&&a.findIndex(y=>y[0]===x[0])===i).slice(0,3).map(([k,u])=>[String(k),u]),
+    `In ${g} was de opkomst ${n}%. Dus ${n} van elke 100 kiezers stemden, en 100 - ${n} = ${100-n} niet.`,fig,'aflezen');
 });
 
 // ---------- 13. Meer zetelverdelingen: de oppositie (rijk, klas 3-4) ----------
@@ -312,13 +316,5 @@ BL_ZETELS.forEach((z,v)=>{
      [`${groot[1]} zetels`,`Dat is alleen partij ${groot[0]}. Tel alle partijen buiten de regering.`],
      [`${op===74?75:74} zetels`,`Reken nog eens: 150 - ${s} = ${op}.`]],
     `De regering heeft ${co.map(x=>x[1]).join(' + ')} = ${s} zetels. De oppositie heeft 150 - ${s} = ${op} zetels.`,zetelgrafiek(z),'meerderheid');
-  if(v<4) return;
-  // de nieuwe zetelverdelingen krijgen ook de vragen over een meerderheid (klas 1-2)
-  const [p1,n1]=z[0], [p2,n2]=z[1], t=n1+n2, ja=t>=76;
-  beeldvraag('verkiezingen',7,`Hebben partij ${p1} en partij ${p2} samen een meerderheid?`,
-    ja?`Ja, samen hebben ze ${t} zetels`:`Nee, samen hebben ze ${t} zetels`,
-    [[ja?`Nee, samen hebben ze ${t} zetels`:`Ja, samen hebben ze ${t} zetels`,`Een meerderheid is 76 zetels of meer. ${t} is ${ja?'meer':'minder'} dan dat.`],
-     [ja?'Nee, ze hebben 150 zetels nodig':'Ja, de grootste partijen winnen altijd',ja?'Voor een meerderheid heb je de helft plus één nodig: 76, niet alle 150.':'Groot zijn is niet genoeg. Tel de zetels op: je hebt er 76 nodig.'],
-     ['Dat kun je niet zien in de grafiek',`Je kunt het optellen: ${n1} + ${n2} = ${t}. Een meerderheid is 76.`]],
-    `${n1} + ${n2} = ${t} zetels. Een meerderheid in de Tweede Kamer is 76 van de 150 zetels.`,zetelgrafiek(z),'meerderheid');
+  // keuring 16 (25-12): de extra zetelverdelingen krijgen geen eigen meerderheidsvraag meer (bijna-dubbel met de eerste vier)
 });
