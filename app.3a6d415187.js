@@ -415,7 +415,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a237ddf98a';
+const BOUW = '3a6d415187';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2795,7 +2795,7 @@ tikken('regels', `
 5 | Tik alles aan wat een wet is (en dus door de overheid is gemaakt). | *de leerplicht ; de huisregel dat je om 8 uur naar bed moet ; *de verkeersregels ; *het verbod op stelen ; de regel dat je in de klas je pet afzet | Wetten gelden voor iedereen in het land. Huisregels en schoolregels gelden alleen thuis of op school.
 `);
 saboteurs('regels', `
-4 | Lees wat Daan vertelt over regels. | Regels zorgen ervoor dat we prettig samenleven. ; Op school gelden schoolregels. ; *Wetten gelden [alleen voor volwassenen]. ; Wie een wet overtreedt, kan een straf krijgen. | iedereen / voor iedereen | Wetten gelden voor iedereen, ook voor kinderen. De straf houdt wel rekening met de leeftijd.
+4 | Lees wat Daan vertelt over regels. | Regels zorgen ervoor dat we prettig samenleven. ; Op school gelden schoolregels. ; *Wetten gelden [alleen voor volwassenen]{voor iedereen}. ; Wie een wet overtreedt, kan een straf krijgen. | voor iedereen / iedereen | Wetten gelden voor iedereen, ook voor kinderen. De straf houdt wel rekening met de leeftijd.
 `);
 
 tikken('grondrechten', `
@@ -2803,7 +2803,7 @@ tikken('grondrechten', `
 6 | Tik de sociale grondrechten aan: de overheid moet daarvoor zorgen. | *onderwijs ; *gezondheidszorg ; vrijheid van vereniging ; *werkgelegenheid ; vrijheid van meningsuiting | Sociale grondrechten vragen iets van de overheid. Klassieke grondrechten (zoals meningsuiting en vereniging) beschermen je juist tegen de overheid.
 `);
 saboteurs('grondrechten', `
-5 | Lees de uitleg over de Grondwet. | De Grondwet is de belangrijkste wet van Nederland. ; In hoofdstuk 1 staan de grondrechten. ; *Artikel 1 gaat over [vrijheid van meningsuiting]. ; Artikel 1 verbiedt discriminatie. | gelijke behandeling / gelijkheid / discriminatieverbod / gelijke behandeling in gelijke gevallen / 7 / artikel 7 | Artikel 1 gaat over gelijke behandeling: discriminatie is verboden. Vrijheid van meningsuiting staat in artikel 7.
+5 | Lees de uitleg over de Grondwet. | De Grondwet is de belangrijkste wet van Nederland. ; In hoofdstuk 1 staan de grondrechten. ; *Artikel 1 gaat over [vrijheid van meningsuiting]{gelijke behandeling/gelijkheid/het discriminatieverbod/gelijke behandeling in gelijke gevallen}. ; Artikel 1 verbiedt discriminatie. | gelijke behandeling / gelijkheid / discriminatieverbod / het discriminatieverbod / gelijke behandeling in gelijke gevallen / 7 / artikel 7 | Artikel 1 gaat over gelijke behandeling: discriminatie is verboden. Vrijheid van meningsuiting staat in artikel 7.
 8 | Lees de uitleg over grenzen aan de vrijheid van meningsuiting. | Je mag je mening zeggen zonder vooraf toestemming te vragen. ; Je bent wel verantwoordelijk voor wat je zegt. ; *Beledigen en aanzetten tot haat zijn [altijd toegestaan]. ; Daarvoor kun je achteraf door de rechter gestraft worden. | verboden / strafbaar / niet toegestaan | Vrijheid van meningsuiting heeft grenzen: wie een groep beledigt of aanzet tot haat of geweld is strafbaar.
 `);
 
@@ -2811,7 +2811,7 @@ tikken('mensenrechten', `
 3 | Tik alle kinderrechten aan. | *naar school gaan ; *spelen ; een eigen telefoon ; *veilig opgroeien ; elke dag snoep | In het Kinderrechtenverdrag staan onder andere het recht op onderwijs, spelen en een veilig thuis.
 `);
 saboteurs('mensenrechten', `
-4 | Lees de uitleg over kinderrechten. | Kinderrechten staan in het Kinderrechtenverdrag van de Verenigde Naties. ; *Kinderrechten gelden [alleen voor kinderen in Nederland]. ; Elk kind heeft recht op onderwijs. ; Kinderen mogen hun mening geven over dingen die hen aangaan. | alle kinderen / elk kind / overal | Kinderrechten gelden voor alle kinderen in de wereld.
+4 | Lees de uitleg over kinderrechten. | Kinderrechten staan in het Kinderrechtenverdrag van de Verenigde Naties. ; *Kinderrechten gelden [alleen voor kinderen in Nederland]{voor alle kinderen/voor elk kind/overal}. ; Elk kind heeft recht op onderwijs. ; Kinderen mogen hun mening geven over dingen die hen aangaan. | voor alle kinderen / alle kinderen / elk kind / voor elk kind / overal | Kinderrechten gelden voor alle kinderen in de wereld.
 7 | Lees de uitleg over mensenrechten. | In 1948 maakten de Verenigde Naties de Universele Verklaring van de Rechten van de Mens. ; Het Europees Verdrag voor de Rechten van de Mens (EVRM) geldt in Europa. ; *Klachten over het EVRM gaan naar het [Internationaal Strafhof]. ; Nederland heeft het EVRM ondertekend. | Europees Hof voor de Rechten van de Mens / het Europees Hof voor de Rechten van de Mens / EHRM / het EHRM / Europees Hof / het Europees Hof | Klachten over het EVRM gaan naar het Europees Hof voor de Rechten van de Mens in Straatsburg.
 `);
 
@@ -2822,7 +2822,7 @@ tikken('machten', `
 6 | Tik alles aan wat bij de rechterlijke macht hoort. | *de rechtbank ; de Tweede Kamer ; *de Hoge Raad ; de minister ; *het gerechtshof | Rechtbank, gerechtshof en Hoge Raad horen bij de rechterlijke macht.
 `);
 saboteurs('machten', `
-7 | Lees de uitleg over de scheiding der machten. | De macht is verdeeld over drie machten. ; De Franse denker Montesquieu maakte dit idee bekend. ; *De rechters [krijgen hun opdrachten van de minister]. ; Zo kan niemand alle macht krijgen. | onafhankelijk / zijn onafhankelijk / rechters zijn onafhankelijk / niemand / van niemand / geen opdrachten / krijgen geen opdrachten / zijn onafhankelijk van de minister | Rechters zijn onafhankelijk: de regering mag hen niet vertellen wat ze moeten beslissen.
+7 | Lees de uitleg over de scheiding der machten. | De macht is verdeeld over drie machten. ; De Franse denker Montesquieu maakte dit idee bekend. ; *De rechters [krijgen hun opdrachten van de minister]{zijn onafhankelijk/krijgen geen opdrachten/zijn onafhankelijk van de minister}. ; Zo kan niemand alle macht krijgen. | zijn onafhankelijk / onafhankelijk / rechters zijn onafhankelijk / niemand / van niemand / geen opdrachten / krijgen geen opdrachten / zijn onafhankelijk van de minister | Rechters zijn onafhankelijk: de regering mag hen niet vertellen wat ze moeten beslissen.
 `);
 
 volgordes('recht', `
@@ -2833,7 +2833,7 @@ tikken('recht', `
 6 | Tik alle rechten aan die een verdachte heeft. | *zwijgrecht ; *recht op een advocaat ; recht om de rechter zelf te kiezen ; *onschuldig tot het tegendeel bewezen is | Een verdachte hoeft niet mee te werken aan zijn eigen veroordeling, heeft recht op een advocaat en is onschuldig tot de rechter anders beslist.
 `);
 saboteurs('recht', `
-7 | Lees de uitleg over het strafrecht. | De politie zoekt uit wat er is gebeurd. ; *[De politie] bepaalt welke straf de verdachte krijgt. ; De officier van justitie vraagt een straf. ; De rechter beslist of iemand schuldig is. | de rechter / rechter | Alleen de rechter legt een straf op. De officier van justitie eist een straf, de politie spoort op.
+7 | Lees de uitleg over het strafrecht. | De politie zoekt uit wat er is gebeurd. ; *[De politie]{De rechter} bepaalt welke straf de verdachte krijgt. ; De officier van justitie vraagt een straf. ; De rechter beslist of iemand schuldig is. | de rechter / rechter | Alleen de rechter legt een straf op. De officier van justitie eist een straf, de politie spoort op.
 `);
 
 tikken('basiswaarden', `
@@ -2848,7 +2848,7 @@ tikken('normen', `
 3 | Tik alle normen aan: afspraken over hoe je je gedraagt. | *je zegt dankjewel ; eerlijkheid ; *je wacht op je beurt ; *je ruimt je spullen op ; vriendschap | Een norm is een regel voor gedrag (wat je doet). Eerlijkheid en vriendschap zijn waarden: wat je belangrijk vindt.
 `);
 saboteurs('normen', `
-5 | Lees wat Lisa schrijft over waarden en normen. | Een waarde is iets wat je belangrijk vindt. ; Eerlijkheid is een waarde. ; *Een norm is [iets wat je belangrijk vindt]. ; Normen verschillen soms per land of per gezin. | regel / een regel / gedragsregel / een gedragsregel / regel voor gedrag / een regel voor gedrag / een regel voor hoe je je gedraagt / regel voor hoe je je gedraagt | Een norm is een regel voor gedrag die bij een waarde hoort. Bij eerlijkheid hoort de norm: je liegt niet.
+5 | Lees wat Lisa schrijft over waarden en normen. | Een waarde is iets wat je belangrijk vindt. ; Eerlijkheid is een waarde. ; *Een norm is [iets wat je belangrijk vindt]{een regel/een gedragsregel/een regel voor gedrag/een regel voor hoe je je gedraagt}. ; Normen verschillen soms per land of per gezin. | een regel / regel / gedragsregel / een gedragsregel / regel voor gedrag / een regel voor gedrag / een regel voor hoe je je gedraagt / regel voor hoe je je gedraagt | Een norm is een regel voor gedrag die bij een waarde hoort. Bij eerlijkheid hoort de norm: je liegt niet.
 `);
 
 volgordes('dialoog', `
@@ -2859,7 +2859,7 @@ tikken('dialoog', `
 `);
 
 saboteurs('dilemma', `
-6 | Lees de uitleg over een dilemma. | Bij een dilemma moet je kiezen tussen twee dingen. ; Beide keuzes hebben voor- en nadelen. ; *Bij een dilemma is er [altijd één] antwoord dat goed is. ; Je weegt de waarden tegen elkaar af. | geen / niet / niet altijd / niet één / meerdere / niet altijd één | Bij een dilemma is er geen antwoord dat voor iedereen goed is. Je weegt waarden af en legt uit waarom je kiest.
+6 | Lees de uitleg over een dilemma. | Bij een dilemma moet je kiezen tussen twee dingen. ; Beide keuzes hebben voor- en nadelen. ; *Bij een dilemma is er [altijd één]{geen/niet één/niet altijd één} antwoord dat goed is. ; Je weegt de waarden tegen elkaar af. | geen / niet / niet altijd / niet één / meerdere / niet altijd één | Bij een dilemma is er geen antwoord dat voor iedereen goed is. Je weegt waarden af en legt uit waarom je kiest.
 `);
 tikken('dilemma', `
 7 | De gemeente wil camera's in het centrum. Tik alle argumenten aan die vóór camera's zijn. | *Het wordt veiliger op straat ; Je privacy wordt minder ; *Daders worden sneller gepakt ; Het kost veel geld ; *Mensen voelen zich veiliger | Bij dit dilemma botsen veiligheid en privacy. De andere argumenten zijn tegenargumenten.
@@ -2876,7 +2876,7 @@ tikken('diversiteit', `
 4 | Tik alles aan waarin mensen van elkaar kunnen verschillen. | *de taal die ze thuis spreken ; *hun geloof ; *of ze een beperking hebben ; *hoe hun gezin eruitziet ; of ze mensenrechten hebben | Mensen verschillen in veel dingen, maar iedereen heeft dezelfde mensenrechten.
 `);
 saboteurs('diversiteit', `
-6 | Lees de uitleg over diversiteit. | In Nederland wonen mensen met veel verschillende achtergronden. ; Dat noemen we diversiteit. ; *Volgens de Grondwet mogen mensen met een andere achtergrond [anders] behandeld worden. ; Iedereen in Nederland heeft recht op gelijke behandeling. | gelijk / gelijk behandeld / niet anders | Artikel 1 van de Grondwet zegt: iedereen wordt in gelijke gevallen gelijk behandeld.
+6 | Lees de uitleg over diversiteit. | In Nederland wonen mensen met veel verschillende achtergronden. ; Dat noemen we diversiteit. ; *Volgens de Grondwet moeten mensen met een andere achtergrond [anders]{gelijk/niet anders} behandeld worden. ; Iedereen in Nederland heeft recht op gelijke behandeling. | gelijk / gelijk behandeld / niet anders | Artikel 1 van de Grondwet zegt: iedereen wordt in gelijke gevallen gelijk behandeld.
 `);
 
 tikken('levensbeschouwing', `
@@ -2886,7 +2886,7 @@ volgordes('levensbeschouwing', `
 5 | Zet deze godsdiensten in de volgorde waarin ze ontstonden. Begin bij de oudste. | jodendom > christendom > islam | Het jodendom is het oudst, daarna kwam het christendom en in de zevende eeuw de islam.
 `);
 saboteurs('levensbeschouwing', `
-6 | Lees de uitleg over vrijheid van godsdienst. | In Nederland geldt vrijheid van godsdienst. ; Je mag zelf kiezen wat je gelooft. ; *De overheid [bepaalt welk geloof het beste is]. ; Je mag ook niet geloven. | geen / niet / niemand / bepaalt niet / bepaalt dat niet / kiest geen geloof | De overheid is neutraal: ze kiest geen geloof en beschermt de vrijheid van iedereen.
+6 | Lees de uitleg over vrijheid van godsdienst. | In Nederland geldt vrijheid van godsdienst. ; Je mag zelf kiezen wat je gelooft. ; *De overheid [bepaalt welk geloof het beste is]{bepaalt niet welk geloof het beste is/kiest geen geloof/bepaalt dat niet}. ; Je mag ook niet geloven. | bepaalt niet welk geloof het beste is / kiest geen geloof / bepaalt dat niet / bepaalt niet / geen / niet / niemand | De overheid is neutraal: ze kiest geen geloof en beschermt de vrijheid van iedereen.
 `);
 
 tikken('discriminatie', `
@@ -2932,7 +2932,7 @@ tikken('geld', `
 5 | Tik alle vaste lasten aan. | *huur ; *energie ; een bioscoopkaartje ; *zorgverzekering ; een nieuwe game | Vaste lasten betaal je elke maand, zoals huur, energie en verzekering.
 `);
 saboteurs('geld', `
-5 | Lees wat Tim vertelt over lenen. | Ik wilde een nieuwe telefoon van 300 euro. ; Ik kocht hem met achteraf betalen. ; *Bij achteraf betalen hoef je het geld [nooit] te betalen. ; Nu moet ik elke maand een deel terugbetalen. | wel / altijd / later / moet je wel betalen / moet je het wel betalen / moet je terugbetalen / niet gratis / wel betalen | Achteraf betalen is een vorm van lenen: je moet het altijd terugbetalen, soms met extra kosten.
+5 | Lees wat Tim vertelt over lenen. | Ik wilde een nieuwe telefoon van 300 euro. ; Ik kocht hem met achteraf betalen. ; *Bij achteraf betalen [hoef je het geld nooit te betalen]{moet je het geld wel betalen/moet je het geld later betalen/moet je het geld terugbetalen/moet je het geld altijd betalen}. ; Nu moet ik elke maand een deel terugbetalen. | moet je het geld wel betalen / moet je het geld later betalen / moet je het geld terugbetalen / moet je wel betalen / moet je het wel betalen / moet je terugbetalen / wel betalen / niet gratis | Achteraf betalen is een vorm van lenen: je moet het altijd terugbetalen, soms met extra kosten.
 `);
 
 volgordes('verzorgingsstaat', `
@@ -3011,7 +3011,7 @@ volgordes('regels', `
 2 | Zo ga je naar de wc. Zet de stappen in de goede volgorde. | Je steekt je vinger op > De juf zegt dat het mag > Je pakt het wc-kaartje > Je gaat rustig naar de wc | Regels in de klas zorgen dat het rustig blijft.
 `);
 saboteurs('regels', `
-3 | Lees wat Fleur vertelt over de regels in de klas. | In onze klas hebben we samen regels gemaakt. ; We steken onze vinger op als we iets willen zeggen. ; *Als iemand praat, [praten we er doorheen]. ; We ruimen samen de klas op. | luisteren / luisteren we / zijn we stil | Als iemand praat, luister je. Dan kan iedereen zijn beurt krijgen.
+3 | Lees wat Fleur vertelt over de regels in de klas. | In onze klas hebben we samen regels gemaakt. ; We steken onze vinger op als we iets willen zeggen. ; *Als iemand praat, [praten we er doorheen]{luisteren we/zijn we stil}. ; We ruimen samen de klas op. | luisteren we / luisteren / zijn we stil | Als iemand praat, luister je. Dan kan iedereen zijn beurt krijgen.
 `);
 volgordes('grondrechten', `
 4 | Zet deze wetten in de goede volgorde: van belangrijkst naar minder belangrijk. | de Grondwet > een gewone wet van het Rijk > een regel van de gemeente | De Grondwet is het belangrijkst. Andere wetten en regels moeten ermee kloppen.
@@ -3023,7 +3023,7 @@ tikken('machten', `
 8 | Tik alles aan wat bij de wetgevende macht hoort. | *de regering ; *de Staten-Generaal ; de rechtbank ; de politie | De wetgevende macht bestaat in Nederland uit de regering en het parlement (Staten-Generaal) samen.
 `);
 saboteurs('recht', `
-5 | Lees wat Lucas vertelt over de politie. | De politie zorgt voor veiligheid op straat. ; De politie helpt bij ongelukken. ; *[De politie] bepaalt of iemand naar de gevangenis gaat. ; De politie houdt verdachten aan. | de rechter / rechter | De rechter beslist over straffen. De politie houdt verdachten aan en zoekt uit wat er gebeurde.
+5 | Lees wat Lucas vertelt over de politie. | De politie zorgt voor veiligheid op straat. ; De politie helpt bij ongelukken. ; *[De politie]{De rechter} bepaalt of iemand naar de gevangenis gaat. ; De politie houdt verdachten aan. | de rechter / rechter | De rechter beslist over straffen. De politie houdt verdachten aan en zoekt uit wat er gebeurde.
 `);
 volgordes('recht', `
 6 | Zo werkt HALT bij een jongere die iets vernielde. Zet de stappen in de goede volgorde. | De politie betrapt de jongere > De jongere wordt naar HALT gestuurd > De jongere doet een leerstraf en praat met de benadeelde > Er komt geen strafblad | HALT is een kans om een fout goed te maken zonder strafblad, voor jongeren vanaf 12 jaar.
@@ -3056,7 +3056,7 @@ saboteurs('meedoen', `
 4 | Lees wat Jesse vertelt over de buurt. | In onze straat hielden we een opruimdag. ; Iedereen hielp mee. ; *Daarna lag er [nog meer] afval op straat. ; De buurt zag er weer mooi uit. | minder / geen / minder afval / geen afval | Door samen op te ruimen lag er minder afval op straat.
 `);
 saboteurs('duurzaam', `
-4 | Lees de uitleg over afval scheiden. | Glas gaat in de glasbak. ; Papier gaat in de papierbak. ; *Batterijen gooi je [bij het gewone afval]. ; Groente- en fruitafval gaat in de groene bak. | inleveren / in de batterijenbak / klein chemisch afval | Batterijen zijn gevaarlijk afval: je levert ze in bij een inzamelpunt.
+4 | Lees de uitleg over afval scheiden. | Glas gaat in de glasbak. ; Papier gaat in de papierbak. ; *Batterijen [gooi je bij het gewone afval]{lever je in/gooi je in de batterijenbak/breng je naar klein chemisch afval/breng je naar een inzamelpunt}. ; Groente- en fruitafval gaat in de groene bak. | lever je in / gooi je in de batterijenbak / breng je naar klein chemisch afval / breng je naar een inzamelpunt / inleveren / in de batterijenbak / klein chemisch afval | Batterijen zijn gevaarlijk afval: je levert ze in bij een inzamelpunt.
 `);
 volgordes('duurzaam', `
 7 | Zet de afvalladder in de goede volgorde: van beste naar slechtste keuze. | afval voorkomen > hergebruiken > recyclen > verbranden > storten | Afval voorkomen is het best. Storten is het slechtst. Dat heet de ladder van Lansink.
@@ -3071,13 +3071,13 @@ volgordes('online', `
 2 | Je ziet iets naars op de tablet. Zet de stappen in de goede volgorde. | Je stopt met kijken > Je vertelt het aan een volwassene > Samen kijken jullie wat je moet doen | Zie je iets naars? Stop en vertel het aan een volwassene.
 `);
 saboteurs('online', `
-3 | Lees de tips voor veilig internetten. | Je deelt je wachtwoord met niemand. ; *Je klikt [op elke link] die je krijgt. ; Je vraagt hulp als je iets naars ziet. ; Je bent online net zo aardig als in het echt. | niet / niet zomaar / niet op elke link | Klik niet zomaar op links: ze kunnen naar nep-websites of virussen leiden.
+3 | Lees de tips voor veilig internetten. | Je deelt je wachtwoord met niemand. ; *Je [klikt op elke link]{klikt niet op elke link/klikt niet zomaar op elke link/klikt niet op links} die je krijgt. ; Je vraagt hulp als je iets naars ziet. ; Je bent online net zo aardig als in het echt. | klikt niet op elke link / klikt niet zomaar op elke link / niet op elke link / niet zomaar / niet | Klik niet zomaar op links: ze kunnen naar nep-websites of virussen leiden.
 `);
 volgordes('beinvloeding', `
 6 | Zo verdient een gratis app geld. Zet de stappen in de goede volgorde. | Je gebruikt de app gratis > De app verzamelt gegevens over wat je doet > De app verkoopt reclameplekken aan adverteerders > Je ziet reclame die bij jou past | Bij gratis apps betaal je vaak met je gegevens: jij bent het product.
 `);
 saboteurs('nieuws', `
-6 | Lees de uitleg over de pers. | In Nederland is er persvrijheid. ; Journalisten mogen kritisch schrijven over de regering. ; *[De regering] bepaalt wat er in de krant staat. ; Een vrije pers helpt de macht te controleren. | niet / de redactie / journalisten | Door persvrijheid bepaalt de redactie wat er in de krant staat, niet de regering.
+6 | Lees de uitleg over de pers. | In Nederland is er persvrijheid. ; Journalisten mogen kritisch schrijven over de regering. ; *[De regering bepaalt]{De redactie bepaalt/Journalisten bepalen/De regering bepaalt niet} wat er in de krant staat. ; Een vrije pers helpt de macht te controleren. | De redactie bepaalt / Journalisten bepalen / De regering bepaalt niet / de redactie / journalisten | Door persvrijheid bepaalt de redactie wat er in de krant staat, niet de regering.
 `);
 
 // ===== Groep 3-5: meer tikvragen, zodat er minder meerkeuze is (ronde 9, stap 3) =====
@@ -3436,7 +3436,7 @@ saboteurs('machten', `
 12 | Lees de uitleg over de Hoge Colleges van Staat. | De Raad van State adviseert over wetsvoorstellen. ; De Algemene Rekenkamer controleert de uitgaven van het Rijk. ; *De Nationale ombudsman doet uitspraak in strafzaken. ; Ook de Staten-Generaal zijn een Hoog College van Staat. | klachten over de overheid / klachten / klachten van burgers over de overheid | De Nationale ombudsman behandelt klachten van burgers over de overheid. Strafzaken zijn voor de rechter.
 `);
 saboteurs('verkiezingen', `
-11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens [5 procent] van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67 / 0.67% / 0.67 procent / 0,67 procent van de stemmen / 0.67 procent van de stemmen / 1 op 150 / één op 150 / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
+11 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; De Tweede Kamer heeft 150 zetels. ; *Een partij krijgt pas een zetel met minstens [5 procent]{0,67 procent/0,67%/0.67 procent/0.67%/ongeveer 0,67 procent/ongeveer 0,67%} van de stemmen. ; Daarom zitten er veel partijen in de Kamer. | 0,67 procent / één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67% / 0,67 / 0.67 / 0.67% / 0.67 procent / 0,67 procent van de stemmen / 0.67 procent van de stemmen / 1 op 150 / één op 150 / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | Voor één zetel is ongeveer 1/150 deel van de stemmen nodig, ongeveer 0,67 procent. Een aparte kiesdrempel kent Nederland niet.
 `);
 
 // ---------------- begrippen voor niveau 11 en 12 ----------------
@@ -4361,7 +4361,7 @@ vragen('bestuur',`
 7 | Hoe heet de gekozen raad van Bonaire? | De eilandsraad | De gemeenteraad § Bonaire is een bijzondere gemeente. Daar heet de raad eilandsraad. § lagen | De Staten § De Staten zijn het parlement van Aruba, Curaçao of Sint Maarten. § lagen | Het waterschap § Een waterschap zorgt voor het water, niet voor het eiland. § lagen | Op Bonaire, Sint-Eustatius en Saba kiezen de inwoners een eilandsraad.
 `);
 saboteurs('rijk', `
-6 | Lees de uitleg over het Koninkrijk. | Het Koninkrijk bestaat uit vier landen. ; Dat zijn Nederland, Aruba, Curaçao en Sint Maarten. ; *Bonaire is [ook een eigen land] in het Koninkrijk. ; Alle landen hebben dezelfde koning. | bijzondere gemeente / een bijzondere gemeente / bijzondere gemeente van Nederland / een bijzondere gemeente van Nederland / gemeente / een gemeente / gemeente van Nederland / een gemeente van Nederland / openbaar lichaam / een openbaar lichaam / deel van Nederland / een deel van Nederland / geen eigen land / geen land / hoort bij Nederland / onderdeel van Nederland / een onderdeel van Nederland | Bonaire is geen eigen land. Het is een bijzondere gemeente van Nederland.
+6 | Lees de uitleg over het Koninkrijk. | Het Koninkrijk bestaat uit vier landen. ; Dat zijn Nederland, Aruba, Curaçao en Sint Maarten. ; *Bonaire is [ook een eigen land]{een bijzondere gemeente/een bijzondere gemeente van Nederland/een gemeente van Nederland/een openbaar lichaam/een deel van Nederland/een onderdeel van Nederland/geen eigen land} in het Koninkrijk. ; Alle landen hebben dezelfde koning. | een bijzondere gemeente / bijzondere gemeente / bijzondere gemeente van Nederland / een bijzondere gemeente van Nederland / gemeente / een gemeente / gemeente van Nederland / een gemeente van Nederland / openbaar lichaam / een openbaar lichaam / deel van Nederland / een deel van Nederland / geen eigen land / geen land / hoort bij Nederland / onderdeel van Nederland / een onderdeel van Nederland | Bonaire is geen eigen land. Het is een bijzondere gemeente van Nederland.
 `);
 begrippenErbij('rijk',[['Caribisch Nederland','Bonaire, Sint-Eustatius en Saba samen: drie bijzondere gemeenten',6],['Statuut','regels voor de samenwerking van de vier landen in het Koninkrijk',7],['gouverneur','vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten',7],['gevolmachtigde minister','vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag',8],['rijksministerraad','de ministerraad plus een minister van elk Caribisch land',8],['kiescollege','gekozen inwoners van Caribisch Nederland die meestemmen voor de Eerste Kamer',9]]);
 begrippenErbij('bestuur',[['eilandsraad','gekozen raad van Bonaire, Sint-Eustatius of Saba',7]]);
