@@ -415,7 +415,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'dcb0fd7fbf';
+const BOUW = '07e1df3144';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -5102,7 +5102,7 @@ const blZ=(z,p)=>z.find(x=>x[0]===p)[1];
 const BL_JA='Ja, samen hebben ze 76 zetels of meer', BL_NEE='Nee, samen hebben ze minder dan 76';
 function blMeerderheid(ja,n1,n2,s){ return [ja?BL_JA:BL_NEE,
   [[ja?BL_NEE:BL_JA,`Tel de zetels op: ${n1} + ${n2} = ${s}. Dat is ${ja?'76 of meer':'minder dan 76'}.`],
-   [ja?'Nee, ze hebben alle 150 zetels nodig':'Ja, de grootste partijen winnen altijd',ja?'Voor een meerderheid heb je de helft plus één nodig: 76, niet alle 150.':'Groot zijn is niet genoeg. Tel de zetels op: je hebt er 76 nodig.'],
+   [ja?'Nee, daarvoor hebben ze alle 150 zetels nodig':'Ja, de grootste partijen winnen altijd',ja?'Voor een meerderheid heb je de helft plus één nodig: 76, niet alle 150.':'Groot zijn is niet genoeg. Tel de zetels op: je hebt er 76 nodig.'],
    ['Dat kun je niet zien in de grafiek',`Je kunt het optellen: ${n1} + ${n2} = ${s}. Een meerderheid is 76.`]]] }
 BL_ZETELS.forEach((z,v)=>{
   // vraag A: hebben de twee grootste partijen samen een meerderheid?
