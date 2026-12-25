@@ -116,7 +116,8 @@ toonItem=function(it){
 function introVoorlezen(niv){ if(niv<=2&&typeof autoLezen==='function'&&autoLezen()) setTimeout(()=>{ try{ if(!bezigMetVoorlezen()) voorlezen() }catch(e){} },450) }
 function introKlaar(){
   const p=param||{}, t=THEMAS[(+p.th||1)-1], n=+p.niv||S.niv; S.intro=S.intro||{};
-  if(t){ S.intro[introSleutel(t,n)]=Date.now(); S.intro[t.id+'.'+introBand(n)]=S.intro[t.id+'.'+introBand(n)]||Date.now(); for(let m=t.van;m<n;m++){ S.intro[t.id+'.n'+m]=S.intro[t.id+'.n'+m]||Date.now(); S.intro[t.id+'.'+introBand(m)]=S.intro[t.id+'.'+introBand(m)]||Date.now() } }   // band en lagere niveaus van dit thema tellen als gezien
+  if(t){ S.intro[t.id+'.g'+n]=Date.now(); S.intro[introSleutel(t,n)]=Date.now();   // .g = de woorden van precies dit niveau zijn getoond (kiezen uit 3 bij oefenen)
+    S.intro[t.id+'.'+introBand(n)]=S.intro[t.id+'.'+introBand(n)]||Date.now(); for(let m=t.van;m<n;m++){ S.intro[t.id+'.n'+m]=S.intro[t.id+'.n'+m]||Date.now(); S.intro[t.id+'.'+introBand(m)]=S.intro[t.id+'.'+introBand(m)]||Date.now() } }   // band en lagere niveaus van dit thema tellen als gezien
   bewaar(false);
   try{ stopVoorlezen() }catch(e){}
   const it=INTRO_IT; INTRO_IT=null; if(it) _toonItemIntro(it); else go('thema',{th:p.th});

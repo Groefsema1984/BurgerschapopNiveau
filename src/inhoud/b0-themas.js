@@ -18,7 +18,9 @@ const NIET_SAMEN = [['beleefd','beleefdheid'],['gebedshuis','kerk'],['gebedshuis
   ['rechter','rechtbank'],['inclusie','integratie'],['kiesdrempel','kiesdeler'],
   // verbeterronde 21-12: het ene begrip staat in de uitleg van het andere (natuurlijke paren)
   ['grondrecht','Grondwet'],['groepsdruk','groep'],['straf','boete'],['regel','wet'],['gemeente','gemeenteraad'],['gemeente','burgemeester'],['ministerraad','rijksministerraad'],['rente','lenen'],['rente','sparen'],['gebedshuis','bidden'],['huisregel','regel']];
-const botst = (a,b) => NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+// keuring 16 (25-12): twee woorden met dezelfde stam (gelijk behandelen / gelijke behandeling) zijn allebei goed: nooit samen als keuzes
+const stam = w => String(w).toLowerCase().split(/\s+/).map(x=>x.replace(/[^a-z]/g,'').slice(0,5)).join(' ');   // per woord de eerste 5 letters
+const botst = (a,b) => (a!==b&&stam(a).length>=5&&stam(a)===stam(b))||NIET_SAMEN.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 // bij zelf intypen ook goed (zelfde betekenis, zelfde beginletter)
 const OOK_GOED = {beleefd:['beleefdheid'],beleefdheid:['beleefd'],geloof:['godsdienst'],godsdienst:['geloof'],vrij:['vrijheid'],vrijheid:['vrij'],
   // checkronde 17-12: gangbare andere vormen die ook goed zijn
@@ -109,13 +111,13 @@ function themaLeerdoelen(t){
     // checkronde 17-12: te weinig over? Sla dan in elk geval de begrippen over die op dit niveau of een niveau ernaast al gevraagd worden.
     // Vanaf groep 7 (niveau 5) vervalt de begrippenvraag als er dan geen 2 begrippen overblijven: het thema-leerdoel vraagt ze al.
     const bgPool=recentPool(bgVraag.length>=2?bgVraag:bgBuur.length>=2?bgBuur:bg,n);
-    // feedback Sander 25-12 (begripsvragen te moeilijk, ook in het begin): de uitleg vooraf toont precies de begrippen die dit niveau vraagt,
+    // feedback eigenaar 25-12 (begripsvragen te moeilijk, ook in het begin): de uitleg vooraf toont precies de begrippen die dit niveau vraagt,
     // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
     // koppelen heeft minstens 3 woorden nodig: zijn er in bgPool minder, dan koppelt het de nieuwste begrippen, en die staan dan ook in de uitleg vooraf
     const kpPool=bgPool.length>=3?bgPool:recentPool(bg,n);
     (t.introPool=t.introPool||{})[n]=bgPool.concat(kpPool.filter(x=>!bgPool.includes(x)));
     if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
-      // twijfellijst 15-12 (Sander): alleen de begrippen noemen die op dit niveau echt gevraagd worden
+      // twijfellijst 15-12 (eigenaar): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
       maak:r=>{ const b=r.pick(bgPool), ander=bg.filter(x=>x!==b&&!botst(x[0],b[0]));   // ronde 14-12: ook bij 2 of 3 overgebleven begrippen alleen die vragen (minder bijna-dubbel)
         // uitleg per foute keuze (verbeterronde 8): laat zien wat het verkeerd gekozen begrip wél betekent
@@ -127,9 +129,9 @@ function themaLeerdoelen(t){
       // begripsvragen in stapjes (feedback 25-12, advies 16): bij oefenen kies je de eerste 3 keer uit 3 (2 woorden die je net in de uitleg
       // vooraf zag), daarna uit 4 (afleiders uit alle begrippen tot dit niveau, zoals voorheen).
       gen:function(r){ const v=this.maak(r), oefen=typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof S!=='undefined'&&S&&S.ld,
-          gezien=oefen&&typeof introSleutel==='function'&&!!(S.intro||{})[introSleutel(t,n)],   // keuring 16: alleen als de uitleg vooraf echt getoond is
+          gezien=oefen&&!!(S.intro||{})[t.id+'.g'+n],   // keuring 16: alleen als de uitleg vooraf van precies dit niveau getoond is (introKlaar)
           s=gezien?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
-        let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },
+        let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
       // keuring 16: koppelen uit de woorden van de uitleg vooraf
       koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
