@@ -6,18 +6,18 @@
 // INFO: bestanden die alleen gemeten worden (nu geen; b8b is sinds 23-12 bewaakt).
 // Gebruik: node tools/rangcheck.js   (exitcode 1 als een bewaakt bestand boven de grens komt)
 const fs=require('fs'),path=require('path');
-const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js'], INFO=[];
+const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js','b8m-vraagstukken.js'], INFO=[];
 // minimaal aantal vragen per bewaakt bestand: leest de check er minder, dan is de opmaak veranderd en faalt hij
-const MIN_N={'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90};
+const MIN_N={'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44};
 const dir=path.join(__dirname,'..','src','inhoud'); let fout=0;
 function meet(f){ return meetTekst(fs.readFileSync(path.join(dir,f),'utf8')) }
 function meetTekst(s){
   let n=0,top2=0,kort=0,blok=0; const rang=[0,0,0,0,0];
-  for(const m of s.matchAll(/vragen\('\w+',\s*`([\s\S]*?)`\s*\);/g)){ blok++; for(const r of m[1].split('\n')){
+  for(const m of s.matchAll(/(?:vragen|situaties)\('\w+',\s*`([\s\S]*?)`\s*\);/g)){ blok++; for(const r of m[1].split('\n')){
     const d=r.split(' | ').map(x=>x.trim()); if(d.length<6||!/^\d+$/.test(d[0])) continue;
     const g=d[2].length, f=d.slice(3,-1).map(x=>x.split('§')[0].trim().length); if(f.length<3) continue;
     const k=f.filter(x=>x>=g).length; n++; rang[Math.min(k,4)]++; if(k<2) top2++; if(f.every(x=>x>g)) kort++ } }
-  const blokken=(s.match(/vragen\('/g)||[]).length;
+  const blokken=(s.match(/(?:vragen|situaties)\('/g)||[]).length;
   return {n,top2,kort,d:n?top2/n:0,rang,blok,blokken};
 }
 function rangFouten(r){ const uit=[]; for(let i=0;i<4;i++) if(r.n&&r.rang[i]/r.n>MAX_RANG) uit.push(i+1); return uit }
