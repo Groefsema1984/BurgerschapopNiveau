@@ -49,6 +49,7 @@ MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: a
 MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische rechtsstaat is een voorwaarde om mee te kunnen praten. Oefenen door jezelf te overhoren werkt beter dan herlezen 
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
+MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 49%. De helft is 50%.
 MORFOLOGIK_RULE_NL_NL | Breakstone | Waarom werkt dit? Onderzoekers noemen dit inenten tegen nepnieuws. Wie trucs in het klein ziet, trapt er later minder in. Dat bleek uit onderzoek met het spel B
 MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.
 MORFOLOGIK_RULE_NL_NL | Celio | Terugblikken. Reflectie maakt maatschappelijke projecten effectiever (Celio, Durlak en Dymnicki, 2011).
@@ -325,8 +326,11 @@ RECHTERLIJK | rechterlijk | Dat is de uitleg bij uitvoerende macht. Je zoekt rec
 RECHTERLIJK | rechterlijk | Drie groepskaarten (wetgevend: regering en parlement, uitvoerend: regering en ministeries, rechterlijk: rechters), een wetsvoorstel (bijvoorbeeld: telefoonverbo
 RECHTERLIJK | rechterlijk | Wat bedoelen critici met 'rechterlijk activisme'?
 RECHTERLIJK | rechterlijk | Wat betekent rechterlijk activisme?
+SINT_X | Sint Maarten | Aruba, Curaçao en Sint Maarten hebben een eigen regering en parlement.
 SINT_X | Sint Maarten | Gevolmachtigde minister: vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
 SINT_X | Sint Maarten | Gouverneur: vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
+SINT_X | Sint Maarten | Het Koninkrijk bestaat uit vier landen: Nederland, Aruba, Curaçao en Sint Maarten.
+SINT_X | Sint Maarten | Het zijn er vier: Nederland, Aruba, Curaçao en Sint Maarten.
 SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag
 SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
 SINT_X | Sint Maarten | Vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
