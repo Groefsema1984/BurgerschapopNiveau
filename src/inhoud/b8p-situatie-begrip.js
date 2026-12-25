@@ -1,5 +1,5 @@
-// ===== Burgerschap op Niveau · eerst de situatie, dan het begrip (stap 2 "minder plat", feedback Sander 25-12) =====
-// Sander: "dan moet je de hele begrippenlijst uit je hoofd weten, ook in het begin al". Keuring 16 (25-12, keuze A):
+// ===== Burgerschap op Niveau · eerst de situatie, dan het begrip (stap 2 "minder plat", feedback eigenaar 25-12) =====
+// De eigenaar: "dan moet je de hele begrippenlijst uit je hoofd weten, ook in het begin al". Keuring 16 (25-12, keuze A):
 // per begrip van groep 3-6 een korte, herkenbare situatie. Bij het oefenen krijgt een kind een begrip de eerste
 // keren zo: eerst de situatie, dan het woord kiezen. De definitie ("Wat betekent ...?") komt daarna.
 // Regels: leesnorm van het niveau waarop het begrip begint (groep 3-4 max 8, groep 5-6 max 12 woorden per zin),
@@ -24,7 +24,7 @@ sitBegrip('inspraak',[
 ]);
 
 sitBegrip('bestuur',[
-  ['gemeente','Jouw dorp of stad zorgt voor de straten en speeltuinen. Hoe heet dat bestuur?',['gemeenteraad','burgemeester','wethouder','gemeentehuis']],
+  ['gemeente','Jouw dorp of stad zorgt voor de straten en speeltuinen. Hoe heet dat bestuur?',['gemeenteraad','burgemeester','wethouder','gemeentehuis','college van B en W']],
   ['gemeenteraad','De inwoners kiezen een groep mensen die over hun stad beslist. Hoe heet die groep?',['gemeente','wethouder']],
   ['burgemeester','Deze persoon leidt de vergadering van de raad. Hij zorgt ook voor veiligheid. Wie is dat?',['wethouder']],
   ['wethouder','Mila zorgt in de gemeente voor sport en onderwijs. Zij hoort bij het college. Wat is Mila?',['burgemeester']],
@@ -64,8 +64,8 @@ sitBegrip('grondrechten',[
   ['Grondwet','In dit boek staan de belangrijkste regels van Nederland. Ook de rechten van iedereen staan erin. Hoe heet het?',['grondrecht']],
   ['grondrecht','Iedereen in Nederland mag zeggen wat hij denkt. Dat staat in de Grondwet. Wat is dat?',['vrijheid van meningsuiting','vrij']],
   ['vrijheid van meningsuiting','Daan schrijft in de krant: "Het plan is slecht." Dat mag gewoon. Welk recht gebruikt Daan?',['grondrecht','persvrijheid','vrij']],
-  ['vrijheid van godsdienst','Ayla gaat naar de moskee. Tom gaat naar de kerk. Sara gaat nergens heen. Dat mogen ze zelf weten. Welk recht is dat?',['grondrecht','vrij']],
-  ['discriminatieverbod','Een winkel laat iemand niet binnen om zijn huidskleur. Dat mag niet. Welke regel is dat?',['grondrecht']],
+  ['vrijheid van godsdienst','Een kind gaat naar de moskee. Een ander kind gaat naar de kerk. Een derde kind gaat nergens heen. Dat mogen ze zelf weten. Welk recht is dat?',['grondrecht','vrij']],
+  ['discriminatieverbod','Een winkel laat iemand niet binnen om zijn huidskleur. Dat mag niet. Welke regel is dat?',['grondrecht','gelijkheidsbeginsel','Grondwet']],
   ['demonstratie','Veel mensen lopen samen door de stad met borden. Ze willen iets laten weten. Hoe heet dat?'],
   ['vrij','Je mag zelf kiezen wat je zegt en wat je gelooft. Hoe ben je dan?'],
   ['beschermen','De Grondwet zorgt ervoor dat niemand je rechten zomaar afpakt. Wat doet de Grondwet met je rechten?'],
@@ -138,11 +138,11 @@ sitBegrip('identiteit',[
 
 sitBegrip('diversiteit',[
   ['diversiteit','De kinderen komen uit veel landen. Ze spreken veel talen. Hoe heet dat?',['verschillend','multiculturele samenleving','superdiversiteit','pluriforme samenleving']],
-  ['afkomst','De ouders van Yara komen uit Marokko. Waar zegt dat iets over?'],
+  ['afkomst','Sannes ouders komen uit een ander land. Waar zegt dat iets over?'],
   ['handicap','Sem zit in een rolstoel. Hij kan zijn benen niet gebruiken. Wat heeft Sem?'],
   ['levensovertuiging','Lotte gelooft niet in een god. Ze vindt goed leven wel heel belangrijk. Wat heeft Lotte?'],
   ['verschillend','Ayla is lang, Tom is klein. Hoe zijn ze?',['diversiteit']],
-  ['taal','Omar spreekt thuis Turks en op school Nederlands. Wat zijn Turks en Nederlands?'],
+  ['taal','Thuis praat een kind Turks. Op school is het Nederlands. Wat zijn Turks en Nederlands?'],
   ['feest','De school bestaat 50 jaar. Iedereen viert het. Wat is er?'],
   ['buurman','Hij woont in het huis naast jou. Wie is hij?'],
 ]);
@@ -160,7 +160,7 @@ sitBegrip('levensbeschouwing',[
 
 sitBegrip('discriminatie',[
   ['vooroordeel','Tom denkt dat alle meisjes slecht zijn in voetbal. Hij kent ze niet eens. Wat heeft Tom?',['generaliseren','discriminatie']],
-  ['discriminatie','Een club laat Omar niet meedoen vanwege zijn huidskleur. Hoe heet dat?',['uitsluiting','buitensluiten']],
+  ['discriminatie','Een club laat een jongen niet meedoen vanwege zijn huidskleur. Hoe heet dat?',['uitsluiting','buitensluiten']],
   ['uitsluiting','De groep laat Fenna nooit meedoen in de pauze. Hoe heet dat?',['buitensluiten','pesten','discriminatie']],
   ['pesten','Elke dag maakt Bram een klasgenoot belachelijk. Hoe heet dat?',['uitlachen','schelden']],
   ['buitensluiten','"Jij mag niet meedoen!" zegt Jesse tegen Lina. Wat doet Jesse?',['uitsluiting','pesten']],
