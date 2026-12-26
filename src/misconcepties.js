@@ -21,11 +21,8 @@ const MISCONCEPTIES = [
    tip:'Laat leerlingen een vooroordeel ombuigen naar een vraag ("Klopt dit voor iedereen?") en bespreek wat ze kunnen doen als ze uitsluiting zien.'},
   {id:'begrip',naam:'Begrippen verwisseld',re:/betekent|heet|is iets anders|omgedraaid|dat is een|begrip/,
    tip:'Zet de verwarde begrippen naast elkaar in een tabel met een kenmerk en een voorbeeld. Laat leerlingen zelf een voorbeeld bij elk begrip bedenken.'},
-<<<<<<< HEAD
   {id:'argument',naam:'Argument, feit en mening door elkaar gehaald',re:/argument|andere keuze|mening zonder reden/,
    tip:'Laat leerlingen bij een keuze hardop zeggen: ik kies dit, omdat ... Wat na omdat komt, is het argument. Bespreek dat beide kanten argumenten hebben.'},
-=======
->>>>>>> origin/claude/project-thread-d6aq73
   {id:'aflezen',naam:'Niet goed gekeken in het plaatje, schema of de grafiek',re:/kijk|staaf|vakje|pijl|plaatje|grafiek/,
    tip:'Laat leerlingen eerst hardop zeggen wat ze in het plaatje zien, en dan pas antwoorden. Wijs samen aan waar het antwoord staat.'},
 ];
