@@ -8,7 +8,7 @@
 const fs=require('fs'),path=require('path');
 const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js','b8m-vraagstukken.js','b8n-beeld.js','b8o-argumenten.js','b8q-beeld-extra.js'], INFO=[];
 // minimaal aantal vragen per bewaakt bestand: leest de check er minder, dan is de opmaak veranderd en faalt hij
-const MIN_N={'b8n-beeld.js':110,'b8q-beeld-extra.js':22,'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44,'b8o-argumenten.js':40};
+const MIN_N={'b8n-beeld.js':110,'b8q-beeld-extra.js':30,'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44,'b8o-argumenten.js':40};
 const dir=path.join(__dirname,'..','src','inhoud'); let fout=0;
 function meet(f){ const s=fs.readFileSync(path.join(dir,f),'utf8'); return /beeldvraag\(/.test(s)?meetBeeld(s):meetTekst(s) }
 // Vragen bij een plaatje (b8n) worden in code gemaakt: draai het bestand met een nep-TH en meet de vragen die het maakt.

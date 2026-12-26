@@ -77,6 +77,7 @@ function saboteurs(id,lijst){ for(const [n,intro,z,verb,uitleg] of regels(lijst)
 const typbaar = b => /^[\p{L}][\p{L} '\-]*$/u.test(b[0]) && b[0].split(' ').length<=3 && !/ en /.test(b[0]);   // geen paren als 'progressief en conservatief'
 
 // Maakt de leerdoelen van alle thema's (na het inlezen van alle vragen, in b9-leerdoelen.js).
+let rondeBeeldFilter=null;   // ronde.js: tijdelijk alleen plaatjesvragen kiezen
 function themaLeerdoelen(t){
   for(let n=t.van;n<=t.tot;n++){
     const alle=t.vragen.filter(q=>q.niv<=n);
@@ -93,7 +94,8 @@ function themaLeerdoelen(t){
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
       fig:v=>v.fig||'',
-      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
+      // ronde.js vraagt soms om een plaatjesvraag: dan kiest maak() alleen uit rondeBeeldFilter
+      maak:r=>{ const bf=typeof rondeBeeldFilter==='function'?gewogen.filter(rondeBeeldFilter):[], q=r.pick(bf.length?bf:gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
         if(q.kern) v.kern=q.kern;   // twee helften van een argumentpaar (b8o) niet in één ronde (tweelingSleutels)
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); if(kp.length) v.kp=r.pick(kp); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg

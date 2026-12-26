@@ -50,9 +50,15 @@ MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: a
 MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische rechtsstaat is een voorwaarde om mee te kunnen praten. Oefenen door jezelf te overhoren werkt beter dan herlezen 
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
+MORFOLOGIK_RULE_NL_NL | Bergdam | Dat hoort bij een andere gemeente. In Bergdam was de opkomst 53%.
+MORFOLOGIK_RULE_NL_NL | Bergdam | Hoeveel van elke 100 kiezers in Bergdam stemden niet?
+MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 47%. De helft is 50%.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 49%. De helft is 50%.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dat is meer dan de helft.
+MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dus 53 van elke 100 kiezers stemden, en 100 - 53 = 47 niet.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 57%. Dat is meer dan de helft.
+MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 64%. Dat is meer dan de helft.
+MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 66%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Breakstone | Waarom werkt dit? Onderzoekers noemen dit inenten tegen nepnieuws. Wie trucs in het klein ziet, trapt er later minder in. Dat bleek uit onderzoek met het spel B
 MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.
 MORFOLOGIK_RULE_NL_NL | Catch-allpartijen | Catch-allpartijen schuiven vaak naar het midden om veel kiezers te trekken.
@@ -339,6 +345,7 @@ SINT_X | Sint Maarten | Gevolmachtigde minister: vertegenwoordigt Aruba, Curaça
 SINT_X | Sint Maarten | Gouverneur: vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
 SINT_X | Sint Maarten | Het Koninkrijk bestaat uit vier landen: Nederland, Aruba, Curaçao en Sint Maarten.
 SINT_X | Sint Maarten | Het zijn er vier: Nederland, Aruba, Curaçao en Sint Maarten.
+SINT_X | Sint Maarten | Sint Maarten
 SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag
 SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
 SINT_X | Sint Maarten | Vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
