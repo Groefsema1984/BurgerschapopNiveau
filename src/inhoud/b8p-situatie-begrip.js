@@ -138,9 +138,9 @@ sitBegrip('identiteit',[
 
 sitBegrip('diversiteit',[
   ['diversiteit','De kinderen komen uit veel landen. Ze spreken veel talen. Hoe heet dat?',['verschillend','multiculturele samenleving','superdiversiteit','pluriforme samenleving']],
-  ['afkomst','Sannes ouders komen uit een ander land. Waar zegt dat iets over?'],
+  ['afkomst','Een kind heeft ouders uit een ander land. Waar zegt dat iets over?'],
   ['handicap','Sem zit in een rolstoel. Hij kan zijn benen niet gebruiken. Wat heeft Sem?'],
-  ['levensovertuiging','Lotte gelooft niet in een god. Ze vindt goed leven wel heel belangrijk. Wat heeft Lotte?'],
+  ['levensovertuiging','Een vrouw gelooft niet in een god. Ze vindt goed leven wel heel belangrijk. Wat heeft zij?'],
   ['verschillend','Ayla is lang, Tom is klein. Hoe zijn ze?',['diversiteit']],
   ['taal','Thuis praat een kind Turks. Op school is het Nederlands. Wat zijn Turks en Nederlands?'],
   ['feest','De school bestaat 50 jaar. Iedereen viert het. Wat is er?'],
@@ -153,8 +153,8 @@ sitBegrip('levensbeschouwing',[
   ['jodendom','Mensen lezen de Thora en vieren sjabbat. Hoe heet die godsdienst?',['synagoge']],
   ['hindoeïsme','Mensen vieren Divali, het lichtjesfeest. Hoe heet die godsdienst?'],
   ['boeddhisme','Mensen mediteren en volgen de lessen van Boeddha. Hoe heet die levensbeschouwing?'],
-  ['geloof','Sara bidt elke avond tot God. Wat heeft Sara?',['bidden']],
-  ['bidden','Daan vouwt zijn handen en praat in stilte tot God. Wat doet hij?',['geloof']],
+  ['geloof','Een kind bidt elke avond tot God. Wat heeft dat kind?',['bidden']],
+  ['bidden','Iemand vouwt de handen en praat in stilte tot God. Wat doet hij?',['geloof']],
   ['feestdag','Met Kerstmis en het Suikerfeest zijn veel mensen vrij. Wat zijn dat?'],
 ]);
 
