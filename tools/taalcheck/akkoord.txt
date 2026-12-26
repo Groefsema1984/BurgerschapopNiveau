@@ -51,7 +51,10 @@ MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 49%. De helft is 50%.
+<<<<<<< HEAD
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dat is meer dan de helft.
+=======
+>>>>>>> origin/claude/project-thread-d6aq73
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 57%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Breakstone | Waarom werkt dit? Onderzoekers noemen dit inenten tegen nepnieuws. Wie trucs in het klein ziet, trapt er later minder in. Dat bleek uit onderzoek met het spel B
 MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.

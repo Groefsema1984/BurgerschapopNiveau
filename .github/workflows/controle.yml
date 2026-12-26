@@ -74,7 +74,10 @@ jobs:
           node tools/eeninstaptest.js
           node tools/foutenlijsttest.js 8765
           node tools/introdekkingtest.js 8765
+<<<<<<< HEAD
           node tools/situatiebegriptest.js
+=======
+>>>>>>> origin/claude/project-thread-d6aq73
           node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/schoolkaartjetest.js
