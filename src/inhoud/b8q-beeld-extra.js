@@ -32,7 +32,7 @@ function rechtSchema(leeg){
     if(i<2) o+=blPijl(155,y+42,155,y+62)+blTekst(165,y+57,i===0?'in hoger beroep':'in cassatie',{s:13,k:'#444b57'}) });
   return blSvg(320,32+3*62,o,'Schema strafzaak: '+BL_RECHT.map(([r],i)=>i===leeg?'vraagteken':r).join(', dan ')) }
 // afleiders die echt op een rechter lijken en niet in het schema staan (keuring 16, F4)
-const BL_RECHT_FOUT={'Raad van State':'De Raad van State is de hoogste rechter bij ruzie met de overheid, niet in een strafzaak.',
+const BL_RECHT_FOUT={'Raad van State':'De Raad van State is de hoogste bestuursrechter bij veel ruzies met de overheid. Hij doet geen strafzaken.',
   'Centrale Raad van Beroep':'De Centrale Raad van Beroep gaat over uitkeringen en ambtenaren, niet over strafzaken.',
   'Europees Hof voor de Rechten van de Mens':'Bij dit Europese hof kun je pas klagen als alle Nederlandse rechters klaar zijn. Het hoort niet in dit schema.',
   'Internationaal Strafhof':'Het Internationaal Strafhof berecht mensen voor de zwaarste misdaden, zoals oorlogsmisdaden. Een gewone strafzaak komt daar niet.'};
@@ -80,7 +80,7 @@ BL_GRIJS.forEach((rij,v)=>{ const land='Land '+'ABC'[v], jaren=rij.map(x=>x[0]);
     return o+blTekst(4,60+rij.length*32,'* verwachting',{s:13,k:'#444b57'}) })(),
     `${land}, mensen van 20 tot 65 per 65-plusser: `+rij.map(([j,n])=>j+(+j>2025?' (verwacht)':'')+' '+blKomma(n)).join(', '));
   const eerst=rij.find(x=>x[1]<3)[0];
-  beeldvraag('verzorgingsstaat',9,'In welk jaar zijn er voor het eerst minder dan 3 mensen van 20 tot 65 per 65-plusser?',eerst,
+  beeldvraag('verzorgingsstaat',9,'In welk jaar zijn er voor het eerst (naar verwachting) minder dan 3 mensen van 20 tot 65 per 65-plusser?',eerst,
     jaren.filter(j=>j!==eerst&&Math.abs(+j-+eerst)<=20).slice(0,3).map(j=>[j,+j<+eerst?`In ${j} zijn het er nog 3 of meer.`:`In ${j} is het al minder dan 3, maar niet voor het eerst.`]),
     `In ${eerst} zakt het voor het eerst onder de 3.`,fig);
   beeldKern('verzorgingsstaat','grijs'+v);
@@ -95,6 +95,6 @@ BL_GRIJS.forEach((rij,v)=>{ const land='Land '+'ABC'[v], jaren=rij.map(x=>x[0]);
     const a=rij[0][1], b=rij[rij.length-1][1], d=Math.round((a-b)*10)/10, ds=blKomma(d);
     const fout=[[blKomma(Math.round((d+0.5)*10)/10),'Lees de twee staven nog eens precies af en trek ze van elkaar af.'],[blKomma(b),`Dat is het getal van ${jaren[jaren.length-1]}. De vraag is hoeveel minder dan in ${jaren[0]}.`],[blKomma(a),`Dat is het getal van ${jaren[0]}. Trek het getal van ${jaren[jaren.length-1]} ervan af.`]]
       .filter(([x])=>x!==ds).slice(0,3);
-    beeldvraag('verzorgingsstaat',11,`Hoeveel mensen van 20 tot 65 per 65-plusser zijn er in ${jaren[jaren.length-1]} minder dan in ${jaren[0]}?`,ds,fout,
+    beeldvraag('verzorgingsstaat',11,`Hoeveel mensen van 20 tot 65 per 65-plusser zijn er in ${jaren[jaren.length-1]} naar verwachting minder dan in ${jaren[0]}?`,ds,fout,
       `${blKomma(a)} - ${blKomma(b)} = ${ds}. Steeds minder mensen betalen mee voor de AOW van elke 65-plusser.`,fig);
     beeldKern('verzorgingsstaat','grijs'+v) } });

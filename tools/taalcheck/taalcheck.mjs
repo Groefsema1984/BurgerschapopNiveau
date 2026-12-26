@@ -103,6 +103,10 @@ if (INHOUD) {
     for (const y of Object.values(t.sitBegrip || {})) voegToe(String(y), waar);   // eerst de situatie, dan het begrip
     // vragen bij een plaatje (b8n, b8q) worden in code gemaakt: alle zinnen nakijken, ook de gemaakte uitleg (keuring 16, F3)
     for (const q of (t.vragen || []).filter(q => q.fig)) for (const y of [q.vraag, q.goed, q.uitleg, ...(q.fout || []), ...Object.values(q.ffb || {}).map(f => f && f[0])]) if (y) voegToe(String(y), waar);
+    // ook de tekst in het plaatje: <text>-labels (als één regel) en het aria-label (keuring 16, M3-12)
+    for (const q of (t.vragen || []).filter(q => q.fig)) { const f = String(q.fig), schoon = x => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').trim();
+      for (const m of f.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)) { const y = schoon(m[1]); if (/[a-z]{3}/i.test(y)) voegToe(y, waar) }
+      for (const m of f.matchAll(/aria-label="([^"]*)"/g)) { const y = schoon(m[1]); if (y) voegToe(y, waar) } }
   }
   const zaden = cfg.zaden || 6;
   for (const ld of LDS) {

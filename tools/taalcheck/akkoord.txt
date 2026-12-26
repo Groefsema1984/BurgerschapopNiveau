@@ -59,6 +59,12 @@ MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dus 53 van elke
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 57%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 64%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 66%. Dat is meer dan de helft.
+MORFOLOGIK_RULE_NL_NL | Bergdam | Opkomst bij de gemeenteraadsverkiezingen: Lindewijk 41 %, Bergdam 57 %, Oosterveen 63 %, Hofstede 54 %
+MORFOLOGIK_RULE_NL_NL | Bergdam | Opkomst bij de gemeenteraadsverkiezingen: Lindewijk 51 %, Bergdam 64 %, Oosterveen 68 %, Hofstede 46 %
+MORFOLOGIK_RULE_NL_NL | Bergdam | Opkomst bij de gemeenteraadsverkiezingen: Lindewijk 56 %, Bergdam 49 %, Oosterveen 72 %, Hofstede 61 %
+MORFOLOGIK_RULE_NL_NL | Bergdam | Opkomst bij de gemeenteraadsverkiezingen: Lindewijk 58 %, Bergdam 66 %, Oosterveen 44 %, Hofstede 52 %
+MORFOLOGIK_RULE_NL_NL | Bergdam | Opkomst bij de gemeenteraadsverkiezingen: Lindewijk 62 %, Bergdam 47 %, Oosterveen 55 %, Hofstede 71 %
+MORFOLOGIK_RULE_NL_NL | Bergdam | Opkomst bij de gemeenteraadsverkiezingen: Lindewijk 69 %, Bergdam 53 %, Oosterveen 59 %, Hofstede 48 %
 MORFOLOGIK_RULE_NL_NL | Breakstone | Waarom werkt dit? Onderzoekers noemen dit inenten tegen nepnieuws. Wie trucs in het klein ziet, trapt er later minder in. Dat bleek uit onderzoek met het spel B
 MORFOLOGIK_RULE_NL_NL | Catch-allpartij | Catch-allpartij: partij die zoveel mogelijk kiezers uit alle groepen wil trekken.
 MORFOLOGIK_RULE_NL_NL | Catch-allpartijen | Catch-allpartijen schuiven vaak naar het midden om veel kiezers te trekken.
@@ -345,6 +351,8 @@ SINT_X | Sint Maarten | Gevolmachtigde minister: vertegenwoordigt Aruba, Curaça
 SINT_X | Sint Maarten | Gouverneur: vertegenwoordigt de koning op Aruba, Curaçao of Sint Maarten.
 SINT_X | Sint Maarten | Het Koninkrijk bestaat uit vier landen: Nederland, Aruba, Curaçao en Sint Maarten.
 SINT_X | Sint Maarten | Het zijn er vier: Nederland, Aruba, Curaçao en Sint Maarten.
+SINT_X | Sint Maarten | Schema Koninkrijk der Nederlanden met vier landen: Nederland, Aruba, vraagteken, Sint Maarten. Onder Nederland: bijzondere gemeenten Bonaire, Sint-Eustatius en 
+SINT_X | Sint Maarten | Schema Koninkrijk der Nederlanden met vier landen: Nederland, vraagteken, Curaçao, Sint Maarten. Onder Nederland: bijzondere gemeenten Bonaire, Sint-Eustatius e
 SINT_X | Sint Maarten | Sint Maarten
 SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag
 SINT_X | Sint Maarten | Vertegenwoordigt Aruba, Curaçao of Sint Maarten in Den Haag.
