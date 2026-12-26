@@ -36,6 +36,14 @@ const {chromium}=require('playwright');
       if(1+(Q.it.v.fout||[]).length>=4) mis.push(ld.id+' eerste vraag na de uitleg vooraf heeft '+(1+Q.it.v.fout.length)+' keuzes') }
     S=oudS; SES=oudSES; param=oudP; return mis });
   r.mis=r.mis.concat(echt);
+  // keuring 16 (L1-2, 26-12): echte sessie (startOefen -> uitleg vooraf -> introKlaar): de getoonde eerste vraag staat in de tweelinglijst
+  const tw=await p.evaluate(()=>{ const mis=[]; const oudS=S, oudP=param;
+    for(const ld of LDS){ const m=ld.id.match(/^([a-z]+)\.(\d+)b$/); if(!m||+m[2]>6) continue; const niv=+m[2];
+      S=Object.assign({},oudS||{},{intro:{},ld:{},niv,max:niv,fb:{}}); Q=null; startOefen({modus:'ld',ld:ld.id,niv});
+      if(typeof INTRO_IT==='undefined'||!INTRO_IT) continue; param={th:introThema(INTRO_IT).nr,niv:introNiv(INTRO_IT)}; introKlaar();
+      const k=tweelingSleutels(Q.it), laatste=(SES.tw||[]).slice(-1)[0]||[]; if(!k.every(x=>laatste.includes(x))) mis.push(ld.id+' eerste vraag na de uitleg staat niet in de tweelinglijst') }
+    S=oudS; param=oudP; SES=null; return mis });
+  r.mis=r.mis.concat(tw);
   await b.close();
   r.mis.slice(0,process.env.ALLES?999:15).forEach(x=>console.log('✗ '+x));
   console.log(r.mis.length?`✗ ${r.mis.length} fouten bij de uitleg vooraf (zie hierboven)`:`✓ uitleg vooraf dekt alle begrippenvragen (${r.n} vragen)`); process.exit(r.mis.length?1:0) })();
