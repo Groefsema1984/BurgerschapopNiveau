@@ -92,7 +92,8 @@ function themaLeerdoelen(t){
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab), kp=kies((t.kop||[]).filter(x=>x.niv>=n-3));   // kop: koppelvragen 'Wie wil wat?' (thema vraagstuk), alleen van dit niveau of hooguit 3 lager
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
-      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb};
+      fig:v=>v.fig||'',
+      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); if(kp.length) v.kp=r.pick(kp); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
       goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;
