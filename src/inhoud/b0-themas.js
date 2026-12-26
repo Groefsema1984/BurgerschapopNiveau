@@ -95,7 +95,7 @@ function themaLeerdoelen(t){
       uitleg:t.kern.join(' '),
       fig:v=>v.fig||'',
       // ronde.js vraagt soms om een plaatjesvraag: dan kiest maak() alleen uit rondeBeeldFilter
-      maak:r=>{ const bf=typeof rondeBeeldFilter==='function'?gewogen.filter(rondeBeeldFilter):[], q=r.pick(bf.length?bf:gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
+      maak:r=>{ const bf=typeof rondeBeeldFilter==='function'?gewogen.filter(rondeBeeldFilter):[], q=r.pick(bf.length?bf:gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig){ v.fig=q.fig; v.bniv=q.niv }   // vraag bij een afbeelding (b8n-beeld.js)
         if(q.kern) v.kern=q.kern;   // twee helften van een argumentpaar (b8o) niet in één ronde (tweelingSleutels)
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); if(kp.length) v.kp=r.pick(kp); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg

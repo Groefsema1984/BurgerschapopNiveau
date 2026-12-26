@@ -12,6 +12,10 @@ async function draai(b,seed){ const p=await b.newPage({viewport:{width:390,heigh
   await p.addInitScript(seed=>{ let a=seed; Math.random=()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 } },seed);
   await p.goto('http://127.0.0.1:'+(process.argv[2]||8765)+'/index.html'); await p.clock.runFor(1500);
   const r=await p.evaluate(([MIN_BEELD,MAX_BEGRIP,RONDES])=>{ const kopie=S?JSON.parse(JSON.stringify(S)):null, mis=[]; let rondes=0, fig=0, begrip=0;
+    // niveaus met weinig verschillende plaatjes (minder dan 16) hoeven er maar 1 per ronde (keuring 16, r3); de telling
+    // gebeurt hier zelf, de norm staat vast in de test
+    const sleutels=n=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>q.fig&&q.niv<=n&&q.niv>=n-1).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
+    const minBeeld=n=>sleutels(n)>=16?MIN_BEELD:1;
     const intro=()=>{ if(typeof INTRO_IT!=='undefined'&&INTRO_IT){ param={th:introThema(INTRO_IT).nr,niv:introNiv(INTRO_IT)}; introKlaar() } };
     for(let niv=1;niv<=12;niv++){ S=Object.assign(nieuweStaat(),{naam:'Testkind',niv,max:niv,plaatsing:{niv}});   // volledige staat, zoals een nieuw kind
       for(let ronde=0;ronde<RONDES;ronde++){ Q=null; startOefen({modus:'slim',n:10}); intro(); let stap=0, f=0, bg=0; rondes++;
@@ -20,7 +24,7 @@ async function draai(b,seed){ const p=await b.newPage({viewport:{width:390,heigh
           Q.klaar=true; const res={goed:Math.random()<.7,zeker:true,gegeven:'',juist:''}; try{ verwerk(it,res) }catch(e){} if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld);
           toonFeedback(it,res); if(document.querySelector('button[onclick="naarSpiegel()"]')) naarSpiegel(); else naVraag(); intro(); if(!Q||Q.it===it) break }
         fig+=f; begrip+=bg;
-        if(beeldLds(niv).length&&f<MIN_BEELD) mis.push('niveau '+niv+' ronde '+(ronde+1)+': '+f+' plaatjes');
+        if(beeldLds(niv).length&&f<minBeeld(niv)) mis.push('niveau '+niv+' ronde '+(ronde+1)+': '+f+' plaatjes');
         if(bg>MAX_BEGRIP) mis.push('niveau '+niv+' ronde '+(ronde+1)+': '+bg+' nieuwe begripsvragen') } }
     S=kopie; return {mis,rondes,fig,begrip} },[MIN_BEELD,MAX_BEGRIP,RONDES_PER_NIVEAU]);
   await p.close(); return r }

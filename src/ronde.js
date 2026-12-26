@@ -5,7 +5,7 @@
 //     Herhaalvragen uit de foutenbank, herhaalmomenten, spiegel- en succesvragen blijven zoals ze zijn en tellen niet mee.
 //  2. minstens 2 vragen bij een plaatje (b8n, b8q), rond vraag 3 en 7, als het niveau plaatjesvragen heeft.
 //     Hetzelfde plaatje komt niet terug binnen ongeveer 5 rondes (S.beeldRecent, laatste 10 plaatjes); een niveau met
-//     weinig plaatjes leent die van het niveau eronder.
+//     weinig plaatjes (minder dan 16) krijgt 1 plaatje per ronde.
 // De motor zelf (adaptief.js) blijft gelijk: dit bestand zit er alleen omheen, zoals intro.js om toonItem.
 // Meting: items van deze regels krijgen it.mix ('ronde-beeld' of 'ronde-ander'). Bestaat er een vormArm(ld,'beeld') die
 // 'uit' geeft (groep zonder plaatje in een meting), dan slaat regel 2 dat leerdoel over.
@@ -14,14 +14,14 @@ const isBegripLd=id=>/\.\d+[bw]$/.test(id||'');
 const isNieuwBegrip=it=>!!it&&isBegripLd(it.ld)&&['nieuw','oefen',undefined].includes(it.bron)&&!it.tussen;
 const beeldSleutel=it=>it&&it.v?(it.v.kern||String(it.v.vraag||'')+'|'+String(it.v.goed||'')):'';
 // thema-leerdoelen (thema.N) met een plaatjesvraag op niveau n of n-1, per niveau één keer uitgerekend.
-// Heeft een niveau minder dan RONDE_MIN_SLEUTELS verschillende plaatjes (klas 6: 8), dan leent het de leerdoelen van het
-// niveau eronder; anders komt hetzelfde plaatje binnen een paar rondes terug (keuring 16, M3-8).
+// Heeft een niveau minder dan RONDE_MIN_SLEUTELS verschillende plaatjes (klas 6: 8), dan krijgt een ronde er maar 1;
+// anders komt hetzelfde plaatje binnen een paar rondes terug. Lenen van lagere niveaus doen we niet: dan krijgt
+// 6 vwo groep-8-sommen (keuring 16, M3-8 en r3).
 const RONDE_MIN_SLEUTELS=16, _beeldLds={}, _beeldAantal={};
 const beeldSleutels=(lo,hi)=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>q.fig&&q.niv<=hi&&q.niv>=lo).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
-const beeldLeen=n=>n>1&&beeldSleutels(n-1,n)<RONDE_MIN_SLEUTELS;
 function beeldLds(n){ if(_beeldLds[n]) return _beeldLds[n];
-  const van=m=>THEMAS.filter(t=>t.vragen.some(q=>q.fig&&q.niv<=m&&q.niv>=m-1)&&LD[t.id+'.'+m]).map(t=>t.id+'.'+m);
-  return _beeldLds[n]=beeldLeen(n)?van(n).concat(van(n-1)):van(n) }
+  return _beeldLds[n]=THEMAS.filter(t=>t.vragen.some(q=>q.fig&&q.niv<=n&&q.niv>=n-1)&&LD[t.id+'.'+n]).map(t=>t.id+'.'+n) }
+function beeldMin(n){ return beeldSleutels(n-1,n)>=RONDE_MIN_SLEUTELS?RONDE_MIN_BEELD:1 }
 function rondeTel(){ const r={begrip:0,beeld:0}; (SES.gezien||[]).forEach(x=>{ if(x.b) r.begrip++; if(x.f) r.beeld++ }); return r }
 function beeldItem(ctx){ const n=ctx.niv||S.niv;
   const mag=beeldLds(n).filter(id=>(!ctx.dom||LD[id].dom===ctx.dom)&&(ctx.modus!=='tijdvak'||LD[id].tv===ctx.tv)
@@ -31,21 +31,21 @@ function beeldItem(ctx){ const n=ctx.niv||S.niv;
   if(!mag.length) return null; const rustig=mag.filter(id=>[0,3].includes(ldS(id).tr||0)), gehad=[].concat(...(SES.tw||[])), geh=beeldGeheugen(n);
   const pogingen=[[rustig,geh],[mag,geh],[mag,Math.floor(geh/2)],[mag,0]].filter(([l])=>l.length);
   try{ for(const [lds,m] of pogingen){ const recent=m?(S.beeldRecent||[]).slice(-m):[];
-      rondeBeeldFilter=q=>q.fig&&!recent.includes(q.kern||String(q.vraag)+'|'+String(q.goed));   // in maak() van het thema-leerdoel alleen deze vragen
+      rondeBeeldFilter=q=>q.fig&&q.niv>=n-1&&!recent.includes(q.kern||String(q.vraag)+'|'+String(q.goed));   // in maak() van het thema-leerdoel alleen deze vragen
       for(let p=0;p<20;p++){ const id=lds[Math.floor(Math.random()*lds.length)]; const it=maakItem(id,{trede:3,vorm:'mc',bron:'oefen'});
-        if(it&&it.fig&&!recent.includes(beeldSleutel(it))&&!tweelingSleutels(it).some(k=>gehad.includes(k))){ it.mix='ronde-beeld'; return it } } } }
+        if(it&&it.fig&&!(it.v.bniv<n-1)&&!recent.includes(beeldSleutel(it))&&!tweelingSleutels(it).some(k=>gehad.includes(k))){ it.mix='ronde-beeld'; return it } } } }
   finally{ rondeBeeldFilter=null }
   return null }
 // hoeveel plaatjes niet terugkomen: 10 (ongeveer 5 rondes), minder als het niveau weinig verschillende plaatjes heeft
-function beeldGeheugen(n){ if(_beeldAantal[n]==null) _beeldAantal[n]=beeldSleutels(beeldLeen(n)?n-2:n-1,n);
-  return Math.min(RONDE_BEELD_GEHEUGEN,Math.max(2,_beeldAantal[n]-4)) }
+function beeldGeheugen(n){ if(_beeldAantal[n]==null) _beeldAantal[n]=beeldSleutels(n-1,n);
+  return Math.min(RONDE_BEELD_GEHEUGEN,Math.max(2,_beeldAantal[n]-3)) }
 const _volgendeRonde=volgende;
 volgende=function(ctx){
   if(!SES||SES.soort!=='oefen'||!['slim','domein','tijdvak'].includes(ctx.modus||'slim')) return _volgendeRonde(ctx);
   const tel=rondeTel(), i=SES.i||0;
   // regel 2: rond vraag 3 en 7 een plaatjesvraag als die er nog niet was. Niet na twee keer meerkeuze: dan zou de
   // afwisselregel het plaatje (meerkeuze) ombouwen naar een andere vorm, en valt het plaatje weg. Dan een vraag later.
-  if(tel.beeld<RONDE_MIN_BEELD&&tel.beeld<Math.floor((i+2)/4)&&!tweeKeerMc()){ const x=beeldItem(ctx); if(x) return x }
+  if(tel.beeld<beeldMin(ctx.niv||S.niv)&&tel.beeld<Math.floor((i+2)/4)&&!tweeKeerMc()){ const x=beeldItem(ctx); if(x) return x }
   let it=_volgendeRonde(ctx);
   // regel 1: al 3 nieuwe begripsvragen gehad? dan een ander leerdoel van dit niveau (zwakste eerst, met wat toeval)
   if(isNieuwBegrip(it)&&tel.begrip>=RONDE_MAX_BEGRIP){ const n=ctx.niv||S.niv, recent=(ctx.recent||[]).slice(-2);
