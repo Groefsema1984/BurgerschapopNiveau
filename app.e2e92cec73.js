@@ -415,7 +415,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '92221a1d10';
+const BOUW = 'e2e92cec73';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1760,9 +1760,16 @@ function themaLeerdoelen(t){
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
       fig:v=>v.fig||'',
+<<<<<<< HEAD
       // ronde.js vraagt soms om een plaatjesvraag: dan kiest maak() alleen uit rondeBeeldFilter
       maak:r=>{ const bf=typeof rondeBeeldFilter==='function'?gewogen.filter(rondeBeeldFilter):[], q=r.pick(bf.length?bf:gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
+=======
+      maak:r=>{ const q=r.pick(gewogen); const v={vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,ffb:q.ffb}; if(q.fig) v.fig=q.fig;   // vraag bij een afbeelding (b8n-beeld.js)
+<<<<<<< HEAD
+>>>>>>> werk-arg
         if(q.kern) v.kern=q.kern;   // twee helften van een argumentpaar (b8o) niet in één ronde (tweelingSleutels)
+=======
+>>>>>>> origin/claude/project-thread-d6aq73
         if(vo.length) v.vo=r.pick(vo); if(ti.length) v.ti=r.pick(ti); if(sa.length) v.sa=r.pick(sa); if(kp.length) v.kp=r.pick(kp); return v },
       // na het antwoord: de uitleg bij de vorm die de leerling kreeg
       goedUitleg:(v,it)=>{ const vorm=it&&it.vorm;
@@ -1786,11 +1793,15 @@ function themaLeerdoelen(t){
     // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
     // koppelen heeft minstens 3 woorden nodig: zijn er in bgPool minder, dan koppelt het de nieuwste begrippen, en die staan dan ook in de uitleg vooraf
     const kpPool=bgPool.length>=3?bgPool:recentPool(bg,n);
+<<<<<<< HEAD
     // stap 2 (keuring 16 25-12): situaties voor de begrippen van dit niveau en het niveau eronder, ook als die begrippen elders in
     // het thema al gevraagd worden (anders werden 52 van de 180 situaties nooit getoond); ze staan dan ook in de uitleg vooraf
     const sitPool=t.sitBegrip?bg.filter(x=>t.sitBegrip[x[0]]&&x[2]>=n-1&&x[2]<=n):[];
     (t.introPool=t.introPool||{})[n]=bgPool.concat(kpPool.filter(x=>!bgPool.includes(x)));
     t.introPool[n]=t.introPool[n].concat(sitPool.filter(x=>!t.introPool[n].includes(x)));
+=======
+    (t.introPool=t.introPool||{})[n]=bgPool.concat(kpPool.filter(x=>!bgPool.includes(x)));
+>>>>>>> origin/claude/project-thread-d6aq73
     if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (eigenaar): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
@@ -1806,6 +1817,7 @@ function themaLeerdoelen(t){
       gen:function(r){ const v=this.maak(r), oefen=typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof S!=='undefined'&&S&&S.ld,
           gezien=oefen&&!!(S.intro||{})[t.id+'.g'+n],   // keuring 16: alleen als de uitleg vooraf van precies dit niveau getoond is (introKlaar)
           s=gezien?ldS(this.id):{n:9}, k=(s.n||0)<3?2:3, uit=[v.goed];
+<<<<<<< HEAD
         // eerst de situatie, dan het begrip (stap 2, keuring 16 25-12): de eerste 2 keer bij het oefenen een korte situatie
         // uit b8p-situatie-begrip.js; de begrippen uit t.sitNiet zouden ook passen en komen dus niet als foute keuze
         const sitKan=gezien&&(ldS(this.id).n||0)<2?sitPool:[];   // alleen na de uitleg vooraf van dit niveau (daar staan de woorden in)
@@ -1813,6 +1825,9 @@ function themaLeerdoelen(t){
           if(ander.length>=k){ v.vraag=t.sitBegrip[b[0]]; v.goed=b[0]; v.fout=ander.map(x=>x[0]); v.foutPool=ander.filter(x=>t.introPool[n].includes(x)).map(x=>x[0]);
             v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true } }
         uit[0]=v.goed; let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
+=======
+        let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
+>>>>>>> origin/claude/project-thread-d6aq73
       // keuring 16: koppelen uit de woorden van de uitleg vooraf
       koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
@@ -7312,8 +7327,11 @@ const MISCONCEPTIES = [
    tip:'Laat leerlingen een vooroordeel ombuigen naar een vraag ("Klopt dit voor iedereen?") en bespreek wat ze kunnen doen als ze uitsluiting zien.'},
   {id:'begrip',naam:'Begrippen verwisseld',re:/betekent|heet|is iets anders|omgedraaid|dat is een|begrip/,
    tip:'Zet de verwarde begrippen naast elkaar in een tabel met een kenmerk en een voorbeeld. Laat leerlingen zelf een voorbeeld bij elk begrip bedenken.'},
+<<<<<<< HEAD
   {id:'argument',naam:'Argument, feit en mening door elkaar gehaald',re:/argument|andere keuze|mening zonder reden/,
    tip:'Laat leerlingen bij een keuze hardop zeggen: ik kies dit, omdat ... Wat na omdat komt, is het argument. Bespreek dat beide kanten argumenten hebben.'},
+=======
+>>>>>>> origin/claude/project-thread-d6aq73
   {id:'aflezen',naam:'Niet goed gekeken in het plaatje, schema of de grafiek',re:/kijk|staaf|vakje|pijl|plaatje|grafiek/,
    tip:'Laat leerlingen eerst hardop zeggen wat ze in het plaatje zien, en dan pas antwoorden. Wijs samen aan waar het antwoord staat.'},
 ];
