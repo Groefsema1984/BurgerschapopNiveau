@@ -320,7 +320,7 @@ volgordes('recht', `
 6 | Zo werkt HALT bij een jongere die iets vernielde. Zet de stappen in de goede volgorde. | De politie betrapt de jongere > De jongere wordt naar HALT gestuurd > De jongere doet een leerstraf en praat met de benadeelde > Er komt geen strafblad | HALT is een kans om een fout goed te maken zonder strafblad, voor jongeren vanaf 12 jaar.
 `);
 saboteurs('basiswaarden', `
-3 | Lees wat Yara vertelt. | In onze klas zitten kinderen uit veel landen. ; We zijn allemaal anders. ; *Daarom tellen sommige kinderen meer mee dan anderen. ; Iedereen is evenveel waard. | evenveel / even zwaar / iedereen telt mee | Iedereen is gelijkwaardig: iedereen telt evenveel mee, ook als je anders bent.
+3 | Lees wat een kind vertelt. | In onze klas zitten kinderen uit veel landen. ; We zijn allemaal anders. ; *Daarom tellen sommige kinderen meer mee dan anderen. ; Iedereen is evenveel waard. | evenveel / even zwaar / iedereen telt mee | Iedereen is gelijkwaardig: iedereen telt evenveel mee, ook als je anders bent.
 `);
 volgordes('dialoog', `
 3 | Je bent het niet eens met een vriend. Zet de stappen in de goede volgorde. | Je laat je vriend uitpraten > Je zegt rustig wat jij vindt > Jullie zoeken samen een oplossing | Uitpraten, rustig vertellen en samen een oplossing zoeken.
