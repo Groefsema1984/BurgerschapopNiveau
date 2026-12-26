@@ -100,6 +100,7 @@ if (INHOUD) {
     for (const x of t.tik || []) for (const y of [x.vraag, x.uitleg, ...(x.woorden || [])]) if (y) voegToe(String(y), waar);
     for (const x of t.volg || []) for (const y of [x.vraag, x.uitleg, ...(x.delen || [])]) if (y) voegToe(String(y), waar);
     for (const x of t.sab || []) for (const y of [x.intro, x.uitleg, x.juist]) if (y) voegToe(String(y), waar);
+    for (const y of Object.values(t.sitBegrip || {})) voegToe(String(y), waar);   // eerst de situatie, dan het begrip
   }
   const zaden = cfg.zaden || 6;
   for (const ld of LDS) {
