@@ -123,7 +123,9 @@ function introKlaar(){
   let it=INTRO_IT; INTRO_IT=null;
   // keuring 16 (25-12, H1): een begripsvraag werd gemaakt vóór de uitleg vooraf; maak hem opnieuw, zodat de eerste vraag na de
   // uitleg ook al de situatie of 'kiezen uit 3' krijgt (dat kan pas als de uitleg getoond is)
-  if(it&&/\.\d+b$/.test(it.ld)&&typeof maakItem==='function'){ try{ const nw=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm:it.vorm}); if(nw){ for(const k of ['tussen','leeropdracht','herkomst']) if(it[k]!==undefined) nw[k]=it[k]; it=nw } }catch(e){} }
+  if(it&&/\.\d+b$/.test(it.ld)&&typeof maakItem==='function'){ try{ const nw=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm:it.vorm}); if(nw){ for(const k of ['tussen','leeropdracht','herkomst']) if(it[k]!==undefined) nw[k]=it[k];
+    if(SES&&SES.tw&&SES.tw.length) SES.tw[SES.tw.length-1]=tweelingSleutels(nw);   // keuring 16 (L1-2): de nieuwe vraag in de tweelinglijst, anders komt hij meteen terug
+    it=nw } }catch(e){} }
   if(it) _toonItemIntro(it); else go('thema',{th:p.th});
 }
 function introStop(){ try{ stopVoorlezen() }catch(e){} if(INTRO_IT){ INTRO_IT=null; stopSessie() } else go('thema',{th:(param||{}).th}) }
