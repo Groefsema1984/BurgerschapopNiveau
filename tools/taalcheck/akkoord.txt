@@ -54,14 +54,8 @@ MORFOLOGIK_RULE_NL_NL | Bergdam | Dat hoort bij een andere gemeente. In Bergdam 
 MORFOLOGIK_RULE_NL_NL | Bergdam | Hoeveel van elke 100 kiezers in Bergdam stemden niet?
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 47%. De helft is 50%.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 49%. De helft is 50%.
-<<<<<<< HEAD
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dat is meer dan de helft.
-<<<<<<< HEAD
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 53%. Dus 53 van elke 100 kiezers stemden, en 100 - 53 = 47 niet.
-=======
-=======
->>>>>>> origin/claude/project-thread-d6aq73
->>>>>>> werk-arg
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 57%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 64%. Dat is meer dan de helft.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 66%. Dat is meer dan de helft.
