@@ -517,7 +517,8 @@ body.filmopen{overflow:hidden}
 .filmtegel span{padding:8px 10px}
 
 /* Leer van je fouten (na de instaptoets): foute vragen openklikken (zoals Rekenen en Engels) */
-.foutenlijst{text-align:left;margin:18px 0}
+.foutenlijst{text-align:left;margin:18px 0;max-width:100%;overflow-wrap:anywhere}
+.foutenlijst .figuur,.foutenlijst details{max-width:100%;min-width:0}
 .foutenlijst h3{margin:0 0 4px}
 details.fout-open{border-left:5px solid var(--fout);padding:12px 14px}
 details.fout-open>summary{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;list-style:none}
