@@ -73,6 +73,9 @@ jobs:
           node tools/tweelingtest.js 8765
           node tools/eeninstaptest.js
           node tools/foutenlijsttest.js 8765
+          node tools/introdekkingtest.js 8765
+          node tools/rondemixtest.js 8765
+          node tools/situatiebegriptest.js
           node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/schoolkaartjetest.js
