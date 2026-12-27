@@ -27,7 +27,7 @@ tikken('bestuur', `
 6 | Tik alles aan wat het waterschap doet. | *dijken onderhouden ; *het water schoonmaken ; scholen bouwen ; *het waterpeil regelen ; belasting op inkomen innen | Het waterschap zorgt voor droge voeten en schoon water: dijken, waterpeil en waterzuivering.
 `);
 saboteurs('bestuur', `
-5 | Lees de uitleg over de gemeente. | Elke gemeente heeft een gemeenteraad. ; De inwoners kiezen de gemeenteraad. ; *De burgemeester wordt [door de inwoners gekozen]{benoemd/door de Kroon benoemd/benoemd door de Kroon/door de regering benoemd/benoemd door de regering/door de koning benoemd/benoemd door de koning/niet gekozen maar benoemd}. ; De wethouders voeren samen met de burgemeester het beleid uit. | benoemd / wordt benoemd / door de Kroon benoemd / benoemd door de Kroon / door de regering benoemd / benoemd door de regering / door de koning benoemd / benoemd door de koning / niet gekozen maar benoemd | De burgemeester wordt niet gekozen maar benoemd door de regering (de Kroon), na een voorkeur van de gemeenteraad.
+5 | Lees de uitleg over de gemeente. | Elke gemeente heeft een gemeenteraad. ; De inwoners kiezen de gemeenteraad. ; *De burgemeester wordt [door de inwoners gekozen]{benoemd/niet door de inwoners gekozen/door de Kroon benoemd/benoemd door de Kroon/door de regering benoemd/benoemd door de regering/door de koning benoemd/benoemd door de koning/niet gekozen maar benoemd}. ; De wethouders voeren samen met de burgemeester het beleid uit. | benoemd / wordt benoemd / door de Kroon benoemd / benoemd door de Kroon / door de regering benoemd / benoemd door de regering / door de koning benoemd / benoemd door de koning / niet gekozen maar benoemd | De burgemeester wordt niet gekozen maar benoemd door de regering (de Kroon), na een voorkeur van de gemeenteraad.
 7 | Lees de uitleg over de provincie. | Nederland heeft twaalf provincies. ; De inwoners kiezen Provinciale Staten. ; *De provincie wordt geleid door de [burgemeester]{Commissaris van de Koning/commissaris van de Koning/Gedeputeerde Staten}. ; Provinciale Staten kiezen ook de Eerste Kamer. | Commissaris van de Koning / commissaris van de koning / Gedeputeerde Staten | De commissaris van de Koning is voorzitter van de provincie, samen met Gedeputeerde Staten.
 `);
 
@@ -86,7 +86,7 @@ tikken('regels', `
 5 | Tik alles aan wat een wet is (en dus door de overheid is gemaakt). | *de leerplicht ; de huisregel dat je om 8 uur naar bed moet ; *de verkeersregels ; *het verbod op stelen ; de regel dat je in de klas je pet afzet | Wetten gelden voor iedereen in het land. Huisregels en schoolregels gelden alleen thuis of op school.
 `);
 saboteurs('regels', `
-4 | Lees wat Daan vertelt over regels. | Regels zorgen ervoor dat we prettig samenleven. ; Op school gelden schoolregels. ; *Wetten gelden [alleen voor volwassenen]{voor iedereen}. ; Wie een wet overtreedt, kan een straf krijgen. | voor iedereen / iedereen | Wetten gelden voor iedereen, ook voor kinderen. De straf houdt wel rekening met de leeftijd.
+4 | Lees wat Daan vertelt over regels. | Regels zorgen ervoor dat we prettig samenleven. ; Op school gelden schoolregels. ; *Wetten gelden [alleen voor volwassenen]{voor iedereen/niet alleen voor volwassenen}. ; Wie een wet overtreedt, kan een straf krijgen. | voor iedereen / iedereen | Wetten gelden voor iedereen, ook voor kinderen. De straf houdt wel rekening met de leeftijd.
 `);
 
 tikken('grondrechten', `
@@ -102,7 +102,7 @@ tikken('mensenrechten', `
 3 | Tik alle kinderrechten aan. | *naar school gaan ; *spelen ; een eigen telefoon ; *veilig opgroeien ; elke dag snoep | In het Kinderrechtenverdrag staan onder andere het recht op onderwijs, spelen en een veilig thuis.
 `);
 saboteurs('mensenrechten', `
-4 | Lees de uitleg over kinderrechten. | Kinderrechten staan in het Kinderrechtenverdrag van de Verenigde Naties. ; *Kinderrechten gelden [alleen voor kinderen in Nederland]{voor alle kinderen/voor elk kind/overal}. ; Elk kind heeft recht op onderwijs. ; Kinderen mogen hun mening geven over dingen die hen aangaan. | voor alle kinderen / alle kinderen / elk kind / voor elk kind / overal | Kinderrechten gelden voor alle kinderen in de wereld.
+4 | Lees de uitleg over kinderrechten. | Kinderrechten staan in het Kinderrechtenverdrag van de Verenigde Naties. ; *Kinderrechten gelden [alleen voor kinderen in Nederland]{voor alle kinderen/niet alleen voor kinderen in Nederland/voor elk kind/overal}. ; Elk kind heeft recht op onderwijs. ; Kinderen mogen hun mening geven over dingen die hen aangaan. | voor alle kinderen / alle kinderen / elk kind / voor elk kind / overal | Kinderrechten gelden voor alle kinderen in de wereld.
 7 | Lees de uitleg over mensenrechten. | In 1948 maakten de Verenigde Naties de Universele Verklaring van de Rechten van de Mens. ; Het Europees Verdrag voor de Rechten van de Mens (EVRM) geldt in Europa. ; *Klachten over het EVRM gaan naar het [Internationaal Strafhof]{Europees Hof voor de Rechten van de Mens/EHRM/Europees Hof}. ; Nederland heeft het EVRM ondertekend. | Europees Hof voor de Rechten van de Mens / het Europees Hof voor de Rechten van de Mens / EHRM / het EHRM / Europees Hof / het Europees Hof | Klachten over het EVRM gaan naar het Europees Hof voor de Rechten van de Mens in Straatsburg.
 `);
 
@@ -113,7 +113,7 @@ tikken('machten', `
 6 | Tik alles aan wat bij de rechterlijke macht hoort. | *de rechtbank ; de Tweede Kamer ; *de Hoge Raad ; de minister ; *het gerechtshof | Rechtbank, gerechtshof en Hoge Raad horen bij de rechterlijke macht.
 `);
 saboteurs('machten', `
-7 | Lees de uitleg over de scheiding der machten. | De macht is verdeeld over drie machten. ; De Franse denker Montesquieu maakte dit idee bekend. ; *De rechters [krijgen hun opdrachten van de minister]{zijn onafhankelijk/krijgen geen opdrachten/zijn onafhankelijk van de minister}. ; Zo kan niemand alle macht krijgen. | zijn onafhankelijk / onafhankelijk / rechters zijn onafhankelijk / niemand / van niemand / geen opdrachten / krijgen geen opdrachten / zijn onafhankelijk van de minister | Rechters zijn onafhankelijk: de regering mag hen niet vertellen wat ze moeten beslissen.
+7 | Lees de uitleg over de scheiding der machten. | De macht is verdeeld over drie machten. ; De Franse denker Montesquieu maakte dit idee bekend. ; *De rechters [krijgen hun opdrachten van de minister]{zijn onafhankelijk/krijgen hun opdrachten niet van de minister/krijgen geen opdrachten/zijn onafhankelijk van de minister}. ; Zo kan niemand alle macht krijgen. | zijn onafhankelijk / onafhankelijk / rechters zijn onafhankelijk / niemand / van niemand / geen opdrachten / krijgen geen opdrachten / zijn onafhankelijk van de minister | Rechters zijn onafhankelijk: de regering mag hen niet vertellen wat ze moeten beslissen.
 `);
 
 volgordes('recht', `
@@ -243,7 +243,7 @@ tikken('nieuws', `
 4 | Welke woorden laten zien dat het een mening is? | Het museum gaat morgen open. ; *Ik vind ; *het mooiste ; *volgens mij ; Er kwamen 500 bezoekers. | Een mening herken je aan woorden als "ik vind", "volgens mij" en "het mooiste". Een feit kun je controleren.
 `);
 saboteurs('nieuws', `
-5 | Lees wat Mila vertelt over feiten en meningen. | Een feit kun je controleren. ; "Amsterdam is de hoofdstad van Nederland" is een feit. ; *"Voetbal is de leukste sport" is een [feit]. ; Een mening is wat iemand vindt. | mening / een mening | "De leukste sport" is wat iemand vindt: een mening.
+5 | Lees wat Mila vertelt over feiten en meningen. | Een feit kun je controleren. ; "Amsterdam is de hoofdstad van Nederland" is een feit. ; *"Voetbal is de leukste sport" is een [feit]. ; Een mening is wat iemand vindt. | mening / een mening / geen feit / is geen feit | "De leukste sport" is wat iemand vindt: een mening.
 `);
 
 volgordes('online', `
@@ -338,7 +338,7 @@ saboteurs('diversiteit', `
 4 | Lees wat Zoë vertelt over gezinnen. | Gezinnen zien er verschillend uit. ; Sommige kinderen hebben twee moeders. ; *Een gezin bestaat [altijd]{niet altijd/soms/meestal/vaak} uit een vader, een moeder en kinderen. ; Ook een opa die voor zijn kleinkind zorgt, kan een gezin zijn. | niet altijd / soms / verschillend / meestal / vaak | Gezinnen zijn er in allerlei vormen. Er is niet één goede vorm.
 `);
 saboteurs('levensbeschouwing', `
-5 | Lees de uitleg over feestdagen. | Christenen vieren Kerstmis. ; Moslims vieren het Suikerfeest. ; *Joden vieren [Divali]{Chanoeka/Chanoekah/Pesach/Pesah/Jom Kipoer/Jom Kippoer/Poerim/Soekot/Rosj Hasjana/Sjavoeot/Sjabbat}. ; Hindoes vieren Divali, het lichtjesfeest. | Chanoeka / Chanoekah / Pesach / Pesah / Jom Kipoer / Jom Kippoer / Poerim / Soekot / Rosj Hasjana / Sjavoeot / Sjabbat | Joden vieren onder meer Chanoeka en Pesach. Divali is een hindoeïstisch feest.
+5 | Lees de uitleg over feestdagen. | Christenen vieren Kerstmis. ; Moslims vieren het Suikerfeest. ; *Joden vieren [Divali]{geen Divali/Chanoeka/Chanoekah/Pesach/Pesah/Jom Kipoer/Jom Kippoer/Poerim/Soekot/Rosj Hasjana/Sjavoeot/Sjabbat}. ; Hindoes vieren Divali, het lichtjesfeest. | Chanoeka / Chanoekah / Pesach / Pesah / Jom Kipoer / Jom Kippoer / Poerim / Soekot / Rosj Hasjana / Sjavoeot / Sjabbat | Joden vieren onder meer Chanoeka en Pesach. Divali is een hindoeïstisch feest.
 `);
 volgordes('discriminatie', `
 6 | Je ziet dat iemand gediscrimineerd wordt. Zet de stappen in de goede volgorde. | Je zorgt dat je zelf veilig bent > Je steunt degene die het overkomt > Je vertelt het aan een volwassene of docent > Je meldt het bij een meldpunt discriminatie | Veilig blijven, steunen, vertellen en melden.
