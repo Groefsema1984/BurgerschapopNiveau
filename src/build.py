@@ -15,7 +15,9 @@ if url: js=re.sub(r'const TON_SERVER = "[^"]*";','const TON_SERVER = "%s";'%url,
 # een ander bestaand vakwoord maakt (orkaan/orgaan) en of extra woorden bij een vrije verbetering echte woorden zijn
 assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
 import unicodedata
-_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',js)})
+# zonder commentaar: voorbeelden in commentaar (ook tikfouten) zijn geen vakwoorden (keuring 16, punt 5 r2)
+_zc=re.sub(r'/\*[\s\S]*?\*/','',js); _zc=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_zc)
+_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',_zc)})
 js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
