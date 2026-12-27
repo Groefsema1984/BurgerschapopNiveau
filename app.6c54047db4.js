@@ -432,7 +432,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '78a894981f';
+const BOUW = '6c54047db4';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1588,7 +1588,7 @@ function verwerk(it,res){
   onderhoudBij(it,res,x);
   x.l=nu; x.u=nu; S.ld[it.ld]=x;
   // 3. foutenbank
-  if(it.trede===3||it.bron==='spiegel') foutenbank(it,(res.metHint||res.spelling)&&res.goed?Object.assign({},res,{goed:false,zeker:res.metHint?res.zeker1:false}):res);   // met hint of met een spelfout goed: komt later nog eens terug (27-12)
+  if(it.trede===3||it.bron==='spiegel') foutenbank(it,(res.metHint||res.spelling)&&res.goed&&!res.woordvorm?Object.assign({},res,{goed:false,zeker:res.metHint?res.zeker1:false}):res);   // met hint of met een spelfout goed: komt later nog eens terug (27-12)
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
@@ -6508,7 +6508,7 @@ function indienen(zeker){
   if(it.vorm==='v3') return v3Stap();
   if(!heeftAntwoord()){ melding(leegMelding()); return }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
-  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
+  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   // verbetervraag: na een tweede foute verbetering kiest het kind uit drie verbeteringen (de eerste poging telt; 27-12)
@@ -6551,16 +6551,16 @@ function hintTekst(it,res){
 }
 function toonHint(it,res){
   try{ itemEvent(it,res) }catch(e){}
-  Q.hint={zeker:res.zeker,gegeven:res.gegeven}; Q.klaar=false;
+  Q.hint={zeker:res.zeker,gegeven:res.gegeven,vorm:res.mis==='woordvorm'}; Q.klaar=false;
   const h=hintTekst(it,res)||'<p>Lees de vraag nog eens rustig. Welke regel hoort hierbij?</p>';
-  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Probeer het nog één keer.</b>${h}</div>`;
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>${Q.hint.vorm?'Bijna! Probeer het nog één keer.':'Nog niet goed. Probeer het nog één keer.'}</b>${h}</div>`;
   const a=$('#antw'); if(a){ a.value=''; a.focus() }
   try{ woordenMarkeren($('#qfb')) }catch(e){}
 }
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
-    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     const ot=res.spelling&&it.vorm==='open'&&!!it.antw&&SES&&SES.soort==='oefen'&&typeof overtikToon==='function';   // spelfout bij een begrip: eerst overtikken (27-12)
     if(ot) res.fb='';
     fb.innerHTML=`<div class="fb goed"><b>${ot?'Goed!':extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v,it)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
@@ -7741,6 +7741,7 @@ const MISCONCEPTIES = [
    tip:'Laat leerlingen eerst hardop zeggen wat ze in het plaatje zien, en dan pas antwoorden. Wijs samen aan waar het antwoord staat.'},
 ];
 function misTag(fb,tag){
+  if(tag==='woordvorm') return 'Woordvorm (betekenis goed)';   // geen spelling: het woord klopt, de vorm niet
   if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
   const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
