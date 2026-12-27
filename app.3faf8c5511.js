@@ -415,7 +415,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7368130937';
+const BOUW = '3faf8c5511';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -2862,7 +2862,7 @@ tikken('verkiezingen', `
 `);
 saboteurs('verkiezingen', `
 6 | Lees wat Noor schrijft over de verkiezingen. | Normaal zijn er elke vier jaar Tweede Kamerverkiezingen. ; Je mag stemmen vanaf 18 jaar. ; *De partij met de meeste stemmen regeert [altijd in haar eentje]{samen met andere partijen/met andere partijen/niet alleen/niet in haar eentje/bijna nooit in haar eentje/meestal niet in haar eentje/in een coalitie/meestal in een coalitie}. ; Meestal moeten partijen samenwerken in een coalitie. | samen met andere partijen / met andere partijen / samen / niet alleen / niet in haar eentje / bijna nooit in haar eentje / meestal niet in haar eentje / in een coalitie / coalitie / de coalitie / meerdere partijen samen | Meestal heeft geen partij alleen een meerderheid. Daarom regeren meerdere partijen samen in een coalitie.
-9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van [vijf procent]{één zetel/een zetel/1 zetel/een volle zetel/één volle zetel/0,67 procent/0,67%/0,67 %/ongeveer 0,67 procent}. ; Daardoor komen er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67 / 0.67% / 0.67 procent / 0,67 procent van de stemmen / 0.67 procent van de stemmen / 1 op 150 / één op 150 / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
+9 | Lees de uitleg over het kiesstelsel. | Nederland heeft evenredige vertegenwoordiging. ; Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg. ; *Er is een kiesdrempel van [vijf procent]{één zetel/een zetel/1 zetel/een volle zetel/één volle zetel/0,67 procent/0,67%/0,67 %/ongeveer 0,67 procent/ongeveer 0,67%/0,67 procent van de stemmen}. ; Daardoor komen er veel partijen in de Kamer. | één zetel / een zetel / 1 zetel / een volle zetel / één volle zetel / 0,67 procent / 0,67% / 0,67 / 0.67 / 0.67% / 0.67 procent / 0,67 procent van de stemmen / 0.67 procent van de stemmen / 1 op 150 / één op 150 / ongeveer 0,67 procent / ongeveer 0,67% / 0,67 % | In Nederland is de kiesdrempel één volle zetel (ongeveer 0,67 procent), daarom zitten er veel partijen in de Kamer.
 `);
 
 volgordes('europa', `
@@ -3060,7 +3060,7 @@ tikken('online', `
 3 | Tik alles aan wat je beter niet online deelt. | *je adres ; *je wachtwoord ; een tekening van een kat ; *je telefoonnummer ; je lievelingskleur | Persoonlijke gegevens zoals je adres, telefoonnummer en wachtwoord deel je niet online.
 `);
 saboteurs('online', `
-4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik [je naam en geboortedatum]{een lange zin die niemand kan raden/een lang wachtwoord/een sterk wachtwoord/een moeilijk wachtwoord}, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord / niemand kan raden | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
+4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik [je naam en geboortedatum]{een lange zin die niemand kan raden/een lang wachtwoord/een sterk wachtwoord}, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord / niemand kan raden | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
 `);
 
 tikken('beinvloeding', `
