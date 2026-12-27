@@ -69,7 +69,7 @@ const DOMEINEN = [
   {id:'N',naam:'Nieuws en media',kort:'Media',k:'#596278',ic:'📱'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
-const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
+const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de toets" is
 const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
 
 // ---------- hulpfuncties ----------
