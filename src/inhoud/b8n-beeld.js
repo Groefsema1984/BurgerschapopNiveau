@@ -112,7 +112,7 @@ function gemeenteSchema(leeg){
   let o=blTekst(4,16,'Wie bestuurt de gemeente?',{b:true,s:14});
   o+=vk('inw',20,28,140)+blPijl(90,62,90,96)+blTekst(98,84,'kiezen',{s:11,k:'#626873'});
   o+=vk('raad',20,98,140)+blPijl(90,132,90,166)+blTekst(98,154,'kiest en controleert het college',{s:11,k:'#626873'});
-  o+=blVak(10,168,330,62,{f:'#f4f4f2',st:'#999'})+blTekst(175,224,'samen: college van burgemeester en wethouders',{a:'middle',s:11,k:'#626873'});
+  o+=blVak(10,168,330,62,{f:'#f4f4f2',st:'#999'})+blTekst(175,224,'samen vormen zij het college',{a:'middle',s:11,k:'#626873'});
   o+=vk('weth',20,174,140)+vk('burg',190,174,140);
   o+=blVak(190,98,140,34,{f:'#fff'})+blTekst(260,120,'De regering',{a:'middle',s:13})+blPijl(260,132,260,172)+blTekst(266,154,'benoemt',{s:11,k:'#626873'});
   return blSvg(350,236,o,'Schema gemeentebestuur. Bovenaan: '+tk('inw')+'. Zij kiezen: '+tk('raad')+'. Die kiest en controleert het college: '+tk('weth')+' en '+tk('burg')+'. '+tk('burg')+' wordt benoemd door de regering. Het vraagteken staat bij een van de vakken.') }
