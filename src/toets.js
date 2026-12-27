@@ -41,7 +41,7 @@ const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
 // ---------- instaptoets: blokken van 6 (één per domein), trapsgewijs omhoog of omlaag ----------
 function instapBlok(k){
-  return DOMEINEN.map(d=>{ const l=toetsLds(k,d.id); const ld=l[Math.floor(Math.random()*l.length)]; const it=maakItem(ld.id,{trede:3,bron:'instap'}); if(!['open','mc'].includes(it.vorm)) return maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it });
+  return DOMEINEN.map(d=>{ const l0=toetsLds(k,d.id), l=l0.filter(x=>!x.geenInstap).length?l0.filter(x=>!x.geenInstap):l0; const ld=l[Math.floor(Math.random()*l.length)]; const it=maakItem(ld.id,{trede:3,bron:'instap'}); if(!['open','mc'].includes(it.vorm)) return maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it });
 }
 // Per vraag adaptief (trap): start op het niveau van de klas. Fout → volgende vraag één niveau lager.
 // Twee keer achter elkaar goed op hetzelfde niveau → één niveau hoger. Zo komt de leerling uit op het
@@ -84,7 +84,10 @@ function nietMcVormen(ld){ const v=[]; if(ld.tik) v.push('tik'); if(ld.volg) v.p
 function maakNietMc(ld,bron){ for(const vorm of shuffle(nietMcVormen(ld))){ try{ const it=maakItem(ld.id,{trede:3,vorm,bron}); if(it.vorm!=='mc') return it }catch(e){} } return null }
 function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerStap==='function'&&invoerStap(ld)==='tik') return 'mc'; return 'open' }
 function instapVraag(){
-  const d=DOMEINEN[SES.log.length%DOMEINEN.length].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
+  const d=DOMEINEN[SES.log.length%DOMEINEN.length].id;
+  // geenInstap: leerdoelen die je pas na de uitleg kunt kennen (zoals begrippen in Burgerschap) niet in de instaptoets
+  const tl=()=>{ const a=toetsLds(SES.k,d), b=a.filter(x=>!x.geenInstap); return b.length?b:a };
+  let l=tl().filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=tl();
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
   const vorm=instapVorm(ld); SES.gezien=SES.gezien||new Set();
   let it=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it },SES.gezien);
@@ -93,7 +96,7 @@ function instapVraag(){
   const vormen=SES.vormen=SES.vormen||[];
   if(it.vorm==='mc'&&vormen.length>=2&&vormen.slice(-2).every(v=>v==='mc')){
     let n=maakNietMc(ld,'instap');
-    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
+    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id).filter(x=>!x.geenInstap)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
   else if(it.vorm==='mc'&&(vormen.slice(-1)[0]==='mc'?Math.random()<0.7:Math.random()<0.2)){ const n=maakNietMc(ld,'instap'); if(n) it=n }   // niet steeds mc, mc, iets anders: vaker al na één meerkeuzevraag (en soms meteen) een andere vorm
   vormen.push(it.vorm);

@@ -89,28 +89,44 @@ function themaKern(t,n){
   if(b===3) return j[3]||j[1]||t.kern;
   return t.kern;
 }
+// precies de begrippen die de begrippenvraag van dit niveau vraagt (t.introPool, hooguit 8), anders de 4 nieuwste
 function introBegrippen(t,n){
+  const p=t.introPool&&t.introPool[n]; if(p&&p.length) return p.slice().sort((a,c)=>c[2]-a[2]);
   return t.begrippen.filter(x=>x[2]<=n&&!(x[3]<n)).sort((a,c)=>c[2]-a[2]).slice(0,4);
 }
-const introSleutel = (t,n) => t.id+'.'+introBand(n);
+// een niveau met nieuwe begrippen krijgt een eigen uitleg vooraf (eerst leren, dan oefenen); verder één per band
+// (alleen op het eigen niveau van het kind; een vraag van een niveau hoger of lager valt onder de uitleg van de band)
+const introSleutel = (t,n) => n===(typeof S!=='undefined'&&S&&S.niv)&&t.begrippen.some(x=>x[2]===n&&!(x[3]<n))?t.id+'.n'+n:t.id+'.'+introBand(n);
+// de uitleg vooraf gaat altijd over het eigen niveau van het kind (of het eerste niveau van het thema),
+// ook als de eerste vraag een herhaalvraag van lager of een uitdaging van hoger is
+const introNiv = it => { const t=introThema(it); return Math.max(t?t.van:1, S.niv||it.niv) };
 function introThema(it){ const ld=it&&LD[it.ld]; return ld&&THEMAS[ld.tv-1] }
 function introNodig(it){
   if(!it||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||['herhaal','spiegel','onderhoud','succes'].includes(it.bron)) return false;
   if(SES.introGehad||SES.ctx&&(SES.ctx.opdracht||SES.ctx.les||['fouten','herhaal'].includes(SES.ctx.modus))) return false;   // na een lesbrief is de uitleg al geweest
   const t=introThema(it); if(!t) return false;
-  return !((S.intro||{})[introSleutel(t,it.niv)]);
+  return !((S.intro||{})[introSleutel(t,introNiv(it))]);
 }
 let INTRO_IT=null;
 const _toonItemIntro=toonItem;
 toonItem=function(it){
-  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:it.niv}); introVoorlezen(it.niv); return }
+  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:introNiv(it)}); introVoorlezen(introNiv(it)); return }
   return _toonItemIntro(it);
 };
 function introVoorlezen(niv){ if(niv<=2&&typeof autoLezen==='function'&&autoLezen()) setTimeout(()=>{ try{ if(!bezigMetVoorlezen()) voorlezen() }catch(e){} },450) }
 function introKlaar(){
-  const p=param||{}, t=THEMAS[(+p.th||1)-1]; S.intro=S.intro||{}; if(t) S.intro[introSleutel(t,+p.niv||S.niv)]=Date.now(); bewaar(false);
+  const p=param||{}, t=THEMAS[(+p.th||1)-1], n=+p.niv||S.niv; S.intro=S.intro||{};
+  if(t){ S.intro[t.id+'.g'+n]=Date.now(); S.intro[introSleutel(t,n)]=Date.now();   // .g = de woorden van precies dit niveau zijn getoond (kiezen uit 3 bij oefenen)
+    S.intro[t.id+'.'+introBand(n)]=S.intro[t.id+'.'+introBand(n)]||Date.now(); for(let m=t.van;m<n;m++){ S.intro[t.id+'.n'+m]=S.intro[t.id+'.n'+m]||Date.now(); S.intro[t.id+'.'+introBand(m)]=S.intro[t.id+'.'+introBand(m)]||Date.now() } }   // band en lagere niveaus van dit thema tellen als gezien
+  bewaar(false);
   try{ stopVoorlezen() }catch(e){}
-  const it=INTRO_IT; INTRO_IT=null; if(it) _toonItemIntro(it); else go('thema',{th:p.th});
+  let it=INTRO_IT; INTRO_IT=null;
+  // keuring 16 (25-12, H1): een begripsvraag werd gemaakt vóór de uitleg vooraf; maak hem opnieuw, zodat de eerste vraag na de
+  // uitleg ook al de situatie of 'kiezen uit 3' krijgt (dat kan pas als de uitleg getoond is)
+  if(it&&/\.\d+b$/.test(it.ld)&&typeof maakItem==='function'){ try{ const nw=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm:it.vorm}); if(nw){ for(const k of ['tussen','leeropdracht','herkomst']) if(it[k]!==undefined) nw[k]=it[k];
+    if(SES&&SES.tw&&SES.tw.length) SES.tw[SES.tw.length-1]=tweelingSleutels(nw);   // keuring 16 (L1-2): de nieuwe vraag in de tweelinglijst, anders komt hij meteen terug
+    it=nw } }catch(e){} }
+  if(it) _toonItemIntro(it); else go('thema',{th:p.th});
 }
 function introStop(){ try{ stopVoorlezen() }catch(e){} if(INTRO_IT){ INTRO_IT=null; stopSessie() } else go('thema',{th:(param||{}).th}) }
 SCHERMEN.intro=function(p){
