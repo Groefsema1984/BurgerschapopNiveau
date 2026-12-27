@@ -412,7 +412,7 @@
    "dom": "N",
    "ook": []
   },
-  "bruto loon": {
+  "brutoloon": {
    "uitleg": "Wat je verdient voordat er belasting en premies af gaan.",
    "niv": 6,
    "dom": "M",
@@ -2042,7 +2042,7 @@
    "dom": "N",
    "ook": []
   },
-  "netto loon": {
+  "nettoloon": {
    "uitleg": "Wat je na aftrek van belasting echt op je rekening krijgt.",
    "niv": 6,
    "dom": "M",
@@ -3115,7 +3115,7 @@
    "ook": []
   },
   "uvrm": {
-   "uitleg": "Universele Verklaring van de Rechten van de Mens uit 1948.",
+   "uitleg": "Afkorting voor de lijst met mensenrechten van de VN uit 1948.",
    "niv": 6,
    "dom": "R",
    "ook": []
