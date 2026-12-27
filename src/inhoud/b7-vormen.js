@@ -335,7 +335,7 @@ tikken('identiteit', `
 5 | Tik alles aan wat bij je identiteit kan horen. | *je hobby's ; *je taal ; *je geloof of levensovertuiging ; *de groepen waar je bij hoort ; het weer van vandaag | Je identiteit bestaat uit veel dingen: wat je doet, waar je bij hoort en wat je belangrijk vindt.
 `);
 saboteurs('diversiteit', `
-4 | Lees wat Zoë vertelt over gezinnen. | Gezinnen zien er verschillend uit. ; Sommige kinderen hebben twee moeders. ; *Een gezin bestaat altijd uit een vader, een moeder en kinderen. ; Ook een opa die voor zijn kleinkind zorgt, kan een gezin zijn. | niet altijd / soms / verschillend | Gezinnen zijn er in allerlei vormen. Er is niet één goede vorm.
+4 | Lees wat Zoë vertelt over gezinnen. | Gezinnen zien er verschillend uit. ; Sommige kinderen hebben twee moeders. ; *Een gezin bestaat altijd uit een vader, een moeder en kinderen. ; Ook een opa die voor zijn kleinkind zorgt, kan een gezin zijn. | niet altijd / soms / verschillend / meestal / vaak | Gezinnen zijn er in allerlei vormen. Er is niet één goede vorm.
 `);
 saboteurs('levensbeschouwing', `
 5 | Lees de uitleg over feestdagen. | Christenen vieren Kerstmis. ; Moslims vieren het Suikerfeest. ; *Joden vieren Divali. ; Hindoes vieren Divali, het lichtjesfeest. | Chanoeka / Chanoekah / Pesach / Pesah / Jom Kipoer / Jom Kippoer / Poerim / Soekot / Rosj Hasjana / Sjavoeot / Sjabbat | Joden vieren onder meer Chanoeka en Pesach. Divali is een hindoeïstisch feest.
