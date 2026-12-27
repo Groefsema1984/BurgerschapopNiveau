@@ -527,3 +527,6 @@ details.fout-open>summary::after{content:"▾";margin-left:auto;opacity:.6}
 details.fout-open[open]>summary::after{content:"▴"}
 details.fout-open .foutnr{flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--fout);color:#fff;font-size:.85rem}
 details.fout-open[open]>summary{margin-bottom:8px}
+/* keuzes die tekeningen zijn (b8r-figuren.js): plaatje groot genoeg, twee naast elkaar waar dat kan */
+.optie svg.optbeeld{width:150px;max-width:100%;height:auto;display:block}
+.opties:has(svg.optbeeld){display:grid;grid-template-columns:1fr 1fr;gap:12px}

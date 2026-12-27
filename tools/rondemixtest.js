@@ -14,13 +14,13 @@ async function draai(b,seed){ const p=await b.newPage({viewport:{width:390,heigh
   const r=await p.evaluate(([MIN_BEELD,MAX_BEGRIP,RONDES])=>{ const kopie=S?JSON.parse(JSON.stringify(S)):null, mis=[]; let rondes=0, fig=0, begrip=0;
     // niveaus met weinig verschillende plaatjes (minder dan 16) hoeven er maar 1 per ronde (keuring 16, r3); de telling
     // gebeurt hier zelf, de norm staat vast in de test
-    const sleutels=n=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>q.fig&&q.niv<=n&&q.niv>=n-1).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
+    const sleutels=n=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>(q.fig||q.optBeeld)&&q.niv<=n&&q.niv>=n-1).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
     const minBeeld=n=>sleutels(n)>=16?MIN_BEELD:1;
     const intro=()=>{ if(typeof INTRO_IT!=='undefined'&&INTRO_IT){ param={th:introThema(INTRO_IT).nr,niv:introNiv(INTRO_IT)}; introKlaar() } };
     for(let niv=1;niv<=12;niv++){ S=Object.assign(nieuweStaat(),{naam:'Testkind',niv,max:niv,plaatsing:{niv}});   // volledige staat, zoals een nieuw kind
       for(let ronde=0;ronde<RONDES;ronde++){ Q=null; startOefen({modus:'slim',n:10}); intro(); let stap=0, f=0, bg=0; rondes++;
         while(SES&&SES.soort==='oefen'&&Q&&Q.it&&stap<30){ stap++; const it=Q.it;
-          if(it.fig) f++; if(/\.\d+[bw]$/.test(it.ld)&&['nieuw','oefen',undefined].includes(it.bron)&&!it.tussen) bg++;
+          if(it.fig||(it.vorm==='mc'&&it.v&&it.v.optBeeld)) f++; if(/\.\d+[bw]$/.test(it.ld)&&['nieuw','oefen',undefined].includes(it.bron)&&!it.tussen) bg++;
           Q.klaar=true; const res={goed:Math.random()<.7,zeker:true,gegeven:'',juist:''}; try{ verwerk(it,res) }catch(e){} if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld);
           toonFeedback(it,res); if(document.querySelector('button[onclick="naarSpiegel()"]')) naarSpiegel(); else naVraag(); intro(); if(!Q||Q.it===it) break }
         fig+=f; begrip+=bg;

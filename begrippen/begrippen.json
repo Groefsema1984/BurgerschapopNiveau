@@ -412,7 +412,7 @@
    "dom": "N",
    "ook": []
   },
-  "bruto loon": {
+  "brutoloon": {
    "uitleg": "Wat je verdient voordat er belasting en premies af gaan.",
    "niv": 6,
    "dom": "M",
@@ -2042,7 +2042,7 @@
    "dom": "N",
    "ook": []
   },
-  "netto loon": {
+  "nettoloon": {
    "uitleg": "Wat je na aftrek van belasting echt op je rekening krijgt.",
    "niv": 6,
    "dom": "M",

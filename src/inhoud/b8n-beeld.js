@@ -85,29 +85,7 @@ BL_ZETELS.forEach((z,v)=>{
     `${goed.map(x=>x[1]).join(' + ')} = ${som(goed)} zetels. Dat is 76 of meer: een meerderheid.`,zetelgrafiek(z),'meerderheid');
 });
 
-// ---------- 3. Trias politica (machten) ----------
-const BL_MACHT=[['wetgevende macht','maakt de wetten','regering en parlement'],['uitvoerende macht','voert de wetten uit','regering en ministeries'],['rechterlijke macht','oordeelt over wie de wet overtreedt','rechters']];
-function triasSchema(volg){   // volg: welke macht op plek A, B, C
-  let o=blTekst(200,18,'De drie machten',{a:'middle',b:true,s:14});
-  volg.forEach((m,i)=>{ const x=8+i*132, [,taak,wie]=BL_MACHT[m];
-    o+=blVak(x,32,124,124,{f:'#fff7ec',st:'#a85400'})+blTekst(x+62,56,String.fromCharCode(65+i),{a:'middle',b:true,s:20,k:'#a85400'});
-    const t=taak.split(' '), r1=t.slice(0,Math.ceil(t.length/2)).join(' '), r2=t.slice(Math.ceil(t.length/2)).join(' ');
-    o+=blTekst(x+62,86,r1,{a:'middle',s:12})+blTekst(x+62,102,r2,{a:'middle',s:12})+blTekst(x+62,136,wie,{a:'middle',s:11,k:'#626873'}) });
-  return blSvg(404,164,o,'Drie vakken A, B en C: '+volg.map((m,i)=>`${String.fromCharCode(65+i)} ${BL_MACHT[m][1]}`).join('; ')) }
-[[0,1,2],[2,0,1],[1,2,0]].forEach((volg,v)=>{
-  const fig=triasSchema(volg), L=['A','B','C'];
-  // vraag naar de naam van de macht op een plek
-  const m=v, plek=volg.indexOf(m), naamGoed=BL_MACHT[m][0];
-  const andere=[0,1,2].filter(x=>x!==m).map(x=>[BL_MACHT[x][0],`De ${BL_MACHT[x][0]} ${BL_MACHT[x][1]}. Dat staat bij letter ${L[volg.indexOf(x)]}.`]);
-  beeldvraag('machten',6+v,`Welke macht staat bij letter ${L[plek]}?`,naamGoed,
-    andere.concat([['controlerende macht','Die macht bestaat niet als aparte macht. Lees wat er in het vak staat.']]),
-    `Bij letter ${L[plek]} staat: ${BL_MACHT[m][1]}. Dat is de ${naamGoed}.`,fig,'machten');
-  // vraag: welke letter hoort bij de rechters?
-  const r=volg.indexOf(2);
-  beeldvraag('machten',7+v%2,'Bij welke letter horen de rechters?',`Letter ${L[r]}`,
-    L.filter((x,i)=>i!==r).map(x=>[`Letter ${x}`,`Bij letter ${x} staat: ${BL_MACHT[volg[L.indexOf(x)]][1]}. Dat doen de rechters niet.`]).concat([['Bij geen enkele letter','De rechters horen bij de rechterlijke macht. Die staat er wel bij.']]),
-    `Rechters oordelen over wie de wet overtreedt. Dat is de rechterlijke macht, bij letter ${L[r]}.`,fig,'machten');
-});
+// ---------- 3. Trias politica (machten): vervangen door tekeningen in b8r-figuren.js (keuring eigenaar 27-12) ----------
 
 // ---------- 4. De weg van een wet (rijk) ----------
 const BL_WET=['De regering schrijft een wetsvoorstel','De Raad van State geeft advies','De Tweede Kamer stemt','De Eerste Kamer stemt','Koning en minister ondertekenen','De wet staat in het Staatsblad'];
