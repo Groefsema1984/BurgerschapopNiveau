@@ -15,7 +15,7 @@ tikken('inspraak', `
 3 | Tik alle manieren aan waarop je op school kunt meepraten. | *stemmen in de klas ; *een idee geven in de klassenraad ; *in de leerlingenraad gaan ; de juf alles laten beslissen ; *je mening zeggen in de kring | In een democratie op school mag iedereen meepraten: in de klassenraad, de leerlingenraad of de kring.
 `);
 saboteurs('inspraak', `
-3 | Lees wat Sem vertelt over stemmen in de klas. | We wilden samen een klassenuitje kiezen. ; Iedereen mocht één stem geven. ; *Het idee met de [minste] stemmen won. ; Daarna gingen we naar de kinderboerderij. | meeste | Bij stemmen wint meestal het idee met de meeste stemmen: de meerderheid beslist.
+3 | Lees wat Sem vertelt over stemmen in de klas. | We wilden samen een klassenuitje kiezen. ; Iedereen mocht één stem geven. ; *Het idee met de [minste] stemmen won. ; Daarna gingen we naar de kinderboerderij. | meeste / Het idee met de minste stemmen won niet / won niet / Het idee met de minste stemmen heeft niet gewonnen / Het idee met de meeste stemmen won | Bij stemmen wint meestal het idee met de meeste stemmen: de meerderheid beslist.
 `);
 
 volgordes('bestuur', `
@@ -28,7 +28,7 @@ tikken('bestuur', `
 `);
 saboteurs('bestuur', `
 5 | Lees de uitleg over de gemeente. | Elke gemeente heeft een gemeenteraad. ; De inwoners kiezen de gemeenteraad. ; *De burgemeester wordt [door de inwoners gekozen]{benoemd/niet door de inwoners gekozen/door de Kroon benoemd/benoemd door de Kroon/door de regering benoemd/benoemd door de regering/door de koning benoemd/benoemd door de koning/niet gekozen maar benoemd}. ; De wethouders voeren samen met de burgemeester het beleid uit. | benoemd / wordt benoemd / door de Kroon benoemd / benoemd door de Kroon / door de regering benoemd / benoemd door de regering / door de koning benoemd / benoemd door de koning / niet gekozen maar benoemd / De burgemeester wordt niet gekozen door de inwoners / De burgemeester wordt niet gekozen / wordt niet gekozen door de inwoners / niet gekozen door de inwoners / wordt niet gekozen | De burgemeester wordt niet gekozen maar benoemd door de regering (de Kroon), na een voorkeur van de gemeenteraad.
-7 | Lees de uitleg over de provincie. | Nederland heeft twaalf provincies. ; De inwoners kiezen Provinciale Staten. ; *De provincie wordt geleid door de [burgemeester]{Commissaris van de Koning/commissaris van de Koning/Gedeputeerde Staten}. ; Provinciale Staten kiezen ook de Eerste Kamer. | Commissaris van de Koning / commissaris van de koning / Gedeputeerde Staten / De provincie wordt niet geleid door de burgemeester / wordt niet geleid door de burgemeester / niet door de burgemeester | De commissaris van de Koning is voorzitter van de provincie, samen met Gedeputeerde Staten.
+7 | Lees de uitleg over de provincie. | Nederland heeft twaalf provincies. ; De inwoners kiezen Provinciale Staten. ; *De provincie wordt geleid door de [burgemeester]{Commissaris van de Koning/commissaris van de Koning/Gedeputeerde Staten}. ; Provinciale Staten kiezen ook de Eerste Kamer. | Commissaris van de Koning / commissaris van de koning / Gedeputeerde Staten / De provincie wordt niet geleid door de burgemeester / wordt niet geleid door de burgemeester / niet door de burgemeester / De provincie wordt niet door de burgemeester geleid / wordt niet door de burgemeester geleid / niet door de burgemeester geleid | De commissaris van de Koning is voorzitter van de provincie, samen met Gedeputeerde Staten.
 `);
 
 volgordes('rijk', `
@@ -233,7 +233,7 @@ tikken('verzorgingsstaat', `
 6 | Tik alle voorzieningen van de verzorgingsstaat aan. | *AOW voor ouderen ; *kinderbijslag ; *bijstand ; een gratis auto ; *WW bij werkloosheid | De verzorgingsstaat zorgt voor bestaanszekerheid: AOW, kinderbijslag, bijstand, WW en meer.
 `);
 saboteurs('verzorgingsstaat', `
-9 | Lees de uitleg over de verzorgingsstaat. | De AOW is een volksverzekering voor ouderen. ; De bijstand is een vangnet als je geen ander inkomen hebt. ; *De verzorgingsstaat wordt betaald uit [de winst van de koning]{belasting en premies/belastingen/premies/belasting}. ; Werkenden betalen belasting en premies. | belasting en premies / belastingen / premies / De verzorgingsstaat wordt niet betaald uit de winst van de koning / wordt niet betaald uit de winst van de koning / niet uit de winst van de koning | De verzorgingsstaat wordt betaald uit belastingen en premies.
+9 | Lees de uitleg over de verzorgingsstaat. | De AOW is een volksverzekering voor ouderen. ; De bijstand is een vangnet als je geen ander inkomen hebt. ; *De verzorgingsstaat wordt betaald uit [de winst van de koning]{belasting en premies/belastingen/premies/belasting}. ; Werkenden betalen belasting en premies. | belasting en premies / belastingen / premies / De verzorgingsstaat wordt niet betaald uit de winst van de koning / wordt niet betaald uit de winst van de koning / niet uit de winst van de koning / De verzorgingsstaat wordt niet uit de winst van de koning betaald / wordt niet uit de winst van de koning betaald / niet uit de winst van de koning betaald | De verzorgingsstaat wordt betaald uit belastingen en premies.
 `);
 
 volgordes('nieuws', `
@@ -243,7 +243,7 @@ tikken('nieuws', `
 4 | Welke woorden laten zien dat het een mening is? | Het museum gaat morgen open. ; *Ik vind ; *het mooiste ; *volgens mij ; Er kwamen 500 bezoekers. | Een mening herken je aan woorden als "ik vind", "volgens mij" en "het mooiste". Een feit kun je controleren.
 `);
 saboteurs('nieuws', `
-5 | Lees wat Mila vertelt over feiten en meningen. | Een feit kun je controleren. ; "Amsterdam is de hoofdstad van Nederland" is een feit. ; *"Voetbal is de leukste sport" is een [feit]. ; Een mening is wat iemand vindt. | mening / een mening / geen feit / is geen feit / "Voetbal is de leukste sport" is geen feit / "Voetbal is de leukste sport" is een mening | "De leukste sport" is wat iemand vindt: een mening.
+5 | Lees wat Mila vertelt over feiten en meningen. | Een feit kun je controleren. ; "Amsterdam is de hoofdstad van Nederland" is een feit. ; *"Voetbal is de leukste sport" is een [feit]. ; Een mening is wat iemand vindt. | mening / een mening / geen feit / is geen feit / "Voetbal is de leukste sport" is geen feit / "Voetbal is de leukste sport" is een mening / Voetbal is de leukste sport is geen feit / 'Voetbal is de leukste sport' is geen feit / Voetbal is de leukste sport is een mening / 'Voetbal is de leukste sport' is een mening | "De leukste sport" is wat iemand vindt: een mening.
 `);
 
 volgordes('online', `
@@ -281,7 +281,7 @@ saboteurs('inspraak', `
 5 | Lees de uitleg over meerderheid en minderheid. | Bij stemmen beslist meestal de meerderheid. ; De meerderheid is meer dan de helft. ; *In een democratie hoeft niemand naar de minderheid te luisteren. ; Een goede democratie beschermt ook de minderheid. | wel / moet / luistert ook | In een democratie beslist de meerderheid, maar de minderheid wordt gehoord en beschermd.
 `);
 saboteurs('bestuur', `
-4 | Lees wat Emma vertelt over haar gemeente. | In mijn gemeente is een gemeentehuis. ; Daar kun je een paspoort aanvragen. ; *De gemeenteraad wordt gekozen door de [koning]{inwoners/mensen}. ; De gemeenteraad beslist over plannen voor de stad. | inwoners / de inwoners / de mensen / De gemeenteraad wordt niet gekozen door de koning / wordt niet gekozen door de koning / niet door de koning | De inwoners kiezen de gemeenteraad, elke vier jaar.
+4 | Lees wat Emma vertelt over haar gemeente. | In mijn gemeente is een gemeentehuis. ; Daar kun je een paspoort aanvragen. ; *De gemeenteraad wordt gekozen door de [koning]{inwoners/mensen}. ; De gemeenteraad beslist over plannen voor de stad. | inwoners / de inwoners / de mensen / De gemeenteraad wordt niet gekozen door de koning / wordt niet gekozen door de koning / niet door de koning / De gemeenteraad wordt niet door de koning gekozen / wordt niet door de koning gekozen / niet door de koning gekozen | De inwoners kiezen de gemeenteraad, elke vier jaar.
 `);
 volgordes('bestuur', `
 4 | Zet deze bestuurslagen in de goede volgorde: van klein naar groot. | gemeente > provincie > Rijk > Europese Unie | De gemeente is het dichtst bij je, daarna de provincie, het Rijk (heel Nederland) en de EU.
@@ -296,13 +296,13 @@ volgordes('verkiezingen', `
 8 | Zet de stappen van de formatie in de goede volgorde. | De Tweede Kamer wijst een verkenner aan > Een informateur onderzoekt welke partijen kunnen samenwerken > Een formateur zoekt ministers en sluit het akkoord > De koning beëdigt het kabinet | Na de verkiezingen zoeken verkenner, informateur en formateur een coalitie en een nieuw kabinet.
 `);
 saboteurs('europa', `
-9 | Lees de uitleg over de instellingen van de EU. | De Europese Commissie bestaat uit één commissaris per lidstaat. ; *Het Europees Parlement wordt [benoemd door de regeringen]{gekozen/door de burgers gekozen/gekozen door de burgers/niet benoemd door de regeringen}. ; In de Raad van de EU zitten ministers van de lidstaten. ; De Europese Raad bestaat uit de regeringsleiders. | gekozen / door de burgers gekozen / burgers / Het Europees Parlement wordt niet benoemd door de regeringen / niet benoemd door de regeringen / wordt niet benoemd door de regeringen | Het Europees Parlement wordt gekozen door de burgers van de EU.
+9 | Lees de uitleg over de instellingen van de EU. | De Europese Commissie bestaat uit één commissaris per lidstaat. ; *Het Europees Parlement wordt [benoemd door de regeringen]{gekozen/door de burgers gekozen/gekozen door de burgers/niet benoemd door de regeringen/niet door de regeringen benoemd}. ; In de Raad van de EU zitten ministers van de lidstaten. ; De Europese Raad bestaat uit de regeringsleiders. | gekozen / door de burgers gekozen / burgers / Het Europees Parlement wordt niet benoemd door de regeringen / niet benoemd door de regeringen / wordt niet benoemd door de regeringen / Het Europees Parlement wordt niet door de regeringen benoemd / wordt niet door de regeringen benoemd / niet door de regeringen benoemd | Het Europees Parlement wordt gekozen door de burgers van de EU.
 `);
 volgordes('regels', `
 2 | Zo ga je naar de wc. Zet de stappen in de goede volgorde. | Je steekt je vinger op > De juf zegt dat het mag > Je pakt het wc-kaartje > Je gaat rustig naar de wc | Regels in de klas zorgen dat het rustig blijft.
 `);
 saboteurs('regels', `
-3 | Lees wat Fleur vertelt over de regels in de klas. | In onze klas hebben we samen regels gemaakt. ; We steken onze vinger op als we iets willen zeggen. ; *Als iemand praat, [praten we er doorheen]{luisteren we/zijn we stil}. ; We ruimen samen de klas op. | luisteren we / luisteren / zijn we stil / Als iemand praat, praten we er niet doorheen / praten we er niet doorheen / we praten er niet doorheen | Als iemand praat, luister je. Dan kan iedereen zijn beurt krijgen.
+3 | Lees wat Fleur vertelt over de regels in de klas. | In onze klas hebben we samen regels gemaakt. ; We steken onze vinger op als we iets willen zeggen. ; *Als iemand praat, [praten we er doorheen]{luisteren we/zijn we stil}. ; We ruimen samen de klas op. | luisteren we / luisteren / zijn we stil / Als iemand praat, praten we er niet doorheen / praten we er niet doorheen / we praten er niet doorheen / Als iemand praat praten we er niet doorheen | Als iemand praat, luister je. Dan kan iedereen zijn beurt krijgen.
 `);
 volgordes('grondrechten', `
 4 | Zet deze wetten in de goede volgorde: van belangrijkst naar minder belangrijk. | de Grondwet > een gewone wet van het Rijk > een regel van de gemeente | De Grondwet is het belangrijkst. Andere wetten en regels moeten ermee kloppen.
