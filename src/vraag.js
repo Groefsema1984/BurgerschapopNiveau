@@ -219,6 +219,7 @@ function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).sp
     return extra.length<=2&&extra.every(x=>VAKWOORDEN.has(x)) }) }
 // alle woorden (4+ letters) uit de vakteksten; build.py vult de lijst bij het bouwen
 const VAKWOORDEN=new Set('/*VAKWOORDEN*/'.split(' '));
+const ECHTWOORDEN=new Set('/*ECHTWOORDEN*/'.split(' '));   // bestaande woorden buiten de app, één letter van een vakwoord (build.py)
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 /* Verbetervraag (sab): het foute stuk van de foute zin mag tussen [ ] staan, bijv. "*Het idee met de [minste] stemmen won."
@@ -248,6 +249,29 @@ function sabZinGoed(getypt,sb){
     for(let n=Math.min(a.length-1,post.length);n>0;n--) if(a.slice(a.length-n).join(' ')===post.slice(0,n).join(' ')){ post=post.slice(n); break }
     const C=pre.concat(a,post), b=pre.length, e=b+a.length;
     for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
+    return false }) }
+// Verbetervraag ruimer nakijken (Sander 27-12, voorstel + akkoord). Alleen in de feitenvakken (Burgerschap, N&T, Geschiedenis): in Taal
+// en Engels gaat het om de taalfout zelf. Niet bij een eigen vraag (sb.vraag) en niet als de foute zin een getal heeft: dat moet je echt verbeteren.
+// 1. Ontkenning: de foute zin met 'niet' erin, of 'een' wordt 'geen' ("De burgemeester wordt niet door de inwoners gekozen"). Niet als de
+//    foute zin zelf al een ontkenning heeft (dan wordt het een dubbele ontkenning).
+// 2. Een goede woordgroep binnen een langere zin: het goede stuk staat erin en wat erachter staat zijn hooguit vier gewone woorden uit de app,
+//    zonder ontkenning of uitzondering en zonder woorden uit het foute stuk ("voor alle kinderen in de wereld" bevat "voor alle kinderen").
+const SAB_ONTKEN=new Set(['niet','geen','nooit','nergens','niemand','alleen','maar','behalve','zonder','uitgezonderd','soms','weinig']);
+function sabRuim(getypt,sb){
+  if(!sb||sb.vraag||/\d/.test(String(sb.fw||''))) return false;
+  const T=sabWoorden(getypt), F=sabWoorden(sb.fw); if(!T.length||!F.length) return false;
+  if(!F.some(w=>/^(niet|geen|nooit|nergens|niemand)$/.test(w))) for(let i=0;i<T.length;i++){
+    if(T[i]==='niet'&&T.length===F.length+1&&T.slice(0,i).concat(T.slice(i+1)).join(' ')===F.join(' ')) return true;
+    if(T[i]==='geen'&&T.length===F.length&&F[i]==='een'&&T.slice(0,i).concat(['een'],T.slice(i+1)).join(' ')===F.join(' ')) return true }
+  if(!sb.stuk) return false;
+  const fout=new Set(sabWoorden(sb.stuk.fout)), s=sabWoorden(sb.stuk.voor).length, k=fout.size?sabWoorden(sb.stuk.fout).length:0, pre=F.slice(0,s), post=F.slice(s+k);
+  const A=(sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length);
+  return A.some(a=>{ for(let i=0;i+a.length<=T.length;i++){ if(!a.every((x,n)=>T[i+n]===x)) continue;
+    const voor=T.slice(0,i); let na=T.slice(i+a.length);
+    if(voor.length&&voor.join(' ')!==pre.slice(pre.length-voor.length).join(' ')) continue;   // ervoor: (een deel van) het begin van de zin
+    if(post.length&&na.length>=post.length&&na.slice(na.length-post.length).join(' ')===post.join(' ')) na=na.slice(0,na.length-post.length);
+    if(!na.length||na.length>4) continue;   // zonder extra woorden is het sabZinGoed
+    if(na.every(w=>!SAB_ONTKEN.has(w)&&!(w.length>3&&fout.has(w)&&!a.includes(w))&&(VAKWOORDEN.has(w)||w.length<=3))) return true }
     return false }) }
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
@@ -448,6 +472,8 @@ function nakijk(){
       goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
+      // begrip bijna goed gespeld (één tikfout, geen ander woord): goed voor het begrip, overtikken in overtik.js (Sander 27-12, zoals N&T en Geschiedenis)
+      if(!goed&&!fb&&(ld.tikfout||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
@@ -461,9 +487,9 @@ function nakijk(){
       if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
       break; }
     case 'sab': {
-      const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
+      const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb);
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
@@ -492,11 +518,44 @@ function nakijk(){
       if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
       break; }
   }
-  return {goed,gegeven,juist:zonderHtml(juist),fb,mis};
+  return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling};
 }
+// keuring 16 (17-12, ronde 6): een tikfout telt alleen goed in het woord waar het verschil zit, en niet als dat woord daardoor
+// een ander woord uit dit vak wordt (holle/bolle, orkaan/orgaan, licht/lucht, stoom/stroom: VAKWOORDEN). Niet in een kort
+// woord van 1-3 letters (Willem II/III, vitamine A/D) en niet in de eerste letter. Lidwoorden en voorzetsels mogen wel een tikfout hebben.
+const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
+// tikfout na een lidwoord (lidwoord plus een letter fout bij een antwoord zonder lidwoord): ook vergelijken zonder het lidwoord
+// van de invoer, als het goede antwoord zelf geen lidwoord heeft. Niet als een van de goede antwoorden een naam is (zoals tekstGelijk).
+const isNaam = g => /\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
+function tikfoutGoed(g,a,alle){ const lijst=[].concat(alle||a), naam=lijst.some(isNaam);
+  const ander=new Set(lijst.filter(x=>x!==a).flatMap(x=>soepelTekst(normTekst(x)).split(' ')));   // woorden uit de andere goede antwoorden
+  if(bijnaGoed(g,a)&&tikfoutMag(g,a,naam,ander)) return true;
+  const n=normTekst(g), kaal=zonderLidwoord(n), an=normTekst(a);
+  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naam,ander) }
+function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
+  const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' ');
+  if(wa.join('')===wb.join('')) return true;   // alleen een spatie vergeten of te veel (schoon water aan elkaar getypt)
+  if(wa.length!==wb.length) return false;
+  const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
+  const x=wa[d[0]], y=wb[d[0]];
+  if(!naam&&d[0]<wb.length-1&&!FUNCTIEWOORD.test(wb[d[0]+1])&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij bij een bijvoeglijk naamwoord vóór een ander woord (vast stof, elektrisch energie); nooit bij het laatste woord (de zon/de zone)
+  // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
+  if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
+  if(y.length<4||x[0]!==y[0]) return false;
+  // d/t-fout aan het eind van dezelfde stam (verbrand/verbrandt, word/wordt): een spelfout, geen ander woord,
+  // tenzij het woord in een ander goed antwoord van deze vraag staat. Niet: een losse d of t erbij of eraf (maan/maand, plan/plant).
+  const dt=(p,q)=>p.length>=4&&/[dt]$/.test(p)&&(q===p.slice(0,-1)+'d'||q===p.slice(0,-1)+'t'||(/d$/.test(q)&&p===q+'t'));
+  // een d die een t wordt (of andersom) en zo een bestaand woord maakt, is wel een ander woord (hard/hart, keuring 21-12): gewone controle hieronder
+  if((dt(x,y)||dt(y,x))&&!(ander&&ander.has(x))&&!(x.length===y.length&&ECHTWOORDEN.has(x))) return true;
+  // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten bij een
+  // letter anders of twee omgedraaid (kurk/kruk, vlucht/vrucht, keizer/kiezer). Bij een letter erbij of eraf niet: dat zijn
+  // vaak verbuigingen of zeldzame woorden (tiend, zede), en dan zou een gewone tikfout fout tellen.
+  return !VAKWOORDEN.has(x)&&(naam||x.length!==y.length||!ECHTWOORDEN.has(x)) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
-function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
+  if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
+    ||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)) }   // twee letters omgedraaid (zoals Geschiedenis)
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){

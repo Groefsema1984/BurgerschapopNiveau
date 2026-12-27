@@ -5,7 +5,7 @@ r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
 # volgorde: kern, vraagmodel, engine, dan de vragenbanken (b*) en leerdoelen (l*), dan de schermen
 basis=['opnapp.js','opnkop.js','master.js','core.js','sociaal.js','vraag.js','adaptief.js','grafiek.js']
 inhoud=sorted(glob.glob(os.path.join(d,'inhoud','*.js')))
-app=['didactiek.js','opdracht.js','ui.js','gezin.js','school.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','lokaal-inhoud.js','lokaal.js','lesbrief-inhoud.js','lesbrieven.js','vaardigheden.js','kerndoelen.js','klasrapport.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','themakaart.js','nepnieuwslab.js','actualiteit.js','zelfcheck.js','intro.js','ronde.js','letterhint.js','films.js','voorpagina.js','opnvak.js']
+app=['didactiek.js','opdracht.js','ui.js','overtik.js','gezin.js','school.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','lokaal-inhoud.js','lokaal.js','lesbrief-inhoud.js','lesbrieven.js','vaardigheden.js','kerndoelen.js','klasrapport.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','themakaart.js','nepnieuwslab.js','actualiteit.js','zelfcheck.js','intro.js','ronde.js','letterhint.js','films.js','voorpagina.js','opnvak.js']
 js='\n'.join([r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud]+[r(f) for f in app])
 css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('zelfcheck.css')+'\n'+r('huisstijl-app.css')
 shell=r('shell.html').replace('/*CSS*/',css)
@@ -17,6 +17,24 @@ assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
 import unicodedata
 _vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',js)})
 js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
+# echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit de app
+# (erbij, eraf, anders of twee omgedraaid; zelfde eerste letter). Een tikfout die zo'n woord oplevert telt niet goed (kurk/kruk).
+assert "'/*ECHTWOORDEN*/'" in js, 'vraag.js: /*ECHTWOORDEN*/ niet gevonden'
+import gzip
+_nl=set(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tools','bron','opentaal-woorden.txt.gz'),'rt',encoding='utf-8').read().split('\n'))
+_nl={w for w in _nl if re.fullmatch(r'[a-z]+',w)}   # alleen woorden zonder accent of trema (taël en señor niet als tael/senor)
+_vws=set(_vw); _ab='abcdefghijklmnopqrstuvwxyz'
+def _buren(w):
+  for i in range(len(w)+1):
+    for c in _ab: yield w[:i]+c+w[i:]
+    if i<len(w):
+      yield w[:i]+w[i+1:]
+      for c in _ab: yield w[:i]+c+w[i+1:]
+    if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
+_echt={x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]}   # alleen letter anders of omgedraaid
+# ook een echt woord dat met een d/t-wissel aan het eind uit een woord van de app komt, als het zelf in de app staat (hard/hart, keuring 21-12)
+_echt=sorted(_echt|{v[:-1]+('t' if v[-1]=='d' else 'd') for v in _vws if len(v)>=4 and v[-1] in 'dt' and v[:-1]+('t' if v[-1]=='d' else 'd') in _nl})
+js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
 # De app-code staat in een los bestand met de bouwcode in de naam (app.<bouw>.js). Voordeel op trage Chromebooks:
