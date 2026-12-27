@@ -13,7 +13,8 @@ const blPijl=(x1,y1,x2,y2)=>{ const a=Math.atan2(y2-y1,x2-x1), p=(d,s)=>`${(x2-9
 // een vraag bij een afbeelding: zelfde vorm als een regel uit vragen(), plus fig
 // denkfout per foute keuze: [tekst, uitleg, denkfout]; zonder denkfout is het 'aflezen' (niet goed gekeken in het plaatje)
 function beeldvraag(id,niv,vraag,goed,fout,uitleg,fig,dtag){ const ffb={}, f=fout.map(([t,fb,tag])=>{ ffb[t]=[fb,tag||dtag||'aflezen']; return t });
-  TH[id].vragen.push({niv,vraag,goed,fout:f,uitleg,ffb,fig}) }
+  blLaatste={niv,vraag,goed,fout:f,uitleg,ffb,fig}; TH[id].vragen.push(blLaatste) }
+let blLaatste=null;   // de laatst gemaakte plaatjesvraag (b8q zet er een kern op)
 
 // ---------- 1. Stembiljet (verkiezingen, inspraak) ----------
 // Je stemt op één kandidaat door één wit vakje rood te maken. Twee vakjes rood = ongeldig.

@@ -6,9 +6,9 @@
 // INFO: bestanden die alleen gemeten worden (nu geen; b8b is sinds 23-12 bewaakt, b8n sinds 25-12).
 // Gebruik: node tools/rangcheck.js   (exitcode 1 als een bewaakt bestand boven de grens komt)
 const fs=require('fs'),path=require('path');
-const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js','b8m-vraagstukken.js','b8n-beeld.js','b8o-argumenten.js'], INFO=[];
+const MAX=0.5, MAX_RANG=0.4, BEWAAKT=['b8b-bovenbouw.js','b8i-bovenbouw1.js','b8j-bovenbouw2.js','b8m-vraagstukken.js','b8n-beeld.js','b8o-argumenten.js','b8q-beeld-extra.js'], INFO=[];
 // minimaal aantal vragen per bewaakt bestand: leest de check er minder, dan is de opmaak veranderd en faalt hij
-const MIN_N={'b8n-beeld.js':110,'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44,'b8o-argumenten.js':40};
+const MIN_N={'b8n-beeld.js':110,'b8q-beeld-extra.js':30,'b8b-bovenbouw.js':80,'b8i-bovenbouw1.js':70,'b8j-bovenbouw2.js':90,'b8m-vraagstukken.js':44,'b8o-argumenten.js':40};
 const dir=path.join(__dirname,'..','src','inhoud'); let fout=0;
 function meet(f){ const s=fs.readFileSync(path.join(dir,f),'utf8'); return /beeldvraag\(/.test(s)?meetBeeld(s):meetTekst(s) }
 // Vragen bij een plaatje (b8n) worden in code gemaakt: draai het bestand met een nep-TH en meet de vragen die het maakt.
@@ -17,7 +17,9 @@ function meet(f){ const s=fs.readFileSync(path.join(dir,f),'utf8'); return /beel
 function meetBeeld(s){ const vm=require('vm'), uit=[];
   const TH=new Proxy({},{get:(o,k)=>o[k]||(o[k]={vragen:{push:q=>uit.push(q)}})}), ctx={TH,console,Math};
   const box=new Proxy(ctx,{has:()=>true,get:(o,k)=>k in o?o[k]:k===Symbol.unscopables?undefined:globalThis[k]!==undefined?globalThis[k]:()=>''});
-  vm.createContext(ctx); ctx.__b=box; vm.runInContext('with(__b){'+s+'}',ctx);
+  // een aanvulling (b8q) gebruikt de helpers van b8n: die eerst draaien en alleen de vragen van het bestand zelf meten
+  const basis=/function beeldvraag/.test(s)?'':fs.readFileSync(path.join(dir,'b8n-beeld.js'),'utf8')+'\n;__b.__start=__uit.length;\n';
+  vm.createContext(ctx); ctx.__b=box; ctx.__uit=uit; vm.runInContext('with(__b){'+basis+s+'}',ctx); if(basis) uit.splice(0,ctx.__start);
   let n=0,top2=0,kort=0; const rang=[0,0,0,0,0];
   for(const q of uit){ const g=String(q.goed).length, f=q.fout.map(x=>String(x).length); if(f.length<3) continue; n++;
     const langer=f.filter(x=>x>g).length, gelijk=f.filter(x=>x===g).length;
