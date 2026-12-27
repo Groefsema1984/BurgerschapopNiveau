@@ -59,7 +59,7 @@ vragen('identiteit',`
 vragen('diversiteit',`
 1 | Zijn alle kinderen hetzelfde? | Nee, iedereen is anders | Ja, precies hetzelfde § Iedereen is anders. Dat is juist leuk. § groep | Alleen jongens zijn anders § Ook meisjes zijn anders. § begrip | Alleen meisjes zijn anders § Ook jongens zijn anders. § begrip | Iedereen is anders. Dat maakt de klas mooi.
 1 | Liam zit in een rolstoel. Mag hij meedoen? | Ja, natuurlijk | Nee, nooit § Liam mag wel meedoen. § begrip | Hij mag alleen kijken § Kijken is niet meedoen. Pas het spel aan voor Liam. § groep | Alleen in de pauze § Liam mag altijd meedoen. § begrip | Liam hoort erbij. Samen zoek je een manier waarop hij kan meedoen.
-1 | Fatima praat thuis Arabisch. Mag dat? | Ja, dat mag | Nee, dat mag niet § Thuis mag je elke taal praten. § groep | Alleen op zondag § Het mag elke dag. § begrip | Alleen in de vakantie § Het mag altijd, niet alleen in de vakantie. § begrip | Veel kinderen praten thuis een andere taal. Dat mag gewoon.
+1 | Een kind praat thuis Arabisch. Mag dat? | Ja, dat mag | Nee, dat mag niet § Thuis mag je elke taal praten. § groep | Alleen op zondag § Het mag elke dag. § begrip | Alleen in de vakantie § Het mag altijd, niet alleen in de vakantie. § begrip | Veel kinderen praten thuis een andere taal. Dat mag gewoon.
 1 | Is huidskleur belangrijk voor wat je waard bent? | Nee, iedereen is evenveel waard | Ja, dat kind is minder waard § Elke huidskleur is evenveel waard. § groep | Ja, dat kind is meer waard § Geen kind is meer waard. § begrip | Alleen als het kind lief is § Ieder kind is evenveel waard. § begrip | Huidskleur zegt niets over wat je waard bent.
 `);
 vragen('meedoen',`

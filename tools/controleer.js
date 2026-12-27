@@ -26,8 +26,10 @@ for(const ld of LDS){
       if(/undefined|NaN|\[object|null|§/.test(tekst(alles))){ meld(ld,vorm+': tekst bevat undefined/null: '+tekst(it.vraag).slice(0,140)); break }
       if(vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
         const fl=(ld.fouten?ld.fouten(it.v):[]); if(fl.some(f=>normTekst(f[0],ld)===normTekst(it.antw,ld))){ meld(ld,'een "fout" antwoord is gelijk aan het goede: '+it.antw); break } }
-      if(vorm==='mc'){ if(it.opties.length<3){ meld(ld,'mc heeft maar '+it.opties.length+' opties: '+tekst(it.vraag).slice(0,100)); break }
-        const t=it.opties.map(o=>tekst(o.t).trim()); // hoofdletters tellen mee (leestekenvragen) if(new Set(t).size!==t.length){ meld(ld,'dubbele mc-opties: '+t.join(' | ')); break }
+      if(vorm==='mc'){
+        if(it.opties.length<3){ meld(ld,'mc heeft maar '+it.opties.length+' opties: '+tekst(it.vraag).slice(0,100)); break }
+        const t=it.opties.map(o=>tekst(o.t).trim());   // hoofdletters tellen mee (leestekenvragen)
+        if(new Set(t).size!==t.length){ meld(ld,'dubbele mc-opties: '+t.join(' | ')); break }   // keuring 16 (25-12): stond achter // en draaide nooit
         if(t.some(x=>!x)){ meld(ld,'lege mc-optie'); break }
         if(t.some(x=>x.includes('§'))){ meld(ld,'§ in een optie (feedback op de verkeerde plek): '+t.join(' | ')); break }
         if(it.opties.filter(o=>o.goed).length!==1){ meld(ld,'mc niet precies 1 goed'); break }
@@ -105,6 +107,10 @@ console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten
   ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const m=Math.max(...v.fout.map(f=>f.length)); if(v.goed.length>=2*m) tel[v.niv<=6?'po':'vo'].push(t.id+'@'+v.niv+': '+v.vraag) }));
   let af=0; for(const k of ['po','vo']){ if(tel[k].length>AFL_MAX[k]){ af++; console.log('✗ afleiders '+k+': '+tel[k].length+' vragen met een opvallend lang goed antwoord (max '+AFL_MAX[k]+')'); tel[k].slice(0,10).forEach(x=>console.log('   '+x)) } }
   console.log('afleiders gecontroleerd: po '+tel.po.length+', vo '+tel.vo.length+' met een opvallend lang goed antwoord'); fouten+=af; }
+// keuring 16 (25-12): dubbele keuzes in de thema-vragen zelf (de motor haalt dubbele weg, dan blijven er minder keuzes over)
+{ let n=0; for(const t of ctx.THEMAS) for(const q of (t.vragen||[])){ const o=[q.goed].concat(q.fout||[]).map(x=>String(x).trim());
+    if(new Set(o).size!==o.length){ n++; if(n<=10) console.log('✗ dubbele keuze in '+t.id+' niv '+q.niv+': '+String(q.vraag).slice(0,80)+' | '+o.join(' | ')) } }
+  if(n){ fouten++; console.log('✗ vragen met dubbele keuzes: '+n) } else console.log('dubbele keuzes in thema-vragen: 0') }
 // Bijna-dubbele keuzes: een foute keuze mag niet het begin zijn van een andere keuze (bijv. "Werk als straf" en "Werk als straf van de rechter").
 { const bd=[]; ctx.THEMAS.forEach(t=>(t.vragen||[]).forEach(v=>{ const o=[v.goed].concat(v.fout).map(x=>x.toLowerCase().replace(/[.,;:!?]/g,'').trim());
     for(let a=0;a<o.length;a++) for(let b=0;b<o.length;b++) if(a!==b&&o[b].startsWith(o[a]+' ')) bd.push(t.id+'@'+v.niv+': '+v.vraag) }));

@@ -57,7 +57,7 @@ const vormenGezien=new Set();
       await eerste.locator('summary').click(); await p.waitForTimeout(150);
       ok(await eerste.evaluate(e=>e.open&&e.querySelector('.anders').getBoundingClientRect().height>0),`${tag}: openklikken laat de uitleg zien`);
       const breed=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
-      ok(breed<=1,`${tag}: niets steekt buiten het scherm (${breed}px)`);
+      ok(breed<=1,`${tag}: niets steekt buiten het scherm (${breed}px)`); if(breed>1) console.log("  te breed: ", await p.evaluate(()=>[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(-3).map(e=>e.tagName+"."+e.className+" "+Math.round(e.getBoundingClientRect().width)+" "+(e.textContent||"").slice(0,80)).join(" || ")));
       if(process.env.FOTO) await p.screenshot({path:`${process.env.FOTO}/${app}-${naam.replace(' ','')}.png`,fullPage:true}) }
     ok(!errs.length,`${tag}: geen fouten in de pagina ${errs.join(' | ')}`);
     await c.close() }
