@@ -4,7 +4,7 @@
 // het antwoord verraadt. Twee soorten vragen:
 //  1. kies het goede plaatje (de keuzes zijn tekeningen, 2x2 op het scherm);
 //  2. één tekening bij de vraag ("Wat doet deze persoon?"). Het antwoord kun je alleen geven als je de tekening herkent.
-// Herkenningstekens (zoals in Nederland): rechter zwarte toga met witte bef en hamer; burgemeester ambtsketen;
+// Herkenningstekens (zoals in Nederland): rechter zwarte toga met witte bef (Nederlandse rechters gebruiken geen hamer); burgemeester ambtsketen;
 // politie donkerblauw uniform met pet en embleem; Kamerlid achter het spreekgestoelte met microfoon.
 // Elke keuze-tekening heeft een korte beschrijving voor de schermlezer en voor "Jouw antwoord" (zonder het beroep te noemen).
 const FG_HUID=['#f2c9a0','#c68a5a','#8d5a3b','#e8b88f'];
@@ -18,9 +18,9 @@ function fgPersoon(o){ const huid=FG_HUID[o.h||0];
     (o.haar?`<path d="M48 52 Q50 30 70 31 Q90 30 92 52 Q86 40 70 40 Q54 40 48 52 Z" fill="${o.haar}"/>`:'')+
     `<circle cx="62" cy="57" r="2.2" fill="#2b2f36"/><circle cx="78" cy="57" r="2.2" fill="#2b2f36"/><path d="M63 67 Q70 72 77 67" stroke="#2b2f36" stroke-width="1.8" fill="none"/>` }
 const FG={
-  rechter:{oms:'persoon in zwarte toga met een hamer',teken:()=>fgPersoon({romp:'#1d1f24',haar:'#6b4a2b',h:0})+
+  rechter:{oms:'persoon in zwarte toga met witte bef achter een tafel',teken:()=>fgPersoon({romp:'#1d1f24',haar:'#6b4a2b',h:0})+
     `<path d="M60 88 L70 100 L80 88" fill="#fff" stroke="#2b2f36"/><rect x="65" y="96" width="4" height="14" fill="#fff" stroke="#2b2f36" stroke-width=".8"/><rect x="71" y="96" width="4" height="14" fill="#fff" stroke="#2b2f36" stroke-width=".8"/>`+
-    `<rect x="8" y="122" width="124" height="28" fill="#8a5a2b" stroke="#2b2f36"/><g transform="rotate(-35 104 112)"><rect x="101" y="96" width="6" height="30" rx="2" fill="#7a4a24" stroke="#2b2f36" stroke-width=".8"/><rect x="91" y="86" width="26" height="12" rx="3" fill="#a5683a" stroke="#2b2f36"/></g><rect x="112" y="114" width="20" height="8" rx="2" fill="#c98a4b" stroke="#2b2f36"/>`},
+    `<rect x="8" y="122" width="124" height="28" fill="#8a5a2b" stroke="#2b2f36"/><rect x="92" y="112" width="30" height="10" rx="1" fill="#f4f1e6" stroke="#2b2f36" stroke-width=".8"/><path d="M96 115 h22 M96 118 h18" stroke="#9aa0a8" stroke-width="1"/>`},
   politie:{oms:'persoon in donkerblauw uniform met pet',teken:()=>fgPersoon({romp:'#1b2a4a',h:1})+
     `<path d="M46 44 Q70 22 94 44 Z" fill="#1b2a4a" stroke="#2b2f36"/><rect x="44" y="42" width="52" height="7" rx="2" fill="#1b2a4a" stroke="#2b2f36"/><path d="M44 49 Q70 56 96 49" stroke="#111" stroke-width="3" fill="none"/><circle cx="70" cy="36" r="4" fill="#e0b43c"/>`+
     `<path d="M36 118 L104 118" stroke="#cfd6e4" stroke-width="6"/><path d="M84 104 l5 -3 l5 3 l-1 6 l-4 3 l-4 -3 z" fill="#e0b43c" stroke="#8a6a12" stroke-width=".8"/>`},
@@ -44,8 +44,8 @@ const FG={
     `<g stroke="#e8c14a" stroke-width="3" fill="none"><path d="M74 44 v52 M50 54 h48 M60 104 h28"/><path d="M50 54 l-12 24 h24 z M98 54 l-12 24 h24 z" stroke-width="2"/></g><path d="M38 78 q12 10 24 0 M86 78 q12 10 24 0" fill="#e8c14a"/>`},
   krant:{oms:'vel papier met koppen en een foto',teken:()=>`<rect x="18" y="16" width="104" height="122" fill="#f7f4ec" stroke="#2b2f36" stroke-width="1.5"/><rect x="28" y="26" width="84" height="12" fill="#2b2f36"/><rect x="28" y="46" width="40" height="34" fill="#9fb3c8"/>`+
     `<path d="M74 50 h38 M74 58 h38 M74 66 h38 M74 74 h30 M28 90 h84 M28 98 h84 M28 106 h84 M28 114 h60 M28 122 h70" stroke="#8a8f98" stroke-width="3"/>`},
-  verhalenboek:{oms:'boek met een draak op de kaft',teken:()=>`<rect x="30" y="18" width="84" height="118" rx="4" fill="#2e8b4e" stroke="#2b2f36" stroke-width="2"/><rect x="26" y="18" width="12" height="118" rx="3" fill="#1f6136"/>`+
-    `<path d="M50 96 Q60 60 84 70 Q96 52 104 66 Q94 66 92 76 Q100 92 80 98 Z" fill="#e07b16" stroke="#2b2f36"/><circle cx="96" cy="64" r="2" fill="#2b2f36"/><path d="M60 80 l-8 -12 l12 4 z" fill="#d9a521"/>`},
+  verhalenboek:{oms:'boek met een kasteel op de kaft',teken:()=>`<rect x="30" y="18" width="84" height="118" rx="4" fill="#2e8b4e" stroke="#2b2f36" stroke-width="2"/><rect x="26" y="18" width="12" height="118" rx="3" fill="#1f6136"/>`+
+    `<path d="M50 104 V70 h8 v-8 h6 v8 h8 v-8 h6 v8 h8 v-8 h6 v8 h8 V104 Z" fill="#e8c14a" stroke="#2b2f36"/><path d="M70 104 v-14 q6 -8 12 0 v14" fill="#7a4a24"/><path d="M58 50 v12 M58 50 l10 4 l-10 4" stroke="#2b2f36" fill="#c0392b"/>`},
   kookboek:{oms:'boek met een pan op de kaft',teken:()=>`<rect x="30" y="18" width="84" height="118" rx="4" fill="#d9a521" stroke="#2b2f36" stroke-width="2"/><rect x="26" y="18" width="12" height="118" rx="3" fill="#a87d12"/>`+
     `<path d="M48 76 h56 v18 q0 12 -12 12 h-32 q-12 0 -12 -12 z" fill="#626873" stroke="#2b2f36"/><path d="M104 82 h14" stroke="#2b2f36" stroke-width="4"/><path d="M62 70 q4 -10 0 -18 M76 70 q4 -10 0 -18 M90 70 q4 -10 0 -18" stroke="#fff" stroke-width="2" fill="none"/>`}
 };
@@ -55,60 +55,61 @@ const fgFiguur=k=>fgSvg(FG[k].teken(),FG[k].oms,false);
 // soort 1: kies het goede plaatje. fout: [[sleutel, uitleg]]
 function fgKiesVraag(id,niv,vraag,goed,fout,uitleg,dtag){
   beeldvraag(id,niv,vraag,fgKeuze(goed),fout.map(([k,u])=>[fgKeuze(k),u]),uitleg,'',dtag||'begrip');
-  blLaatste.kern='fg-kies-'+goed; blLaatste.optBeeld=true }
+  blLaatste.kern='fg-'+goed;   // zelfde sleutel als de vraag bij die figuur: niet allebei in één ronde
+  blLaatste.optBeeld=true }
 // soort 2: één tekening bij de vraag
 function fgFiguurVraag(id,niv,vraag,figuur,goed,fout,uitleg,dtag){
-  beeldvraag(id,niv,vraag,goed,fout,uitleg,fgFiguur(figuur),dtag||'begrip'); blLaatste.kern='fg-'+figuur+'-'+id }
+  beeldvraag(id,niv,vraag,goed,fout,uitleg,fgFiguur(figuur),dtag||'begrip'); blLaatste.kern='fg-'+figuur }
 
 // ---------- 1. Wie is wie? (kies het goede plaatje) ----------
-const FG_T={rechter:'een rechter: zwarte toga, witte bef en een hamer',politie:'een politieagent: donkerblauw uniform en een pet met embleem',
+const FG_T={rechter:'een rechter: zwarte toga en witte bef',politie:'een politieagent: donkerblauw uniform en een pet met embleem',
   burgemeester:'de burgemeester: de gouden ambtsketen',leraar:'een leraar bij het schoolbord',zorg:'een verpleegkundige: wit pak met een rood kruis',
   koning:'een koning: kroon en mantel',kamerlid:'een Kamerlid achter het spreekgestoelte'};
 const fgNiet=(k,wie)=>`Dit is ${FG_T[k]}. ${wie}`;
 fgKiesVraag('recht',3,'In welk plaatje zie je een politieagent?','politie',
   [['rechter',fgNiet('rechter','Een politieagent draagt een blauw uniform.')],['leraar',fgNiet('leraar','Een politieagent draagt een blauw uniform.')],['zorg',fgNiet('zorg','Een politieagent draagt een blauw uniform.')]],
-  'Een politieagent herken je aan het donkerblauwe uniform en de pet met embleem. De politie zorgt dat mensen zich aan de wet houden.');
+  'Een politieagent draagt een donkerblauw uniform en een pet. De politie zorgt dat mensen zich aan de wet houden.');
 fgKiesVraag('recht',4,'In welk plaatje zie je een rechter?','rechter',
   [['politie',fgNiet('politie','Een rechter draagt een zwarte toga.')],['burgemeester',fgNiet('burgemeester','Een rechter draagt een zwarte toga.')],['leraar',fgNiet('leraar','Een rechter draagt een zwarte toga.')]],
-  'Een rechter draagt in de rechtszaal een zwarte toga met een witte bef. De rechter beslist of iemand de wet heeft overtreden.');
+  'Een rechter draagt een zwarte toga met een witte bef. De rechter beslist of iemand de wet heeft overtreden.');
 fgKiesVraag('bestuur',4,'In welk plaatje zie je een burgemeester?','burgemeester',
   [['rechter',fgNiet('rechter','Een burgemeester draagt een gouden ketting.')],['politie',fgNiet('politie','Een burgemeester draagt een gouden ketting.')],['koning',fgNiet('koning','Een burgemeester draagt geen kroon, maar een gouden ketting.')]],
-  'Een burgemeester draagt bij belangrijke momenten de ambtsketen: een gouden ketting met het wapen van de gemeente.');
+  'Een burgemeester draagt soms de ambtsketen. Dat is een gouden ketting met het wapen van de gemeente.');
 fgKiesVraag('rijk',5,'In welk plaatje zie je een Kamerlid dat in de Tweede Kamer spreekt?','kamerlid',
   [['rechter',fgNiet('rechter','Een Kamerlid spreekt achter het spreekgestoelte.')],['burgemeester',fgNiet('burgemeester','Een Kamerlid spreekt achter het spreekgestoelte.')],['leraar',fgNiet('leraar','Een Kamerlid spreekt achter het spreekgestoelte.')]],
   'In de Tweede Kamer spreken Kamerleden vanachter het spreekgestoelte met een microfoon. Zo debatteren ze over nieuwe wetten.');
 fgKiesVraag('verkiezingen',3,'In welk plaatje zie je waar je je stembiljet in doet?','stembus',
   [['brievenbus','Dit is een brievenbus. Daar doe je brieven in, geen stembiljet.'],['krant','Dit is een krant. Daar lees je het nieuws in.'],['wetboek','Dit is een wetboek. Daar staan wetten in.']],
-  'Na het stemmen vouw je het stembiljet dicht en doe je het in de stembus: een doos met een gleuf.');
+  'Na het stemmen vouw je het stembiljet dicht. Dan doe je het in de stembus.');
 fgKiesVraag('regels',5,'In welk boek staan wetten waar iedereen zich aan moet houden?','wetboek',
   [['krant','Dit is een krant. Daar staat het nieuws in, geen wetten.'],['verhalenboek','Dit is een verhalenboek. Daar staan verzonnen verhalen in.'],['kookboek','Dit is een kookboek. Daar staan recepten in.']],
   'In een wetboek staan wetten. De weegschaal is het teken van het recht: eerlijk afwegen. Elk artikel in een wetboek is een regel.');
 
 // ---------- 2. Wat doet deze persoon? (één tekening) ----------
-fgFiguurVraag('recht',5,'Kijk naar het plaatje. Wat doet deze persoon?','rechter','Beslissen of iemand de wet heeft overtreden',
-  [['Nieuwe wetten maken voor het hele land','Wetten maken doen de regering en het parlement. Kijk naar de zwarte toga en de hamer.'],
+fgFiguurVraag('recht',5,'Kijk naar het plaatje. Wat doet deze persoon?','rechter','Oordelen of iemand schuldig is',
+  [['Nieuwe wetten maken voor het hele land','Wetten maken doen de regering en het parlement. Kijk naar de zwarte toga.'],
    ['Op straat mensen aanhouden die iets stelen','Dat doet de politie, in een blauw uniform. Deze persoon draagt een zwarte toga.'],
    ['De gemeente leiden met de wethouders','Dat doet de burgemeester, met een gouden ketting. Deze persoon draagt een toga.']],
-  'De zwarte toga, de witte bef en de hamer horen bij een rechter. Een rechter beslist of iemand de wet heeft overtreden en welke straf past.');
+  'De zwarte toga met de witte bef hoort bij een rechter. Een rechter beslist of iemand de wet heeft overtreden. De rechter kiest ook de straf.');
 fgFiguurVraag('bestuur',5,'Kijk naar het plaatje. Wat doet deze persoon?','burgemeester','De gemeente leiden samen met de wethouders',
   [['Beslissen of iemand de wet heeft overtreden','Dat doet een rechter, in een zwarte toga. Deze persoon draagt een gouden ketting.'],
-   ['Een land regeren als koning of koningin','Een koning draagt een kroon. Deze persoon draagt een gouden ketting.'],
+   ['Lessen geven aan een klas','Dat doet een leraar, bij het schoolbord. Deze persoon draagt een gouden ketting.'],
    ['Op straat helpen bij een ongeluk','Dat doen de politie en de ambulance. Kijk naar de gouden ketting.']],
   'De gouden ambtsketen hoort bij de burgemeester. De burgemeester leidt de gemeente samen met de wethouders en zorgt voor orde en veiligheid.');
 fgFiguurVraag('recht',4,'Kijk naar het plaatje. Wat doet deze persoon?','politie','Zorgen dat mensen zich aan de wet houden',
   [['Beslissen welke straf iemand krijgt','Dat doet een rechter, in een zwarte toga. Deze persoon draagt een blauw uniform.'],
    ['Zieke mensen verzorgen in het ziekenhuis','Dat doet een verpleegkundige, in een wit pak. Deze persoon draagt een blauw uniform.'],
    ['Nieuwe wetten bedenken in Den Haag','Dat doen de regering en het parlement. Kijk naar het uniform en de pet.']],
-  'Het donkerblauwe uniform en de pet met embleem horen bij de politie. De politie zorgt voor veiligheid en dat mensen zich aan de wet houden.');
-fgFiguurVraag('rijk',6,'Kijk naar het plaatje. Wat gebeurt hier?','kamerlid','Een Kamerlid praat in de Tweede Kamer over een wet',
+  'Het donkerblauwe uniform en de pet met embleem horen bij de politie. De politie zorgt voor veiligheid. Ze let erop dat mensen de wet volgen.');
+fgFiguurVraag('rijk',6,'Kijk naar het plaatje. Wat gebeurt hier?','kamerlid','Een Kamerlid praat over een wet',
   [['Een rechter doet uitspraak in een rechtszaak','Een rechter draagt een toga en zit achter een tafel. Hier staat iemand achter een spreekpult.'],
    ['Een leraar legt een som uit in de klas','In een klas staat een schoolbord. Hier staat iemand achter een spreekpult met microfoon.'],
    ['De koning leest een verhaal voor aan kinderen','Een koning draagt een kroon. Hier staat iemand zonder kroon achter een spreekpult.']],
-  'Achter het spreekgestoelte met de microfoon en voor de blauwe stoelen: zo spreken Kamerleden in de Tweede Kamer. Ze praten over nieuwe wetten en controleren de regering.');
-fgFiguurVraag('regels',6,'Kijk naar het plaatje. Wat staat er in dit boek?','wetboek','Wetten: regels waar iedereen zich aan moet houden',
+  'Kamerleden spreken in de Tweede Kamer achter het spreekgestoelte. Ze praten over nieuwe wetten. Ze controleren ook de regering.');
+fgFiguurVraag('regels',6,'Kijk naar het plaatje. Wat staat er in dit boek?','wetboek','Wetten waar iedereen zich aan moet houden',
   [['Het nieuws van vandaag uit binnen- en buitenland','Het nieuws staat in de krant. Op dit dikke boek staat een weegschaal, het teken van het recht.'],
    ['De afspraken van één klas over samen spelen','Klassenregels staan op een poster in de klas, niet in een wetboek.'],
-   ['Verhalen over draken en ridders van vroeger','Dat is een verhalenboek. Op dit dikke boek staat een weegschaal, het teken van het recht.']],
+   ['Sprookjes over prinsessen en kastelen','Dat is een verhalenboek. Op dit dikke boek staat een weegschaal, het teken van het recht.']],
   'De weegschaal is het teken van het recht. In een wetboek staan de wetten, zoals het Wetboek van Strafrecht.');
 
 // ---------- 3. Bij welke macht hoort deze persoon? (vervangt het schema met letters, keuring eigenaar 27-12) ----------

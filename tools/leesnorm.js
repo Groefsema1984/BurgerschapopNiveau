@@ -14,6 +14,9 @@ const N=+(process.env.LEESNORM_N||30);const r=await p.evaluate((N)=>{const txt=h
    zinnen(typeof vraagTekstVan==='function'?vraagTekstVan(it):it.vraag).forEach(z=>add(z,'vraag'));
    (it.opties||[]).forEach(o=>{zinnen(o.t).forEach(z=>add(z,'keuze'));zinnen(o.fb||o.uitleg).forEach(z=>add(z,'uitleg fout'))});
    zinnen(it.uitleg||it.goedUitleg).forEach(z=>add(z,'uitleg'));}}
+ if(typeof THEMAS!=='undefined') for(const t of THEMAS) for(const q of t.vragen||[]){ if(!(q.fig||q.optBeeld))continue; const norm=NORM(q.niv); if(!norm)continue;   // plaatjesvragen worden in de steekproef zelden getrokken: altijd meten
+  const add=(z,soort)=>{const w=wc(z);if(w>norm){const k=q.niv+'|'+z;uit[k]=uit[k]||{niv:q.niv,ld:t.id,soort,w,z};}};
+  zinnen(q.vraag).forEach(z=>add(z,'vraag'));zinnen(q.uitleg).forEach(z=>add(z,'uitleg'));Object.values(q.ffb||{}).forEach(f=>zinnen(f[0]).forEach(z=>add(z,'uitleg fout'))); }
  return Object.values(uit)},N);
 const per={};for(const x of r){per[x.niv]=per[x.niv]||{};per[x.niv][x.soort]=(per[x.niv][x.soort]||0)+1}
 console.log('leesnorm: '+r.length+' unieke zinnen boven de norm');for(const [n,s] of Object.entries(per))console.log(' niveau '+n+': '+Object.entries(s).map(([k,v])=>k+' '+v).join(', '));
