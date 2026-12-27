@@ -432,7 +432,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2c002d55af';
+const BOUW = '1a35b84de1';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -10218,7 +10218,7 @@ const zcStam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
 // Woorddeel achteraan (keuring 16, 27-12, punt 5 r2): "huisdieren" bevat "dieren". Alleen bij een kernwoord van 5+ letters dat geen
 // voegwoord is, en het voorstuk heeft 3+ letters en is geen voorvoegsel (verkracht/kracht, vergeten/eten niet). Korte kernwoorden
 // (bus, cel, vet, dan, dus, maar) tellen alleen als heel woord of vorm: anders tellen Columbus, Marcel, servet, Soedan en exodus mee.
-const ZC_VOEGWOORD = new Set('dan dus maar want en of als omdat doordat zodat terwijl toen tenzij hoewel noch'.split(' '));
+const ZC_VOEGWOORD = new Set(['dan', 'dus', 'maar', 'want', 'en', 'of', 'als', 'omdat', 'doordat', 'zodat', 'terwijl', 'toen', 'tenzij', 'hoewel', 'noch']);
 function zcAchteraan(w, d, vormen) {
   if (d.length < 5 || ZC_VOEGWOORD.has(d)) return false;
   return [...vormen].some(v => { if (!w.endsWith(v)) return false; const voor = w.slice(0, w.length - v.length);
