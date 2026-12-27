@@ -27,6 +27,7 @@ const MISCONCEPTIES = [
    tip:'Laat leerlingen eerst hardop zeggen wat ze in het plaatje zien, en dan pas antwoorden. Wijs samen aan waar het antwoord staat.'},
 ];
 function misTag(fb,tag){
+  if(tag==='woordvorm') return 'Woordvorm (betekenis goed)';   // geen spelling: het woord klopt, de vorm niet
   if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
   const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
