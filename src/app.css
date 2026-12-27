@@ -530,4 +530,6 @@ details.fout-open[open]>summary{margin-bottom:8px}
 /* keuzes die tekeningen zijn (b8r-figuren.js): plaatje groot genoeg, twee naast elkaar waar dat kan */
 .optie svg.optbeeld{width:100%;max-width:150px;height:auto;display:block}
 .opties:has(svg.optbeeld){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.opties:has(svg.optbeeld) .optie{min-width:0}
+.opties:has(svg.optbeeld) .optie{min-width:0;flex-direction:column;align-items:center;gap:4px;padding:8px}   /* letter boven de tekening: de tekening krijgt de hele breedte */
+.opties:has(svg.optbeeld) .optie>span:not(.l){flex:1 1 auto;width:100%;min-width:0}   /* tekening vult de knop: bef en ambtsketen blijven zichtbaar */
+.opties:has(svg.optbeeld) .optie svg.optbeeld{margin:0 auto}
