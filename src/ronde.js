@@ -10,6 +10,8 @@
 // Meting: items van deze regels krijgen it.mix ('ronde-beeld' of 'ronde-ander'). Bestaat er een vormArm(ld,'beeld') die
 // 'uit' geeft (groep zonder plaatje in een meting), dan slaat regel 2 dat leerdoel over.
 const RONDE_MAX_BEGRIP=3, RONDE_MIN_BEELD=2, RONDE_BEELD_GEHEUGEN=10;
+// een vraag bij een plaatje, of een meerkeuzevraag waarvan de keuzes tekeningen zijn (b8r)
+const isBeeldIt=it=>!!(it&&(it.fig||(it.vorm==='mc'&&it.v&&it.v.optBeeld)));
 const isBegripLd=id=>/\.\d+[bw]$/.test(id||'');
 const isNieuwBegrip=it=>!!it&&isBegripLd(it.ld)&&['nieuw','oefen',undefined].includes(it.bron)&&!it.tussen;
 const beeldSleutel=it=>it&&it.v?(it.v.kern||String(it.v.vraag||'')+'|'+String(it.v.goed||'')):'';
@@ -18,9 +20,9 @@ const beeldSleutel=it=>it&&it.v?(it.v.kern||String(it.v.vraag||'')+'|'+String(it
 // anders komt hetzelfde plaatje binnen een paar rondes terug. Lenen van lagere niveaus doen we niet: dan krijgt
 // 6 vwo groep-8-sommen (keuring 16, M3-8 en r3).
 const RONDE_MIN_SLEUTELS=16, _beeldLds={}, _beeldAantal={};
-const beeldSleutels=(lo,hi)=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>q.fig&&q.niv<=hi&&q.niv>=lo).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
+const beeldSleutels=(lo,hi)=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>(q.fig||q.optBeeld)&&q.niv<=hi&&q.niv>=lo).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
 function beeldLds(n){ if(_beeldLds[n]) return _beeldLds[n];
-  return _beeldLds[n]=THEMAS.filter(t=>t.vragen.some(q=>q.fig&&q.niv<=n&&q.niv>=n-1)&&LD[t.id+'.'+n]).map(t=>t.id+'.'+n) }
+  return _beeldLds[n]=THEMAS.filter(t=>t.vragen.some(q=>(q.fig||q.optBeeld)&&q.niv<=n&&q.niv>=n-1)&&LD[t.id+'.'+n]).map(t=>t.id+'.'+n) }
 function beeldMin(n){ return beeldSleutels(n-1,n)>=RONDE_MIN_SLEUTELS?RONDE_MIN_BEELD:1 }
 function rondeTel(){ const r={begrip:0,beeld:0}; (SES.gezien||[]).forEach(x=>{ if(x.b) r.begrip++; if(x.f) r.beeld++ }); return r }
 function beeldItem(ctx){ const n=ctx.niv||S.niv;
@@ -31,9 +33,9 @@ function beeldItem(ctx){ const n=ctx.niv||S.niv;
   if(!mag.length) return null; const rustig=mag.filter(id=>[0,3].includes(ldS(id).tr||0)), gehad=[].concat(...(SES.tw||[])), geh=beeldGeheugen(n);
   const pogingen=[[rustig,geh],[mag,geh],[mag,Math.floor(geh/2)],[mag,0]].filter(([l])=>l.length);
   try{ for(const [lds,m] of pogingen){ const recent=m?(S.beeldRecent||[]).slice(-m):[];
-      rondeBeeldFilter=q=>q.fig&&q.niv>=n-1&&!recent.includes(q.kern||String(q.vraag)+'|'+String(q.goed));   // in maak() van het thema-leerdoel alleen deze vragen
+      rondeBeeldFilter=q=>(q.fig||q.optBeeld)&&q.niv>=n-1&&!recent.includes(q.kern||String(q.vraag)+'|'+String(q.goed));   // in maak() van het thema-leerdoel alleen deze vragen
       for(let p=0;p<20;p++){ const id=lds[Math.floor(Math.random()*lds.length)]; const it=maakItem(id,{trede:3,vorm:'mc',bron:'oefen'});
-        if(it&&it.fig&&!(it.v.bniv<n-1)&&!recent.includes(beeldSleutel(it))&&!tweelingSleutels(it).some(k=>gehad.includes(k))){ it.mix='ronde-beeld'; return it } } } }
+        if(it&&isBeeldIt(it)&&!(it.v.bniv<n-1)&&!recent.includes(beeldSleutel(it))&&!tweelingSleutels(it).some(k=>gehad.includes(k))){ it.mix='ronde-beeld'; return it } } } }
   finally{ rondeBeeldFilter=null }
   return null }
 // hoeveel plaatjes niet terugkomen: 10 (ongeveer 5 rondes), minder als het niveau weinig verschillende plaatjes heeft
@@ -54,8 +56,8 @@ volgende=function(ctx){
   return it };
 // onthoud per ronde wat getoond is; plaatjes ook over rondes heen (S.beeldRecent)
 const _toonItemRonde=toonItem;
-toonItem=function(it){ if(SES&&SES.soort==='oefen'&&it){ (SES.gezien=SES.gezien||[]).push({b:isNieuwBegrip(it),f:!!it.fig});
-    if(it.fig){ const k=beeldSleutel(it); S.beeldRecent=(S.beeldRecent||[]).filter(x=>x!==k).concat([k]).slice(-RONDE_BEELD_GEHEUGEN) } }
+toonItem=function(it){ if(SES&&SES.soort==='oefen'&&it){ (SES.gezien=SES.gezien||[]).push({b:isNieuwBegrip(it),f:isBeeldIt(it)});
+    if(isBeeldIt(it)){ const k=beeldSleutel(it); S.beeldRecent=(S.beeldRecent||[]).filter(x=>x!==k).concat([k]).slice(-RONDE_BEELD_GEHEUGEN) } }
   return _toonItemRonde(it) };
 // een opgave die niet goed rendert en wordt overgeslagen, telt ook hier niet mee
 const _overslaanRonde=opgaveOverslaan;

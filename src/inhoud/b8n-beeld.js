@@ -85,29 +85,7 @@ BL_ZETELS.forEach((z,v)=>{
     `${goed.map(x=>x[1]).join(' + ')} = ${som(goed)} zetels. Dat is 76 of meer: een meerderheid.`,zetelgrafiek(z),'meerderheid');
 });
 
-// ---------- 3. Trias politica (machten) ----------
-const BL_MACHT=[['wetgevende macht','maakt de wetten','regering en parlement'],['uitvoerende macht','voert de wetten uit','regering en ministeries'],['rechterlijke macht','oordeelt over wie de wet overtreedt','rechters']];
-function triasSchema(volg){   // volg: welke macht op plek A, B, C
-  let o=blTekst(200,18,'De drie machten',{a:'middle',b:true,s:14});
-  volg.forEach((m,i)=>{ const x=8+i*132, [,taak,wie]=BL_MACHT[m];
-    o+=blVak(x,32,124,124,{f:'#fff7ec',st:'#a85400'})+blTekst(x+62,56,String.fromCharCode(65+i),{a:'middle',b:true,s:20,k:'#a85400'});
-    const t=taak.split(' '), r1=t.slice(0,Math.ceil(t.length/2)).join(' '), r2=t.slice(Math.ceil(t.length/2)).join(' ');
-    o+=blTekst(x+62,86,r1,{a:'middle',s:12})+blTekst(x+62,102,r2,{a:'middle',s:12})+blTekst(x+62,136,wie,{a:'middle',s:11,k:'#626873'}) });
-  return blSvg(404,164,o,'Drie vakken A, B en C: '+volg.map((m,i)=>`${String.fromCharCode(65+i)} ${BL_MACHT[m][1]}`).join('; ')) }
-[[0,1,2],[2,0,1],[1,2,0]].forEach((volg,v)=>{
-  const fig=triasSchema(volg), L=['A','B','C'];
-  // vraag naar de naam van de macht op een plek
-  const m=v, plek=volg.indexOf(m), naamGoed=BL_MACHT[m][0];
-  const andere=[0,1,2].filter(x=>x!==m).map(x=>[BL_MACHT[x][0],`De ${BL_MACHT[x][0]} ${BL_MACHT[x][1]}. Dat staat bij letter ${L[volg.indexOf(x)]}.`]);
-  beeldvraag('machten',6+v,`Welke macht staat bij letter ${L[plek]}?`,naamGoed,
-    andere.concat([['controlerende macht','Die macht bestaat niet als aparte macht. Lees wat er in het vak staat.']]),
-    `Bij letter ${L[plek]} staat: ${BL_MACHT[m][1]}. Dat is de ${naamGoed}.`,fig,'machten');
-  // vraag: welke letter hoort bij de rechters?
-  const r=volg.indexOf(2);
-  beeldvraag('machten',7+v%2,'Bij welke letter horen de rechters?',`Letter ${L[r]}`,
-    L.filter((x,i)=>i!==r).map(x=>[`Letter ${x}`,`Bij letter ${x} staat: ${BL_MACHT[volg[L.indexOf(x)]][1]}. Dat doen de rechters niet.`]).concat([['Bij geen enkele letter','De rechters horen bij de rechterlijke macht. Die staat er wel bij.']]),
-    `Rechters oordelen over wie de wet overtreedt. Dat is de rechterlijke macht, bij letter ${L[r]}.`,fig,'machten');
-});
+// ---------- 3. Trias politica (machten): vervangen door tekeningen in b8r-figuren.js (keuring eigenaar 27-12) ----------
 
 // ---------- 4. De weg van een wet (rijk) ----------
 const BL_WET=['De regering schrijft een wetsvoorstel','De Raad van State geeft advies','De Tweede Kamer stemt','De Eerste Kamer stemt','Koning en minister ondertekenen','De wet staat in het Staatsblad'];
@@ -134,7 +112,7 @@ function gemeenteSchema(leeg){
   let o=blTekst(4,16,'Wie bestuurt de gemeente?',{b:true,s:14});
   o+=vk('inw',20,28,140)+blPijl(90,62,90,96)+blTekst(98,84,'kiezen',{s:11,k:'#626873'});
   o+=vk('raad',20,98,140)+blPijl(90,132,90,166)+blTekst(98,154,'kiest en controleert het college',{s:11,k:'#626873'});
-  o+=blVak(10,168,330,62,{f:'#f4f4f2',st:'#999'})+blTekst(175,224,'samen: college van burgemeester en wethouders',{a:'middle',s:11,k:'#626873'});
+  o+=blVak(10,168,330,62,{f:'#f4f4f2',st:'#999'})+blTekst(175,224,'samen vormen zij het college',{a:'middle',s:11,k:'#626873'});
   o+=vk('weth',20,174,140)+vk('burg',190,174,140);
   o+=blVak(190,98,140,34,{f:'#fff'})+blTekst(260,120,'De regering',{a:'middle',s:13})+blPijl(260,132,260,172)+blTekst(266,154,'benoemt',{s:11,k:'#626873'});
   return blSvg(350,236,o,'Schema gemeentebestuur. Bovenaan: '+tk('inw')+'. Zij kiezen: '+tk('raad')+'. Die kiest en controleert het college: '+tk('weth')+' en '+tk('burg')+'. '+tk('burg')+' wordt benoemd door de regering. Het vraagteken staat bij een van de vakken.') }
