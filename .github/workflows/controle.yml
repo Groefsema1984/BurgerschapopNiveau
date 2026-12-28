@@ -39,6 +39,8 @@ jobs:
         run: node tools/woordvormmotortest.js
       - name: Zeker en Twijfel (geen Gok meer, uitleg en voorlezen)
         run: node tools/twijfeltest.js
+      - name: Leerroute (instapplaatsing, plaatsingscontrole, zwak/sterk kind, Vooruit)
+        run: node tools/leerroutetest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
@@ -79,6 +81,7 @@ jobs:
           node tools/eeninstaptest.js
           node tools/foutenlijsttest.js 8765
           node tools/beeldkeuzetest.js 8765
+          node tools/omschrijvingtest.js 8765
           node tools/introdekkingtest.js 8765
           node tools/rondemixtest.js 8765
           node tools/situatiebegriptest.js
