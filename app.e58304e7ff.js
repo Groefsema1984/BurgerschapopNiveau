@@ -444,7 +444,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '4f08083761';
+const BOUW = 'e58304e7ff';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1778,7 +1778,9 @@ function plaatjesVraag(ctx,niv,recent,inScope){
   // (N&T: soms maar 1-2 schema's per leerdoel). Groep 'o' krijgt meteen de vraag zonder plaatje. Geen nieuw plaatje te vinden: niet sturen.
   for(const l of kand.sort(()=>Math.random()-0.5)){
     const x=ldS(l.id), opt={trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'};
-    if(zonder(l)){ const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
+    if(zonder(l)){   // groep 'o': alleen sturen als groep 'n' hier ook een nieuw plaatje zou krijgen (keuring 16), zodat beide groepen even vaak gestuurd worden
+      const pg=proefGroep; let kan=false; try{ proefGroep=()=>'n'; for(let p=0;p<8&&!kan;p++) kan=!!nieuwFig(maakItem(l.id,opt)) } finally{ proefGroep=pg }
+      if(!kan) continue; const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
     for(let p=0;p<8;p++){ const it=maakItem(l.id,opt); if(nieuwFig(it)){ it.plaatjesBeurt=true; return it } }
   }
   return null;
