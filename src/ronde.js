@@ -17,7 +17,7 @@ const RONDE_MIN_REDENEER=3;   // doel 3 (30%); de test eist er minstens 2
 // groep 3-5 (niveau 1-3) heeft geen koppelvraag 'Wie wil wat?': daar zou een derde redeneervraag (meerkeuze) de
 // plaatjes verdringen, want na twee keer meerkeuze moet er een andere vorm komen. Daar is het doel 2.
 const redeneerDoel=n=>n<=3?2:RONDE_MIN_REDENEER;
-const REDENEER=/(\bwaarom\b|\bargument|\breden\b|\bbelang\b|\bwaarde\b|\bwat doe je\b|\bwat kun je\b|\bwat is hier\b|\bwat klopt (er )?niet\b|\bwie wil wat\b|\bwat is eerlijk\b)/i;
+const REDENEER=/(\bwaarom\b|\bargument|\breden\b|\bbelang\b|\bwelke waarden?\b|\bwat doe je\b|\bwat kun je\b|\bwat is hier\b|\bwat klopt (er )?niet\b|\bwie wil wat\b|\bwat is eerlijk\b)/i;
 const isRedeneerQ=q=>!!q&&!q.fig&&!q.optBeeld&&REDENEER.test(String(q.vraag||''));
 const isRedeneerIt=it=>!!(it&&it.v&&((it.vorm==='mc'&&isRedeneerQ(it.v))||(it.vorm==='koppel'&&it.v.kp)));
 // een vraag bij een plaatje, of een meerkeuzevraag waarvan de keuzes tekeningen zijn (b8r)

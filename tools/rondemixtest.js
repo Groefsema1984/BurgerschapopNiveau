@@ -13,7 +13,7 @@ async function draai(b,seed){ const p=await b.newPage({viewport:{width:390,heigh
   await p.addInitScript(seed=>{ let a=seed; Math.random=()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 } },seed);
   await p.goto('http://127.0.0.1:'+(process.argv[2]||8765)+'/index.html'); await p.clock.runFor(1500);
   const r=await p.evaluate(([MIN_BEELD,MAX_BEGRIP,RONDES,MIN_RED])=>{ const kopie=S?JSON.parse(JSON.stringify(S)):null, mis=[]; let rondes=0, fig=0, begrip=0, red=0, vragen=0, mc=0;
-    const RED=/(\bwaarom\b|\bargument|\breden\b|\bbelang\b|\bwaarde\b|\bwat doe je\b|\bwat kun je\b|\bwat is hier\b|\bwat klopt (er )?niet\b|\bwie wil wat\b|\bwat is eerlijk\b)/i;
+    const RED=/(\bwaarom\b|\bargument|\breden\b|\bbelang\b|\bwelke waarden?\b|\bwat doe je\b|\bwat kun je\b|\bwat is hier\b|\bwat klopt (er )?niet\b|\bwie wil wat\b|\bwat is eerlijk\b)/i;
     // niveaus met weinig verschillende plaatjes (minder dan 16) hoeven er maar 1 per ronde (keuring 16, r3); de telling
     // gebeurt hier zelf, de norm staat vast in de test
     const sleutels=n=>{ const ks=new Set(); THEMAS.forEach(t=>t.vragen.filter(q=>(q.fig||q.optBeeld)&&q.niv<=n&&q.niv>=n-1).forEach(q=>ks.add(q.kern||q.vraag+'|'+q.goed))); return ks.size };
