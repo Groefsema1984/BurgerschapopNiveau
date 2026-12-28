@@ -317,6 +317,7 @@ NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in
 NL_SIMPLE_REPLACE_CO_ | CO2 | Emissiehandel: systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
+NL_SIMPLE_REPLACE_CO_ | CO2 | Het kopen en verkopen van toestemming om CO2 uit te stoten.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen
 NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
 NL_SIMPLE_REPLACE_EEN_IEDER | Een ieder | Een ieder verbindende verdragsbepalingen gaan in Nederland boven de wet (artikel 94 Grondwet). Zo beïnvloeden het EVRM en EU-recht het Nederlandse recht.
