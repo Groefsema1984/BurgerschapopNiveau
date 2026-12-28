@@ -432,7 +432,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '62e09eed45';
+const BOUW = 'f5abc759c3';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -11007,8 +11007,10 @@ opgaveOverslaan=function(){ try{ if(SES&&SES.soort==='oefen'&&SES.gezien&&SES.ge
 // op het scherm en in het voorlezen. Wrapper om maakItem, zodat de gedeelde motor (vraag.js) gelijk blijft.
 const _maakItemLetter=maakItem;
 maakItem=function(id,opt){ const it=_maakItemLetter(id,opt);
-  // De figuur blijft staan als de vraag hem nodig heeft (melding Digitaal 28-12: open/tik/saboteur stellen dezelfde vraag over de grafiek);
-  // bij koppel en volgorde laat maakItem hem zelf al weg.
+  // De figuur hoort bij de meerkeuzevraag van het leerdoel. Een tik- of verbetervraag uit een thema (v.ti, v.sa) stelt een andere vraag:
+  // daar gaat hij weg, net als bij volgorde en koppel. Stelt tik/open/saboteur dezelfde vraag (inspraak, verkiezingen, geld), dan blijft hij
+  // staan (melding Digitaal 28-12, keuring 16).
+  if(it&&it.v&&it.v.fig&&((it.vorm==='tik'&&it.v.ti)||(it.vorm==='sab'&&it.v.sa)||['volgorde','koppel'].includes(it.vorm))) it.fig='';
   if(it&&it.vorm==='mc'&&typeof it.vraag==='string') it.vraag=it.vraag.replace(/<br><span class="zacht klein letterhint">[\s\S]*?<\/span>/,'');
   return it };
 
