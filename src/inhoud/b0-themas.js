@@ -9,7 +9,7 @@ const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
 // blinde controle 15-12: begrippen die zo dicht bij elkaar liggen dat ze nooit samen als keuze of koppelpaar mogen staan
 // (anders zijn er twee goede antwoorden)
-const NIET_SAMEN = [['beleefd','beleefdheid'],['secularisering','secularisatie'],['gebedshuis','kerk'],['gebedshuis','moskee'],['gebedshuis','synagoge'],['gebedshuis','mandir'],
+const NIET_SAMEN = [['arbeidsmigrant','gastarbeider'],['beleefd','beleefdheid'],['secularisering','secularisatie'],['gebedshuis','kerk'],['gebedshuis','moskee'],['gebedshuis','synagoge'],['gebedshuis','mandir'],
   ['verslaggever','journalist'],['klas','groep'],['plicht','taak'],['bemiddelaar','mediator'],['uitpraten','luisteren'],['vriendelijk','respect'],
   ['stemmen','kiezen'],['vrij','vrijheid'],['beleefd','respect'],
   // checkronde 17-12

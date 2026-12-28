@@ -8,7 +8,7 @@ const OMSCHR2 = {
   // basiswaarden
   basiswaarde:'iets wat we samen zo belangrijk vinden dat de samenleving erop steunt',
   gelijkwaardigheid:'niemand is meer waard dan een ander',
-  vrijheid:'zelf beslissen, zonder iemand last te geven',
+  vrijheid:'zelf mogen kiezen wat je zegt of doet',
   // beïnvloeding
   cookies:'kleine stukjes data die een website op jouw apparaat bewaart',
   influencer:'iemand die online veel volgers heeft en hun dingen aanraadt',
@@ -17,7 +17,7 @@ const OMSCHR2 = {
   'verborgen reclame':'een post die betaald is, maar die je niet als advertentie herkent',
   // bestuur
   'Gedeputeerde Staten':'het college dat elke dag de provincie bestuurt, met de commissaris van de Koning',
-  'Provinciale Staten':'het gekozen bestuur dat het dagelijks bestuur van Noord-Holland controleert',
+  'Provinciale Staten':'het gekozen bestuur dat het dagelijks bestuur van de provincie controleert',
   dijkgraaf:'de persoon die het bestuur leidt dat ons tegen hoog water beschermt',
   eilandsraad:'wat op Saba de plaats heeft van een gemeenteraad',
   // desinformatie
@@ -60,7 +60,7 @@ const OMSCHR2 = {
   // invloed
   actiegroep:'een groep die met protestacties iets probeert tegen te houden',
   inspreken:'in de raadsvergadering vertellen wat jij van een plan vindt',
-  meebeslissen:'je stem telt mee bij de uiteindelijke keuze',
+  meebeslissen:'niet alleen je mening geven, maar ook mee kiezen wat er gebeurt',
   // mensenrechten
   'Amnesty International':'een bekende organisatie die campagne voert tegen marteling en voor gevangenen',
   UVRM:'de afkorting voor de verklaring met dertig artikelen over de rechten van alle mensen',
