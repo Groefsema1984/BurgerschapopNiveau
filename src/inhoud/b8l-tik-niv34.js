@@ -23,7 +23,7 @@ tikken('bestuur', `
 
 tikken('verkiezingen', `
 3 | Voor welke besturen zijn er verkiezingen? | de koning ; *het waterschap ; *de gemeenteraad ; de burgemeester ; *de Tweede Kamer | Voor de Tweede Kamer, de gemeenteraad en het waterschap kun je stemmen. De koning wordt niet gekozen. De burgemeester wordt benoemd.
-3 | Hoe probeert een partij stemmen te krijgen? | *haar plannen vertellen ; de stembus mee naar huis nemen ; *met mensen op straat praten ; de uitslag zelf bepalen ; *posters plakken | Een partij legt uit wat ze wil. De stembus en de uitslag zijn van het stembureau, niet van een partij.
+3 | Hoe probeert een partij stemmen te krijgen? | *haar plannen vertellen ; de stembus mee naar huis nemen ; *met mensen op straat praten ; de uitslag zelf bepalen ; *posters plakken | Een partij legt uit wat ze wil. De stembus hoort bij het stembureau. Niet bij een partij.
 4 | Wat mag niet bij verkiezingen? | je mening over een partij geven ; *stiekem kijken wat een ander stemt ; *iemand dwingen om op jouw partij te stemmen ; op straat folders uitdelen | Stemmen is geheim en vrij. Meekijken en dwingen mag dus niet. Je mening geven en folders uitdelen op straat mag wel.
 `);
 
