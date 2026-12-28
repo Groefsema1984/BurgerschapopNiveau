@@ -3,7 +3,7 @@
 // op het scherm en in het voorlezen. Wrapper om maakItem, zodat de gedeelde motor (vraag.js) gelijk blijft.
 const _maakItemLetter=maakItem;
 maakItem=function(id,opt){ const it=_maakItemLetter(id,opt);
-  // stap 4 (25-12): een afbeelding hoort bij de meerkeuzevraag zelf, niet bij een tik-, volgorde- of koppelvraag van hetzelfde leerdoel
-  if(it&&it.vorm!=='mc'&&it.v&&it.v.fig) it.fig='';
+  // De figuur blijft staan als de vraag hem nodig heeft (melding Digitaal 28-12: open/tik/saboteur stellen dezelfde vraag over de grafiek);
+  // bij koppel en volgorde laat maakItem hem zelf al weg.
   if(it&&it.vorm==='mc'&&typeof it.vraag==='string') it.vraag=it.vraag.replace(/<br><span class="zacht klein letterhint">[\s\S]*?<\/span>/,'');
   return it };
