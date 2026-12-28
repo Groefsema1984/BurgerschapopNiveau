@@ -276,7 +276,7 @@ BL_OPK.forEach((rij,v)=>{ const fig=staafjes('Opkomst bij de gemeenteraadsverkie
   const ander=rij[(v+3)%4][1];
   beeldvraag('verkiezingen',8+v%2,`Hoeveel van elke 100 kiezers in ${g} stemden niet?`,`${100-n}`,
     [[n,`Dat is de opkomst: zoveel gingen wel stemmen. Niet gestemd: 100 - ${n} = ${100-n}.`],
-     [100-ander,`Dat hoort bij een andere gemeente. In ${g} was de opkomst ${n}%.`],
+     [100-ander,`Dat hoort bij een andere gemeente. Kijk goed naar de balk van ${g}.`],
      [100-n+10,`Reken nog eens: 100 - ${n} = ${100-n}.`],[100-n-10,`Reken nog eens: 100 - ${n} = ${100-n}.`]]
       .filter((x,i,a)=>x[0]!==100-n&&a.findIndex(y=>y[0]===x[0])===i).slice(0,3).map(([k,u])=>[String(k),u]),
     `In ${g} was de opkomst ${n}%. Dus ${n} van elke 100 kiezers stemden, en 100 - ${n} = ${100-n} niet.`,fig,'aflezen');

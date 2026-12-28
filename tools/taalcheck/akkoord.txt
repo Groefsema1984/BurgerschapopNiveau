@@ -25,6 +25,7 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 JOU_JOUW | jou reclame | Adverteerders betalen om jou reclame te tonen
+KERSTMAN | god | Het humanisme gaat uit van de mens, zonder god. Zelf nadenken en respect voor anderen zijn belangrijk.
 KERSTMAN | god | Het humanisme gaat uit van de mens: zelf nadenken, verantwoordelijkheid nemen en respect voor anderen, zonder god.
 KERSTMAN | god | Het is eerder andersom: levensbeschouwing is het bredere begrip, ook zonder god.
 KERSTMAN | god | Humanisme is een levensbeschouwing zonder kerk en zonder god.
@@ -51,6 +52,7 @@ MORFOLOGIK_RULE_NL_NL | Adesope | Oefenen in de app. Kennis van de democratische
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Begrippenflits · 2 minutenBegrippen vlot en foutloos herkennen 3›
 MORFOLOGIK_RULE_NL_NL | Begrippenflits | Tip: doe de Begrippenflits aan het begin van de les. Wie de begrippen kent, begrijpt het nieuws beter.
 MORFOLOGIK_RULE_NL_NL | Bergdam | Dat hoort bij een andere gemeente. In Bergdam was de opkomst 53%.
+MORFOLOGIK_RULE_NL_NL | Bergdam | Dat hoort bij een andere gemeente. Kijk goed naar de balk van Bergdam.
 MORFOLOGIK_RULE_NL_NL | Bergdam | Hoeveel van elke 100 kiezers in Bergdam stemden niet?
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 47%. De helft is 50%.
 MORFOLOGIK_RULE_NL_NL | Bergdam | In Bergdam was de opkomst 49%. De helft is 50%.
@@ -317,6 +319,7 @@ NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in
 NL_SIMPLE_REPLACE_CO_ | CO2 | Emissiehandel: systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer
 NL_SIMPLE_REPLACE_CO_ | CO2 | Gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
+NL_SIMPLE_REPLACE_CO_ | CO2 | Het kopen en verkopen van toestemming om CO2 uit te stoten.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen
 NL_SIMPLE_REPLACE_CO_ | CO2 | Systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
 NL_SIMPLE_REPLACE_EEN_IEDER | Een ieder | Een ieder verbindende verdragsbepalingen gaan in Nederland boven de wet (artikel 94 Grondwet). Zo beïnvloeden het EVRM en EU-recht het Nederlandse recht.
