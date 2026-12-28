@@ -89,16 +89,20 @@ function instapVraag(){
   const tl=()=>{ const a=toetsLds(SES.k,d), b=a.filter(x=>!x.geenInstap); return b.length?b:a };
   let l=tl().filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=tl();
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
-  const vorm=instapVorm(ld); SES.gezien=SES.gezien||new Set();
+  const vorm=instapVorm(ld); SES.gezien=SES.gezien||new Set(); const voor=new Set(SES.gezien);
   let it=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it },SES.gezien);
   // vaste regel (norm A6): nooit drie meerkeuzevragen achter elkaar, ook niet in de instaptoets. Na twee keer meerkeuze
   // wordt de derde tikken, koppelen, ordenen of typen (zelfde leerdoel, anders een ander leerdoel op dit niveau).
   const vormen=SES.vormen=SES.vormen||[];
+  // ook de vraag in een andere vorm mag nog niet geweest zijn (melding Sander 28-12: één vraag kwam drie keer in de instaptoets).
+  // De meerkeuzevraag die hij vervangt, is niet getoond en telt dus niet als geweest. (Zelfde herstel als Digitaal.)
+  const nieuwNietMc=x=>{ for(let t=0;t<8;t++){ const n=maakNietMc(x,'instap'); if(!n) return null; if(!sleutelsVan(n).some(k=>voor.has(k))) return n } return null };
+  const neem=n=>{ it=n; SES.gezien=new Set(voor); sleutelsVan(n).forEach(k=>SES.gezien.add(k)) };
   if(it.vorm==='mc'&&vormen.length>=2&&vormen.slice(-2).every(v=>v==='mc')){
-    let n=maakNietMc(ld,'instap');
-    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id).filter(x=>!x.geenInstap)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
-    if(n) it=n }
-  else if(it.vorm==='mc'&&(vormen.slice(-1)[0]==='mc'?Math.random()<0.7:Math.random()<0.2)){ const n=maakNietMc(ld,'instap'); if(n) it=n }   // niet steeds mc, mc, iets anders: vaker al na één meerkeuzevraag (en soms meteen) een andere vorm
+    let n=nieuwNietMc(ld);
+    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id).filter(x=>!x.geenInstap)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=nieuwNietMc(x); if(n){ SES.gebruikt.push(x.id); break } } }
+    if(n) neem(n) }
+  else if(it.vorm==='mc'&&(vormen.slice(-1)[0]==='mc'?Math.random()<0.7:Math.random()<0.2)){ const n=nieuwNietMc(ld); if(n) neem(n) }   // niet steeds mc, mc, iets anders: vaker al na één meerkeuzevraag (en soms meteen) een andere vorm
   vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
