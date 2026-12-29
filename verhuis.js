@@ -28,6 +28,9 @@
     return;
   }
   if (!s.hasAttribute('data-aan')) return;
+  /* alleen op het oude domein doorsturen, niet op een testserver of 127.0.0.1 */
+  var oud = (s.getAttribute('data-oud') || '').split(/[ ,]+/).filter(Boolean);
+  if (oud.indexOf(location.hostname.replace(/^www\./, '')) < 0) return;
   var pad = location.pathname.replace(/^\/+/, '');
   var doel = N.origin + N.pathname.replace(/\/?$/, '/') + pad + location.search;
   var data = {}, n = 0;
