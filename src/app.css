@@ -119,8 +119,9 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .vstap:disabled{opacity:.3}
 .koppelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .koppelgrid>div{display:grid;gap:8px;align-content:start}
-.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 28px;font-size:16px;min-height:54px}
-.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
+.kopkop{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht,#5b6475)}
+.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 40px;font-size:16px;min-height:54px}
+.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:24px;height:24px;border-radius:50%;transform:translateY(-50%);display:grid;place-items:center;color:#fff;font:700 13px/1 system-ui,sans-serif;font-style:normal}
 .kp.goed{background:color-mix(in srgb,var(--goed) 9%,var(--kaart))}.kp.fout{background:color-mix(in srgb,var(--fout) 8%,var(--kaart))}
 textarea{width:100%;font:inherit;padding:12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));background:var(--kaart);color:var(--ink)}
 .v3ant{border:1px solid var(--lijn);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--bg)}
@@ -155,7 +156,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 @media (max-width:1180px){.gotdash{grid-template-columns:270px minmax(0,1fr)}.rechterkol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.domlayout{grid-template-columns:1fr}}
 @media (max-width:860px){.gotdash,.gotdash.docent{grid-template-columns:1fr}.rechterkol{grid-template-columns:1fr}.domgrid{grid-template-columns:1fr}.niveaukop h1{font-size:34px}}
-@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
+@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr;gap:22px}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
 .kp .mini{width:120px;height:auto;display:block;color:var(--zacht)}
 .breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
 .breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
@@ -506,3 +507,51 @@ body.filmopen{overflow:hidden}
 
 /* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
 .vpslimey{color:#A8520F}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmna{margin:10px 0 0}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}
+
+/* Leer van je fouten (na de instaptoets): foute vragen openklikken (zoals Rekenen en Engels) */
+.foutenlijst{text-align:left;margin:18px 0;max-width:100%;overflow-wrap:anywhere}
+.foutenlijst .figuur,.foutenlijst details{max-width:100%;min-width:0}
+.foutenlijst h3{margin:0 0 4px}
+details.fout-open{border-left:5px solid var(--fout);padding:12px 14px}
+details.fout-open>summary{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;list-style:none}
+details.fout-open>summary::-webkit-details-marker{display:none}
+details.fout-open>summary::after{content:"▾";margin-left:auto;opacity:.6}
+details.fout-open[open]>summary::after{content:"▴"}
+details.fout-open .foutnr{flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--fout);color:#fff;font-size:.85rem}
+details.fout-open[open]>summary{margin-bottom:8px}
+/* keuzes die tekeningen zijn (b8r-figuren.js): plaatje groot genoeg, twee naast elkaar waar dat kan */
+.optie svg.optbeeld{width:100%;max-width:150px;height:auto;display:block}
+.opties:has(svg.optbeeld){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opties:has(svg.optbeeld) .optie{min-width:0;flex-direction:column;align-items:center;gap:4px;padding:8px}   /* letter boven de tekening: de tekening krijgt de hele breedte */
+.opties:has(svg.optbeeld) .optie>span:not(.l){flex:1 1 auto;width:100%;min-width:0}   /* tekening vult de knop: bef en ambtsketen blijven zichtbaar */
+.opties:has(svg.optbeeld) .optie svg.optbeeld{margin:0 auto}
+/* spelfout bij een begrip: overtikken, in vakjes voor groep 3-6 (27-12, zoals Topo) */
+.overtik{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:#fff7e8;border:1px solid #f3d6a4}
+.overtik p{margin:0 0 8px}
+.overtik .knop{margin-top:8px}
+mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
+.vakjes{position:relative;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vakje{width:34px;height:42px;border:2px solid var(--lijn);border-radius:6px;background:#fff;color:#171c24;display:flex;align-items:center;justify-content:center;font:700 22px var(--kop,inherit)}
+.vakje.nu{border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.vakje.goed{border-color:var(--goed);background:#e3f4ea}
+.vakje.mis{animation:otschud .3s;border-color:var(--fout);background:#fbe6e2}
+.otvast{font:700 22px var(--kop,inherit);min-width:10px;text-align:center}
+.vakjes.klaar .vakje{border-color:var(--goed)}
+.otvakin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;cursor:pointer}
+@keyframes otschud{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (max-width:420px){.vakje{width:28px;height:36px;font-size:19px}.otvast{font-size:19px}}
+.sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
+@media (max-width:360px){.vakjes{gap:3px}.vakje{width:24px;height:32px;font-size:17px}.otvast{font-size:17px}}   /* keuring 16 U1 */   /* na de 420px-regel */
+
+/* niveautoets bovenaan bij Jouw groei (27-12) */
+.groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
+.groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
+.groeitoets p{margin:0 0 8px}

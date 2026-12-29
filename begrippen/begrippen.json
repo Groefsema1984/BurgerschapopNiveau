@@ -412,7 +412,7 @@
    "dom": "N",
    "ook": []
   },
-  "bruto loon": {
+  "brutoloon": {
    "uitleg": "Wat je verdient voordat er belasting en premies af gaan.",
    "niv": 6,
    "dom": "M",
@@ -925,7 +925,7 @@
    "ook": []
   },
   "europees hof voor de rechten van de mens": {
-   "uitleg": "Gerecht in Straatsburg waar je kunt klagen als een land je basisvrijheden schendt.",
+   "uitleg": "Gerecht in Straatsburg dat klachten over basisvrijheden behandelt.",
    "niv": 7,
    "dom": "R",
    "ook": []
@@ -2042,7 +2042,7 @@
    "dom": "N",
    "ook": []
   },
-  "netto loon": {
+  "nettoloon": {
    "uitleg": "Wat je na aftrek van belasting echt op je rekening krijgt.",
    "niv": 6,
    "dom": "M",
@@ -2331,7 +2331,7 @@
    "ook": []
   },
   "positieve discriminatie": {
-   "uitleg": "Voorrang voor een groep met een achterstand, bij gelijke geschiktheid.",
+   "uitleg": "Voorrang voor een groep met een achterstand, bij gelijke geschiktheid; in de wet heet dit voorkeursbeleid.",
    "niv": 11,
    "dom": "W",
    "ook": []
@@ -3115,7 +3115,7 @@
    "ook": []
   },
   "uvrm": {
-   "uitleg": "Universele Verklaring van de Rechten van de Mens uit 1948.",
+   "uitleg": "Afkorting voor de lijst met mensenrechten van de VN uit 1948.",
    "niv": 6,
    "dom": "R",
    "ook": []
@@ -3337,7 +3337,7 @@
    "ook": []
   },
   "vrij verkeer": {
-   "uitleg": "EU-burgers, goederen, diensten en geld mogen zonder controle over de grenzen.",
+   "uitleg": "EU-burgers, goederen, diensten en geld mogen zonder invoerrechten of werkvergunning naar een ander EU-land.",
    "niv": 7,
    "dom": "D",
    "ook": []

@@ -14,7 +14,7 @@ const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:6,doel:9},{id:'havo',jaren:5,start
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 3;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
-const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='burgniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'burgniveau-dev-staat' : 'burgniveau-v1';
 const OUTBOX = 'burgniveau-outbox';
 const IDLE_MS = 90*1000;
@@ -41,7 +41,7 @@ const NIVEAUS = [
 const SUBDOMEINEN = {
   D:[{id:'inspraak',naam:'Meebeslissen en stemmen'},{id:'bestuur',naam:'Gemeente, provincie en waterschap'},{id:'rijk',naam:'Regering en parlement'},{id:'verkiezingen',naam:'Verkiezingen en partijen'},{id:'europa',naam:'Europa en de wereld'},{id:'invloed',naam:'Invloed uitoefenen'}],
   R:[{id:'regels',naam:'Regels en wetten'},{id:'grondrechten',naam:'Grondwet en grondrechten'},{id:'mensenrechten',naam:'Kinder- en mensenrechten'},{id:'machten',naam:'Scheiding der machten'},{id:'recht',naam:'Politie en rechtspraak'}],
-  W:[{id:'basiswaarden',naam:'Vrijheid, gelijkwaardigheid, solidariteit'},{id:'normen',naam:'Normen en waarden'},{id:'dialoog',naam:'Praten, luisteren en conflicten'},{id:'dilemma',naam:'Dilemma\'s en botsende waarden'}],
+  W:[{id:'basiswaarden',naam:'Vrijheid, gelijkwaardigheid, solidariteit'},{id:'normen',naam:'Normen en waarden'},{id:'dialoog',naam:'Praten, luisteren en conflicten'},{id:'dilemma',naam:'Dilemma\'s en botsende waarden'},{id:'vraagstuk',naam:'Maatschappelijke vraagstukken'}],
   S:[{id:'identiteit',naam:'Identiteit en groepen'},{id:'diversiteit',naam:'Verschillen tussen mensen'},{id:'levensbeschouwing',naam:'Geloof en levensbeschouwing'},{id:'discriminatie',naam:'Vooroordelen en discriminatie'},{id:'migratie',naam:'Migratie en samenleven'}],
   M:[{id:'meedoen',naam:'Bijdragen aan de samenleving'},{id:'duurzaam',naam:'Duurzaamheid en de wereld'},{id:'geld',naam:'Omgaan met geld'},{id:'verzorgingsstaat',naam:'Werk, belasting en verzorgingsstaat'}],
   N:[{id:'nieuws',naam:'Nieuws, feit en mening'},{id:'online',naam:'Online veilig en respectvol'},{id:'beinvloeding',naam:'Reclame en algoritmes'},{id:'desinfo',naam:'Nepnieuws en betrouwbaarheid'}]
@@ -69,7 +69,7 @@ const DOMEINEN = [
   {id:'N',naam:'Nieuws en media',kort:'Media',k:'#596278',ic:'📱'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
-const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
+const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de toets" is
 const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
 
 // ---------- hulpfuncties ----------
@@ -141,6 +141,7 @@ function laad(){
   try{ S=lees(KEY) }catch(e){ S=null }
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
+  if(S&&(S.gv||0)<3){ try{ gegevenOpschonen(S); bewaar(false); localStorage.setItem(KEY+'-reserve',JSON.stringify(S)); const vk=lees(KEY+'-v1-kopie'); if(vk){ gegevenDiep(vk,0); localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(vk)) } }catch(e){} }   // getypte tekst volgens de witte lijst van 24-12 (privacy), ook de reservekopieën
 }
 function bewaar(sync=true){
   if(!S) return; S.upd=Date.now();
@@ -149,7 +150,7 @@ function bewaar(sync=true){
 }
 
 // ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
-const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
+const MAX_VELDEN = new Set(['tijd','aantal','goed','max','instapVrij']);   // instapVrij: de nieuwste toestemming van de ouder wint (Economie 28-12)
 function merge(a,b,pad=''){
   if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
   if(Array.isArray(a)&&Array.isArray(b)){
@@ -215,7 +216,7 @@ async function sync(){
     const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S.school?Object.assign({},S,{naam:'',eigenNaam:undefined}):S;
     let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{},typeof opnDossierVak==='function'&&opnDossierVak()?{vak:opnDossierVak()}:{}));
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}, sch=S.school?{naam:S.naam,eigenNaam:S.eigenNaam,school:S.school,srv:S.srv,klasinst:S.klasinst}:null; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew); if(sch) Object.assign(S,sch) }
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}, sch=S.school?{naam:S.naam,eigenNaam:S.eigenNaam,school:S.school,srv:S.srv,klasinst:S.klasinst}:null; S=tpaNaSync(gegevenOpschonen(mergeStaat(S,migreer(j.staat)))); S.code=bew.code; if(bew.gezin) Object.assign(S,bew); if(sch) Object.assign(S,sch) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
@@ -255,9 +256,18 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 // Oefentijd per apparaat per dag (23-12-2026). S.dag neemt bij samenvoegen het hoogste getal van twee apparaten; hier
 // telt elk apparaat zijn eigen seconden, zodat school + thuis op dezelfde dag samen optellen (server en ouderportaal).
 // Het apparaatnummer is willekeurig en blijft op dit apparaat; het zegt niets over wie er oefent.
-function apparaatNr(){ try{ let a=localStorage.getItem('opn-apparaat'); if(!a){ a=Math.random().toString(36).slice(2,10); localStorage.setItem('opn-apparaat',a) } return a }catch(e){ return 'x' } }
+// apparaatnummer per account (privacy, 26-12): op één apparaat krijgen een schoolaccount en een thuisaccount elk een eigen
+// willekeurig nummer ('p' + 8 tekens), zodat de server ze niet via S.tpa aan elkaar kan koppelen. De sleutel op het apparaat
+// bevat alleen een hash van het account. Het oude gedeelde nummer van vóór 26-12 schrijft de app niet meer bij; de server zet
+// het per account om naar 'o' + 8 tekens (hash van nummer en account), zonder tijd weg te gooien (keuring 16 r3: oefentijd mag
+// niet zakken). Na een sync met zo'n omgezet nummer haalt de app de oude nummers weg (tpaNaSync), want die staan dan op de server.
+function apparaatNr(){ try{ const acc=(S&&S.id)?((S.pilot||S.school?'s':S.gezin?'g':'a')+':'+S.id):'los'; let h=2166136261; for(const c of acc){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0 } const k='opn-apparaat:'+h.toString(16).padStart(8,'0'); let a=localStorage.getItem(k);
+  if(!a){ a='p'+(Math.random().toString(36)+'00000000').slice(2,10); localStorage.setItem(k,a) } return a }catch(e){ return 'x' } }
+const TPA_NR=/^(p[a-z0-9]{8}|o[0-9a-f]{8}|x)$/;   /* p: nummer per account, o: oud nummer door de server omgezet, x: zonder localStorage */
+function tpaNaSync(st){ const t=st&&st.tpa; if(!t||typeof t!=='object') return st; const ks=Object.keys(t); if(ks.some(k=>/^o[0-9a-f]{8}$/.test(k))) ks.forEach(k=>{ if(!TPA_NR.test(k)) delete t[k] }); return st }
 function tijdPerApparaat(d,sec){
   S.tpa=S.tpa||{}; const a=apparaatNr(), t=S.tpa[a]=S.tpa[a]||{}; t[d]=(t[d]||0)+sec;
+  try{ localStorage.removeItem('opn-apparaat') }catch(e){}   /* oud gedeeld nummer: niet meer bijschrijven; de server zet de tijd ervan om */   /* oud gedeeld nummer omzetten (max: zo telt niets dubbel als de server het nog eens terugstuurt) */
   // niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026): oudere datums en lege apparaten gaan eruit
   const g=new Date(); g.setDate(g.getDate()-62); const grens=g.getFullYear()+'-'+String(g.getMonth()+1).padStart(2,'0')+'-'+String(g.getDate()).padStart(2,'0');
   for(const [x,m] of Object.entries(S.tpa)){ for(const k of Object.keys(m||{})) if(k<grens) delete m[k]; if(!m||!Object.keys(m).length) delete S.tpa[x] }
@@ -278,3 +288,36 @@ setInterval(()=>{
   S.tijd=(S.tijd||0)+15; const w=weekId(); S.week[w]=(S.week[w]||0)+15; const d=vandaag(); S.dag[d]=(S.dag[d]||0)+15; tijdPerApparaat(d,15);
   if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
 },15000);
+
+// ---------- Getallen in woorden (verzoek 25-12) ----------
+// Bij een getalvraag telt "vijf", "de vijf" of "five" net zo goed als 5 (tot ver boven de 100), ook met dezelfde eenheid
+// erachter ("vijf jaar" = "5 jaar"). Niet andersom: is het goede antwoord een woord (Engels five), dan telt 5 niet. Niet bij ld.streng en niet als de vraag om het getal in letters vraagt.
+const GW_NL={nul:0,een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19};
+const GW_NL10={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
+const GW_EN={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function getalNl(s){ if(s==='') return 0;
+  let m=/^(.*?)duizend(.*)$/.exec(s); if(m){ const a=m[1]===''?1:getalNl(m[1]), b=getalNl(m[2]); return a==null||b==null||a<1?null:a*1000+b }
+  m=/^(.*?)honderd(.*)$/.exec(s); if(m){ const a=m[1]===''?1:getalNl(m[1]), b=getalNl(m[2]); return a==null||b==null||a<1||a>99||b>99?null:a*100+b }   /* ook twaalfhonderd */
+  if(s in GW_NL) return GW_NL[s]; if(s in GW_NL10) return GW_NL10[s];
+  m=/^(een|één|twee|drie|vier|vijf|zes|zeven|acht|negen)(?:en|ën)(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$/.exec(s);
+  return m?GW_NL[m[1]]+GW_NL10[m[2]]:null }
+function getalEn(w){ let tot=0, nu=0, ok=false;
+  for(const x of w){ if(x==='and') continue; if(x==='a'&&!ok){ nu=1; ok=true; continue }
+    if(x in GW_EN){ const v=GW_EN[x], l=nu%100; if(ok&&l!==0&&!(l>=20&&l%10===0&&v<10)) return null; nu+=v; ok=true }   /* twenty one wel, one one niet */ else if(x==='hundred'&&ok){ nu*=100 } else if(x==='thousand'&&ok){ tot+=nu*1000; nu=0 } else return null }
+  return ok?tot+nu:null }
+// de waarde van een getal in woorden (Nederlands of Engels), of null
+function getalUitWoord(t){ const s=String(t||'').toLowerCase().normalize('NFC').replace(/[‐-]/g,'-').trim(); if(!s||/\d/.test(s)) return null;
+  const nl=getalNl(s.replace(/[\s-]+/g,'')); if(nl!=null) return nl;
+  return getalEn(s.split(/[\s-]+/).filter(Boolean)) }
+const GETAL_IN_LETTERS=/\b(?:in letters|in woorden|in words|voluit|uitschrijven|uit in letters|spell|spelling|schrijf je het getal|hoe schrijf je|in cijfers|in digits)\b/i;
+function getalGelijk(x,goed,ld,vraag){ if(ld&&ld.streng||GETAL_IN_LETTERS.test(String(vraag||'').replace(/<[^>]+>/g,' '))) return false;
+  const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').replace(/^(?:de|het|the)\s+/,'');
+  const delen=t=>{ const w=kaal(t).split(' ');   // [waarde, rest]: het langste begin dat een getal is (5, 5,5 of vijf / twenty one)
+    for(let k=w.length;k>=1;k--){ const kop=w.slice(0,k).join(' '), rest=w.slice(k).join(' ');
+      if(/^-?\d+(?:[.,]\d+)?$/.test(kop)) return [Number(kop.replace(',','.')),rest];
+      const n=getalUitWoord(kop); if(n!=null) return [n,rest] } return null };
+  const a=delen(x); if(!a) return false;
+  return [].concat(goed).some(g=>{ const b=delen(g); return !!b&&b[0]===a[0]&&b[1]===a[1]&&!/\d/.test(kaal(x).split(' ')[0])&&/\d/.test(kaal(g).split(' ')[0]) }) }   // alleen: goed antwoord is een getal, ingetypt in woorden
+// ---------- Kringloop (verzoek 25-12) ----------
+// volgorde met kring:true (waterkringloop, levenscyclus) zonder begin in de vraag: elke draaiing van de goede volgorde telt
+const kringRotaties = n => Array.from({length:n},(_,k)=>Array.from({length:n},(_,i)=>(i+k)%n));

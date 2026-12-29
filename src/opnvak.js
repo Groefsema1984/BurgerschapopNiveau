@@ -14,6 +14,18 @@ const OPN_VAK = {
   slim() { if (S && S.niv) startOefen({ modus: 'slim' }); },
   // Slimme Start deel 1 (herhalen): eerst wat op tijd terug moet komen, dan de foutenbank; is er niets, dan gewoon slim oefenen
   herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue().length ? 'herhaal' : fbDue().length ? 'fouten' : 'slim' }); },
+  // Slimme Start: de ronde is klaar, maar het blok van 10 minuten loopt nog (opnapp.js opnSlimNaRonde). Na het herhalen
+  // nieuwe stof in het onderdeel dat het meest terugkwam (de motor kiest net boven wat je al kunt); daarna gewoon slim oefenen.
+  verder(vorig) {
+    if (!S || !S.niv) return;
+    const c = vorig && vorig.ctx, tel = {};
+    if (c && (c.modus === 'herhaal' || c.modus === 'fouten')) for (const k of vorig.recent || []) { const d = LD[k] && LD[k].dom; if (d) tel[d] = (tel[d] || 0) + 1; }
+    const dom = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0];
+    // Zelf een lager niveau gekozen (melding Economie 28-12): de Slimme Start gaat verder op dat niveau, niet terug naar het eigen niveau
+    // (niet bij een opdracht van de docent; een los leerdoel gaat daarna verder met slim oefenen op dat niveau)
+    if (c && c.niv && c.niv < S.niv && !c.opdracht && !['herhaal', 'fouten'].includes(c.modus)) return startOefen(c.modus === 'ld' || vorig.alGehad || c.les ? { modus: 'slim', niv: c.niv } : c, vorig && vorig.vormen);
+    startOefen(dom && DOM[dom] ? { modus: 'domein', dom } : { modus: 'slim' }, vorig && vorig.vormen);
+  },
   // Gratis instaptoets in de app (zie opnapp.js): een anonieme toestand op dit apparaat ('Gast', demo: er gaat niets naar
   // de server), groep of klas kiezen, de instaptoets, daarna dicht. Uitslag: niveau en per domein het niveau van de plaatsing.
   test: {

@@ -34,7 +34,8 @@ async function pagina(b,q){ const c=await b.newContext({viewport:{width:1000,hei
         ok(Math.max(...zinnen)<=8,`${k}: intro hooguit 8 woorden per zin (${Math.max(...zinnen)})`) }
       const r=await p.evaluate(async(patroon)=>{ startInstap(); const lo=SES.k, eigen=SES.jong&&SES.jong.eigen, laagste=instapLaagste(), max=nivMax(); const nivs=[];
         for(let i=0;i<40&&scherm!=='uitslag';i++){ nivs.push(SES.k); const a=patroon[i]||'Z'; instapAntwoord({goed:a!=='F',zeker:a==='Z',gegeven:'x',juist:'x'}); await new Promise(r=>setTimeout(r,5)) }
-        return {lo,eigen,laagste,max,nivs,n:nivs.length,niv:S.niv,klaar:scherm,uitslag:document.querySelector('#app').innerText} },patroon);
+        // de korte uitslag zelf (#qbody) telt; de lijst "Kijk nog eens" eronder bevat de vragen zelf, die meet leesnorm.js
+        return {lo,eigen,laagste,max,nivs,n:nivs.length,niv:S.niv,klaar:scherm,uitslag:(document.querySelector('.instapjong #qbody')||document.querySelector('#app')).innerText} },patroon);
       const nv=r.nivs.join(','), g3=k==='groep 3', top=g3?r.eigen:Math.min(r.max,r.eigen+1);
       ok(r.n===10&&r.klaar==='uitslag',`${k} ${soort}: 10 vragen, dan de uitslag (${r.n}, ${r.klaar})`);
       ok(Math.max(...r.nivs)<=top,`${k} ${soort}: ${g3?'alleen groep-3-stof':'hooguit groep 5'} (${nv})`);

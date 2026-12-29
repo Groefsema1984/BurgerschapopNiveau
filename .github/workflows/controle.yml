@@ -22,6 +22,8 @@ jobs:
           key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
       - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
         run: node tools/oudsafaricheck.js
+      - name: Uitspraak bij voorlezen (gelijk in alle vakken)
+        run: node tools/uitspraaktest.js
       - name: Documentatie (.md) niet op de site (anoniem door ontwerp)
         run: node tools/mdcheck.js
       - name: Taalcheck uitvoeren
@@ -33,6 +35,18 @@ jobs:
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
+      - name: Slimme Start meten (alleen vier velden)
+        run: node tools/slimmeldtest.js
+      - name: Bijna goed bij een andere woordvorm
+        run: node tools/woordvormmotortest.js
+      - name: Zeker en Twijfel (geen Gok meer, uitleg en voorlezen)
+        run: node tools/twijfeltest.js
+      - name: Leerroute (instapplaatsing, plaatsingscontrole, zwak/sterk kind, Vooruit)
+        run: node tools/leerroutetest.js
+      - name: Getal in woorden en kringloop
+        run: node tools/getalwoordtest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Server (Code.gs) met een nagebootste Sheet
@@ -57,12 +71,22 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
+          node tools/instapplektest.js
           node tools/apptest.js
           node tools/afwisseltest.js
+          # niveau 3-4 hebben sinds b8l-tik-niv34.js genoeg tikvarianten: geen uitzondering meer
+          node tools/toetsafwisseltest.js
+          node tools/tikschudtest.js
           node tools/itemtest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
           node tools/eeninstaptest.js
+          node tools/foutenlijsttest.js 8765
+          node tools/beeldkeuzetest.js 8765
+          node tools/omschrijvingtest.js 8765
+          node tools/introdekkingtest.js 8765
+          node tools/rondemixtest.js 8765
+          node tools/situatiebegriptest.js
           node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/schoolkaartjetest.js
@@ -87,9 +111,49 @@ jobs:
           node tools/voorleestest.js
           node tools/koppeltest.js
           node tools/filmtest.js
+          POORT=8765 node tools/kijkvraagtest.js
           LEESNORM_N=60 node tools/leesnorm.js http://127.0.0.1:8765/index.html --max 0
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
+      - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
+        run: node tools/zelfcheckkerntest.js
+      - name: Zelfcheck geen Sterk bij losse kernwoorden
+        run: node tools/zelfcheckzintest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
+      - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
+        run: |
+          python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8797 node tools/slimbloktest.js
+          node tools/koppelkoptest.js
+          POORT=8797 node tools/verbetertest.js
+          # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
+          POORT=8797 node tools/opdrachtvormcheck.js --max 0
+          POORT=8797 node tools/tikkoptest.js
+      - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout
+        run: |
+          python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8796 node tools/soepeltest.js
+      - name: Keuzeletters botsen niet met letters in plaatje, tabel of keuzes (keuring 16, 27-12)
+        run: node tools/keuzelettertest.js
+      - name: Overtikken bij een spelfout, hersteld-balkje en verbetervraag (Sander 27-12)
+        run: |
+          python3 -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8793 node tools/overtiktest.js
+          POORT=8793 node tools/toetsherhaaltest.js 20
+          POORT=8793 node tools/figuurtest.js
+          POORT=8793 node tools/lagerniveautest.js
+          POORT=8793 node tools/toetsbalktest.js
+          POORT=8793 node tools/instapopnieuwtest.js
+          POORT=8793 node tools/plaatjesrondetest.js
+          POORT=8793 node tools/verbeterruimtest.js
+      - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
+        run: node tools/meldvraagtest.js
+      - name: Kwaliteitsronde 27-12 (inleiding, leenwoorden, volksnamen)
+        run: node tools/kwaliteitsrondetest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
@@ -102,6 +166,8 @@ jobs:
           node tools/meldknoptest.js 8798
       - name: Zeker-fout na een week terug (4.10) en badges voor leergedrag (4.9)
         run: node tools/zekerfouttest.js
+      - name: Getypte tekst blijft op het apparaat (privacy)
+        run: node tools/vrijetekstest.js
       - name: Groep 3-4 twee voorbeeldbeurten per nieuw leerdoel (4.2)
         run: node tools/voorbeeldjongtest.js
       - name: Vraagkeuze op 75-85% kans goed (4.1)

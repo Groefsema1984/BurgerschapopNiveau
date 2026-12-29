@@ -30,6 +30,7 @@ const INTRO_JONG = {
     3:['Iedereen heeft taken: als kind, leerling, vriend of buurtbewoner.','Bij rechten horen plichten. Je hebt recht op onderwijs, maar je hebt ook leerplicht.','Vrijwilligers helpen anderen zonder dat ze ervoor betaald krijgen.']},
   duurzaam:{1:['De aarde is ons huis. Ook later moet het hier fijn zijn.','Daarom gooien we afval in de goede bak.','Gebruik je geen licht? Doe het dan uit.'],
     3:['Duurzaam leven betekent: zo leven dat mensen later ook goed kunnen leven.','Het gaat over afval, energie, water en de natuur.','Je kunt helpen: afval scheiden en zuinig zijn met energie.']},
+  vraagstuk:{3:['Soms willen mensen verschillende dingen. Dat heet een vraagstuk.','Wat iemand zelf wint of verliest, is zijn belang.','Achter een standpunt zit een waarde, zoals veiligheid of natuur.','Een goede oplossing denkt aan zoveel mogelijk mensen.']},
   geld:{1:['Met geld kun je dingen kopen.','Je kunt geld maar één keer uitgeven.','Sparen is geld bewaren voor later.'],
     3:['Je kunt geld maar één keer uitgeven. Daarom is het slim om een plan te maken.','Sparen is geld bewaren voor later.','Reclame wil dat je iets koopt wat je niet nodig hebt.']},
   nieuws:{1:['Nieuws vertelt wat er in de wereld gebeurt.','Een feit is waar. Dat kun je nakijken.','Een mening is wat iemand vindt.'],
@@ -63,6 +64,7 @@ const GESPREK = {
   normen:['Wat vinden jullie thuis heel belangrijk? Hoe merk je dat?','Welke norm is bij jou thuis anders dan bij een vriend of vriendin?'],
   dialoog:['Wat doen jullie thuis als er ruzie is?','Hoe praat je goed met iemand die het helemaal niet met je eens is?'],
   dilemma:[null,'Bedenk een moeilijke keuze waarbij twee dingen allebei belangrijk zijn. Wat zou jij kiezen, en waarom?'],
+  vraagstuk:['Kies een plan uit jullie buurt. Wie wil wat, en waarom?','Kies een vraagstuk uit het nieuws. Welke belangen en waarden botsen, en welke oplossing vind jij het eerlijkst?'],
   identiteit:['Bij welke groepen hoor jij? In welke groep voel je je het fijnst?','Wanneer voelde jij groepsdruk? Wat deed je toen?'],
   diversiteit:['Waarin lijk jij op iemand bij jou thuis, en waarin ben je anders?','Wat heb jij geleerd van iemand die heel anders is dan jij?'],
   levensbeschouwing:['Welke feesten vieren jullie thuis? Wat weet je erover?','Hoe kun je goed samenleven met mensen die iets anders geloven dan jij?'],
@@ -87,28 +89,44 @@ function themaKern(t,n){
   if(b===3) return j[3]||j[1]||t.kern;
   return t.kern;
 }
+// precies de begrippen die de begrippenvraag van dit niveau vraagt (t.introPool, hooguit 8), anders de 4 nieuwste
 function introBegrippen(t,n){
+  const p=t.introPool&&t.introPool[n]; if(p&&p.length) return p.slice().sort((a,c)=>c[2]-a[2]);
   return t.begrippen.filter(x=>x[2]<=n&&!(x[3]<n)).sort((a,c)=>c[2]-a[2]).slice(0,4);
 }
-const introSleutel = (t,n) => t.id+'.'+introBand(n);
+// een niveau met nieuwe begrippen krijgt een eigen uitleg vooraf (eerst leren, dan oefenen); verder één per band
+// (alleen op het eigen niveau van het kind; een vraag van een niveau hoger of lager valt onder de uitleg van de band)
+const introSleutel = (t,n) => n===(typeof S!=='undefined'&&S&&S.niv)&&t.begrippen.some(x=>x[2]===n&&!(x[3]<n))?t.id+'.n'+n:t.id+'.'+introBand(n);
+// de uitleg vooraf gaat altijd over het eigen niveau van het kind (of het eerste niveau van het thema),
+// ook als de eerste vraag een herhaalvraag van lager of een uitdaging van hoger is
+const introNiv = it => { const t=introThema(it); return Math.max(t?t.van:1, S.niv||it.niv) };
 function introThema(it){ const ld=it&&LD[it.ld]; return ld&&THEMAS[ld.tv-1] }
 function introNodig(it){
   if(!it||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||['herhaal','spiegel','onderhoud','succes'].includes(it.bron)) return false;
   if(SES.introGehad||SES.ctx&&(SES.ctx.opdracht||SES.ctx.les||['fouten','herhaal'].includes(SES.ctx.modus))) return false;   // na een lesbrief is de uitleg al geweest
   const t=introThema(it); if(!t) return false;
-  return !((S.intro||{})[introSleutel(t,it.niv)]);
+  return !((S.intro||{})[introSleutel(t,introNiv(it))]);
 }
 let INTRO_IT=null;
 const _toonItemIntro=toonItem;
 toonItem=function(it){
-  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:it.niv}); introVoorlezen(it.niv); return }
+  if(introNodig(it)){ INTRO_IT=it; SES.introGehad=true; const t=introThema(it); go('intro',{th:t.nr,niv:introNiv(it)}); introVoorlezen(introNiv(it)); return }
   return _toonItemIntro(it);
 };
 function introVoorlezen(niv){ if(niv<=2&&typeof autoLezen==='function'&&autoLezen()) setTimeout(()=>{ try{ if(!bezigMetVoorlezen()) voorlezen() }catch(e){} },450) }
 function introKlaar(){
-  const p=param||{}, t=THEMAS[(+p.th||1)-1]; S.intro=S.intro||{}; if(t) S.intro[introSleutel(t,+p.niv||S.niv)]=Date.now(); bewaar(false);
+  const p=param||{}, t=THEMAS[(+p.th||1)-1], n=+p.niv||S.niv; S.intro=S.intro||{};
+  if(t){ S.intro[t.id+'.g'+n]=Date.now(); S.intro[introSleutel(t,n)]=Date.now();   // .g = de woorden van precies dit niveau zijn getoond (kiezen uit 3 bij oefenen)
+    S.intro[t.id+'.'+introBand(n)]=S.intro[t.id+'.'+introBand(n)]||Date.now(); for(let m=t.van;m<n;m++){ S.intro[t.id+'.n'+m]=S.intro[t.id+'.n'+m]||Date.now(); S.intro[t.id+'.'+introBand(m)]=S.intro[t.id+'.'+introBand(m)]||Date.now() } }   // band en lagere niveaus van dit thema tellen als gezien
+  bewaar(false);
   try{ stopVoorlezen() }catch(e){}
-  const it=INTRO_IT; INTRO_IT=null; if(it) _toonItemIntro(it); else go('thema',{th:p.th});
+  let it=INTRO_IT; INTRO_IT=null;
+  // keuring 16 (25-12, H1): een begripsvraag werd gemaakt vóór de uitleg vooraf; maak hem opnieuw, zodat de eerste vraag na de
+  // uitleg ook al de situatie of 'kiezen uit 3' krijgt (dat kan pas als de uitleg getoond is)
+  if(it&&/\.\d+b$/.test(it.ld)&&typeof maakItem==='function'){ try{ const nw=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm:it.vorm}); if(nw){ for(const k of ['tussen','leeropdracht','herkomst']) if(it[k]!==undefined) nw[k]=it[k];
+    if(SES&&SES.tw&&SES.tw.length) SES.tw[SES.tw.length-1]=tweelingSleutels(nw);   // keuring 16 (L1-2): de nieuwe vraag in de tweelinglijst, anders komt hij meteen terug
+    it=nw } }catch(e){} }
+  if(it) _toonItemIntro(it); else go('thema',{th:p.th});
 }
 function introStop(){ try{ stopVoorlezen() }catch(e){} if(INTRO_IT){ INTRO_IT=null; stopSessie() } else go('thema',{th:(param||{}).th}) }
 SCHERMEN.intro=function(p){
@@ -127,7 +145,7 @@ function gesprekGehad(){ try{ return JSON.parse(localStorage.getItem(GESPREK_SLE
 function gesprekNoteer(k){ try{ const g=gesprekGehad(); g[k]=1; localStorage.setItem(GESPREK_SLEUTEL,JSON.stringify(g)) }catch(e){} }
 function gesprekVraag(t,n){ const v=GESPREK[t.id]; if(!v) return null; return n<=4?(v[0]||null):(v[1]||null) }
 const _startOefenGesprek=startOefen;
-startOefen=function(ctx){ const r=_startOefenGesprek(ctx); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
+startOefen=function(ctx,vormenVan){ const r=_startOefenGesprek(ctx,vormenVan); try{ if(SES&&SES.soort==='oefen'){ const n=(ctx&&ctx.niv)||S.niv; SES.thStart=THEMAS.map(t=>thB(t.nr,n)) } }catch(e){} return r };
 // Welk thema hoort bij deze ronde? Een thema-ronde, of een thema dat in deze ronde de 80% haalde.
 function gesprekThema(){
   if(!SES||SES.soort!=='oefen'||!SES.ctx||SES.ctx.opdracht) return null;
