@@ -112,6 +112,7 @@ jobs:
           node tools/koppeltest.js
           node tools/filmtest.js
           POORT=8765 node tools/kijkvraagtest.js
+          node tools/vraagcodetest.js
           LEESNORM_N=60 node tools/leesnorm.js http://127.0.0.1:8765/index.html --max 0
       - name: Dashboard niveautoets
         run: node tools/dashboardtoetstest.js
