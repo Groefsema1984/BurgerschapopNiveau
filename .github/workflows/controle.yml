@@ -75,6 +75,8 @@ jobs:
           sleep 1
           node tools/instapplektest.js
           POORT=8765 node tools/herstel11test.js
+          POORT=8765 node tools/vrijtekstest.js
+          POORT=8765 node tools/stemreservetest.js
           node tools/apptest.js
           node tools/afwisseltest.js
           # niveau 3-4 hebben sinds b8l-tik-niv34.js genoeg tikvarianten: geen uitzondering meer
