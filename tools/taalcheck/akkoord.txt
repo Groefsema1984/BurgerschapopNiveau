@@ -183,6 +183,7 @@ MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klank
 MORFOLOGIK_RULE_NL_NL | maken-gebruiken-weggooien | In plaats van maken-gebruiken-weggooien worden spullen gerepareerd, hergebruikt en gerecycled.
 MORFOLOGIK_RULE_NL_NL | migratieparadox | Wat is de migratieparadox?
 MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod om iemand terug te sturen naar een land waar hij vervolgd wordt (non-refoulement)
+MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod om terug te sturen naar gevaar heet non-refoulement.
 MORFOLOGIK_RULE_NL_NL | non-refoulement | Het verbod op terugsturen naar vervolging (non-refoulement)
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
@@ -314,6 +315,8 @@ MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat
 NL_CHECKCASE_OVERHEID | Overheid | Standpunt A: "Burgers moeten minder vliegen." Standpunt B: "Overheid en bedrijven moeten het oplossen." Welke beoordeling past het best?
 NL_CHECKCASE_WIFI | Wifi | Professor Ben Visser zegt: "Wifi maakt planten ziek." Hij is professor in de muziek.
 NL_CHECKCASE_WIFI | Wifi | Professor Teun Wolkenveld zegt: "Wifi maakt planten ziek." Hij is professor in de muziek.
+NL_CHECKCASE_WMO | Wmo | De AOW regelt de SVB en de WW het UWV. Bijstand, Wmo en schuldhulp regelt de gemeente.
+NL_CHECKCASE_WMO | Wmo | huishoudelijke hulp via de Wmo
 NL_SIMPLE_REPLACE_CO_ | CO2 | Bedrijven kopen en verkopen rechten om CO2 uit te stoten
 NL_SIMPLE_REPLACE_CO_ | CO2 | Broeikasgas: gas zoals CO2 dat warmte vasthoudt in de atmosfeer.
 NL_SIMPLE_REPLACE_CO_ | CO2 | Emissiehandel: systeem waarin bedrijven rechten om CO2 uit te stoten kopen en verkopen.
