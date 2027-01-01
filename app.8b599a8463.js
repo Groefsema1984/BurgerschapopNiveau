@@ -454,7 +454,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '407727bf79';
+const BOUW = '8b599a8463';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -6413,7 +6413,7 @@ tikken('mensenrechten', `
 12 | Tik aan wat klopt over het Europees Hof voor de Rechten van de Mens. | *Het zit in Straatsburg ; *Je kunt er pas klagen als de rechters in je eigen land klaar zijn ; Het is een instelling van de EU ; *Het toetst aan het EVRM ; Het kan een Nederlandse wet zelf veranderen | Het EHRM hoort bij de Raad van Europa. Het zegt of een land het EVRM schond; het land moet dat zelf herstellen.
 `);
 saboteurs('mensenrechten', `
-10 | Lees de uitleg over de UVRM. | De Universele Verklaring van de Rechten van de Mens is uit 1948. ; *Landen zijn [juridisch verplicht]{niet juridisch verplicht/niet verplicht/niet gebonden} zich eraan te houden. ; Het EVRM is wel een bindend verdrag. ; Daarom kun je bij het EHRM klagen over het EVRM. | niet juridisch verplicht / niet verplicht / niet gebonden / juridisch niet verplicht / niet wettelijk verplicht | De UVRM is een verklaring, geen verdrag. Bindend zijn verdragen zoals het EVRM.
+10 | Lees de uitleg over de UVRM. | De Universele Verklaring van de Rechten van de Mens is uit 1948. ; *Landen zijn [juridisch verplicht]{niet juridisch verplicht/niet verplicht/niet gebonden} zich eraan te houden. ; Het EVRM is wel een bindend verdrag. ; Daarom kun je bij het EHRM klagen als een land het EVRM schendt. | niet juridisch verplicht / niet verplicht / niet gebonden / juridisch niet verplicht / niet wettelijk verplicht | De UVRM is een verklaring, geen verdrag. Bindend zijn verdragen zoals het EVRM.
 12 | Lees de uitleg over de generaties mensenrechten. | Mensenrechten zijn universeel. ; Klassieke vrijheidsrechten zijn de eerste generatie. ; *Sociale rechten, zoals het recht op onderwijs, heten de [eerste]{tweede} generatie. ; Collectieve rechten, zoals het recht op een schoon milieu, zijn de derde. | tweede / de tweede / tweede generatie / de tweede generatie | De eerste generatie zijn vrijheidsrechten, de tweede sociale rechten, de derde collectieve rechten.
 `);
 volgordes('mensenrechten', `
@@ -6462,7 +6462,7 @@ tikken('diversiteit', `
 `);
 saboteurs('diversiteit', `
 10 | Lees de uitleg over minderheden. | In Nederland wonen mensen met heel veel verschillende achtergronden. ; *Een [meerderheid]{minderheid/minderheidsgroep} is een kleinere groep met eigen kenmerken. ; Minderheden worden beschermd tegen discriminatie. ; Samen vormen alle groepen een pluriforme samenleving. | minderheid / minderheidsgroep / een minderheid / minderheden | Een minderheid is een kleinere groep, bijvoorbeeld door taal, geloof of afkomst.
-12 | Lees de uitleg over nieuwkomers. | Nieuwkomers kunnen op verschillende manieren meedoen. ; *Bij [integratie]{assimilatie} past een nieuwkomer zich helemaal aan en laat hij zijn eigen cultuur los. ; Bij integratie doet hij mee en houdt hij ook iets van zijn eigen cultuur. ; Bij segregatie leven groepen apart. | assimilatie / bij assimilatie | Assimilatie: helemaal aanpassen. Integratie: meedoen en iets van je eigen cultuur houden.
+12 | Lees de uitleg over nieuwkomers. | Nieuwkomers kunnen op verschillende manieren meedoen. ; *Bij [integratie]{assimilatie} past een nieuwkomer zich helemaal aan en laat de eigen cultuur los. ; Bij integratie doet de nieuwkomer mee en houdt ook iets van de eigen cultuur. ; Bij segregatie leven groepen apart. | assimilatie / bij assimilatie | Assimilatie: helemaal aanpassen. Integratie: meedoen en iets van je eigen cultuur houden.
 `);
 
 tikken('levensbeschouwing', `
@@ -6487,12 +6487,12 @@ volgordes('discriminatie', `
 `);
 
 tikken('migratie', `
-10 | Tik aan wat klopt over een asielzoeker. | *Hij vraagt bescherming aan ; *Hij vlucht voor vervolging of oorlog ; Hij komt altijd om te werken ; *Na een positief besluit krijgt hij een verblijfsvergunning ; Hij is altijd illegaal | Een asielzoeker vraagt bescherming. De IND beslist of hij mag blijven.
+10 | Tik aan wat klopt over een asielzoeker. | *Ze vraagt bescherming aan ; *Ze vlucht voor vervolging of oorlog ; Ze komt altijd om te werken ; *Na een positief besluit krijgt ze een verblijfsvergunning ; Ze is altijd illegaal | Een asielzoeker vraagt bescherming. De IND beslist of zij mag blijven.
 12 | Tik aan wat in het VN-Vluchtelingenverdrag staat. | *Een vluchteling wordt vervolgd, bijvoorbeeld om zijn geloof of politieke mening ; *Een vluchteling mag niet teruggestuurd worden naar gevaar ; Elk land moet iedereen opnemen die werk zoekt ; *Het verdrag is uit 1951 ; Elk land moet een vluchteling een eigen huis geven | Het verbod om terug te sturen naar gevaar heet non-refoulement.
 `);
 saboteurs('migratie', `
 10 | Lees de uitleg over arbeidsmigratie. | Een arbeidsmigrant komt naar Nederland om te werken. ; *EU-burgers hebben [een werkvergunning nodig]{geen werkvergunning nodig/geen vergunning nodig} om hier te werken. ; Dat komt door het vrij verkeer van personen. ; Voor mensen van buiten de EU is dat vaak anders. | geen werkvergunning nodig / geen vergunning nodig / geen werkvergunning / geen | EU-burgers mogen in elk EU-land werken zonder werkvergunning.
-12 | Lees de uitleg over gezinshereniging. | Een erkende vluchteling mag soms familie laten overkomen. ; *Dat geldt onder voorwaarden voor zijn [buren]{gezin/partner en kinderen/kerngezin/gezinsleden}. ; De aanvraag gaat naar de IND. ; Dit heet gezinshereniging. | gezin / partner en kinderen / kerngezin / gezinsleden / het gezin / familie / echtgenoot en kinderen | Gezinshereniging geldt voor het kerngezin: partner en minderjarige kinderen.
+12 | Lees de uitleg over gezinshereniging. | Een erkende vluchteling mag soms familie laten overkomen. ; *Dat geldt onder voorwaarden voor zijn [buren]{gezin/partner en kinderen/kerngezin/gezinsleden}. ; De aanvraag gaat naar de IND. ; Dit heet gezinshereniging. | gezin / partner en kinderen / kerngezin / gezinsleden / het gezin / echtgenoot en kinderen | Gezinshereniging geldt voor het kerngezin: partner en minderjarige kinderen.
 `);
 volgordes('migratie', `
 12 | Zo verloopt de asielprocedure. Zet de stappen in de goede volgorde. | Je meldt je in het aanmeldcentrum > Je vertelt je verhaal in het gehoor bij de IND > De IND neemt een besluit > Bij een afwijzing kun je in beroep bij de rechter | De IND beslist. Tegen een afwijzing kun je naar de rechter.
@@ -6525,7 +6525,7 @@ saboteurs('nieuws', `
 12 | Lees de uitleg over framing. | Framing is een bepaalde kijk op een onderwerp kiezen. ; *Wie 'lastenverlichting' zegt in plaats van 'belastingverlaging', gebruikt een [neutraler woord]{frame/ander frame/positiever woord}. ; Woorden sturen hoe je over iets denkt. ; Zo kan hetzelfde feit heel anders overkomen. | frame / ander frame / positiever woord / een frame / een ander frame / een positiever woord | 'Lasten' klinkt als iets zwaars. Zo geeft het woord de belasting een negatieve kleur.
 `);
 volgordes('nieuws', `
-11 | Zo komt een betrouwbaar nieuwsbericht tot stand. Zet de stappen in de goede volgorde. | Een journalist krijgt een tip > Hij controleert de feiten bij meer bronnen > Hij vraagt de betrokkenen om een reactie > De eindredactie kijkt het stuk na > Het bericht wordt gepubliceerd | Controleren en wederhoor komen vóór het publiceren.
+11 | Zo komt een betrouwbaar nieuwsbericht tot stand. Zet de stappen in de goede volgorde. | Een journalist krijgt een tip > Zij controleert de feiten bij meer bronnen > Zij vraagt de betrokkenen om een reactie > De eindredactie kijkt het stuk na > Het bericht wordt gepubliceerd | Controleren en wederhoor komen vóór het publiceren.
 `);
 
 tikken('online', `
