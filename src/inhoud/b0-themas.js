@@ -9,7 +9,7 @@ const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
 // blinde controle 15-12: begrippen die zo dicht bij elkaar liggen dat ze nooit samen als keuze of koppelpaar mogen staan
 // (anders zijn er twee goede antwoorden)
-const NIET_SAMEN = [['arbeidsmigrant','gastarbeider'],['beleefd','beleefdheid'],['secularisering','secularisatie'],['gebedshuis','kerk'],['gebedshuis','moskee'],['gebedshuis','synagoge'],['gebedshuis','mandir'],
+const NIET_SAMEN = [['pressiegroep','belangengroep'],['pressiegroep','actiegroep'],['pressiegroep','lobby'],['universeel','mensenrecht'],['universeel','UVRM'],['ruzie','conflict'],['arbeidsmigrant','gastarbeider'],['beleefd','beleefdheid'],['secularisering','secularisatie'],['gebedshuis','kerk'],['gebedshuis','moskee'],['gebedshuis','synagoge'],['gebedshuis','mandir'],
   ['verslaggever','journalist'],['klas','groep'],['plicht','taak'],['bemiddelaar','mediator'],['uitpraten','luisteren'],['vriendelijk','respect'],
   ['stemmen','kiezen'],['vrij','vrijheid'],['beleefd','respect'],
   // checkronde 17-12
@@ -33,6 +33,15 @@ const OOK_GOED = {'achteraf betalen':['achteraf'],opkomst:['opkomstpercentage'],
   'vrijheid van godsdienst':['vrijheid van levensovertuiging','godsdienstvrijheid'],demonstratie:['betoging','demonstreren']};
 // en de vorm zonder trema/accent of zonder koppelteken (op een telefoon typ je die vaak niet)
 const zonderTekens = w => { const z=w.normalize('NFD').replace(/[\u0300-\u036f]/g,''); return [...new Set([z,w.replace(/-/g,' '),z.replace(/-/g,' '),w.replace(/-/g,'')])].filter(x=>x!==w) };
+// kwaliteitscontrole 1-1-2027: gelijke namen die ook goed zijn (zelfde betekenis en zelfde beginletter)
+Object.entries({informatieplicht:['inlichtingenplicht'],'wetgevende macht':['wetgever','de wetgever'],veto:['vetorecht'],
+  'politieke gezindheid':['politieke mening','politieke overtuiging','politieke opvatting','politieke kleur','politieke gezindte'],
+  antidiscriminatievoorziening:['antidiscriminatiebureau','anti discriminatie voorziening','antidiscriminatiemeldpunt'],
+  Dublinregels:['Dublinverordening','Dublinverdrag','Dublinakkoord'],Dublinregel:['Dublinverordening','Dublinverdrag','Dublinakkoord'],
+  'Autoriteit Persoonsgegevens':['AP'],brutoloon:['brutosalaris'],'Digital Services Act':['digitaledienstenverordening','digitale dienstenverordening'],
+  Vluchtelingenverdrag:['VN-Vluchtelingenverdrag','VN Vluchtelingenverdrag'],'achteraf betalen':['achterafbetaling','achteraf betaling','achteraf betaald','betalen achteraf'],
+  opkomst:['kiezersopkomst','opkomstcijfer'],stroman:['stromanredenering','stropopredenering'],'indirecte discriminatie':['indirect onderscheid'],
+  minderheid:['minderheidsgroep']}).forEach(([k,v])=>{ OOK_GOED[k]=(OOK_GOED[k]||[]).concat(v.filter(x=>!(OOK_GOED[k]||[]).includes(x))) });
 const ookGoed = w => (OOK_GOED[w]||[]).concat(zonderTekens(w));
 const metPunt = s => /[.?!]$/.test(s)?s:s+'.';
 // uitleg bij een foute begripskeuze: wat het gekozen begrip wél betekent (hooguit 20 woorden, zie controleer.js)
@@ -67,7 +76,9 @@ function thema(t){ t.nr=THEMAS.length+1; t.vragen=[]; t.volg=[]; t.tik=[]; t.sab
 function vragen(id,lijst){ TH[id].vragen.push(...leesLijst(lijst)) }
 // andere vraagvormen (b7-vormen.js): volgorde, aantikken en De Saboteur
 const regels = t => String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('//')).map(x=>x.split('|').map(y=>y.trim()));
-function volgordes(id,lijst){ for(const [n,vraag,delen,uitleg] of regels(lijst)) TH[id].volg.push({niv:+n,vraag,delen:delen.split('>').map(x=>x.trim()),uitleg}) }
+// optioneel vijfde veld: andere goede volgordes, bv. '0 2 1 3' (meerdere gescheiden door ;)
+function volgordes(id,lijst){ for(const [n,vraag,delen,uitleg,ook] of regels(lijst)) TH[id].volg.push({niv:+n,vraag,delen:delen.split('>').map(x=>x.trim()),uitleg,
+  ook:ook?ook.split(';').map(x=>x.trim().split(/\s+/).map(Number)):[]}) }
 function tikken(id,lijst){ for(const [n,vraag,w,uitleg] of regels(lijst)){ const ws=w.split(';').map(x=>x.trim());
   TH[id].tik.push({niv:+n,vraag,woorden:ws.map(x=>x.replace(/^\*/,'')),goed:ws.map((x,i)=>x.startsWith('*')?i:-1).filter(i=>i>=0),uitleg}) } }
 function saboteurs(id,lijst){ for(const [n,intro,z,verb,uitleg] of regels(lijst)){ const zs=z.split(';').map(x=>x.trim()), fout=zs.findIndex(x=>x.startsWith('*'));
@@ -77,6 +88,8 @@ function saboteurs(id,lijst){ for(const [n,intro,z,verb,uitleg] of regels(lijst)
 const typbaar = b => /^[\p{L}][\p{L} '\-]*$/u.test(b[0]) && b[0].split(' ').length<=3 && !/ en /.test(b[0]);   // geen paren als 'progressief en conservatief'
 
 // Maakt de leerdoelen van alle thema's (na het inlezen van alle vragen, in b9-leerdoelen.js).
+// 'Andere uitleg' bij begripsvragen: de tweede omschrijving (b8s). Is die er niet, dan geen knop (leeg).
+const tweedeUitleg = b => b&&typeof OMSCHR2!=='undefined'&&OMSCHR2[b[0]] ? `Anders gezegd: ${metPunt(Cap(OMSCHR2[b[0]]))} Dat heet <b>${esc(b[0])}</b>.` : '';
 let rondeBeeldFilter=null;   // ronde.js: tijdelijk alleen plaatjesvragen kiezen
 function themaLeerdoelen(t){
   for(let n=t.van;n<=t.tot;n++){
@@ -89,7 +102,9 @@ function themaLeerdoelen(t){
     // checkronde 17-12: in het vo (niveau 7+) geen tik-, volgorde- of verbetervragen uit groep 3-5 (niveau 1-3), die zijn te kinderachtig.
     // Is er in het vo niets van niveau 4 of hoger, dan vervalt die vorm op dit niveau.
     // keuring 16 (24-12): tik-, volgorde- en verbetervragen van niveau 1-2 alleen tot één niveau hoger (anders krijgt groep 5-8 vaak groep-3-vragen)
-    const kies=l=>{ const a=l.filter(x=>x.niv<=n&&(x.niv>2||n<=x.niv+1)&&(n<7||x.niv>=4)); return a.concat(a.filter(x=>x.niv===n)) };
+    // kwaliteitscontrole 1-1-2027: in het vo alleen vragen van hooguit 3 niveaus lager als die er zijn (zachte grens:
+    // anders valt de vorm weg en komt 'nooit 3x meerkeuze' in gevaar); daarna pas ouder.
+    const kies=l=>{ const a0=l.filter(x=>x.niv<=n&&(x.niv>2||n<=x.niv+1)&&(n<7||x.niv>=4)), b=n>=7?a0.filter(x=>x.niv>=n-3):a0, a=b.length?b:a0; return a.concat(a.filter(x=>x.niv===n)) };
     const vo=kies(t.volg), ti=kies(t.tik), sa=kies(t.sab), kp=kies((t.kop||[]).filter(x=>x.niv>=n-3));   // kop: koppelvragen 'Wie wil wat?' (thema vraagstuk), alleen van dit niveau of hooguit 3 lager
     if(pool.length) MC(Object.assign({id:`${t.id}.${n}`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,naam:t.naam,
       uitleg:t.kern.join(' '),
@@ -104,7 +119,7 @@ function themaLeerdoelen(t){
         if(vorm==='tik') return v.ti.uitleg;
         if(vorm==='koppel') return v.kp.uitleg;
         return v.uitleg||'' }},
-      vo.length?{volg:v=>({vraag:v.vo.vraag,delen:v.vo.delen})}:{},
+      vo.length?{volg:v=>({vraag:v.vo.vraag,delen:v.vo.delen,ook:v.vo.ook})}:{},
       ti.length?{tik:v=>({vraag:v.ti.vraag,woorden:v.ti.woorden,goed:v.ti.goed})}:{},
       sa.length?{sab:v=>v.sa}:{},
       kp.length?{koppel:v=>({vraag:v.kp.vraag,paren:v.kp.paren})}:{}));
@@ -128,12 +143,13 @@ function themaLeerdoelen(t){
     if(bg.length>=4&&(n<5||bgBuur.length>=2)) MC({id:`${t.id}.${n}b`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),flits:true,
       // twijfellijst 15-12 (eigenaar): alleen de begrippen noemen die op dit niveau echt gevraagd worden
       uitleg:'Begrippen bij dit thema: '+kortLijst(bgPool)+'.',
+      anders:v=>tweedeUitleg(v.bg),   // kwaliteitscontrole 1-1-2027: 'Andere uitleg' is het begrip anders gezegd, geen rij woorden
       maak:r=>{ const b=r.pick(bgPool), ander=bg.filter(x=>x!==b&&!botst(x[0],b[0]));   // ronde 14-12: ook bij 2 of 3 overgebleven begrippen alleen die vragen (minder bijna-dubbel)
         // uitleg per foute keuze (verbeterronde 8): laat zien wat het verkeerd gekozen begrip wél betekent
         const uitPool=ander.filter(x=>bgPool.includes(x));
-        return r.ja() ? {vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),foutPool:uitPool.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
+        return r.ja() ? {bg:b,vraag:`Wat betekent <b>${b[0]}</b>?`,goed:Cap(b[1]),fout:ander.map(x=>Cap(x[1])),foutPool:uitPool.map(x=>Cap(x[1])),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
               ffb:Object.fromEntries(ander.map(x=>[Cap(x[1]),[`Dat is de uitleg bij ${x[0]}. Je zoekt ${b[0]}.`,'begrip']]))}
-          : {vraag:`Welk begrip past bij deze uitleg?<br><i>${metPunt(Cap(omschrijving(b,r)))}</i>`,goed:b[0],fout:ander.map(x=>x[0]),foutPool:uitPool.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
+          : {bg:b,vraag:`Welk begrip past bij deze uitleg?<br><i>${metPunt(Cap(omschrijving(b,r)))}</i>`,goed:b[0],fout:ander.map(x=>x[0]),foutPool:uitPool.map(x=>x[0]),uitleg:`${Cap(b[0])}: ${metPunt(b[1])}`,
               ffb:Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']]))} },
       // begripsvragen in stapjes (feedback 25-12, advies 16): bij oefenen kies je de eerste 3 keer uit 3 (2 woorden die je net in de uitleg
       // vooraf zag), daarna uit 4 (afleiders uit alle begrippen tot dit niveau, zoals voorheen).
@@ -145,7 +161,7 @@ function themaLeerdoelen(t){
         const sitKan=gezien&&(ldS(this.id).n||0)<2?sitPool:[];   // alleen na de uitleg vooraf van dit niveau (daar staan de woorden in)
         if(sitKan.length){ const b=r.pick(sitKan), niet=(t.sitNiet||{})[b[0]]||[], ander=bg.filter(x=>x!==b&&!botst(x[0],b[0])&&!niet.includes(x[0]));
           if(ander.length>=k){ v.vraag=t.sitBegrip[b[0]]; v.goed=b[0]; v.fout=ander.map(x=>x[0]); v.foutPool=ander.filter(x=>t.introPool[n].includes(x)).map(x=>x[0]);
-            v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true } }
+            v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true; v.bg=b } }
         uit[0]=v.goed; let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
       // keuring 16: koppelen uit de woorden van de uitleg vooraf
       koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
@@ -156,6 +172,7 @@ function themaLeerdoelen(t){
     if(tbUit.length<2&&n>=4&&tb.length>=4) t.introPool[n]=t.introPool[n].concat(tbPool.filter(x=>!t.introPool[n].includes(x)));
     if(n>=4&&tb.length>=4) L({id:`${t.id}.${n}w`,niv:n,dom:t.dom,sub:t.id,tv:t.nr,geenInstap:n<=6,naam:'Begrippen invullen: '+(/^(Europa|Nederland|Grondwet)\b/.test(t.naam)?t.naam:t.naam.charAt(0).toLowerCase()+t.naam.slice(1)),
       uitleg:'Begrippen bij dit thema: '+kortLijst(tbPool)+'.',
+      anders:v=>tweedeUitleg(v.b),
       // afleiders eerst uit dezelfde nieuwe begrippen (anders is het goede antwoord vaak het langste woord)
       gen:r=>{ const b=r.pick(tbPool), mag=x=>x!==b&&!botst(x[0],b[0]);
         // keuring 16 (25-12): het gevraagde woord komt uit de uitleg vooraf; afleiders van ongeveer dezelfde lengte (geen lengte-cue)

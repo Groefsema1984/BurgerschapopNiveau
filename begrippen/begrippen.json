@@ -1941,7 +1941,7 @@
    "ook": []
   },
   "ministerraad": {
-   "uitleg": "Wekelijkse vergadering van alle bewindspersonen met een eigen departement, onder leiding van de premier.",
+   "uitleg": "Wekelijkse vergadering van alle bewindspersonen behalve de staatssecretarissen, onder leiding van de premier.",
    "niv": 7,
    "dom": "D",
    "ook": []
@@ -2331,7 +2331,7 @@
    "ook": []
   },
   "positieve discriminatie": {
-   "uitleg": "Voorrang voor een groep met een achterstand, bij gelijke geschiktheid; in de wet heet dit voorkeursbeleid.",
+   "uitleg": "Voorrang voor een groep met een achterstand, bij gelijke geschiktheid; dit heet ook voorkeursbeleid.",
    "niv": 11,
    "dom": "W",
    "ook": []
