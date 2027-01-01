@@ -204,7 +204,7 @@ function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
 }
 // kwaliteitscontrole 1-1-2027: groep 3-6 (niveau 1-4) krijgt korte zinnen zonder procenten, en overal een knop Lees voor
 SCHERMEN.toetsIntro=function(p){
-  const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6;
+  const n=p.niv, herk=toetsHerkDoms(n); const alle=DOMEINEN.map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6;
   return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    ${n<=4?`<p>${herk?'Je maakt alleen vragen over wat nog niet goed ging.':'Een toets over alles wat je hebt geoefend.'}</p>
@@ -218,7 +218,7 @@ function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='
   const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
   for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
 function startToets(n){
-  const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[]; const gezien=new Set();
+  const herk=toetsHerkDoms(n); const alle=DOMEINEN.map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6; const items=[]; const gezien=new Set();
   doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld); return it },gezien)) } });
   // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
@@ -307,7 +307,7 @@ function naReview(){
   const ld=ldsVan(t.niveau,d).sort((a,b)=>ldS(a.id).b-ldS(b.id).b)[0];
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
-  melding('Nu 2 gerichte opgaven uit het onderdeel dat het minst goed ging.');
+  melding('Nu 2 opgaven uit het onderdeel dat nog lastig is.');
   toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
 }
 // toets: na de laatste vraag naar de uitslag
