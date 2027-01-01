@@ -307,7 +307,7 @@ function naReview(){
   const ld=ldsVan(t.niveau,d).sort((a,b)=>ldS(a.id).b-ldS(b.id).b)[0];
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
-  melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
+  melding('Nu 2 gerichte opgaven uit het onderdeel dat het minst goed ging.');
   toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
 }
 // toets: na de laatste vraag naar de uitslag
