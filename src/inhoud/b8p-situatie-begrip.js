@@ -194,7 +194,7 @@ sitBegrip('duurzaam',[
 ]);
 
 sitBegrip('geld',[
-  ['inkomsten','Bram krijgt zakgeld en verdient iets met krantenwijk. Wat zijn dat?'],
+  ['inkomsten','Bram krijgt zakgeld en verdient iets met oppassen. Wat zijn dat?'],
   ['uitgaven','Bram koopt snoep en een strip. Wat zijn dat?'],
   ['sparen','Fenna stopt elke week geld in haar spaarpot. Wat doet ze?'],
   ['budget','Je mag dit weekend maximaal tien euro uitgeven. Wat is die tien euro?'],
