@@ -74,7 +74,14 @@ volgende=function(ctx){
   // afwisselregel het plaatje (meerkeuze) ombouwen naar een andere vorm, en valt het plaatje weg. Dan een vraag later.
   // regel 3: rond vraag 2, 5 en 8 een redeneervraag als die er nog niet genoeg waren. Is er ook een plaatje nodig, dan
   // gaat het plaatje voor; na een spiegelvraag (meerkeuze) kan het vaak pas een vraag later.
-  const tekBeeld=tel.beeld<beeldMin(ctx.niv||S.niv)?Math.floor((i+2)/4)-tel.beeld:0, tekRed=tel.redeneer<redeneerDoel(ctx.niv||S.niv)?Math.floor((i+2)/3)-tel.redeneer:0;
+  // kwaliteitscontrole 1-1-2027 (rondemixtest wiebelde per seed): aan het eind van de ronde haalt een regel wat nog
+  // mist in, zodra er niet meer vragen over zijn dan er nog nodig zijn (plus één voor de afwisselregel).
+  const n0=ctx.niv||S.niv, rest=Math.max(0,(SES.n||10)-i), nodigB=Math.max(0,beeldMin(n0)-tel.beeld), nodigR=Math.max(0,redeneerDoel(n0)-tel.redeneer), haast=nodigB+nodigR>=rest-1;
+  const tekBeeld=nodigB?(haast?nodigB:Math.floor((i+3)/4)-tel.beeld):0, tekRed=nodigR?(haast?nodigR:Math.floor((i+3)/3)-tel.redeneer):0;
+  // kwaliteitscontrole 1-1-2027 (expert leren): de vaste plekken gingen vóór de foutenbank, en bij een zwak kind bleven fouten
+  // dan open (53 van 57 na 30 dagen). Staan er fouten klaar, dan komen die in een Slim-ronde eerst, tot 3 per ronde, op elke
+  // plek waar geen plaatjes- of redeneerregel wacht.
+  if((ctx.modus||'slim')==='slim'&&tekBeeld<=0&&tekRed<=0&&(SES.fbRonde||0)<3&&typeof fbDue==='function'&&fbDue().length){ const x=_volgendeRonde(Object.assign({},ctx,{modus:'fouten'})); if(x){ SES.fbRonde=(SES.fbRonde||0)+1; return x } }
   const regels=[[tekBeeld,()=>!tweeKeerMc()&&beeldItem(ctx)],[tekRed,()=>redeneerItem(ctx)]].filter(([t])=>t>0);   // plaatje eerst: daar zijn er minder van
   for(const [,maak] of regels){ const x=maak(); if(x) return x }
   let it=_volgendeRonde(ctx);

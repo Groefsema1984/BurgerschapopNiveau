@@ -85,7 +85,7 @@ function saboteurs(id,lijst){ for(const [n,intro,z,verb,uitleg] of regels(lijst)
   const vrij=verb.startsWith('~'), opts=verb.replace(/^~/,'').split('/').map(x=>x.trim()).filter(Boolean);
   TH[id].sab.push({niv:+n,intro,stappen:zs.map(x=>x.replace(/^\*/,'')),fout,juist:opts[0],alt:opts.slice(1),vrij,fw:zs[fout].replace(/^\*/,''),uitleg,vraag:'Hoe moet het wel? Schrijf het goede woord of de goede woordgroep op.'}) } }
 // begrippen die je goed kunt intypen: hooguit drie woorden, alleen letters
-const typbaar = b => /^[\p{L}][\p{L} '\-]*$/u.test(b[0]) && b[0].split(' ').length<=3 && !/ en /.test(b[0]);   // geen paren als 'progressief en conservatief'
+const typbaar = b => /^[\p{L}][\p{L} '\-]*$/u.test(b[0]) && b[0].split(' ').length<=3 && !/ en /.test(b[0]) && !(b[0].length>24&&!b[0].includes(' '));   // kwaliteitscontrole 1-1-2027: woorden van 25+ letters (antidiscriminatievoorziening) niet typen, wel kiezen   // geen paren als 'progressief en conservatief'
 
 // Maakt de leerdoelen van alle thema's (na het inlezen van alle vragen, in b9-leerdoelen.js).
 // 'Andere uitleg' bij begripsvragen: de tweede omschrijving (b8s). Is die er niet, dan geen knop (leeg).
@@ -134,7 +134,10 @@ function themaLeerdoelen(t){
     // feedback eigenaar 25-12 (begripsvragen te moeilijk, ook in het begin): de uitleg vooraf toont precies de begrippen die dit niveau vraagt,
     // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
     // koppelen heeft minstens 3 woorden nodig: zijn er in bgPool minder, dan koppelt het de nieuwste begrippen, en die staan dan ook in de uitleg vooraf
-    const kpPool=bgPool.length>=3?bgPool:recentPool(bg,n);
+    const kpBasis=bgPool.length>=3?bgPool:recentPool(bg,n);
+    // kwaliteitscontrole 1-1-2027: 188 van de 262 koppelvragen koppelden op opeenvolgende niveaus steeds dezelfde 3 woorden.
+    // Vul aan met twee oudere begrippen van het thema, per niveau andere (herhaling), zodat er altijd 4 paren kunnen zijn en elk niveau iets anders koppelt.
+    const kpOud=bg.filter(x=>!kpBasis.includes(x)).sort((x,y)=>y[2]-x[2]), kpPool=kpOud.length?kpBasis.concat([0,1].map(i=>kpOud[(n*2+i)%kpOud.length]).filter((x,i,a)=>a.indexOf(x)===i)):kpBasis;
     // stap 2 (keuring 16 25-12): situaties voor de begrippen van dit niveau en het niveau eronder, ook als die begrippen elders in
     // het thema al gevraagd worden (anders werden 52 van de 180 situaties nooit getoond); ze staan dan ook in de uitleg vooraf
     const sitPool=t.sitBegrip?bg.filter(x=>t.sitBegrip[x[0]]&&x[2]>=n-1&&x[2]<=n):[];
@@ -164,7 +167,9 @@ function themaLeerdoelen(t){
             v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true; v.bg=b } }
         uit[0]=v.goed; let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
       // keuring 16: koppelen uit de woorden van de uitleg vooraf
-      koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
+      // kwaliteitscontrole 1-1-2027: de uitleg na een koppelvraag gaat over een van de getoonde paren (het gevraagde begrip staat er altijd bij)
+      goedUitleg:(v,it)=>it&&it.vorm==='koppel'&&!v.kpMet?'':v.uitleg||'',
+      koppel:(v,r)=>{ const ks=v.bg&&kpPool.includes(v.bg)?[v.bg]:[]; v.kpMet=ks.length>0; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.includes(x)&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:r.shuffle(ks).map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     // keuring 16 (25-12): invullen vraagt alleen woorden uit de uitleg vooraf (bgPool); zijn dat er minder dan 2, dan komen de
     // typbare woorden erbij in de uitleg vooraf (t.introPool), zodat alles wat gevraagd wordt ook getoond is.
@@ -288,4 +293,4 @@ thema({id:'beinvloeding',dom:'N',naam:'Reclame en algoritmes',ic:'🎯',van:4,to
   begrippen:[['reclame','boodschap die je wil overhalen iets te kopen of te doen',4],['influencer','iemand met veel volgers die anderen beïnvloedt',4],['sponsoring','geld of spullen geven in ruil voor reclame',5],['algoritme','een stappenplan dat een computer volgt, zoals welke video je ziet',5],['filterbubbel','je ziet online vooral informatie die past bij wat je al denkt',6],['echokamer','groep online waarin iedereen hetzelfde denkt en elkaar gelijk geeft',7],['verdienmodel','de manier waarop een bedrijf aan zijn inkomsten komt',7],['cookies','bestandjes waarmee websites bijhouden wat je doet',6],['doelgroep','de groep mensen voor wie een boodschap bedoeld is',5],['kunstmatige intelligentie','computers die taken doen waarvoor normaal menselijk denken nodig is',6],['propaganda','eenzijdige informatie om mensen een bepaalde mening op te dringen',7],['techbedrijf','groot bedrijf dat digitale diensten maakt, zoals sociale media en zoekmachines',8]]});
 thema({id:'desinfo',dom:'N',naam:'Nepnieuws en betrouwbaarheid',ic:'🔎',van:5,tot:12,kd:'digitale geletterdheid po 22B · vo 21B · ML C3, D3, E2',
   kern:['Nepnieuws is onjuist nieuws dat eruitziet als echt nieuws.','Desinformatie wordt expres verspreid om mensen te misleiden. Misinformatie is onjuist, maar niet expres.','Check: wie is de maker, wat is de bron, staat het ook op andere betrouwbare sites, en hoe oud is het?','Met AI kun je nepfoto\'s en nepvideo\'s maken (deepfakes). Wees daarom kritisch op beelden.'],
-  begrippen:[['nepnieuws','onjuist nieuws dat eruitziet als echt nieuws',5],['clickbait','pakkende kop om je te laten klikken',5],['desinformatie','onjuiste informatie die expres wordt verspreid om te misleiden',6],['misinformatie','onjuiste informatie die zonder kwade bedoeling wordt gedeeld',7],['deepfake','nepvideo of nepfoto gemaakt met kunstmatige intelligentie',6],['factchecker','iemand die nagaat of beweringen kloppen',6],['complottheorie','verklaring dat een geheime groep achter gebeurtenissen zit, zonder bewijs',7],['betrouwbaarheid','hoeveel je op een bron kunt vertrouwen',5],['satire','grappige overdrijving om ergens kritiek op te geven',6],['omgekeerd zoeken op afbeelding','met een foto nagaan waar die vandaan komt',6],['bot','nepaccount dat automatisch berichten plaatst',8],['trol','iemand die online expres ruzie of verwarring zaait',8]]});
+  begrippen:[['nepnieuws','onjuist nieuws dat eruitziet als echt nieuws',5],['clickbait','pakkende kop om je te laten klikken',5],['desinformatie','onjuiste informatie die expres wordt verspreid om te misleiden',6],['misinformatie','onjuiste informatie die zonder kwade bedoeling wordt gedeeld',7],['deepfake','nepvideo of nepfoto gemaakt met kunstmatige intelligentie',6],['factchecker','iemand die nagaat of beweringen kloppen',6],['complottheorie','verklaring dat een geheime groep achter gebeurtenissen zit, zonder bewijs',7],['betrouwbaarheid','hoeveel je op een bron kunt vertrouwen',5],['satire','grappige overdrijving om ergens kritiek op te geven',6],['omgekeerd zoeken op afbeelding','met een foto nagaan waar die vandaan komt',6],['bot','account dat automatisch berichten plaatst, vaak nep',8],['trol','iemand die online expres ruzie of verwarring zaait',8]]});
