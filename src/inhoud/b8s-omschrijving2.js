@@ -23,7 +23,7 @@ const OMSCHR2 = {
   // desinformatie
   betrouwbaarheid:'of je erop aan kunt dat een website de waarheid vertelt',
   bewerkt:'aangepast met een programma, zodat het er anders uitziet dan echt',
-  bot:'een computerprogramma dat zich online voordoet als een echt mens',
+  bot:'een computerprogramma dat online automatisch berichten plaatst',
   controleren:'in een tweede bron nagaan of iets waar is',
   factchecker:'een journalist die uitzoekt of wat iemand zegt waar is',
   misinformatie:'fout nieuws dat iemand doorstuurt omdat die denkt dat het klopt',

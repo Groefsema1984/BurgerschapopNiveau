@@ -407,7 +407,7 @@ tikken('meedoen', `
 `);
 tikken('duurzaam', `
 1 | Tik aan wat goed is voor de aarde. | *het licht uitdoen ; *afval scheiden ; een lamp de hele nacht aanlaten ; *met de fiets gaan | Licht uit en afval scheiden is goed. Fietsen ook.
-3 | Tik aan wat je opnieuw kunt gebruiken. | *een glazen pot ; *een tas ; *een oud boek ; een gebruikte zakdoek | Veel spullen kun je opnieuw gebruiken. Dat scheelt afval.
+3 | Tik aan wat je opnieuw kunt gebruiken. | *een glazen pot ; *een tas ; *een oud boek ; een vieze papieren zakdoek | Veel spullen kun je opnieuw gebruiken. Dat scheelt afval.
 `);
 tikken('nieuws', `
 2 | Tik aan waar je nieuws kunt vinden. | *het Jeugdjournaal ; *de krant ; *een nieuwssite ; een prentenboek | Nieuws vind je in het Jeugdjournaal. Ook in de krant en op internet.
