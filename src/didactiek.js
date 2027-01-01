@@ -6,6 +6,7 @@ function modelSteun(it){
   try{
     if(!SES||SES.soort!=='oefen'||it.trede!==3||it.bron==='spiegel') return '';
     const x=ldS(it.ld); if(!(x.frij>=1)) return '';
+    if(/^Begrippen bij dit thema/.test(LD[it.ld].uitleg||'')) return '';   // kwaliteitscontrole 1-1-2027: een rij woorden is geen regel
     return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · denk aan de regel</span><p>${LD[it.ld].uitleg}</p></div>`;
   }catch(e){ return '' }
 }
@@ -67,3 +68,8 @@ function docentExtraHtml(){
   return tip+opd+vast+hulp;
 }
 didactiekLabels();
+
+// kwaliteitscontrole 1-1-2027: geen blok 'Andere uitleg' als het leerdoel geen tweede uitleg heeft (anders() geeft leeg).
+// Wrapper, zodat de gedeelde motor (vraag.js) gelijk blijft.
+const _andersHtmlBurg=andersHtml;
+andersHtml=function(it){ const h=_andersHtmlBurg(it); return /^<p>\s*<\/p>$/.test(h)?'':h };
