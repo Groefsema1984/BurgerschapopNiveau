@@ -134,7 +134,10 @@ function themaLeerdoelen(t){
     // feedback eigenaar 25-12 (begripsvragen te moeilijk, ook in het begin): de uitleg vooraf toont precies de begrippen die dit niveau vraagt,
     // en de instaptoets van groep 3-8 vraagt geen begrippen (je kunt ze dan nog niet geleerd hebben); oefenen en niveautoets wel.
     // koppelen heeft minstens 3 woorden nodig: zijn er in bgPool minder, dan koppelt het de nieuwste begrippen, en die staan dan ook in de uitleg vooraf
-    const kpPool=bgPool.length>=3?bgPool:recentPool(bg,n);
+    const kpBasis=bgPool.length>=3?bgPool:recentPool(bg,n);
+    // kwaliteitscontrole 1-1-2027: 188 van de 262 koppelvragen koppelden op opeenvolgende niveaus steeds dezelfde 3 woorden.
+    // Vul aan met twee oudere begrippen van het thema, per niveau andere (herhaling), zodat er altijd 4 paren kunnen zijn en elk niveau iets anders koppelt.
+    const kpOud=bg.filter(x=>!kpBasis.includes(x)).sort((x,y)=>y[2]-x[2]), kpPool=kpOud.length?kpBasis.concat([0,1].map(i=>kpOud[(n*2+i)%kpOud.length]).filter((x,i,a)=>a.indexOf(x)===i)):kpBasis;
     // stap 2 (keuring 16 25-12): situaties voor de begrippen van dit niveau en het niveau eronder, ook als die begrippen elders in
     // het thema al gevraagd worden (anders werden 52 van de 180 situaties nooit getoond); ze staan dan ook in de uitleg vooraf
     const sitPool=t.sitBegrip?bg.filter(x=>t.sitBegrip[x[0]]&&x[2]>=n-1&&x[2]<=n):[];
@@ -164,7 +167,9 @@ function themaLeerdoelen(t){
             v.uitleg=`${Cap(b[0])}: ${metPunt(b[1])}`; v.ffb=Object.fromEntries(ander.map(x=>[x[0],[begripBetekent(x),'begrip']])); v.sit=true; v.bg=b } }
         uit[0]=v.goed; let f=k===2?ODD(v.foutPool,k,r,uit):[]; if(!(k===2&&f.length===1)&&f.length<k) f=f.concat(ODD(v.fout,k-f.length,r,uit.concat(f))); v.fout=f; return v },   // keuring 16: maar 1 woord uit de uitleg over? dan kiezen uit 2
       // keuring 16: koppelen uit de woorden van de uitleg vooraf
-      koppel:(v,r)=>{ const ks=[]; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:ks.map(x=>[x[0],Cap(x[1])])} }});
+      // kwaliteitscontrole 1-1-2027: de uitleg na een koppelvraag gaat over een van de getoonde paren (het gevraagde begrip staat er altijd bij)
+      goedUitleg:(v,it)=>it&&it.vorm==='koppel'&&!v.kpMet?'':v.uitleg||'',
+      koppel:(v,r)=>{ const ks=v.bg&&kpPool.includes(v.bg)?[v.bg]:[]; v.kpMet=ks.length>0; for(const x of r.shuffle(kpPool)){ if(ks.length<4&&!ks.includes(x)&&!ks.some(y=>botst(x[0],y[0]))) ks.push(x) } return {vraag:'Koppel elk begrip aan de goede uitleg.',paren:r.shuffle(ks).map(x=>[x[0],Cap(x[1])])} }});
     // zelf het begrip intypen (vanaf niveau 4): met de eerste letter als hulp; jonge leerlingen kiezen uit vier
     // keuring 16 (25-12): invullen vraagt alleen woorden uit de uitleg vooraf (bgPool); zijn dat er minder dan 2, dan komen de
     // typbare woorden erbij in de uitleg vooraf (t.introPool), zodat alles wat gevraagd wordt ook getoond is.
