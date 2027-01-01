@@ -454,7 +454,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6589a81ed3';
+const BOUW = 'f743440261';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -7416,7 +7416,7 @@ function naVraag(){
   volgendeItem();
 }
 function eindeSessie(){
-  if(SES&&SES.soort==='oefen'&&!SES.res.length){ oefenActief=false; if(SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)) melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // nooit "0 van de 0 goed" (2e controle 1-1-2027)
+  if(SES&&SES.soort==='oefen'&&!SES.res.length&&!SES.slimTot){ oefenActief=false; if(SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)) melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // nooit "0 van de 0 goed" (2e controle 1-1-2027)
   oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
