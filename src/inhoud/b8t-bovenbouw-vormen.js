@@ -17,7 +17,7 @@ volgordes('bestuur', `
 `);
 
 tikken('rijk', `
-10 | Tik de rechten van de Tweede Kamer aan. | *recht van amendement ; *recht van enquête ; recht om ministers te benoemen ; *recht van interpellatie ; recht om rechters te ontslaan | Met deze rechten maakt en controleert de Kamer wetten en beleid. Ministers worden bij koninklijk besluit benoemd.
+10 | Tik de taken van de Raad van State aan. | *advies geven over wetsvoorstellen ; *rechtspreken in zaken tegen de overheid ; wetten aannemen ; ministers benoemen ; belasting innen | De Raad van State adviseert over nieuwe wetten en is de hoogste bestuursrechter.
 12 | Tik aan wat bij de ministeriële verantwoordelijkheid hoort. | *De minister legt verantwoording af aan het parlement ; *De koning is onschendbaar ; Een minister kan nooit naar huis gestuurd worden ; *Na een aangenomen motie van wantrouwen treedt een minister meestal af ; De Eerste Kamer benoemt de ministers | Artikel 42 van de Grondwet: de koning is onschendbaar, de ministers zijn verantwoordelijk.
 `);
 saboteurs('rijk', `
@@ -42,9 +42,6 @@ saboteurs('europa', `
 10 | Lees de uitleg over Europese wetten. | De Europese Commissie doet voorstellen voor Europese wetten. ; *Die voorstellen worden aangenomen door [de Europese Commissie zelf]{het Europees Parlement en de Raad/de Raad en het Europees Parlement}. ; Een verordening geldt direct in alle lidstaten. ; Een richtlijn moet een land eerst omzetten in een eigen wet. | het Europees Parlement en de Raad / de Raad en het Europees Parlement / het Parlement en de Raad / het Europees Parlement en de Raad van de EU | Bij de gewone wetgevingsprocedure beslissen het Europees Parlement en de Raad samen.
 12 | Lees de uitleg over het Hof van Justitie van de EU. | Het Hof van Justitie zit in Luxemburg. ; *Een Nederlandse rechter kan het Hof [niet om uitleg vragen]{om uitleg vragen/wel om uitleg vragen/een prejudiciële vraag stellen} over EU-recht. ; Zo wordt EU-recht overal hetzelfde uitgelegd. ; Het Hof kan ook oordelen over een lidstaat die de regels breekt. | om uitleg vragen / wel om uitleg vragen / een prejudiciële vraag stellen / wel / vragen stellen / een vraag stellen | Een nationale rechter stelt dan een prejudiciële vraag. Het antwoord van het Hof geldt voor alle lidstaten.
 `);
-volgordes('europa', `
-11 | Zo komt een Europese wet tot stand. Zet de stappen in de goede volgorde. | De Europese Commissie doet een voorstel > Het Europees Parlement en de Raad bespreken het voorstel > Het Parlement en de Raad nemen de wet aan > De lidstaten voeren de wet uit | Alleen de Commissie mag een voorstel doen. Parlement en Raad beslissen samen.
-`);
 
 tikken('invloed', `
 10 | Tik de manieren aan waarop burgers tussen verkiezingen invloed hebben. | *een petitie aanbieden ; *inspreken bij de gemeenteraad ; *een burgerinitiatief indienen ; zelf een wet invoeren ; een minister ontslaan | Burgers kunnen ook tussen verkiezingen meedoen. Wetten maken en ministers ontslaan kunnen zij niet zelf.
@@ -54,16 +51,13 @@ saboteurs('invloed', `
 10 | Lees de uitleg over lobbyen. | Een lobbyist probeert politici te overtuigen. ; *Lobbyen is in Nederland [verboden]{toegestaan/niet verboden/legaal}. ; Bedrijven en organisaties lobbyen veel. ; Er zijn wel zorgen over lobby achter gesloten deuren. | toegestaan / niet verboden / legaal / wel toegestaan / gewoon toegestaan / mag / toegestaan in Nederland | Lobbyen mag. Critici willen wel meer openheid over wie met wie praat.
 12 | Lees de uitleg over het poldermodel. | Het poldermodel is overleg tussen overheid, werkgevers en werknemers. ; *Dat overleg gebeurt onder meer in [het Europees Parlement]{de Sociaal-Economische Raad/de SER/de Stichting van de Arbeid}. ; Zo zoekt men samen steun voor beleid. ; Critici vinden dat het besluiten traag maakt. | de Sociaal-Economische Raad / de SER / SER / Sociaal-Economische Raad / de Stichting van de Arbeid / Stichting van de Arbeid | In de SER en de Stichting van de Arbeid praten werkgevers, werknemers en deskundigen over sociaal en economisch beleid.
 `);
-volgordes('invloed', `
-11 | Zo werkt een burgerinitiatief bij de Tweede Kamer. Zet de stappen in de goede volgorde. | Burgers verzamelen minstens 40.000 handtekeningen > Ze dienen het voorstel in bij de Tweede Kamer > Een Kamercommissie kijkt of het aan de regels voldoet > De Tweede Kamer bespreekt het voorstel | Met een burgerinitiatief zet je zelf een onderwerp op de agenda van de Kamer.
-`);
 
 tikken('grondrechten', `
 10 | Tik de klassieke grondrechten aan. | *vrijheid van godsdienst ; *recht op privacy ; zorg voor voldoende woningen ; *vrijheid van vereniging ; zorg voor werkgelegenheid | Klassieke grondrechten beschermen je tegen de overheid. Zorg voor woningen en werk zijn sociale grondrechten.
 12 | Tik de juiste uitspraken over het beperken van grondrechten aan. | *Een beperking moet in een wet staan ; *Voor een demonstratie mag de burgemeester voorschriften geven ; Een minister mag een grondrecht afschaffen met een brief ; *Censuur vooraf is verboden ; Grondrechten gelden nooit tussen burgers onderling | Grondrechten mogen alleen beperkt worden als de wet dat toestaat. Soms werken ze ook tussen burgers.
 `);
 saboteurs('grondrechten', `
-10 | Lees de uitleg over de vrijheid van meningsuiting. | Iedereen mag zijn mening uiten. ; *Voor het drukken van een mening heb je [vooraf toestemming van de overheid nodig]{geen toestemming nodig/geen toestemming vooraf nodig}. ; Dat heet het verbod op censuur. ; Achteraf kan iemand wel gestraft worden, bijvoorbeeld voor smaad. | geen toestemming nodig / geen toestemming vooraf nodig / geen toestemming van de overheid nodig / geen toestemming / niet | Artikel 7 van de Grondwet verbiedt censuur vooraf. Wie de wet overtreedt, kan achteraf wel gestraft worden.
+10 | Lees de uitleg over het huisrecht. | Artikel 12 van de Grondwet gaat over het huisrecht. ; *Zonder jouw toestemming mag de politie [altijd]{niet zomaar/alleen als de wet het toestaat/nooit zomaar} je huis in. ; Daarvoor is een regel in de wet nodig. ; Zo is je woning beschermd. | niet zomaar / alleen als de wet het toestaat / alleen met een wettelijke grond / nooit zomaar / alleen in gevallen die de wet noemt | Het huisrecht beschermt je woning. Zonder toestemming naar binnen gaan mag alleen in gevallen die de wet noemt.
 12 | Lees de uitleg over artikel 1 van de Grondwet. | Artikel 1 verbiedt discriminatie. ; Sinds 2023 noemt artikel 1 ook handicap en seksuele gerichtheid. ; *Grondrechten beschermen burgers vooral tegen [andere landen]{de overheid/de staat}. ; Soms werken ze ook tussen burgers onderling. | de overheid / de staat / overheid / staat / de eigen overheid | Grondrechten beschermen burgers vooral tegen de overheid. Dat heet de verticale werking.
 `);
 volgordes('grondrechten', `
@@ -240,7 +234,7 @@ saboteurs('meedoen', `
 9 | Lees de uitleg over vrijwilligers. | Participeren betekent meedoen in de samenleving. ; *Vrijwilligers krijgen [een vast salaris]{geen salaris/geen loon/hooguit een kleine vergoeding}. ; Soms krijgen ze wel een kleine vergoeding. ; Nederland heeft veel vrijwilligers. | geen salaris / geen loon / hooguit een kleine vergoeding / geen vast salaris / geen geld / geen betaling | Vrijwilligers werken zonder loon. Soms krijgen ze een kleine onkostenvergoeding.
 `);
 tikken('geld', `
-9 | Tik de vaste lasten aan. | *de huur ; *de energierekening ; een nieuwe jas ; *de zorgverzekering ; een bioscoopkaartje | Vaste lasten betaal je elke maand of elk jaar. Een jas of een film zijn losse uitgaven.
+9 | Tik de verzekeringen aan die in Nederland verplicht zijn. | *de basisverzekering voor zorg (vanaf 18 jaar) ; *de WA-verzekering voor een auto ; een reisverzekering ; een inboedelverzekering ; een uitvaartverzekering | Alleen de basisverzekering voor zorg en de WA-verzekering voor een motorvoertuig zijn verplicht.
 `);
 saboteurs('geld', `
 9 | Lees de uitleg over lenen. | Bij een lening betaal je rente. ; *Hoe hoger de rente, hoe [goedkoper]{duurder} de lening. ; Het jaarlijkse kostenpercentage laat zien hoe duur lenen is. ; Geld lenen kost geld. | duurder / duurder de lening | Rente is de prijs van lenen. Een hogere rente maakt lenen duurder.
