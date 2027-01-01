@@ -3,10 +3,10 @@
 // kerndoelen (po en onderbouw) en van het examenprogramma maatschappijleer (bovenbouw).
 // Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
 const EXAMENS=[
-  {id:'po',naam:'Eindtoets basisschool · burgerschap',ref:'groep 8',niveaus:[6,7,8],n:30,min:40,voor:'Voor groep 7 en 8',info:'Democratie, rechtsstaat, waarden, samenleven, geld en media door elkaar, op het niveau van groep 7 en 8. Zo zie je of je klaar bent voor de brugklas.',
+  {id:'po',naam:'Eindtoets basisschool · burgerschap',ref:'groep 8',niveaus:[5,6],n:30,min:40,voor:'Voor groep 7 en 8',info:'Democratie, rechtsstaat, waarden, samenleven, geld en media door elkaar, op het niveau van groep 7 en 8. Zo zie je of je klaar bent voor de brugklas.',
     verdeling:{D:.2,R:.2,W:.15,S:.15,M:.15,N:.15}},
-  {id:'ob',naam:'Toets onderbouw · de democratische rechtsstaat',ref:'klas 1-2',niveaus:[9,10],n:30,min:45,voor:'Voor klas 1 en 2',info:'Basiswaarden, grondrechten, bestuurslagen, trias politica, rechtspraak, diversiteit en mediawijsheid volgens de kerndoelen voor de onderbouw.',verdeling:{D:.2,R:.2,W:.15,S:.15,M:.15,N:.15}},
-  {id:'ml',naam:'Toets maatschappijleer',ref:'klas 3-4',niveaus:[11,12],n:30,min:50,voor:'Voor vmbo klas 3-4 en havo/vwo klas 4',info:'Rechtsstaat, parlementaire democratie, verzorgingsstaat en pluriforme samenleving: een goede voorbereiding op het schoolexamen maatschappijleer.',verdeling:{D:.25,R:.2,W:.1,S:.2,M:.15,N:.1}},
+  {id:'ob',naam:'Toets onderbouw · de democratische rechtsstaat',ref:'klas 1-2',niveaus:[7,8],n:30,min:45,voor:'Voor klas 1 en 2',info:'Basiswaarden, grondrechten, bestuurslagen, trias politica, rechtspraak, diversiteit en mediawijsheid volgens de kerndoelen voor de onderbouw.',verdeling:{D:.2,R:.2,W:.15,S:.15,M:.15,N:.15}},
+  {id:'ml',naam:'Toets maatschappijleer',ref:'klas 3-4',niveaus:[9,10],n:30,min:50,voor:'Voor vmbo klas 3-4 en havo/vwo klas 4',info:'Rechtsstaat, parlementaire democratie, verzorgingsstaat en pluriforme samenleving: een goede voorbereiding op het schoolexamen maatschappijleer.',verdeling:{D:.25,R:.2,W:.1,S:.2,M:.15,N:.1}},
 ];
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
@@ -28,7 +28,7 @@ function maakToetsVolgensWijzer(e,bron){
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:Object.fromEntries(DOMEINEN.map(d=>[d.id,1/DOMEINEN.length]))},bron);
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:geenDrieMc(zonderTweelingen(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)

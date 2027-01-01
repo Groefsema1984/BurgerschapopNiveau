@@ -7,12 +7,22 @@ function startMeting(soort){
   const m=metingStaat(); let niv, lds;
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/DOMEINEN.length&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
-  const gezien=new Set(); const items=lds.map(id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
+  const gezien=new Set(); const vv=soort==='Voormeting'?null:(m.voor.vormen||null);   // nameting: dezelfde vormen als de voormeting, in dezelfde volgorde
+  const items=lds.map((id,i)=>uniekItem(()=>{ if(vv&&vv[i]){ try{ const x=maakItem(id,{trede:3,vorm:vv[i],bron:'toets'}); if(x&&x.vorm===vv[i]) return x }catch(e){} }
+    let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
+  // geen 3x meerkeuze op rij (kwaliteitscontrole 1-1-2027). geenDrieMc kan een ander leerdoel van hetzelfde domein kiezen:
+  // de voormeting bewaart daarom de leerdoelen van de echte rij; de nameting trekt opnieuw tot de leerdoelen gelijk zijn (keuring 16, zoals Economie).
+  const ldsVan=r=>r.map(x=>x.ld).sort().join('|'); let rij=vv?items.slice():geenDrieMc(shuffle(items.slice()),'toets');
+  if(soort==='Voormeting') lds=rij.map(x=>x.ld);
+  else if(!vv){ for(let t=0;t<20&&ldsVan(rij)!==lds.slice().sort().join('|');t++) rij=geenDrieMc(shuffle(items.slice()),'toets');
+    if(ldsVan(rij)!==lds.slice().sort().join('|')){   // lukt dat niet: alleen de volgorde wisselen, de rij met de minste meerkeuze op rij
+      const rijMc=r=>r.reduce((a,x,i)=>a+(i>=2&&x.vorm==='mc'&&r[i-1].vorm==='mc'&&r[i-2].vorm==='mc'?1:0),0);
+      rij=shuffle(items.slice()); for(let t=0;t<300&&rijMc(rij);t++){ const r=shuffle(items.slice()); if(rijMc(r)<rijMc(rij)) rij=r } } }
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds,vormen:rij.map(x=>x.vorm)},titel:soort+' · niveau '+niv,niv,herk:null,items:rij,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
-  const m=Object.assign({},metingStaat()); const reg={tijd:t.tijd,niv:t.niveau,totaal:t.totaal,per:t.perDomein,lds:SES.meting.lds};
+  const m=Object.assign({},metingStaat()); const reg={tijd:t.tijd,niv:t.niveau,totaal:t.totaal,per:t.perDomein,lds:SES.meting.lds,vormen:SES.meting.vormen};
   // per leerdoel: aantal opgaven en aantal goed, en hoe vaak het kind dat leerdoel al zelf oefende (controle binnen het kind)
   try{ reg.perLd={}; (SES.antw||[]).forEach(a=>{ if(a&&a.it&&a.it.ld){ const p=reg.perLd[a.it.ld]||[0,0]; p[0]++; if(a.res&&a.res.goed) p[1]++; reg.perLd[a.it.ld]=p } });
     reg.oef=Object.fromEntries(reg.lds.map(id=>[id,(S.ld&&S.ld[id]&&S.ld[id].p3)||0])) }catch(e){}
