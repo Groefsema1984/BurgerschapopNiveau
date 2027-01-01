@@ -75,11 +75,11 @@ tikken('invloed', `
 6 | Tik alle legale manieren aan om invloed uit te oefenen. | *een petitie starten ; *vreedzaam demonstreren ; *een brief aan de gemeenteraad schrijven ; een bushokje vernielen ; *lid worden van een politieke partij | Er zijn veel legale manieren: petities, demonstreren, inspreken, lid worden van een partij of belangengroep. Geweld en vernielingen horen daar niet bij.
 `);
 saboteurs('invloed', `
-8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden [omdat hij het niet eens is met de mening]{vanwege de veiligheid of de openbare orde/vanwege de veiligheid/vanwege de openbare orde/voor de veiligheid/als het niet veilig is/als het onveilig is/omdat het onveilig is/als het gevaarlijk is/omdat het gevaarlijk is/omdat het gevaarlijk wordt/bij gevaar/bij onrust}. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / voor de veiligheid / als het niet veilig is / als het onveilig is / omdat het onveilig is / als het gevaarlijk is / omdat het gevaarlijk is / omdat het gevaarlijk wordt / bij gevaar / bij onrust / openbare orde / orde bewaren / De burgemeester mag een demonstratie niet verbieden omdat hij het niet eens is met de mening / mag een demonstratie niet verbieden omdat hij het niet eens is met de mening / niet verbieden omdat hij het niet eens is met de mening | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
+8 | Lees de uitleg over demonstreren. | Demonstreren is een grondrecht. ; Je meldt een demonstratie vooraf bij de gemeente. ; *De burgemeester mag een demonstratie verbieden [omdat hij het niet eens is met de mening]{vanwege de veiligheid of de openbare orde/vanwege de veiligheid/vanwege de openbare orde/voor de veiligheid/als het niet veilig is/als het onveilig is/omdat het onveilig is/als het gevaarlijk is/omdat het gevaarlijk is/omdat het gevaarlijk wordt/bij gevaar/bij onrust}. ; De burgemeester mag wel maatregelen nemen om de openbare orde te bewaren. | vanwege de veiligheid of de openbare orde / vanwege de veiligheid / vanwege de openbare orde / voor de veiligheid / als het niet veilig is / als het onveilig is / omdat het onveilig is / als het gevaarlijk is / omdat het gevaarlijk is / omdat het gevaarlijk wordt / bij gevaar / bij onrust / openbare orde / orde bewaren / De burgemeester mag een demonstratie niet verbieden omdat hij het niet eens is met de mening / mag een demonstratie niet verbieden omdat hij het niet eens is met de mening / niet verbieden omdat hij het niet eens is met de mening / om de openbare orde / bij wanordelijkheden / om wanordelijkheden te voorkomen / bij rellen | De burgemeester mag nooit verbieden vanwege de mening, alleen ingrijpen voor veiligheid en openbare orde.
 `);
 
 volgordes('regels', `
-4 | Er is ruzie op het plein. Zet de stappen in de goede volgorde. | Je stopt en haalt rustig adem > Je vertelt wat er gebeurde > Je luistert naar de ander > Samen bedenk je een oplossing | Bij een ruzie word je eerst rustig. Dan vertel en luister je. Samen zoek je een oplossing.
+4 | Er is ruzie op het plein. Zet de stappen in de goede volgorde. | Je stopt en haalt rustig adem > Je vertelt wat er gebeurde > Je luistert naar de ander > Samen bedenk je een oplossing | Bij een ruzie word je eerst rustig. Dan vertel en luister je. Samen zoek je een oplossing. | 0 2 1 3
 `);
 tikken('regels', `
 2 | Welke regels gelden in de klas? | *je vinger opsteken ; *op je beurt wachten ; door de klas rennen ; *netjes met spullen omgaan | Klassenregels zorgen ervoor dat iedereen fijn kan werken.
@@ -102,7 +102,7 @@ tikken('mensenrechten', `
 3 | Tik alle kinderrechten aan. | *naar school gaan ; *spelen ; een eigen telefoon ; *veilig opgroeien ; elke dag snoep | In het Kinderrechtenverdrag staat het recht op onderwijs. Ook op spelen en een veilig thuis.
 `);
 saboteurs('mensenrechten', `
-4 | Lees de uitleg over kinderrechten. | Kinderrechten staan in het Kinderrechtenverdrag van de Verenigde Naties. ; *Kinderrechten gelden [alleen voor kinderen in Nederland]{voor alle kinderen/niet alleen voor kinderen in Nederland/voor elk kind/overal}. ; Elk kind heeft recht op onderwijs. ; Kinderen mogen hun mening geven over dingen die hen aangaan. | voor alle kinderen / alle kinderen / elk kind / voor elk kind / overal | Kinderrechten gelden voor alle kinderen in de wereld.
+4 | Lees de uitleg over kinderrechten. | Kinderrechten staan in het Kinderrechtenverdrag van de Verenigde Naties. ; *Kinderrechten gelden [alleen voor kinderen in Nederland]{voor alle kinderen/niet alleen voor kinderen in Nederland/voor elk kind/overal}. ; Elk kind heeft recht op onderwijs. ; Kinderen mogen hun mening geven over dingen die hen aangaan. | voor alle kinderen / alle kinderen / elk kind / voor elk kind / overal / in de hele wereld / wereldwijd / over de hele wereld / voor alle kinderen in de wereld | Kinderrechten gelden voor alle kinderen in de wereld.
 7 | Lees de uitleg over mensenrechten. | In 1948 maakten de Verenigde Naties de Universele Verklaring van de Rechten van de Mens. ; Het Europees Verdrag voor de Rechten van de Mens (EVRM) geldt in Europa. ; *Klachten over het EVRM gaan naar het [Internationaal Strafhof]{Europees Hof voor de Rechten van de Mens/EHRM/Europees Hof}. ; Nederland heeft het EVRM ondertekend. | Europees Hof voor de Rechten van de Mens / het Europees Hof voor de Rechten van de Mens / EHRM / het EHRM / Europees Hof / het Europees Hof / Klachten over het EVRM gaan niet naar het Internationaal Strafhof / gaan niet naar het Internationaal Strafhof / niet naar het Internationaal Strafhof | Klachten over het EVRM gaan naar het Europees Hof voor de Rechten van de Mens in Straatsburg.
 `);
 
@@ -124,7 +124,7 @@ tikken('recht', `
 6 | Tik alle rechten aan die een verdachte heeft. | *zwijgrecht ; *recht op een advocaat ; recht om de rechter zelf te kiezen ; *onschuldig tot het tegendeel bewezen is | Een verdachte hoeft niet mee te werken aan zijn eigen veroordeling. Hij heeft recht op een advocaat. Hij is onschuldig tot de rechter anders beslist.
 `);
 saboteurs('recht', `
-7 | Lees de uitleg over het strafrecht. | De politie zoekt uit wat er is gebeurd. ; *[De politie]{De rechter} bepaalt welke straf de verdachte krijgt. ; De officier van justitie vraagt een straf. ; De rechter beslist of iemand schuldig is. | de rechter / rechter / De politie bepaalt niet welke straf de verdachte krijgt / Niet de politie bepaalt welke straf de verdachte krijgt / Niet de politie maar de rechter bepaalt welke straf de verdachte krijgt / bepaalt niet welke straf de verdachte krijgt | Alleen de rechter legt een straf op. De officier van justitie eist een straf, de politie spoort op.
+7 | Lees de uitleg over het strafrecht. | De politie zoekt uit wat er is gebeurd. ; *[De politie]{De rechter} bepaalt welke straf de verdachte krijgt. ; De officier van justitie vraagt een straf. ; De rechter beslist of iemand schuldig is. | de rechter / rechter / De politie bepaalt niet welke straf de verdachte krijgt / Niet de politie bepaalt welke straf de verdachte krijgt / Niet de politie maar de rechter bepaalt welke straf de verdachte krijgt / bepaalt niet welke straf de verdachte krijgt / De rechter bepaalt de straf | Alleen de rechter legt een straf op. De officier van justitie eist een straf, de politie spoort op.
 `);
 
 tikken('basiswaarden', `
@@ -150,7 +150,7 @@ tikken('dialoog', `
 `);
 
 saboteurs('dilemma', `
-6 | Lees de uitleg over een dilemma. | Bij een dilemma moet je kiezen tussen twee dingen. ; Beide keuzes hebben voor- en nadelen. ; *Bij een dilemma is er [altijd één]{niet altijd één} antwoord dat goed is. ; Je weegt de waarden tegen elkaar af. | niet altijd één / niet altijd / meerdere / Bij een dilemma is er niet altijd één antwoord dat goed is / Bij een dilemma is er geen antwoord dat voor iedereen goed is / geen antwoord dat voor iedereen goed is | Bij een dilemma is er geen antwoord dat voor iedereen goed is. Je weegt waarden af en legt uit waarom je kiest.
+6 | Lees de uitleg over een dilemma. | Bij een dilemma moet je kiezen tussen twee dingen. ; Beide keuzes hebben voor- en nadelen. ; *Bij een dilemma is er [altijd één]{niet altijd één} antwoord dat goed is. ; Je weegt de waarden tegen elkaar af. | niet altijd één / niet altijd / meerdere / Bij een dilemma is er niet altijd één antwoord dat goed is / Bij een dilemma is er geen antwoord dat voor iedereen goed is / geen antwoord dat voor iedereen goed is / Er is niet één goed antwoord / niet één goed antwoord / meerdere antwoorden / er is geen goed antwoord / geen goed antwoord | Bij een dilemma is er geen antwoord dat voor iedereen goed is. Je weegt waarden af en legt uit waarom je kiest.
 `);
 tikken('dilemma', `
 7 | De gemeente wil camera's in het centrum. Tik alle argumenten aan die vóór camera's zijn. | *Het wordt veiliger op straat ; Je privacy wordt minder ; *Daders worden sneller gepakt ; Het kost veel geld ; *Mensen voelen zich veiliger | Bij dit dilemma botsen veiligheid en privacy. De andere argumenten zijn tegenargumenten.
@@ -160,7 +160,7 @@ tikken('identiteit', `
 3 | Tik alle groepen aan waar een kind bij kan horen. | *een gezin ; *een sportclub ; *een klas ; een land op de maan | Je hoort bij veel groepen tegelijk: je gezin, je klas, je club.
 `);
 saboteurs('identiteit', `
-5 | Lees de uitleg over identiteit. | Je identiteit is wie je bent. ; Groepen waar je bij hoort, horen bij je identiteit. ; *Je identiteit [blijft je hele leven precies hetzelfde]{verandert/kan veranderen/ontwikkelt zich/groeit mee/wordt anders/blijft niet hetzelfde/blijft niet je hele leven precies hetzelfde/blijft niet je hele leven hetzelfde/blijft je hele leven niet hetzelfde}. ; Je kunt meerdere identiteiten tegelijk hebben. | verandert / kan veranderen / ontwikkelt zich / groeit mee / wordt anders / blijft niet hetzelfde / niet hetzelfde / blijft niet je hele leven precies hetzelfde / blijft niet je hele leven hetzelfde | Je identiteit ontwikkelt zich. Wat je belangrijk vindt, kan veranderen.
+5 | Lees de uitleg over identiteit. | Je identiteit is wie je bent. ; Groepen waar je bij hoort, horen bij je identiteit. ; *Je identiteit [blijft je hele leven precies hetzelfde]{verandert/kan veranderen/ontwikkelt zich/groeit mee/wordt anders/blijft niet hetzelfde/blijft niet je hele leven precies hetzelfde/blijft niet je hele leven hetzelfde/blijft je hele leven niet hetzelfde}. ; Je kunt meerdere identiteiten tegelijk hebben. | verandert / kan veranderen / ontwikkelt zich / groeit mee / wordt anders / blijft niet hetzelfde / niet hetzelfde / blijft niet je hele leven precies hetzelfde / blijft niet je hele leven hetzelfde / verandert steeds / kan anders worden / blijft niet altijd hetzelfde | Je identiteit ontwikkelt zich. Wat je belangrijk vindt, kan veranderen.
 `);
 
 tikken('diversiteit', `
@@ -177,7 +177,7 @@ volgordes('levensbeschouwing', `
 5 | Zet deze godsdiensten in de volgorde waarin ze ontstonden. Begin bij de oudste. | jodendom > christendom > islam | Het jodendom is het oudst. Daarna kwam het christendom, en in de zevende eeuw de islam.
 `);
 saboteurs('levensbeschouwing', `
-6 | Lees de uitleg over vrijheid van godsdienst. | In Nederland geldt vrijheid van godsdienst. ; Je mag zelf kiezen wat je gelooft. ; *De overheid [bepaalt welk geloof het beste is]{bepaalt niet welk geloof het beste is/kiest geen geloof/bepaalt dat niet}. ; Je mag ook niet geloven. | bepaalt niet welk geloof het beste is / kiest geen geloof / bepaalt dat niet / bepaalt niet / geen / niet / niemand | De overheid is neutraal: ze kiest geen geloof en beschermt de vrijheid van iedereen.
+6 | Lees de uitleg over vrijheid van godsdienst. | In Nederland geldt vrijheid van godsdienst. ; Je mag zelf kiezen wat je gelooft. ; *De overheid [bepaalt welk geloof het beste is]{bepaalt niet welk geloof het beste is/kiest geen geloof/bepaalt dat niet}. ; Je mag ook niet geloven. | bepaalt niet welk geloof het beste is / kiest geen geloof / bepaalt dat niet / bepaalt niet / geen / niet / niemand / De overheid is neutraal / is neutraal / neutraal | De overheid is neutraal: ze kiest geen geloof en beschermt de vrijheid van iedereen.
 `);
 
 tikken('discriminatie', `
@@ -247,13 +247,13 @@ saboteurs('nieuws', `
 `);
 
 volgordes('online', `
-5 | Je wordt online gepest. Zet de stappen in de goede volgorde. | Je reageert niet terug > Je maakt een schermafbeelding als bewijs > Je blokkeert of meldt degene die pest > Je vertelt het aan een volwassene die je vertrouwt | Niet terugpesten, bewijs bewaren, blokkeren en melden, en praten met iemand die je vertrouwt.
+5 | Je wordt online gepest. Zet de stappen in de goede volgorde. | Je reageert niet terug > Je maakt een schermafbeelding als bewijs > Je blokkeert of meldt degene die pest > Je vertelt het aan een volwassene die je vertrouwt | Niet terugpesten, bewijs bewaren, blokkeren en melden, en praten met iemand die je vertrouwt. | 0 1 3 2
 `);
 tikken('online', `
 3 | Tik alles aan wat je beter niet online deelt. | *je adres ; *je wachtwoord ; een tekening van een kat ; *je telefoonnummer ; je lievelingskleur | Persoonlijke gegevens zoals je adres, telefoonnummer en wachtwoord deel je niet online.
 `);
 saboteurs('online', `
-4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik [je naam en geboortedatum]{een lange zin die niemand kan raden}, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord / niemand kan raden | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin of willekeurige woorden is veel sterker.
+4 | Lees de tips voor een sterk wachtwoord. | Gebruik een lang wachtwoord. ; *Gebruik [je naam en geboortedatum]{een lange zin die niemand kan raden}, dan onthoud je het goed. ; Gebruik niet overal hetzelfde wachtwoord. ; Vertel je wachtwoord aan niemand. | een lange zin die niemand kan raden / een lang wachtwoord / een sterk wachtwoord / een moeilijk wachtwoord / niemand kan raden / niet je naam en geboortedatum / gebruik niet je naam en geboortedatum / gebruik nooit je naam en geboortedatum / willekeurige woorden / een lange zin | Je naam en geboortedatum zijn makkelijk te raden. Een lange zin is veel sterker. Een rij willekeurige woorden ook.
 `);
 
 tikken('beinvloeding', `
@@ -281,7 +281,7 @@ saboteurs('inspraak', `
 5 | Lees de uitleg over meerderheid en minderheid. | Bij stemmen beslist meestal de meerderheid. ; De meerderheid is meer dan de helft. ; *In een democratie hoeft niemand naar de minderheid te luisteren. ; Een goede democratie beschermt ook de minderheid. | wel / moet / luistert ook | In een democratie beslist de meerderheid, maar de minderheid wordt gehoord en beschermd.
 `);
 saboteurs('bestuur', `
-4 | Lees wat Emma vertelt over haar gemeente. | In mijn gemeente is een gemeentehuis. ; Daar kun je een paspoort aanvragen. ; *De gemeenteraad wordt gekozen door de [koning]{inwoners/mensen}. ; De gemeenteraad beslist over plannen voor de stad. | inwoners / de inwoners / de mensen / De gemeenteraad wordt niet gekozen door de koning / wordt niet gekozen door de koning / niet door de koning / De gemeenteraad wordt niet door de koning gekozen / wordt niet door de koning gekozen / niet door de koning gekozen | De inwoners kiezen de gemeenteraad, elke vier jaar.
+4 | Lees wat Emma vertelt over haar gemeente. | In mijn gemeente is een gemeentehuis. ; Daar kun je een paspoort aanvragen. ; *De gemeenteraad wordt gekozen door de [koning]{inwoners/mensen}. ; De gemeenteraad beslist over plannen voor de stad. | inwoners / de inwoners / de mensen / De gemeenteraad wordt niet gekozen door de koning / wordt niet gekozen door de koning / niet door de koning / De gemeenteraad wordt niet door de koning gekozen / wordt niet door de koning gekozen / niet door de koning gekozen / burgers / de burgers / kiezers / de kiezers / het volk / de bevolking / bewoners / de inwoners van de gemeente | De inwoners kiezen de gemeenteraad, elke vier jaar.
 `);
 volgordes('bestuur', `
 4 | Zet deze bestuurslagen in de goede volgorde: van klein naar groot. | gemeente > provincie > Rijk > Europese Unie | De gemeente is het dichtst bij je. Daarna komen de provincie, het Rijk en de EU.
@@ -290,10 +290,10 @@ saboteurs('rijk', `
 6 | Lees de uitleg over de regering. | De regering bestaat uit de koning en de ministers. ; De minister-president is de leider van het kabinet. ; *De [Tweede Kamer]{regering} voert de wetten uit. ; De Tweede Kamer controleert de regering. | regering / de regering / ministers / De Tweede Kamer voert de wetten niet uit / voert de wetten niet uit | De regering voert de wetten uit. De Tweede Kamer maakt mee de wetten en controleert de regering.
 `);
 saboteurs('verkiezingen', `
-5 | Lees wat Bram vertelt over stemmen. | Mijn vader ging stemmen in een school. ; Hij nam zijn stempas en zijn identiteitsbewijs mee. ; *In het stemhokje zei [een buurman] wat hij moest kiezen. ; Stemmen is geheim. | niemand / niet / niemand zei / zelf / koos hij zelf / alleen | Stemmen is vrij en geheim: niemand mag je in het stemhokje vertellen wat je kiest.
+5 | Lees wat Bram vertelt over stemmen. | Mijn vader ging stemmen in een school. ; Hij nam zijn stempas en zijn identiteitsbewijs mee. ; *In het stemhokje zei [een buurman] wat hij moest kiezen. ; Stemmen is geheim. | niemand / niet / niemand zei / zelf / koos hij zelf / alleen / hij zelf / mocht hij zelf kiezen / koos mijn vader zelf | Stemmen is vrij en geheim: niemand mag je in het stemhokje vertellen wat je kiest.
 `);
 volgordes('verkiezingen', `
-8 | Zet de stappen van de formatie in de goede volgorde. | De Tweede Kamer wijst een verkenner aan > Een informateur onderzoekt welke partijen kunnen samenwerken > Een formateur zoekt ministers en sluit het akkoord > De koning beëdigt het kabinet | Na de verkiezingen zoeken verkenner, informateur en formateur een coalitie en een nieuw kabinet.
+8 | Zet de stappen van de formatie in de goede volgorde. | De Tweede Kamer wijst een verkenner aan > Een informateur onderzoekt welke partijen kunnen samenwerken en begeleidt het akkoord > Een formateur zoekt de ministers > De koning beëdigt het kabinet | Na de verkiezingen zoeken verkenner, informateur en formateur een coalitie en een nieuw kabinet.
 `);
 saboteurs('europa', `
 9 | Lees de uitleg over de instellingen van de EU. | De Europese Commissie bestaat uit één commissaris per lidstaat. ; *Het Europees Parlement wordt [benoemd door de regeringen]{gekozen/door de burgers gekozen/gekozen door de burgers/niet benoemd door de regeringen/niet door de regeringen benoemd}. ; In de Raad van de EU zitten ministers van de lidstaten. ; De Europese Raad bestaat uit de regeringsleiders. | gekozen / door de burgers gekozen / burgers / Het Europees Parlement wordt niet benoemd door de regeringen / niet benoemd door de regeringen / wordt niet benoemd door de regeringen / Het Europees Parlement wordt niet door de regeringen benoemd / wordt niet door de regeringen benoemd / niet door de regeringen benoemd | Het Europees Parlement wordt gekozen door de burgers van de EU.
@@ -308,7 +308,7 @@ volgordes('grondrechten', `
 4 | Zet deze wetten in de goede volgorde: van belangrijkst naar minder belangrijk. | de Grondwet > een gewone wet van het Rijk > een regel van de gemeente | De Grondwet is het belangrijkst. Andere wetten en regels moeten ermee kloppen.
 `);
 saboteurs('mensenrechten', `
-5 | Lees de uitleg over de rechten van het kind. | Het Kinderrechtenverdrag geldt voor iedereen onder de 18. ; Kinderen hebben recht op onderwijs. ; Kinderen hebben recht op bescherming tegen geweld. ; *Kinderen mogen [nooit] hun mening geven. | wel / wel hun mening geven / mogen wel hun mening geven | Kinderen hebben het recht hun mening te geven over zaken die hen aangaan.
+5 | Lees de uitleg over de rechten van het kind. | Het Kinderrechtenverdrag geldt voor iedereen onder de 18. ; Kinderen hebben recht op onderwijs. ; Kinderen hebben recht op bescherming tegen geweld. ; *Kinderen mogen [nooit] hun mening geven. | wel / wel hun mening geven / mogen wel hun mening geven / altijd / mogen hun mening geven / Kinderen mogen hun mening geven / mogen altijd hun mening geven / Kinderen mogen altijd hun mening geven | Kinderen hebben het recht hun mening te geven over zaken die hen aangaan.
 `);
 tikken('machten', `
 8 | Tik alles aan wat bij de wetgevende macht hoort. | *de regering ; *de Staten-Generaal ; de rechtbank ; de politie | De wetgevende macht bestaat in Nederland uit de regering en het parlement (Staten-Generaal) samen.
@@ -323,10 +323,10 @@ saboteurs('basiswaarden', `
 3 | Lees wat een kind vertelt. | In onze klas zitten kinderen uit veel landen. ; We zijn allemaal anders. ; *Daarom tellen sommige kinderen meer mee dan anderen. ; Iedereen is evenveel waard. | evenveel / even zwaar / iedereen telt mee / Daarom tellen sommige kinderen niet meer mee dan anderen / tellen sommige kinderen niet meer mee dan anderen / niet meer mee dan anderen / Iedereen telt evenveel mee | Iedereen is gelijkwaardig: iedereen telt evenveel mee, ook als je anders bent.
 `);
 volgordes('dialoog', `
-3 | Je bent het niet eens met een vriend. Zet de stappen in de goede volgorde. | Je laat je vriend uitpraten > Je zegt rustig wat jij vindt > Jullie zoeken samen een oplossing | Uitpraten, rustig vertellen en samen een oplossing zoeken.
+3 | Je bent het niet eens met een vriend. Zet de stappen in de goede volgorde. | Je laat je vriend uitpraten > Je zegt rustig wat jij vindt > Jullie zoeken samen een oplossing | Uitpraten, rustig vertellen en samen een oplossing zoeken. | 1 0 2
 `);
 saboteurs('dialoog', `
-5 | Lees de tips voor een goede discussie. | Laat de ander uitpraten. ; Geef argumenten voor je mening. ; *Val [de persoon]{de mening/het argument/de argumenten/de mening van de ander/het argument van de ander/het standpunt} aan als je het niet eens bent. ; Je mag van mening veranderen. | de mening / het argument / de argumenten / de mening van de ander / het argument van de ander / het standpunt / niet de persoon / Val de persoon niet aan als je het niet eens bent / Val niet de persoon aan als je het niet eens bent / Val de persoon niet aan / Val niet de persoon aan / de persoon niet | In een goede discussie bespreek je de mening en de argumenten, niet de persoon.
+5 | Lees de tips voor een goede discussie. | Laat de ander uitpraten. ; Geef argumenten voor je mening. ; *Val [de persoon]{de mening/het argument/de argumenten/de mening van de ander/het argument van de ander/het standpunt} aan als je het niet eens bent. ; Je mag van mening veranderen. | de mening / het argument / de argumenten / de mening van de ander / het argument van de ander / het standpunt / niet de persoon / Val de persoon niet aan als je het niet eens bent / Val niet de persoon aan als je het niet eens bent / Val de persoon niet aan / Val niet de persoon aan / de persoon niet / reageer op het argument / op het argument | In een goede discussie bespreek je de mening en de argumenten, niet de persoon.
 `);
 volgordes('dilemma', `
 6 | Zo denk je na over een dilemma. Zet de stappen in de goede volgorde. | Je zegt wat het dilemma is > Je zoekt argumenten voor beide keuzes > Je weegt af welke waarde jij belangrijker vindt > Je kiest en legt uit waarom | Bij een dilemma weeg je argumenten en waarden af. Je legt uit waarom je kiest.
@@ -341,7 +341,7 @@ saboteurs('levensbeschouwing', `
 5 | Lees de uitleg over feestdagen. | Christenen vieren Kerstmis. ; Moslims vieren het Suikerfeest. ; *Joden vieren [Divali]{geen Divali/Chanoeka/Chanoekah/Pesach/Pesah/Jom Kipoer/Jom Kippoer/Poerim/Soekot/Rosj Hasjana/Sjavoeot/Sjabbat}. ; Hindoes vieren Divali, het lichtjesfeest. | Chanoeka / Chanoekah / Pesach / Pesah / Jom Kipoer / Jom Kippoer / Poerim / Soekot / Rosj Hasjana / Sjavoeot / Sjabbat / Joden vieren Divali niet / Joden vieren geen Divali / Divali niet / geen Divali | Joden vieren onder meer Chanoeka en Pesach. Divali is een hindoeïstisch feest.
 `);
 volgordes('discriminatie', `
-6 | Je ziet dat iemand gediscrimineerd wordt. Zet de stappen in de goede volgorde. | Je zorgt dat je zelf veilig bent > Je steunt degene die het overkomt > Je vertelt het aan een volwassene of docent > Je meldt het bij een meldpunt discriminatie | Veilig blijven, steunen, vertellen en melden.
+6 | Je ziet dat iemand gediscrimineerd wordt. Zet de stappen in de goede volgorde. | Je zorgt dat je zelf veilig bent > Je steunt degene die het overkomt > Je vertelt het aan een volwassene of docent > Je meldt het bij een meldpunt discriminatie | Veilig blijven, steunen, vertellen en melden. | 0 2 1 3
 `);
 saboteurs('meedoen', `
 4 | Lees wat Jesse vertelt over de buurt. | In onze straat hielden we een opruimdag. ; Iedereen hielp mee. ; *Daarna lag er [nog meer]{minder/geen/niet meer} afval op straat. ; De buurt zag er weer mooi uit. | minder / geen / minder afval / geen afval / Daarna lag er niet meer afval op straat / niet meer afval | Door samen op te ruimen lag er minder afval op straat.
@@ -353,7 +353,7 @@ volgordes('duurzaam', `
 7 | Zet de afvalladder in de goede volgorde: van beste naar slechtste keuze. | afval voorkomen > hergebruiken > recyclen > verbranden > storten | Afval voorkomen is het best. Storten is het slechtst. Dat heet de ladder van Lansink.
 `);
 saboteurs('geld', `
-3 | Lees wat Sophie vertelt over haar spaarpot. | Ik krijg elke week 2 euro zakgeld. ; Ik stop 1 euro in mijn spaarpot. ; *Na vier weken heb ik [8 euro]{4 euro/vier euro} gespaard. ; Ik spaar voor een boek. | 4 euro / vier euro / 4 | Ze spaart 1 euro per week, dus na vier weken 4 euro.
+3 | Lees wat Sophie vertelt over haar spaarpot. | Ik krijg elke week 2 euro zakgeld. ; Daarvan geef ik 1 euro uit en spaar ik 1 euro. ; *Na vier weken heb ik [8 euro]{4 euro/vier euro} gespaard. ; Ik spaar voor een boek. | 4 euro / vier euro / 4 | Ze spaart 1 euro per week, dus na vier weken 4 euro.
 `);
 saboteurs('verzorgingsstaat', `
 7 | Lees de uitleg over belasting. | De overheid heft belasting. ; Met dat geld betaalt ze bijvoorbeeld wegen en onderwijs. ; *Wie meer verdient, betaalt in Nederland [minder]{meer/juist meer} belasting. ; Dat heet een progressief belastingstelsel. | meer / juist meer | Bij een progressief stelsel betaal je over een hoger inkomen een hoger percentage belasting.
@@ -368,7 +368,7 @@ volgordes('beinvloeding', `
 6 | Zo verdient een gratis app geld. Zet de stappen in de goede volgorde. | Je gebruikt de app gratis > De app verzamelt gegevens over wat je doet > De app verkoopt reclameplekken aan adverteerders > Je ziet reclame die bij jou past | Bij gratis apps betaal je vaak met je gegevens: jij bent het product.
 `);
 saboteurs('nieuws', `
-6 | Lees de uitleg over de pers. | In Nederland is er persvrijheid. ; Journalisten mogen kritisch schrijven over de regering. ; *[De regering bepaalt]{De redactie bepaalt/Journalisten bepalen/De regering bepaalt niet} wat er in de krant staat. ; Een vrije pers helpt de macht te controleren. | De redactie bepaalt / Journalisten bepalen / De regering bepaalt niet / de redactie / journalisten | Door persvrijheid bepaalt de redactie wat er in de krant staat, niet de regering.
+6 | Lees de uitleg over de pers. | In Nederland is er persvrijheid. ; Journalisten mogen kritisch schrijven over de regering. ; *[De regering bepaalt]{De redactie bepaalt/Journalisten bepalen/De regering bepaalt niet} wat er in de krant staat. ; Een vrije pers helpt de macht te controleren. | De redactie bepaalt / Journalisten bepalen / De regering bepaalt niet / de redactie / journalisten / niet de regering / de krant / de krant zelf / de krant bepaalt zelf / de journalist / de journalist bepaalt | Door persvrijheid bepaalt de redactie wat er in de krant staat, niet de regering.
 `);
 
 // ===== Groep 3-5: meer tikvragen, zodat er minder meerkeuze is (ronde 9, stap 3) =====
