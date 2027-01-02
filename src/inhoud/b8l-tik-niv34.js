@@ -10,7 +10,7 @@
 // - Geen tweelingen met bestaande vragen van niveau 1-6 (elk kernfeit gegrept in src/inhoud).
 
 tikken('inspraak', `
-3 | Waarover kan een leerlingenraad meepraten? | hoe laat de school begint ; *een goed doel voor de kerstmarkt ; *een activiteit voor de sportdag ; *nieuwe spellen voor de pauze ; hoeveel de juf verdient | Leerlingen praten mee over dingen voor leerlingen. Het salaris en de schooltijden regelt het schoolbestuur.
+3 | Waarover kan een leerlingenraad meepraten? | wat de juf thuis eet ; *een goed doel voor de kerstmarkt ; *een activiteit voor de sportdag ; *nieuwe spellen voor de pauze ; hoeveel de juf verdient | Leerlingen praten mee over dingen voor leerlingen. Het salaris regelt het schoolbestuur. Wat de juf thuis eet, is haar eigen zaak.
 3 | Wat doe je goed voordat de klas stemt? | *de keuzes duidelijk uitleggen ; alleen de juf laten praten ; meteen stemmen zonder uitleg ; *iedereen laten zeggen wat ze vinden | Eerst uitleggen en praten, dan weet iedereen waarover de klas stemt. Zonder uitleg kies je maar wat.
 4 | Hoe krijg je inspraak op school? | spullen van school kapotmaken ; *een gesprek vragen met de directeur ; de muur van de school bekladden ; *met een plan naar de leerlingenraad gaan ; *een brief schrijven aan de directeur | Met een brief, een plan of een gesprek word je gehoord. Bekladden en vernielen is strafbaar.
 `);
