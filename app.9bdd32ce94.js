@@ -454,7 +454,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '90d75f516b';
+const BOUW = '9bdd32ce94';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1379,7 +1379,7 @@ function nakijk(){
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,sabPast(sb),Object.assign({},ld,{hoofd:false})));
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
