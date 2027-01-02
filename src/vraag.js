@@ -155,7 +155,7 @@ function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return fal
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // Kwaliteitsronde 27-12 (16, A4): een korte inleiding vooraan telt niet mee ("het is bezetting", "dat is filtreren",
 // "ik denk de Unie van Utrecht"). Alleen van de invoer, en niet als een goed antwoord zelf zo begint.
-const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
+const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?(?:antwoord|woord) is:?|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
 function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   if(!INLEIDING.test(t)||[].concat(goed).some(g=>INLEIDING.test(zonderHtml(g).replace(/\s+/g,' ').trim()))) return null;
   let rest=t.replace(INLEIDING,''); if(/^ik denk dat/i.test(t)) rest=rest.replace(/\s+(?:is|zijn|was|waren)[.!]?$/i,'');   // "ik denk dat het X is" (kwaliteitscontrole 1-1-2027)
