@@ -454,7 +454,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f2a3a396b5';
+const BOUW = '265c7f23f0';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -11399,7 +11399,7 @@ function zcAdvies(r, o, open) {
   if (r.teKort) zinnen.push(`Schrijf nog wat meer: minstens ${o.min} woorden. Nu zijn het er ${r.woorden}.`);
   if (r.mist.length) {
     const m = r.mist.slice(0, 2), b = m.map(k => ZC.begrip[k] && ZC.begrip[k].uitleg).find(Boolean);
-    zinnen.push(`Ik zie ${m.map(k => '"' + k + '"').join(' en ')} nog niet. Zei je het in andere woorden? Dan is het goed.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
+    zinnen.push(`Ik zie ${m.map(k => '"' + k + '"').join(' en ')} nog niet. Zei je het in andere woorden? Dat is ook goed, als het hetzelfde betekent.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
   }
   if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
   if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
