@@ -112,9 +112,11 @@ function opnOuderRegel() {
   if (OPN_APP) return '<p style="margin:0 0 6px;font-size:15px;color:#4A5578">Voor ouders: heeft u al een account? Maak dan in het ouderportaal een QR-code en scan die hier met <b>Ik heb een koppelcode</b>.</p>';
   const d = new Date(), actie = d >= new Date(2026, 11, 31) && d < new Date(2027, 1, 1);
   if (!actie) return '<p style="margin:0 0 6px;font-size:15px;color:#4A5578">Voor ouders: op <a href="https://op-niveau.nl/" style="color:#0C1D48;font-weight:700">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>';
-  return '<div style="margin:14px 0 6px;padding:12px 14px;border-radius:12px;background:#FFF3E6;border:2px solid #F28C28;font-size:15px;text-align:left">' +
-    '<b>Voor ouders: nu 30 dagen gratis</b><br>Maak vóór 1 februari een account en probeer alle vakken 30 dagen gratis, zonder betaalgegevens. Daarna stopt het vanzelf. Na het aanmelden koppelt u dit apparaat met een QR-code.' +
-    '<br><a href="https://op-niveau.nl/account.html?aanmelden=1&van=instaptoets" style="display:inline-block;margin-top:8px;color:#0C1D48;font-weight:700">Account maken →</a></div>';
+  // het aanbod (met einddatum) is voor de ouder: dicht achter "Voor ouders", niet open op het scherm van het kind (kwaliteitscontrole 31, expert-verslaving)
+  return '<details class="opn-ouder" style="margin:14px 0 6px;padding:10px 14px;border-radius:12px;background:#F4F6FA;border:1px solid rgba(12,29,72,.15);font-size:15px;text-align:left">' +
+    '<summary style="cursor:pointer;font-weight:700;color:#0C1D48">Voor ouders</summary><div style="margin-top:8px">' +
+    '<b>Nu 30 dagen gratis</b><br>Maak vóór 1 februari een account en probeer alle vakken 30 dagen gratis, zonder betaalgegevens. Daarna stopt het vanzelf. Na het aanmelden koppelt u dit apparaat met een QR-code.' +
+    '<br><a href="https://op-niveau.nl/account.html?aanmelden=1&van=instaptoets" style="display:inline-block;margin-top:8px;color:#0C1D48;font-weight:700">Account maken →</a></div></details>';
 }
 function opnTestDicht() {
   const u = opnTestUitslag() || {}, naam = OPN_VAK.naam || '', wat = OPN_VAK.test.wat || 'instaptoets', el = document.getElementById('app') || document.body;
@@ -454,7 +456,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // geen eigen Google-server: Burgerschap op Niveau werkt via de ouderomgeving (gezin.js); leeg = testmodus
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ce2050f60a';
+const BOUW = '83142852df';
 const APP_NAAM = 'Burgerschap op Niveau';
 // Groepen en klassen. Burgerschap is één doorlopende leerlijn van groep 3 tot en met 6 vwo, met dezelfde niveau-indeling als Rekenen:
 // Niveau 1-6 = groep 3-8 (eindniveau basisschool = alle kerndoelen po), Niveau 7-8 = klas 1-2 (kerndoelen onderbouw vo),
@@ -1014,7 +1016,7 @@ function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return fal
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // Kwaliteitsronde 27-12 (16, A4): een korte inleiding vooraan telt niet mee ("het is bezetting", "dat is filtreren",
 // "ik denk de Unie van Utrecht"). Alleen van de invoer, en niet als een goed antwoord zelf zo begint.
-const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
+const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?(?:antwoord|woord) is:?|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
 function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   if(!INLEIDING.test(t)||[].concat(goed).some(g=>INLEIDING.test(zonderHtml(g).replace(/\s+/g,' ').trim()))) return null;
   let rest=t.replace(INLEIDING,''); if(/^ik denk dat/i.test(t)) rest=rest.replace(/\s+(?:is|zijn|was|waren)[.!]?$/i,'');   // "ik denk dat het X is" (kwaliteitscontrole 1-1-2027)
@@ -7696,7 +7698,7 @@ function gezinBeginschermUitleg(){
   return `<div class="kaart" id="gzIos" style="border:2px solid var(--knop)"><h3 style="margin-top:0">📲 Zet ${esc(INST_APP)} op je beginscherm</h3>
    <ol class="inststappen"><li>Tik op het deel-icoon ${INST_DEEL} en kies <b>Zet op beginscherm</b> ${INST_PLUS}, daarna <b>Voeg toe</b>.</li>
    <li>Open ${esc(INST_APP)} vanaf het beginscherm. De app koppelt dan vanzelf. Je hoeft niets te typen.</li></ol>
-   ${GEZIN_KOPPEL?`<p class="klein zacht">Vraagt de app toch om een code? Typ dan <b style="letter-spacing:1px">${esc(GEZIN_KOPPEL)}</b>. De code werkt 7 dagen, één keer.</p>`:''}</div>`;
+   ${GEZIN_KOPPEL?`<p class="klein zacht">Vraagt de app toch om een code? Typ dan <b style="letter-spacing:1px">${esc(GEZIN_KOPPEL)}</b>. De code werkt één keer en is 7 dagen geldig.</p>`:''}</div>`;
 }
 async function gezinStart(){
   const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
