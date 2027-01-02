@@ -104,7 +104,7 @@ tikken('nieuws', `
 1 | Waar kan het Jeugdjournaal over gaan? | *een storm ; jouw nieuwe sokken ; *een nieuwe dierentuin ; *een sportwedstrijd ; wat jij gisteren at | Nieuws is voor veel mensen belangrijk. Je eten en je sokken zijn geen nieuws.
 `);
 volgordes('nieuws', `
-1 | Zo maakt een verslaggever nieuws. Zet het in de goede volgorde. | Er gebeurt iets > De verslaggever gaat erheen > Ze praat met mensen > Het nieuws komt op tv | Eerst gebeurt er iets. Daarna komt het op tv.
+1 | Zo maakt een verslaggever nieuws. Zet het in de goede volgorde. | Er gebeurt iets > De verslaggever gaat erheen > De verslaggever praat met mensen > Het nieuws komt op tv | Eerst gebeurt er iets. Daarna komt het op tv.
 `);
 
 tikken('online', `
