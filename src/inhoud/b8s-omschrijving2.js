@@ -65,7 +65,7 @@ const OMSCHR2 = {
   'Amnesty International':'een bekende organisatie die campagne voert tegen marteling en voor gevangenen',
   UVRM:'de afkorting voor de verklaring met dertig artikelen over de rechten van alle mensen',
   Veiligheidsraad:'de groep van vijftien landen in de VN die over oorlog en vrede beslist',
-  foltering:'marteling, vaak om iemand iets te laten bekennen',
+  foltering:'iemand met opzet veel pijn doen, vaak om iets te laten bekennen',
   refoulement:'een vluchteling terugsturen naar een land waar die vervolgd kan worden',
   universeel:'het geldt voor alle mensen op de hele wereld',
   // migratie
@@ -76,7 +76,7 @@ const OMSCHR2 = {
   opiniestuk:'een artikel in de krant waarin de schrijver zegt wat die vindt',
   subjectief:'niet neutraal, maar gekleurd door wie het schrijft',
   // normen
-  beleefdheid:'netjes dank je wel en alsjeblieft zeggen',
+  beleefdheid:'aardig en vriendelijk doen tegen anderen',
   eerlijkheid:'niet liegen en niet valsspelen',
   // online
   AVG:'de wet die zegt wat bedrijven met jouw gegevens mogen doen',
@@ -90,8 +90,8 @@ const OMSCHR2 = {
   verkiezingsprogramma:'een lijst met plannen die een partij wil uitvoeren als ze wint',
   waarborgsom:'een bedrag dat een nieuwe partij vooraf betaalt en bij genoeg stemmen terugkrijgt',
   // verzorgingsstaat
-  belasting:'geld dat je aan de overheid moet afdragen, bijvoorbeeld over je loon',
-  zorgverzekering:'die betaal je elke maand, zodat de dokter en het ziekenhuis vergoed worden'
+  belasting:'geld dat je aan de overheid moet betalen, zoals btw bij een aankoop',
+  zorgverzekering:'die heb je verplicht vanaf 18 jaar, zodat de dokter en het ziekenhuis vergoed worden'
 };
 // kies de omschrijving voor een vraag: de eerste uitleg of (als die er is) de tweede, om en om op toeval
 const omschrijving = (b,r) => OMSCHR2[b[0]]&&r.ja() ? OMSCHR2[b[0]] : b[1];
