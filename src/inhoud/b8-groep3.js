@@ -105,7 +105,7 @@ tikken('online', `
 1 | Tik aan wat je geheimhoudt voor vreemden. | *je wachtwoord ; *je adres ; *je telefoonnummer ; je lievelingskleur | Je wachtwoord en adres houd je geheim. Ook je telefoonnummer.
 `);
 volgordes('dialoog', `
-1 | Je hebt ruzie. Zet de stappen in de goede volgorde. | Stoppen en rustig worden > Zeggen wat je voelt > Luisteren naar de ander > Samen een oplossing kiezen | Eerst rustig worden, dan praten en luisteren. Daarna kies je samen een oplossing.
+1 | Je hebt ruzie. Zet de stappen in de goede volgorde. | Stoppen en rustig worden > Zeggen wat je voelt > Luisteren naar de ander > Samen een oplossing kiezen | Eerst rustig worden, dan praten en luisteren. Daarna kies je samen een oplossing. | 0 2 1 3
 `);
 volgordes('geld', `
 1 | Zo koop je een bal. Zet de stappen in de goede volgorde. | Je spaart geld > Je gaat naar de winkel > Je betaalt bij de kassa > Je neemt de bal mee | Eerst sparen, dan naar de winkel. Na het betalen is de bal van jou.

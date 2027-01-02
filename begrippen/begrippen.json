@@ -207,7 +207,7 @@
    "ook": []
   },
   "avg": {
-   "uitleg": "Europese privacywet die je persoonsgegevens beschermt.",
+   "uitleg": "Europese wet die je persoonsgegevens beschermt.",
    "niv": 7,
    "dom": "N",
    "ook": []
@@ -757,7 +757,7 @@
    "ook": []
   },
   "diversiteit": {
-   "uitleg": "Allerlei soorten mensen samen.",
+   "uitleg": "Dat mensen van elkaar verschillen.",
    "niv": 2,
    "dom": "S",
    "ook": []
@@ -961,7 +961,7 @@
    "ook": []
   },
   "evenredige vertegenwoordiging": {
-   "uitleg": "Een partij krijgt ongeveer evenveel zetels als ze procent stemmen kreeg.",
+   "uitleg": "Een partij krijgt ongeveer hetzelfde deel van de zetels als van de stemmen.",
    "niv": 7,
    "dom": "D",
    "ook": []
@@ -2151,7 +2151,7 @@
    "ook": []
   },
   "opiniestuk": {
-   "uitleg": "Tekst waarin iemand een mening geeft.",
+   "uitleg": "Artikel in de krant waarin de schrijver een mening geeft over het nieuws.",
    "niv": 8,
    "dom": "N",
    "ook": []
@@ -3487,7 +3487,7 @@
    "ook": []
   },
   "zorg": {
-   "uitleg": "Eten, een dak en hulp bij ziekte.",
+   "uitleg": "Hulp als je ziek of oud bent.",
    "niv": 1,
    "dom": "R",
    "ook": []
