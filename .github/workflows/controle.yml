@@ -49,6 +49,8 @@ jobs:
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
         run: node tools/meldgegeventest.js
+      - name: Meldtekst zonder losse spatie voor een leesteken
+        run: node tools/meldspatietest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Server (Code.gs) met een nagebootste Sheet
@@ -110,7 +112,7 @@ jobs:
           node tools/zelfchecktest.js
           node tools/begrippen.js --check
           node tools/volgordeooktest.js
-      - run: node tools/tweedecontroletest.js
+          node tools/tweedecontroletest.js
           node tools/metingrijtest.js 8765
           node tools/dubbel.js http://127.0.0.1:8765/index.html 40 10 --max 32
           node tools/lesbrieventest.js
